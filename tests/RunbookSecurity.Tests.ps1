@@ -1,7 +1,8 @@
 param([string]$ExtractedFunctionDirectory)
 $ErrorActionPreference = 'Stop'
 $root = if ($ExtractedFunctionDirectory) { $ExtractedFunctionDirectory } else { Join-Path $PSScriptRoot '..' }
-$shared = @('Compare-VersionSegments', 'Get-CveComparableVersion', 'ConvertTo-CveDataset', 'Test-CveVersionAffected', 'Get-CveUpdateImpact')
+$shared = @('Compare-VersionSegments', 'Get-CveComparableVersion', 'ConvertTo-CveDataset', 'Test-CveVersionAffected', 'Get-CveUpdateImpact',
+    'Read-BoundedCveContent', 'Invoke-CveDataRequest')
 $asts = @{}; $sources = @{}; $definitions = @{}
 foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
     $source = [IO.File]::ReadAllText((Join-Path $root $file)); $sources[$file] = $source
@@ -224,21 +225,57 @@ $intuneAppVersions = @(1..12 | ForEach-Object { [pscustomobject]@{ Name="Fake$_"
     if ($LASTEXITCODE -ne 0) { throw 'All-held unattended run did not exit 0.' }
 }
 finally { Remove-Item $fixture -Force }
-# The CLI also validates local datasets: configured malformed data is held, an absent file stays unavailable.
+# The CLI reads the same compact feed through the shared (mocked) transport and falls back to a local dataset.
+# Configured malformed or unreachable data is held; an app with neither a feed (404) nor a local file stays unavailable.
 $cliAst = $asts['IntuneBrew.ps1']
-$localReader = $cliAst.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-AppCveInfo' }, $true)
-Invoke-Expression $localReader.Extent.Text
+foreach ($name in @('Get-RemoteAppCveInfo', 'Get-AppCveInfo')) {
+    $cliReader = $cliAst.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true)
+    if (-not $cliReader) { throw "Missing CLI function $name" }
+    Invoke-Expression $cliReader.Extent.Text
+}
 $localDirectory = Join-Path ([IO.Path]::GetTempPath()) ('LocalCve-' + [guid]::NewGuid().ToString('N'))
 $null = [IO.Directory]::CreateDirectory((Join-Path $localDirectory 'CVE'))
 Push-Location $localDirectory
 try {
-    if ($null -ne (Get-AppCveInfo 'absent')) { throw 'Missing local CVE file changed semantics.' }
+    $script:requestThrows = $false; $script:response = @{ StatusCode = 200; Content = $dataset }; $before = $script:requests
+    $remote = Get-AppCveInfo 'fixture'
+    if ($script:requests -ne $before + 1 -or $remote.DataError -or @($remote.vulnerabilities).Count -ne 1) { throw 'Published CVE feed was not used without a local file.' }
+    $script:response = @{ StatusCode = 404 }
+    if ($null -ne (Get-AppCveInfo 'fixture')) { throw 'Missing local CVE file and feed changed semantics.' }
+    foreach ($response in @(@{ StatusCode = 429 }, @{ StatusCode = 500 }, @{ StatusCode = 302 }, @{ StatusCode = 200; Content = 'not json' },
+            @{ StatusCode = 200; Content = '{}' }, @{ StatusCode = 200; Content = ('x' * (16MB + 1)) },
+            @{ StatusCode = 200; Content = $dataset.Replace('"fixture"', '"other"') })) {
+        $script:response = $response
+        if ((Get-AppCveInfo 'fixture').DataError -ne $true) { throw 'Unavailable or malformed CLI feed was not marked.' }
+    }
+    $script:requestThrows = $true
+    if ((Get-AppCveInfo 'fixture').DataError -ne $true) { throw 'CLI feed transport failure was not marked.' }
+    $script:requestThrows = $false; $script:response = @{ StatusCode = 200; Content = $dataset }; $before = $script:requests
+    foreach ($key in @('a..b', 'bad/key', ('l' + [char]0xF6 + 've'), '-lead')) {
+        if ($null -ne (Get-AppCveInfo $key)) { throw "Key without a published feed changed semantics: $key" }
+    }
+    if ($script:requests -ne $before) { throw 'Invalid CLI app key reached a request.' }
+    # A local file never hides the published feed; it is the fallback for a missing feed or a failed download.
     $localFile = Join-Path $localDirectory 'CVE/fixture.json'
+    '{"vulnerabilities":[]}' | Set-Content $localFile
+    $before = $script:requests
+    if (@((Get-AppCveInfo 'fixture').vulnerabilities).Count -ne 1 -or $script:requests -ne $before + 1) { throw 'A local CVE file hid the published feed.' }
+    foreach ($response in @(@{ StatusCode = 404 }, @{ StatusCode = 500 }, @{ StatusCode = 200; Content = 'not json' })) {
+        $script:response = $response
+        $fallback = Get-AppCveInfo 'fixture'
+        if ($null -eq $fallback -or $fallback.DataError -or @($fallback.vulnerabilities).Count -ne 0) { throw 'Local CVE file was not used as the fallback.' }
+    }
+    $script:requestThrows = $true
+    $fallback = Get-AppCveInfo 'fixture'
+    if ($null -eq $fallback -or $fallback.DataError) { throw 'Local CVE file was not used after a transport failure.' }
+    $script:requestThrows = $false; $script:response = @{ StatusCode = 404 }
     $dataset | Set-Content $localFile
-    if ((Get-AppCveInfo 'fixture').vulnerabilities.Count -ne 1) { throw 'Valid local dataset rejected.' }
+    if (@((Get-AppCveInfo 'fixture').vulnerabilities).Count -ne 1) { throw 'Valid local dataset rejected.' }
     '{}' | Set-Content $localFile
     $cveInfo = Get-AppCveInfo 'fixture'
     if ($cveInfo.DataError -ne $true) { throw 'Malformed local dataset was not marked.' }
+    $script:response = @{ StatusCode = 200; Content = $dataset }
+    if ((Get-AppCveInfo 'fixture').DataError) { throw 'A malformed local file overrode a valid feed.' }
     $source = $sources['IntuneBrew.ps1']
     $start = $source.IndexOf('                    if ($cveInfo.DataError')
     $end = $source.IndexOf('                    Write-CveUpdateImpact', $start)
@@ -253,7 +290,7 @@ try {
 }
 finally { Pop-Location; Remove-Item $localDirectory -Recurse -Force }
 
-Write-Host 'Shared CVE grammar/hold parity, strict config/feed, both lookup paths, upload pin and unattended selection checks passed.'
+Write-Host 'Shared CVE grammar/hold/transport parity, strict config/feed, CLI feed with local fallback, both lookup paths, upload pin and unattended selection checks passed.'
 
 if ($env:OS -eq 'Windows_NT' -and $PSVersionTable.PSEdition -ne 'Desktop') {
     $windowsPowerShell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
