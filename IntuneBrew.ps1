@@ -2593,6 +2593,10 @@ function Get-IntuneApp {
         $intuneFilter = "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$escapedAppName'"
 
         try {
+            # Get app key from the JSON URL (extract the filename without extension).
+            # This is the catalog key accepted by -Upload and used for the CVE lookup.
+            $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1])
+
             $response = Get-IntuneAppCollection -Filter $intuneFilter
             if ($response.value.Count -gt 0) {
                 # Find the latest version among potentially multiple entries
@@ -2607,12 +2611,8 @@ function Get-IntuneApp {
                 
                 if ($needsUpdate) {
                     # Improved version check output for updates
-                    Write-Host "[$currentApp/$totalApps] ✅ $formattedAppName" -NoNewline -ForegroundColor Green
+                    Write-Host "[$currentApp/$totalApps] ✅ $formattedAppName [$appKey]" -NoNewline -ForegroundColor Green
                     Write-Host ": Update available (Intune: $intuneVersion → Latest: $githubVersion)" -ForegroundColor Green
-                    
-                    # Get app key from the JSON URL (extract the filename without extension)
-                    # Use originalAppName for consistency if appKey is derived from the name
-                    $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1]) # This uses the JSON filename, which is fine
                     
                     $cveInfo = Get-AppCveInfo -appKey $appKey -LocalOnly:($jsonUrl -eq 'local-upload://selected' -or $jsonUrl.StartsWith('file://'))
                     $securityImpact = Get-CveUpdateImpact -CurrentVersion $intuneVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
@@ -2626,7 +2626,7 @@ function Get-IntuneApp {
                 }
                 else {
                     # Improved output for up-to-date apps
-                    Write-Host "[$currentApp/$totalApps] ✔️ $formattedAppName" -NoNewline -ForegroundColor Gray
+                    Write-Host "[$currentApp/$totalApps] ✔️ $formattedAppName [$appKey]" -NoNewline -ForegroundColor Gray
                     Write-Host ": Up to date (Version: $intuneVersion)" -ForegroundColor Gray
                 }
                 
@@ -2634,6 +2634,7 @@ function Get-IntuneApp {
                     Manifest      = $appInfo.Clone()
                     Name          = $originalAppName
                     FormattedName = $formattedAppName
+                    AppKey        = $appKey
                     IntuneVersion = $intuneVersion
                     IntuneAppId   = $intuneAppId # Add the ID here
                     SecurityHeld  = [bool]$securityImpact.Held
@@ -2647,12 +2648,13 @@ function Get-IntuneApp {
                 $vppResponse = Get-IntuneAppCollection -Filter $vppFilter
 
                 if ($vppResponse.value.Count -gt 0) {
-                    Write-Host "[$currentApp/$totalApps] 🍎 $formattedAppName" -NoNewline -ForegroundColor Cyan
+                    Write-Host "[$currentApp/$totalApps] 🍎 $formattedAppName [$appKey]" -NoNewline -ForegroundColor Cyan
                     Write-Host ": Managed via Apple VPP - skipping" -ForegroundColor Cyan
                     $intuneApps += [PSCustomObject]@{
                         Manifest      = $appInfo.Clone()
                         Name          = $originalAppName
                         FormattedName = $formattedAppName
+                        AppKey        = $appKey
                         IntuneVersion = 'Managed via VPP'
                         IntuneAppId   = $null
                         GitHubVersion = $appInfo.version
@@ -2660,12 +2662,13 @@ function Get-IntuneApp {
                 }
                 else {
                     # Improved output for apps not in Intune
-                    Write-Host "[$currentApp/$totalApps] ➕ $formattedAppName" -NoNewline -ForegroundColor Yellow
+                    Write-Host "[$currentApp/$totalApps] ➕ $formattedAppName [$appKey]" -NoNewline -ForegroundColor Yellow
                     Write-Host ": Not in Intune (Latest: $($appInfo.version))" -ForegroundColor Yellow
                     $intuneApps += [PSCustomObject]@{
                         Manifest      = $appInfo.Clone()
                         Name          = $originalAppName
                         FormattedName = $formattedAppName
+                        AppKey        = $appKey
                         IntuneVersion = 'Not in Intune'
                         IntuneAppId   = $null # No ID if not in Intune
                         GitHubVersion = $appInfo.version
@@ -2983,13 +2986,16 @@ $appsToUpload = $intuneAppVersions | Where-Object {
 
 $heldApps = @($appsToUpload | Where-Object SecurityHeld)
 foreach ($held in $heldApps) {
-    Write-Host "HELD: $($held.FormattedName) ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
+    Write-Host "HELD: $($held.FormattedName) [$($held.AppKey)] ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
 }
 $appsToUpload = @($appsToUpload | Where-Object { -not $_.SecurityHeld })
 if ($DryRun) {
     Write-Host "`nDry run: $($appsToUpload.Count) available update(s), $($heldApps.Count) held by security policy." -ForegroundColor Cyan
     foreach ($app in $appsToUpload) {
-        Write-Host "  $($app.FormattedName): $($app.IntuneVersion) -> $($app.GitHubVersion)" -ForegroundColor Yellow
+        Write-Host "  $($app.FormattedName) [$($app.AppKey)]: $($app.IntuneVersion) -> $($app.GitHubVersion)" -ForegroundColor Yellow
+    }
+    foreach ($app in $heldApps) {
+        Write-Host "  $($app.FormattedName) [$($app.AppKey)]: $($app.IntuneVersion) -> $($app.GitHubVersion) (held by security policy)" -ForegroundColor Red
     }
     Write-Host 'No installers downloaded, apps uploaded, or assignments changed.' -ForegroundColor Green
     Disconnect-MgGraph > $null 2>&1
