@@ -22,7 +22,7 @@ $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($sourcePath, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw ($errors | Out-String) }
 if ('DryRun' -notin $ast.ParamBlock.Parameters.Name.VariablePath.UserPath) { throw 'DryRun parameter is missing.' }
-$requiredFunctions = @('Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Select-LatestAppRecord', 'Test-NewerVersion')
+$requiredFunctions = @('Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Convert-VersionToSortable', 'Select-LatestAppRecord', 'Test-NewerVersion')
 $functions = foreach ($name in $requiredFunctions) {
     $definition = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true)
     if (-not $definition) { throw "Required function not found: $name" }
@@ -48,17 +48,18 @@ foreach ($options in @(@{ UpdateAll = $false }, @{ UpdateAll = $true; Upload = '
 $source = $ast.Extent.Text
 $tail = $source.Substring($source.IndexOf('Write-Host "Fetching current Intune app versions..."'))
 $fixture = @(
-    @{ FormattedName = 'Update Me'; IntuneVersion = '1.0'; GitHubVersion = '2.0'; SecurityHeld = $false },
-    @{ FormattedName = 'Current'; IntuneVersion = '2.0'; GitHubVersion = '2.0'; SecurityHeld = $false },
-    @{ FormattedName = 'Absent'; IntuneVersion = 'Not in Intune'; GitHubVersion = '2.0'; SecurityHeld = $false },
-    @{ FormattedName = 'VPP'; IntuneVersion = 'Managed via VPP'; GitHubVersion = '2.0'; SecurityHeld = $false },
-    @{ FormattedName = 'Held'; IntuneVersion = '1.0'; GitHubVersion = '2.0'; SecurityHeld = $true }
+    @{ FormattedName = 'Update Me'; AppKey = 'update_me'; IntuneVersion = '1.0'; GitHubVersion = '2.0'; SecurityHeld = $false },
+    @{ FormattedName = 'Current'; AppKey = 'current'; IntuneVersion = '2.0'; GitHubVersion = '2.0'; SecurityHeld = $false },
+    @{ FormattedName = 'Absent'; AppKey = 'absent'; IntuneVersion = 'Not in Intune'; GitHubVersion = '2.0'; SecurityHeld = $false },
+    @{ FormattedName = 'VPP'; AppKey = 'vpp'; IntuneVersion = 'Managed via VPP'; GitHubVersion = '2.0'; SecurityHeld = $false },
+    @{ FormattedName = 'Held'; AppKey = 'held'; IntuneVersion = '1.0'; GitHubVersion = '2.0'; SecurityHeld = $true }
 )
+$heldLines = @('HELD: Held [held] (1.0 -> 2.0)', '  Held [held]: 1.0 -> 2.0 (held by security policy)')
 foreach ($case in @(
-    @{ Apps = $fixture; ExitCode = 2; Summary = '1 available update(s), 1 held'; Expected = 'Update Me: 1.0 -> 2.0' },
-    @{ Apps = @($fixture[0]); ExitCode = 0; Summary = '1 available update(s), 0 held'; Expected = 'Update Me: 1.0 -> 2.0' },
-    @{ Apps = @($fixture[1]); ExitCode = 0; Summary = '0 available update(s), 0 held'; Expected = '' },
-    @{ Apps = @($fixture[4]); ExitCode = 2; Summary = '0 available update(s), 1 held'; Expected = 'HELD: Held' }
+    @{ Apps = $fixture; ExitCode = 2; Summary = '1 available update(s), 1 held'; Expected = @('  Update Me [update_me]: 1.0 -> 2.0') + $heldLines },
+    @{ Apps = @($fixture[0]); ExitCode = 0; Summary = '1 available update(s), 0 held'; Expected = @('  Update Me [update_me]: 1.0 -> 2.0') },
+    @{ Apps = @($fixture[1]); ExitCode = 0; Summary = '0 available update(s), 0 held'; Expected = @() },
+    @{ Apps = @($fixture[4]); ExitCode = 2; Summary = '0 available update(s), 1 held'; Expected = $heldLines }
 )) {
     $json = ConvertTo-Json -InputObject @($case.Apps) -Compress
     $command = @"
@@ -76,10 +77,10 @@ throw 'DryRun did not exit before deployment'
     $result = Invoke-GeneratedScript -Command $command
     $output = $result.Output
     if ($result.ExitCode -ne $case.ExitCode) { throw "Unexpected dry-run exit code: $($result.ExitCode)`n$output" }
-    foreach ($expected in @($case.Summary, $case.Expected, 'No installers downloaded', 'DISCONNECTED')) {
+    foreach ($expected in @($case.Summary) + @($case.Expected) + @('No installers downloaded', 'DISCONNECTED')) {
         if ($expected -and -not $output.Contains($expected)) { throw "Missing '$expected':`n$output" }
     }
-    foreach ($excluded in @('  Current:', '  Absent:', '  VPP:', 'Unexpected', 'did not exit')) {
+    foreach ($excluded in @('  Current', '  Absent', '  VPP', 'Unexpected', 'did not exit')) {
         if ($output.Contains($excluded)) { throw "Unexpected '$excluded':`n$output" }
     }
 }
@@ -120,6 +121,44 @@ $tail
     if ($output.Contains('0 available update(s)')) { throw "DryRun reported a clean scan after $scenario failure." }
     $expected = if ($scenario -in @('invalid-url', 'metadata')) { 'https://example.test/fixture.json' } else { 'Simulated Graph lookup failure' }
     if (-not $output.Contains($expected)) { throw "Lookup error context missing for ${scenario}:`n$output" }
+}
+# Catalog keys come from the resolved manifest URL (not the display name) and reach every report line.
+$command = @"
+`$ErrorActionPreference = 'Stop'
+`$UpdateAll = `$true; `$DryRun = `$true; `$NonInteractive = `$false
+`$githubJsonUrls = @('https://example.test/Apps/fixture_key.json', 'https://example.test/Apps/held_key.json')
+function Test-ValidUrl { `$true }
+function Get-GitHubAppInfo { param(`$Url) if (`$Url.EndsWith('/held_key.json')) { @{ name = 'Held Display'; version = '2.0' } } else { @{ name = 'Display Name'; version = '2.0' } } }
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection { param(`$Filter) @{ value = @(@{ id = 'fixture'; primaryBundleVersion = '1.0' }) } }
+function Get-AppCveInfo { param(`$appKey) `$script:cveKey = `$appKey; Write-Host "CVE_KEY=`$appKey"; @{ vulnerabilities = @() } }
+function Get-CveUpdateImpact { [pscustomobject]@{ Held = (`$script:cveKey -eq 'held_key') } }
+function Write-CveUpdateImpact { }
+function Disconnect-MgGraph { Write-Host 'DISCONNECTED' }
+function Invoke-MgGraphRequest { throw 'Unexpected Graph request' }
+function Invoke-WebRequest { throw 'Unexpected download' }
+function Get-IntuneAppAssignment { throw 'Unexpected assignment processing' }
+$($functions -join "`n")
+$($lookup.Extent.Text)
+$tail
+throw 'DryRun did not exit before deployment'
+"@
+$result = Invoke-GeneratedScript -Command $command
+$output = $result.Output
+if ($result.ExitCode -ne 2) { throw "Unexpected catalog key dry-run exit code: $($result.ExitCode)`n$output" }
+foreach ($expected in @(
+    'Display Name [fixture_key]: Update available', 'Held Display [held_key]: Update available',
+    'CVE_KEY=fixture_key', 'CVE_KEY=held_key',
+    'HELD: Held Display [held_key] (1.0 -> 2.0)',
+    '1 available update(s), 1 held',
+    '  Display Name [fixture_key]: 1.0 -> 2.0',
+    '  Held Display [held_key]: 1.0 -> 2.0 (held by security policy)',
+    'No installers downloaded', 'DISCONNECTED'
+)) {
+    if (-not $output.Contains($expected)) { throw "Missing catalog key output '$expected':`n$output" }
+}
+foreach ($excluded in @('display_name', 'held_display', 'Unexpected', 'did not exit')) {
+    if ($output.Contains($excluded)) { throw "Unexpected '$excluded':`n$output" }
 }
 $authStart = $source.IndexOf('$authenticated = $false')
 $authEnd = $source.IndexOf('# Authentication END', $authStart)
@@ -170,4 +209,4 @@ Write-Host 'SETUP_COMPLETED'
         }
     }
 }
-Write-Host 'Dry-run selection, filtering, holds, deployment isolation, lookup failures, and setup failure exits passed.'
+Write-Host 'Dry-run selection, filtering, holds, catalog keys, deployment isolation, lookup failures, and setup failure exits passed.'
