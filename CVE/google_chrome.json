@@ -1,7 +1,7 @@
 {
   "app_name": "Google Chrome",
   "app_key": "google_chrome",
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "total_cves": 7948,
   "summary": {
     "critical": 626,
@@ -1652,7 +1652,7 @@
     {
       "cve_id": "CVE-2026-134401",
       "published_date": "2026-11-24",
-      "last_modified_date": "2026-11-25",
+      "last_modified_date": "2026-11-28",
       "description": "Improper input validation in Variations in Google Chrome prior to 158.0.8127.88 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
       "base_score": 9.6,
       "severity": "CRITICAL",
