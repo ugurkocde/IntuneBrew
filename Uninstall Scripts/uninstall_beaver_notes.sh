@@ -25,12 +25,36 @@ elif [ -f "/Applications/Beaver Notes.app" ]; then
     rm -f "/Applications/Beaver Notes.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.beavernotes.beaver-notes
+echo "Removing $HOME/Library/Application Support/com.beavernotes.beaver-notes..."
+if [ -d "$HOME/Library/Application Support/com.beavernotes.beaver-notes" ]; then
+    rm -rf "$HOME/Library/Application Support/com.beavernotes.beaver-notes" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.beavernotes.beaver-notes" ]; then
+    rm -f "$HOME/Library/Application Support/com.beavernotes.beaver-notes" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/com.beavernotes.beaver-notes
+echo "Removing $HOME/Library/Caches/com.beavernotes.beaver-notes..."
+if [ -d "$HOME/Library/Caches/com.beavernotes.beaver-notes" ]; then
+    rm -rf "$HOME/Library/Caches/com.beavernotes.beaver-notes" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.beavernotes.beaver-notes" ]; then
+    rm -f "$HOME/Library/Caches/com.beavernotes.beaver-notes" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.danielerolli.beaver-notes
 echo "Removing $HOME/Library/Caches/com.danielerolli.beaver-notes..."
 if [ -d "$HOME/Library/Caches/com.danielerolli.beaver-notes" ]; then
     rm -rf "$HOME/Library/Caches/com.danielerolli.beaver-notes" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.danielerolli.beaver-notes" ]; then
     rm -f "$HOME/Library/Caches/com.danielerolli.beaver-notes" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/com.beavernotes.beaver-notes
+echo "Removing $HOME/Library/Logs/com.beavernotes.beaver-notes..."
+if [ -d "$HOME/Library/Logs/com.beavernotes.beaver-notes" ]; then
+    rm -rf "$HOME/Library/Logs/com.beavernotes.beaver-notes" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/com.beavernotes.beaver-notes" ]; then
+    rm -f "$HOME/Library/Logs/com.beavernotes.beaver-notes" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.danielerolli.beaver-notes.plist
@@ -47,6 +71,14 @@ if [ -d "$HOME/Library/Saved Application State/com.danielerolli.beaver-notes.sav
     rm -rf "$HOME/Library/Saved Application State/com.danielerolli.beaver-notes.savedState" 2>/dev/null || true
 elif [ -f "$HOME/Library/Saved Application State/com.danielerolli.beaver-notes.savedState" ]; then
     rm -f "$HOME/Library/Saved Application State/com.danielerolli.beaver-notes.savedState" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/WebKit/com.beavernotes.beaver-notes
+echo "Removing $HOME/Library/WebKit/com.beavernotes.beaver-notes..."
+if [ -d "$HOME/Library/WebKit/com.beavernotes.beaver-notes" ]; then
+    rm -rf "$HOME/Library/WebKit/com.beavernotes.beaver-notes" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.beavernotes.beaver-notes" ]; then
+    rm -f "$HOME/Library/WebKit/com.beavernotes.beaver-notes" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"
