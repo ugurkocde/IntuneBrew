@@ -17,6 +17,10 @@ fi
 echo "Stopping OpenCode if running..."
 pkill -f "OpenCode" 2>/dev/null || true
 
+# Kill application with bundle ID ai.opencode.desktop if running
+echo "Stopping application with bundle ID ai.opencode.desktop if running..."
+killall -9 "ai.opencode.desktop" 2>/dev/null || true
+
 # Remove /Applications/OpenCode.app
 echo "Removing /Applications/OpenCode.app..."
 if [ -d "/Applications/OpenCode.app" ]; then

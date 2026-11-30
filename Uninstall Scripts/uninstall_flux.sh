@@ -29,6 +29,14 @@ elif [ -f "/Applications/Flux.app" ]; then
     rm -f "/Applications/Flux.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.herf.flux.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Flux
 echo "Removing $HOME/Library/Application Support/Flux..."
 if [ -d "$HOME/Library/Application Support/Flux" ]; then
@@ -59,6 +67,14 @@ if [ -d "$HOME/Library/Cookies/org.herf.Flux.binarycookies" ]; then
     rm -rf "$HOME/Library/Cookies/org.herf.Flux.binarycookies" 2>/dev/null || true
 elif [ -f "$HOME/Library/Cookies/org.herf.Flux.binarycookies" ]; then
     rm -f "$HOME/Library/Cookies/org.herf.Flux.binarycookies" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/org.herf.Flux*
+echo "Removing $HOME/Library/HTTPStorages/org.herf.Flux*..."
+if [ -d "$HOME/Library/HTTPStorages/org.herf.Flux*" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/org.herf.Flux*" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/org.herf.Flux*" ]; then
+    rm -f "$HOME/Library/HTTPStorages/org.herf.Flux*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/org.herf.Flux.plist

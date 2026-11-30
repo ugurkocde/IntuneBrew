@@ -33,6 +33,14 @@ elif [ -f "$HOME/Library/Application Support/ZAP" ]; then
     rm -f "$HOME/Library/Application Support/ZAP" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/org.zaproxy.addon.plist
+echo "Removing $HOME/Library/Preferences/org.zaproxy.addon.plist..."
+if [ -d "$HOME/Library/Preferences/org.zaproxy.addon.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/org.zaproxy.addon.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/org.zaproxy.addon.plist" ]; then
+    rm -f "$HOME/Library/Preferences/org.zaproxy.addon.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/org.zaproxy.zap.plist
 echo "Removing $HOME/Library/Preferences/org.zaproxy.zap.plist..."
 if [ -d "$HOME/Library/Preferences/org.zaproxy.zap.plist" ]; then
