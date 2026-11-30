@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-11-29T02:07:00.302Z",
+  "last_full_scan": "2026-11-30T00:26:05.278Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
