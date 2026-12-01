@@ -17,6 +17,18 @@ fi
 echo "Stopping SecureSafe if running..."
 pkill -f "SecureSafe" 2>/dev/null || true
 
+# Unload service io.macfuse.app.launchservice.broker
+echo "Unloading service io.macfuse.app.launchservice.broker..."
+launchctl unload -w /Library/LaunchAgents/io.macfuse.app.launchservice.broker.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/io.macfuse.app.launchservice.broker.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/io.macfuse.app.launchservice.broker.plist 2>/dev/null || true
+
+# Unload service io.macfuse.app.launchservice.daemon
+echo "Unloading service io.macfuse.app.launchservice.daemon..."
+launchctl unload -w /Library/LaunchAgents/io.macfuse.app.launchservice.daemon.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/io.macfuse.app.launchservice.daemon.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/io.macfuse.app.launchservice.daemon.plist 2>/dev/null || true
+
 # Remove $HOME/Library/Caches/DSwiss/securesafe
 echo "Removing $HOME/Library/Caches/DSwiss/securesafe..."
 if [ -d "$HOME/Library/Caches/DSwiss/securesafe" ]; then
