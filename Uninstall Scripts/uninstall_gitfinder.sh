@@ -47,6 +47,14 @@ elif [ -f "$HOME/Library/Application Scripts/ag.zigz.GitFinder*" ]; then
     rm -f "$HOME/Library/Application Scripts/ag.zigz.GitFinder*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder
+echo "Removing $HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder..."
+if [ -d "$HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder" ]; then
+    rm -rf "$HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder" ]; then
+    rm -f "$HOME/Library/Application Scripts/MQ76M469AB.ag.zigz.GitFinder" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Containers/ag.zigz.GitFinder*
 echo "Removing $HOME/Library/Containers/ag.zigz.GitFinder*..."
 if [ -d "$HOME/Library/Containers/ag.zigz.GitFinder*" ]; then

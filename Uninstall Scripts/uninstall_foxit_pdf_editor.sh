@@ -47,5 +47,13 @@ elif [ -f "$HOME/Library/Preferences/com.foxit-software.Foxit PDF Editor.plist" 
     rm -f "$HOME/Library/Preferences/com.foxit-software.Foxit PDF Editor.plist" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist
+echo "Removing $HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist..."
+if [ -d "$HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.foxit-software.Foxit.PDF.Editor*.plist" 2>/dev/null || true
+fi
+
 echo "Uninstallation complete!"
 exit 0
