@@ -45,20 +45,12 @@ elif [ -f "$HOME/Library/Application Scripts/*.ru.keepcoder.Telegram.TelegramSha
     rm -f "$HOME/Library/Application Scripts/*.ru.keepcoder.Telegram.TelegramShare" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/ru.keepcoder.Telegram
-echo "Removing $HOME/Library/Application Scripts/ru.keepcoder.Telegram..."
-if [ -d "$HOME/Library/Application Scripts/ru.keepcoder.Telegram" ]; then
-    rm -rf "$HOME/Library/Application Scripts/ru.keepcoder.Telegram" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram" ]; then
-    rm -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram" 2>/dev/null || true
-fi
-
-# Remove $HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare
-echo "Removing $HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare..."
-if [ -d "$HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare" ]; then
-    rm -rf "$HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare" ]; then
-    rm -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram.TelegramShare" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/ru.keepcoder.Telegram*
+echo "Removing $HOME/Library/Application Scripts/ru.keepcoder.Telegram*..."
+if [ -d "$HOME/Library/Application Scripts/ru.keepcoder.Telegram*" ]; then
+    rm -rf "$HOME/Library/Application Scripts/ru.keepcoder.Telegram*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram*" ]; then
+    rm -f "$HOME/Library/Application Scripts/ru.keepcoder.Telegram*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/ru.keepcoder.Telegram
@@ -85,20 +77,12 @@ elif [ -f "$HOME/Library/Caches/ru.keepcoder.Telegram" ]; then
     rm -f "$HOME/Library/Caches/ru.keepcoder.Telegram" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/ru.keepcoder.Telegram
-echo "Removing $HOME/Library/Containers/ru.keepcoder.Telegram..."
-if [ -d "$HOME/Library/Containers/ru.keepcoder.Telegram" ]; then
-    rm -rf "$HOME/Library/Containers/ru.keepcoder.Telegram" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/ru.keepcoder.Telegram" ]; then
-    rm -f "$HOME/Library/Containers/ru.keepcoder.Telegram" 2>/dev/null || true
-fi
-
-# Remove $HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare
-echo "Removing $HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare..."
-if [ -d "$HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare" ]; then
-    rm -rf "$HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare" ]; then
-    rm -f "$HOME/Library/Containers/ru.keepcoder.Telegram.TelegramShare" 2>/dev/null || true
+# Remove $HOME/Library/Containers/ru.keepcoder.Telegram*
+echo "Removing $HOME/Library/Containers/ru.keepcoder.Telegram*..."
+if [ -d "$HOME/Library/Containers/ru.keepcoder.Telegram*" ]; then
+    rm -rf "$HOME/Library/Containers/ru.keepcoder.Telegram*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/ru.keepcoder.Telegram*" ]; then
+    rm -f "$HOME/Library/Containers/ru.keepcoder.Telegram*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Cookies/ru.keepcoder.Telegram.binarycookies

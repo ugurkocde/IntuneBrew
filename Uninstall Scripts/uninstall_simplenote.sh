@@ -25,6 +25,14 @@ elif [ -f "/Applications/Simplenote.app" ]; then
     rm -f "/Applications/Simplenote.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.automattic.simplenote.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Simplenote
 echo "Removing $HOME/Library/Application Support/Simplenote..."
 if [ -d "$HOME/Library/Application Support/Simplenote" ]; then
@@ -47,6 +55,14 @@ if [ -d "$HOME/Library/Caches/com.automattic.simplenote.ShipIt" ]; then
     rm -rf "$HOME/Library/Caches/com.automattic.simplenote.ShipIt" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.automattic.simplenote.ShipIt" ]; then
     rm -f "$HOME/Library/Caches/com.automattic.simplenote.ShipIt" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Preferences/com.automattic.simplenote.plist
+echo "Removing $HOME/Library/Preferences/com.automattic.simplenote.plist..."
+if [ -d "$HOME/Library/Preferences/com.automattic.simplenote.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.automattic.simplenote.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.automattic.simplenote.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.automattic.simplenote.plist" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Saved Application State/com.automattic.simplenote.savedState

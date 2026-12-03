@@ -33,6 +33,22 @@ elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.
     rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.grunenberg.PhotoStickies.sfl*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/PhotoStickies
+echo "Removing $HOME/Library/Application Support/PhotoStickies..."
+if [ -d "$HOME/Library/Application Support/PhotoStickies" ]; then
+    rm -rf "$HOME/Library/Application Support/PhotoStickies" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/PhotoStickies" ]; then
+    rm -f "$HOME/Library/Application Support/PhotoStickies" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/org.grunenberg.PhotoStickies
+echo "Removing $HOME/Library/Caches/org.grunenberg.PhotoStickies..."
+if [ -d "$HOME/Library/Caches/org.grunenberg.PhotoStickies" ]; then
+    rm -rf "$HOME/Library/Caches/org.grunenberg.PhotoStickies" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/org.grunenberg.PhotoStickies" ]; then
+    rm -f "$HOME/Library/Caches/org.grunenberg.PhotoStickies" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/PhotoStickies
 echo "Removing $HOME/Library/Caches/PhotoStickies..."
 if [ -d "$HOME/Library/Caches/PhotoStickies" ]; then
