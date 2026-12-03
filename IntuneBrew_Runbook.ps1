@@ -1221,11 +1221,28 @@ function Get-CveUpdateImpact {
 
 # The stream reader is independently testable without making a network request.
 function Read-BoundedCveContent {
-    param([IO.Stream]$Stream, [Threading.CancellationToken]$CancellationToken)
+    param([IO.Stream]$Stream, [Threading.CancellationToken]$CancellationToken,
+        [ValidateRange(1, 2147483647)][int]$TimeoutMilliseconds = 20000,
+        [Diagnostics.Stopwatch]$RequestTimer = [Diagnostics.Stopwatch]::StartNew())
     $body = [IO.MemoryStream]::new()
     try {
         $buffer = [byte[]]::new(8192)
-        while (($count = $Stream.ReadAsync($buffer, 0, $buffer.Length, $CancellationToken).GetAwaiter().GetResult()) -gt 0) {
+        while ($true) {
+            $read = $Stream.ReadAsync($buffer, 0, $buffer.Length, $CancellationToken)
+            $remaining = $TimeoutMilliseconds - $RequestTimer.ElapsedMilliseconds
+            # .NET Framework can leave an in-flight read pending after token cancellation.
+            if ($remaining -le 0 -or -not $read.Wait([int]$remaining)) {
+                # The transport disposes the stream and response. Observe any late fault with
+                # a managed delegate so completion does not need a PowerShell runspace.
+                $task = [Linq.Expressions.Expression]::Parameter([Threading.Tasks.Task], 'task')
+                $fault = [Linq.Expressions.Expression]::Property($task, 'Exception')
+                $observeFault = [Linq.Expressions.Expression]::Lambda([Action[Threading.Tasks.Task]], $fault, $task).Compile()
+                $null = $read.ContinueWith($observeFault, [Threading.CancellationToken]::None,
+                    [Threading.Tasks.TaskContinuationOptions]'OnlyOnFaulted, ExecuteSynchronously', [Threading.Tasks.TaskScheduler]::Default)
+                throw [TimeoutException]::new('CVE response body read timed out.')
+            }
+            $count = $read.GetAwaiter().GetResult()
+            if ($count -eq 0) { break }
             if ($body.Length + $count -gt 16MB) { throw 'CVE response exceeds size limit.' }
             $body.Write($buffer, 0, $count)
         }
@@ -1237,7 +1254,7 @@ function Read-BoundedCveContent {
 # Fixed public trust root, redirects disabled, and a bounded streaming read (16 MiB/20 seconds).
 # Kept separate so offline tests never need a network or Graph connection.
 function Invoke-CveDataRequest {
-    param([string]$Uri)
+    param([string]$Uri, [ValidateRange(1, 2147483647)][int]$TimeoutMilliseconds = 20000)
     if ($Uri -cnotmatch '^https://raw\.githubusercontent\.com/ugurkocde/IntuneBrew/main/CVE-Holds/[a-z0-9][a-z0-9._-]*\.json\z' -or
         $Uri.Contains('..')) { throw 'Invalid CVE feed URL.' }
     $handler = $null; $client = $null; $deadline = $null; $response = $null; $stream = $null
@@ -1246,14 +1263,15 @@ function Invoke-CveDataRequest {
         $handler.AllowAutoRedirect = $false
         $client = [Net.Http.HttpClient]::new($handler)
         $deadline = [Threading.CancellationTokenSource]::new()
-        $deadline.CancelAfter(20000)
+        $requestTimer = [Diagnostics.Stopwatch]::StartNew()
+        $deadline.CancelAfter($TimeoutMilliseconds)
         $response = $client.GetAsync($Uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead, $deadline.Token).GetAwaiter().GetResult()
         $status = [int]$response.StatusCode
         if ($status -ne 200) { return [pscustomobject]@{ StatusCode = $status; Content = $null } }
         $limit = 16MB
         if ($response.Content.Headers.ContentLength -gt $limit) { throw 'CVE response exceeds size limit.' }
         $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
-        return [pscustomobject]@{ StatusCode = 200; Content = (Read-BoundedCveContent $stream $deadline.Token) }
+        return [pscustomobject]@{ StatusCode = 200; Content = (Read-BoundedCveContent $stream $deadline.Token $TimeoutMilliseconds $requestTimer) }
     }
     finally {
         foreach ($resource in @($stream, $response, $client, $handler, $deadline)) {
