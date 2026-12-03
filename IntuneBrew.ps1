@@ -1671,7 +1671,77 @@ catch {
 
 # Core Functions
 
-# Gets CVE information for an app from the CVE JSON file
+# The stream reader is independently testable without making a network request.
+function Read-BoundedCveContent {
+    param([IO.Stream]$Stream, [Threading.CancellationToken]$CancellationToken)
+    $body = [IO.MemoryStream]::new()
+    try {
+        $buffer = [byte[]]::new(8192)
+        while (($count = $Stream.ReadAsync($buffer, 0, $buffer.Length, $CancellationToken).GetAwaiter().GetResult()) -gt 0) {
+            if ($body.Length + $count -gt 16MB) { throw 'CVE response exceeds size limit.' }
+            $body.Write($buffer, 0, $count)
+        }
+        return [Text.UTF8Encoding]::new($false, $true).GetString($body.ToArray())
+    }
+    finally { $body.Dispose() }
+}
+
+# Fixed public trust root, redirects disabled, and a bounded streaming read (16 MiB/20 seconds).
+# Kept separate so offline tests never need a network or Graph connection.
+function Invoke-CveDataRequest {
+    param([string]$Uri)
+    if ($Uri -cnotmatch '^https://raw\.githubusercontent\.com/ugurkocde/IntuneBrew/main/CVE-Holds/[a-z0-9][a-z0-9._-]*\.json\z' -or
+        $Uri.Contains('..')) { throw 'Invalid CVE feed URL.' }
+    $handler = $null; $client = $null; $deadline = $null; $response = $null; $stream = $null
+    try {
+        $handler = [Net.Http.HttpClientHandler]::new()
+        $handler.AllowAutoRedirect = $false
+        $client = [Net.Http.HttpClient]::new($handler)
+        $deadline = [Threading.CancellationTokenSource]::new()
+        $deadline.CancelAfter(20000)
+        $response = $client.GetAsync($Uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead, $deadline.Token).GetAwaiter().GetResult()
+        $status = [int]$response.StatusCode
+        if ($status -ne 200) { return [pscustomobject]@{ StatusCode = $status; Content = $null } }
+        $limit = 16MB
+        if ($response.Content.Headers.ContentLength -gt $limit) { throw 'CVE response exceeds size limit.' }
+        $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+        return [pscustomobject]@{ StatusCode = 200; Content = (Read-BoundedCveContent $stream $deadline.Token) }
+    }
+    finally {
+        foreach ($resource in @($stream, $response, $client, $handler, $deadline)) {
+            if ($null -ne $resource) { $resource.Dispose() }
+        }
+    }
+}
+
+# Read the compact feed published next to the catalog, with the Runbook's trust root, transport
+# limits and envelope checks. Returns $null when the app has no feed (404), or a data-error result
+# when the download or validation fails.
+function Get-RemoteAppCveInfo {
+    param([string]$appKey)
+    if ($appKey -cnotmatch '^[a-z0-9][a-z0-9._-]*\z' -or $appKey.Contains('..')) { return $null }
+    try {
+        $response = Invoke-CveDataRequest ('https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/CVE-Holds/' + $appKey + '.json')
+        if ($response.StatusCode -eq 404) { return $null }
+        if ($response.StatusCode -ne 200 -or $response.Content -isnot [string] -or
+            [Text.Encoding]::UTF8.GetByteCount($response.Content) -gt 16MB) { throw 'Invalid CVE response.' }
+        $compact = $response.Content | ConvertFrom-Json -ErrorAction Stop
+        if ($null -eq $compact -or $compact -isnot [pscustomobject]) { throw 'Malformed compact CVE dataset.' }
+        $keys = @($compact.PSObject.Properties.Name)
+        if ($keys.Count -ne 4 -or @($keys | Where-Object { $_ -cnotin @('schema_version', 'app_key', 'source_sha256', 'vulnerabilities') }).Count -ne 0 -or
+            ($compact.schema_version -isnot [int] -and $compact.schema_version -isnot [long]) -or $compact.schema_version -ne 1 -or
+            $compact.app_key -isnot [string] -or $compact.app_key -cne $appKey -or
+            $compact.source_sha256 -isnot [string] -or $compact.source_sha256 -cnotmatch '^[0-9a-f]{64}\z') {
+            throw 'Malformed compact CVE envelope.'
+        }
+        return (ConvertTo-CveDataset $compact)
+    }
+    catch {
+        return [pscustomobject]@{ vulnerabilities = @(); DataError = $true }
+    }
+}
+
+# Gets CVE information for an app from the published feed, or else a local CVE JSON file
 function Get-AppCveInfo {
     param(
         [string]$appKey
@@ -1685,9 +1755,16 @@ function Get-AppCveInfo {
     $appKey = $appKey.ToLower().Replace(" ", "_")
     $cvePath = Join-Path $PWD "CVE\$appKey.json"
     
+    # Prefer the published feed so a stale local folder never hides newer CVEs. A local file is
+    # the fallback when the app has no published feed or the download fails.
+    $remote = Get-RemoteAppCveInfo $appKey
+    $downloadFailed = $null -ne $remote -and $remote.DataError -eq $true
+    if ($null -ne $remote -and -not $downloadFailed) { return $remote }
     if (-not (Test-Path $cvePath)) {
-        return $null
+        if ($downloadFailed) { Write-Host "CVE data for $appKey could not be downloaded or validated." -ForegroundColor Red }
+        return $remote
     }
+    if ($downloadFailed) { Write-Host "CVE data for $appKey could not be downloaded; using the local copy, which may be out of date." -ForegroundColor Yellow }
     
     try {
         $cveInfo = Get-Content $cvePath -Raw | ConvertFrom-Json
