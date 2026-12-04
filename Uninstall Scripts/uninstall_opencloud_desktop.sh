@@ -41,20 +41,20 @@ elif [ -f "$HOME/Library/Caches/eu.opencloud.desktopclient" ]; then
     rm -f "$HOME/Library/Caches/eu.opencloud.desktopclient" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt
-echo "Removing $HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt..."
-if [ -d "$HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt" ]; then
-    rm -rf "$HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt" ]; then
-    rm -f "$HOME/Library/Containers/eu.opencloud.desktopclient.FinderSyncExt" 2>/dev/null || true
+# Remove $HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt
+echo "Removing $HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt..."
+if [ -d "$HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt" ]; then
+    rm -rf "$HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt" ]; then
+    rm -f "$HOME/Library/Containers/eu.opencloud.desktop*.FinderSyncExt" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient
-echo "Removing $HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient..."
-if [ -d "$HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient" ]; then
-    rm -rf "$HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient" 2>/dev/null || true
-elif [ -f "$HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient" ]; then
-    rm -f "$HOME/Library/Group Containers/9B5WD74GWJ.eu.opencloud.desktopclient" 2>/dev/null || true
+# Remove $HOME/Library/Group Containers/*eu.opencloud.desktop*
+echo "Removing $HOME/Library/Group Containers/*eu.opencloud.desktop*..."
+if [ -d "$HOME/Library/Group Containers/*eu.opencloud.desktop*" ]; then
+    rm -rf "$HOME/Library/Group Containers/*eu.opencloud.desktop*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/*eu.opencloud.desktop*" ]; then
+    rm -f "$HOME/Library/Group Containers/*eu.opencloud.desktop*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/eu.opencloud.desktopclient.plist
