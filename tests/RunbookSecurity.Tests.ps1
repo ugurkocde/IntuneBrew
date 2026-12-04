@@ -50,14 +50,71 @@ foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
     $impact = Get-CveUpdateImpact '2.151.0' '2.152.0-stable.4' @($unknown) -HoldLevel High
     if ($impact.Held -or $impact.Records[0].Classification -ne 'Indeterminate') { throw 'Decorated CVE bounds were normalized or unknown ranges held.' }
 }
-if ($ExtractedFunctionDirectory) { Write-Host 'Windows PowerShell shared CVE parity and decorated-version holds passed.'; exit 0 }
 function Import-RunbookFunction([string]$Name) {
     $definition = $asts['IntuneBrew_Runbook.ps1'].Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $Name }, $true)
     if (-not $definition) { throw "Missing Runbook function $Name" }
     # Install in the caller's script scope; never execute either full product script.
     . ([scriptblock]::Create($definition.Extent.Text.Replace("function $Name", "function script:$Name")))
 }
-foreach ($name in @('ConvertTo-RunbookSecurityConfig', 'Read-BoundedCveContent', 'Invoke-CveDataRequest', 'Get-RunbookCveAssessment', 'New-RunbookAppCandidate',
+Import-RunbookFunction 'Read-BoundedCveContent'
+Add-Type -TypeDefinition @'
+using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+
+public sealed class StalledCveStream : MemoryStream
+{
+    private readonly TaskCompletionSource<int> pending = new TaskCompletionSource<int>();
+    private readonly Timer watchdog;
+    private readonly bool sendFirstChunk;
+
+    public int ReadCalls { get; private set; }
+
+    public StalledCveStream(bool sendFirstChunk)
+    {
+        this.sendFirstChunk = sendFirstChunk;
+        // Bound the test itself even if the reader regresses to an indefinite wait.
+        watchdog = new Timer(_ => pending.TrySetException(new IOException("Test read watchdog expired.")),
+            null, 5000, Timeout.Infinite);
+    }
+
+    public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken token)
+    {
+        ReadCalls++;
+        if (sendFirstChunk && ReadCalls == 1)
+        {
+            buffer[offset] = (byte)'{';
+            return Task.FromResult(1);
+        }
+        return pending.Task;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            watchdog.Dispose();
+            pending.TrySetException(new ObjectDisposedException("StalledCveStream"));
+        }
+        base.Dispose(disposing);
+    }
+}
+'@
+foreach ($sendFirstChunk in @($false, $true)) {
+    $stream = [StalledCveStream]::new($sendFirstChunk)
+    $elapsed = [Diagnostics.Stopwatch]::StartNew()
+    $timedOut = $false
+    try { $null = Read-BoundedCveContent $stream ([Threading.CancellationToken]::None) -TimeoutMilliseconds 300 }
+    catch [TimeoutException] { $timedOut = $true }
+    finally { $stream.Dispose(); $elapsed.Stop() }
+    $expectedReads = if ($sendFirstChunk) { 2 } else { 1 }
+    if (-not $timedOut -or $elapsed.ElapsedMilliseconds -gt 2000 -or $stream.ReadCalls -ne $expectedReads) {
+        throw "Stalled CVE read missed its deadline: elapsed=$($elapsed.ElapsedMilliseconds) ms, reads=$($stream.ReadCalls)."
+    }
+}
+if ($ExtractedFunctionDirectory) { Write-Host 'Windows PowerShell CVE parity, decorated-version holds and stalled reads passed.'; exit 0 }
+foreach ($name in @('ConvertTo-RunbookSecurityConfig', 'Invoke-CveDataRequest', 'Get-RunbookCveAssessment', 'New-RunbookAppCandidate',
         'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Is-NewerVersion', 'Get-IntuneApps', 'Get-AllMacOsApps',
         'Select-LatestAppRecord', 'Convert-VersionToSortable')) { Import-RunbookFunction $name }
 $rb = $sources['IntuneBrew_Runbook.ps1']
@@ -253,7 +310,7 @@ try {
 }
 finally { Pop-Location; Remove-Item $localDirectory -Recurse -Force }
 
-Write-Host 'Shared CVE grammar/hold parity, strict config/feed, both lookup paths, upload pin and unattended selection checks passed.'
+Write-Host 'Shared CVE grammar/hold parity, strict config/feed, stalled reads, both lookup paths, upload pin and unattended selection checks passed.'
 
 if ($env:OS -eq 'Windows_NT' -and $PSVersionTable.PSEdition -ne 'Desktop') {
     $windowsPowerShell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
@@ -262,7 +319,8 @@ if ($env:OS -eq 'Windows_NT' -and $PSVersionTable.PSEdition -ne 'Desktop') {
     $null = [IO.Directory]::CreateDirectory($directory)
     try {
         foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
-            $code = foreach ($name in $shared) { $asts[$file].Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true).Extent.Text }
+            $names = if ($file -eq 'IntuneBrew_Runbook.ps1') { $shared + 'Read-BoundedCveContent' } else { $shared }
+            $code = foreach ($name in $names) { $asts[$file].Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true).Extent.Text }
             [IO.File]::WriteAllText((Join-Path $directory $file), ($code -join "`r`n"), [Text.UTF8Encoding]::new($false))
         }
         & $windowsPowerShell -NoProfile -File $PSCommandPath -ExtractedFunctionDirectory $directory
