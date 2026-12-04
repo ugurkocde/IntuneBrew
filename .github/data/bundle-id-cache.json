@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-04T16:00:16.289Z",
+  "last_full_scan": "2026-12-04T19:22:23.417Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -7515,8 +7515,8 @@
       "name": "Support Companion"
     },
     "surfshark": {
-      "last_checked": "2026-01-17T08:37:42.180Z",
-      "bundle_id": "com.surfshark.vpnclient.macos",
+      "last_checked": "2026-12-04T19:22:23.413Z",
+      "bundle_id": "com.surfshark.vpnclient.macos.direct",
       "status": "verified",
       "source": "file",
       "name": "Surfshark"
@@ -8116,8 +8116,8 @@
       "name": "Unclutter"
     },
     "ungoogled_chromium": {
-      "last_checked": "2026-01-17T08:38:03.488Z",
-      "bundle_id": "org.chromium.Chromium",
+      "last_checked": "2026-12-04T19:22:23.415Z",
+      "bundle_id": "io.ungoogled-software.ungoogled-chromium",
       "status": "verified",
       "source": "file",
       "name": "Ungoogled Chromium"
@@ -8312,15 +8312,15 @@
       "name": "VueScan"
     },
     "vyprvpn": {
-      "last_checked": "2026-01-17T10:34:29.129Z",
-      "bundle_id": "com.goldenfrog.VyprVPN",
+      "last_checked": "2026-12-04T19:22:23.415Z",
+      "bundle_id": "com.goldenfrog.vyprvpn.mac",
       "status": "verified",
       "source": "file",
       "name": "VyprVPN"
     },
     "vysor": {
-      "last_checked": "2026-01-17T08:38:03.493Z",
-      "bundle_id": "com.electron.vysor.helper",
+      "last_checked": "2026-12-04T19:22:23.415Z",
+      "bundle_id": "com.electron.vysor",
       "status": "verified",
       "source": "file",
       "name": "Vysor"
@@ -8333,8 +8333,8 @@
       "name": "Warp"
     },
     "waterfox": {
-      "last_checked": "2026-01-17T08:38:03.493Z",
-      "bundle_id": "org.waterfoxproject.waterfox",
+      "last_checked": "2026-12-04T19:22:23.416Z",
+      "bundle_id": "net.waterfox.waterfox",
       "status": "verified",
       "source": "file",
       "name": "Waterfox"
@@ -8599,15 +8599,15 @@
       "name": "Xnapper"
     },
     "xnsoft_xnconvert": {
-      "last_checked": "2026-01-17T08:38:03.497Z",
-      "bundle_id": "com.gilles-caulier.xnconvert",
+      "last_checked": "2026-12-04T19:22:23.416Z",
+      "bundle_id": "com.xnview.XnConvert",
       "status": "verified",
       "source": "file",
       "name": "XnSoft XnConvert"
     },
     "xnviewmp": {
-      "last_checked": "2026-01-17T08:38:03.498Z",
-      "bundle_id": "com.gilles-caulier.xnviewmp",
+      "last_checked": "2026-12-04T19:22:23.416Z",
+      "bundle_id": "com.xnview.XnView",
       "status": "verified",
       "source": "file",
       "name": "XnViewMP"
