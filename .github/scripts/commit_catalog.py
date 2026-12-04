@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import time
 import sys
+from urllib.parse import quote
 
 MISSING = object()
 PATHS = ['Apps/*.json', 'Formulas/azure-cli.json', 'supported_apps.json', 'README.md', 'catalog-sync.json', 'latest-updates.json']
@@ -48,6 +49,13 @@ def merge_content(path, base, generated, current):
     if path.endswith('.json'):
         decode = lambda value: json.loads(value) if value is not None else MISSING
         result = merge_json(decode(base), decode(generated), decode(current), path)
+        if isinstance(result, dict):
+            package_root = 'https://intunebrew.blob.core.windows.net/pkg/packages/'
+            url = result.get('url', '')
+            if isinstance(url, str) and url.startswith(package_root):
+                suffix = quote(f"{str(result.get('sha', '')).lower()}/{result.get('fileName', '')}")
+                if url != package_root + suffix:
+                    raise ValueError(f'Concurrent changes to package URL or checksum in {path}. Run a fresh build.')
         if path.startswith('Apps/') and isinstance(result, dict):
             built = decode(generated)
             if isinstance(built, dict) and built.get('packageIdentifier') and result.get('bundleId') != built['packageIdentifier']:
