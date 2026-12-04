@@ -60,9 +60,12 @@ jobs:
             # 2. Check if already exists in Azure
             arch=$(uname -m)
             pkg_name="${formula}_${version}_${arch}.pkg"
-            existing=$(az storage blob list --container-name pkg --prefix "${formula}_${version}" --query "[].name" -o tsv 2>/dev/null || echo "")
+            if ! existing=$(az storage blob exists --container-name pkg --name "$pkg_name" --query exists -o tsv 2>/dev/null); then
+              echo "::warning::Could not check the stored package for $formula; attempting create-only publication"
+              existing=""
+            fi
 
-            if [ -n "$existing" ]; then
+            if [[ "$existing" == true || "$existing" == True ]]; then
               echo "Package already exists in Azure, creating JSON file only"
 
               # Handle empty dependencies
@@ -72,8 +75,16 @@ jobs:
                 deps_json=$(echo "$deps" | jq -R 'split(",")' 2>/dev/null || echo "[]")
               fi
 
-              # Create JSON file for existing package (without SHA - can be added later if needed)
+              # Keep a published checksum for the exact URL. For a legacy or
+              # previously uncommitted blob, calculate it from the stored bytes.
               azure_url="https://intunebrew.blob.core.windows.net/pkg/$pkg_name"
+              sha=$(jq -r --arg url "$azure_url" 'select(.url == $url) | .sha // empty' "Formulas/${formula}.json" 2>/dev/null) || sha=""
+              if ! [[ "$sha" =~ ^[a-fA-F0-9]{64}$ ]]; then
+                if ! sha=$(python3 .github/scripts/publish_formula_package.py "$pkg_name"); then
+                  echo "::warning::Failed to verify the stored package for $formula"
+                  continue
+                fi
+              fi
               jq -n \
                 --arg name "$formula" \
                 --arg description "$description" \
@@ -81,9 +92,10 @@ jobs:
                 --arg homepage "$homepage" \
                 --arg url "$azure_url" \
                 --arg fileName "$pkg_name" \
+                --arg sha "$sha" \
                 --argjson bundledDependencies "$deps_json" \
                 --arg binaryPath "/usr/local/bin/$formula" \
-                '{name: $name, description: $description, version: $version, homepage: $homepage, url: $url, fileName: $fileName, bundledDependencies: $bundledDependencies, binaryPath: $binaryPath}' \
+                '{name: $name, description: $description, version: $version, homepage: $homepage, url: $url, fileName: $fileName, sha: $sha, bundledDependencies: $bundledDependencies, binaryPath: $binaryPath}' \
                 > "Formulas/${formula}.json"
 
               echo "Created Formulas/${formula}.json (existing package)"
@@ -146,13 +158,15 @@ jobs:
               --identifier "com.intunebrew.formula.${formula}" \
               --version "$version" "$pkg_name"
 
-            # 11. Calculate SHA256
-            sha=$(shasum -a 256 "$pkg_name" | awk '{print $1}')
+            # 11. Create the blob or verify the stored package after a create conflict.
+            if ! sha=$(python3 .github/scripts/publish_formula_package.py "$pkg_name" --package "$pkg_name"); then
+              echo "::warning::Failed to publish or verify the package for $formula"
+              rm -rf payload "$pkg_name"
+              brew uninstall "$formula" 2>/dev/null || true
+              continue
+            fi
 
-            # 12. Upload to Azure
-            az storage blob upload --container-name pkg --file "$pkg_name" --name "$pkg_name" --overwrite true
-
-            # 13. Create/Update JSON file using jq
+            # 12. Create/Update JSON file using jq
             azure_url="https://intunebrew.blob.core.windows.net/pkg/$pkg_name"
 
             # Handle empty dependencies

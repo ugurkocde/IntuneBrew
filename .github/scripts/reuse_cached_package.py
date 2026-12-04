@@ -8,12 +8,49 @@ import re
 import subprocess
 import time
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import requests
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'lib'))
 from font_payload import FONT_RECIPE
+from publish_app_package import PACKAGE_ROOT
+from request_sources import required_recipe, source_token
+
+
+# Legacy blobs replaced by the failed run on 2026-12-03. Rebuild them
+# from the collected vendor source before publishing any replacement checksum.
+DRIFTED_LEGACY_PACKAGES = {'bettermouse_1.7.pkg', 'glyphs_4.2.pkg'}
+
+
+def published_package_url(manifest, previous, app_key):
+    """Reuse only a package already bound to this version, source, and recipe."""
+    version = manifest.get('version')
+    filename = f'{app_key}_{version}.pkg'
+    sha = previous.get('sha', '')
+    url = previous.get('url')
+    if (previous.get('version') != version or previous.get('fileName') != filename
+            or previous.get('type') != manifest.get('type')
+            or source_token(previous) != source_token(manifest)
+            or not isinstance(sha, str) or not re.fullmatch(r'[a-fA-F0-9]{64}', sha)):
+        return None
+    recipe = required_recipe(source_token(manifest))
+    if recipe and previous.get('packaging_recipe') != recipe:
+        return None
+    source = manifest.get('url', '')
+    if source.startswith(PACKAGE_ROOT):
+        source = manifest.get('vendor_url')
+    if not source or source != previous.get('vendor_url'):
+        return None
+
+    immutable_url = PACKAGE_ROOT + quote(f'packages/{sha.lower()}/{filename}')
+    if url == immutable_url:
+        return url
+    if filename not in DRIFTED_LEGACY_PACKAGES and url == PACKAGE_ROOT + filename:
+        return url
+    return None
+
 
 
 def font_cache_eligible(manifest, previous, app_key):
@@ -77,7 +114,7 @@ def reuse_font_package(manifest, previous, app_key, session=requests):
 def update_cached_package(manifest, previous, package_url, session=requests, sleep=time.sleep):
     if 'font_payload' in manifest or 'font_payload' in previous:
         raise ValueError('Font manifests require the exact font cache path')
-    filename = package_url.rsplit('/', 1)[-1]
+    filename = unquote(package_url.rsplit('/', 1)[-1])
     if not package_url.startswith('https://intunebrew.blob.core.windows.net/pkg/') or not filename.endswith('.pkg'):
         raise ValueError('Expected an IntuneBrew package URL.')
     for attempt in range(1, 4):
@@ -138,7 +175,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('manifest', type=pathlib.Path)
     parser.add_argument('package_url', nargs='?')
-    parser.add_argument('--font', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--font', action='store_true')
+    mode.add_argument('--published', action='store_true')
     args = parser.parse_args()
     path = args.manifest.resolve()
     repository = path.parent.parent
@@ -151,8 +190,20 @@ def main():
         if updated is None:
             return 10
     else:
-        if args.package_url is None: parser.error('Package URL is required')
-        updated = update_cached_package(current, previous, args.package_url)
+        package_url = args.package_url
+        if args.published:
+            if package_url is not None: parser.error('Published mode has no package URL argument')
+            package_url = published_package_url(current, previous, path.stem)
+            if package_url is None:
+                return 10
+        elif package_url is None:
+            parser.error('Package URL is required')
+        try:
+            updated = update_cached_package(current, previous, package_url)
+        except requests.HTTPError as error:
+            if args.published and error.response is not None and error.response.status_code == 404:
+                return 10
+            raise
     temporary = path.with_suffix('.json.tmp')
     temporary.write_text(json.dumps(updated, indent=2) + '\n')
     temporary.replace(path)
