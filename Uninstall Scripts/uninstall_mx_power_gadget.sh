@@ -25,12 +25,28 @@ elif [ -f "/Applications/Mx Power Gadget.app" ]; then
     rm -f "/Applications/Mx Power Gadget.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist
+echo "Removing $HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist..."
+if [ -d "$HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist" ]; then
+    rm -rf "$HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist" ]; then
+    rm -f "$HOME/Library/Application Support/CrashReporter/Mx Power Gadget_*.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.fabriceleyne.MxPowerGadget
 echo "Removing $HOME/Library/Caches/com.fabriceleyne.MxPowerGadget..."
 if [ -d "$HOME/Library/Caches/com.fabriceleyne.MxPowerGadget" ]; then
     rm -rf "$HOME/Library/Caches/com.fabriceleyne.MxPowerGadget" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.fabriceleyne.MxPowerGadget" ]; then
     rm -f "$HOME/Library/Caches/com.fabriceleyne.MxPowerGadget" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips
+echo "Removing $HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips..."
+if [ -d "$HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips" ]; then
+    rm -rf "$HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips" ]; then
+    rm -f "$HOME/Library/Logs/DiagnosticReports/Mx Power Gadget-*.ips" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.fabriceleyne.MxPowerGadget.plist

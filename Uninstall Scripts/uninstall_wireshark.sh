@@ -55,12 +55,6 @@ if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/ciscodu
     rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/ciscodump" 2>/dev/null || true
 fi
 
-# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump
-echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump..."
-if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump" ]; then
-    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump" 2>/dev/null || true
-fi
-
 # Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/sshdump
 echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/sshdump..."
 if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/sshdump" ]; then
@@ -121,12 +115,6 @@ if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/sharkd" ]; the
     rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/sharkd" 2>/dev/null || true
 fi
 
-# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos
-echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos..."
-if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos" ]; then
-    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos" 2>/dev/null || true
-fi
-
 # Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/text2pcap
 echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/text2pcap..."
 if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/text2pcap" ]; then
@@ -139,16 +127,28 @@ if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/tshark" ]; the
     rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/tshark" 2>/dev/null || true
 fi
 
-# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest
-echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest..."
-if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest" ]; then
-    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest" 2>/dev/null || true
+# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump
+echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump..."
+if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump" ]; then
+    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/extcap/randpktdump" 2>/dev/null || true
+fi
+
+# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos
+echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos..."
+if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos" ]; then
+    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/capinfos" 2>/dev/null || true
 fi
 
 # Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/captype
 echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/captype..."
 if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/captype" ]; then
     rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/captype" 2>/dev/null || true
+fi
+
+# Remove binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest
+echo "Removing binary /Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest..."
+if [ -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest" ]; then
+    rm -f "/Applications/Wireshark.app/Wireshark.app/Contents/MacOS/dftest" 2>/dev/null || true
 fi
 
 # Remove /Library/Application Support/Wireshark

@@ -35,6 +35,14 @@ elif [ -f "/Applications/Native Access.app" ]; then
     rm -f "/Applications/Native Access.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.native-instruments.nativeaccess2.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/CrashReporter/Native Access_*.plist
 echo "Removing $HOME/Library/Application Support/CrashReporter/Native Access_*.plist..."
 if [ -d "$HOME/Library/Application Support/CrashReporter/Native Access_*.plist" ]; then
