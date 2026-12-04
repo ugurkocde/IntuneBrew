@@ -47,3 +47,5 @@ if bash "$zip_script" "$fixture/broken.zip" "$fixture/broken-output"; then
   echo 'Malformed ZIP unexpectedly succeeded' >&2
   exit 1
 fi
+
+bash "$(dirname "$0")/test_vendor_zip_cleanup.sh"
