@@ -33,5 +33,37 @@ elif [ -f "$HOME/.local/share/Icons8/Lunacy" ]; then
     rm -f "$HOME/.local/share/Icons8/Lunacy" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/com.icons8.Lunacy
+echo "Removing $HOME/Library/Application Scripts/com.icons8.Lunacy..."
+if [ -d "$HOME/Library/Application Scripts/com.icons8.Lunacy" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.icons8.Lunacy" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.icons8.Lunacy" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.icons8.Lunacy" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy
+echo "Removing $HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy..."
+if [ -d "$HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy" ]; then
+    rm -rf "$HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy" ]; then
+    rm -f "$HOME/Library/Application Scripts/L87ZGZ3STE.icons8.Lunacy" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.icons8.Lunacy
+echo "Removing $HOME/Library/Containers/com.icons8.Lunacy..."
+if [ -d "$HOME/Library/Containers/com.icons8.Lunacy" ]; then
+    rm -rf "$HOME/Library/Containers/com.icons8.Lunacy" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.icons8.Lunacy" ]; then
+    rm -f "$HOME/Library/Containers/com.icons8.Lunacy" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy
+echo "Removing $HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy..."
+if [ -d "$HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy" ]; then
+    rm -rf "$HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy" ]; then
+    rm -f "$HOME/Library/Group Containers/L87ZGZ3STE.icons8.Lunacy" 2>/dev/null || true
+fi
+
 echo "Uninstallation complete!"
 exit 0

@@ -245,6 +245,14 @@ elif [ -f "$HOME/Library/Application Support/Microsoft/Teams" ]; then
     rm -f "$HOME/Library/Application Support/Microsoft/Teams" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/OneDrive
+echo "Removing $HOME/Library/Application Support/OneDrive..."
+if [ -d "$HOME/Library/Application Support/OneDrive" ]; then
+    rm -rf "$HOME/Library/Application Support/OneDrive" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/OneDrive" ]; then
+    rm -f "$HOME/Library/Application Support/OneDrive" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Teams
 echo "Removing $HOME/Library/Application Support/Teams..."
 if [ -d "$HOME/Library/Application Support/Teams" ]; then
@@ -275,6 +283,14 @@ if [ -d "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.microsoft
     rm -rf "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.microsoft.OneDriveStandaloneUpdater" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.microsoft.OneDriveStandaloneUpdater" ]; then
     rm -f "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.microsoft.OneDriveStandaloneUpdater" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/OneDrive
+echo "Removing $HOME/Library/Caches/OneDrive..."
+if [ -d "$HOME/Library/Caches/OneDrive" ]; then
+    rm -rf "$HOME/Library/Caches/OneDrive" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/OneDrive" ]; then
+    rm -f "$HOME/Library/Caches/OneDrive" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Containers/com.microsoft.com.microsoft.RMS-XPCService

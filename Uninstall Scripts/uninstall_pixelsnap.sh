@@ -37,28 +37,36 @@ elif [ -f "$HOME/Library/Application Support/PixelSnap" ]; then
     rm -f "$HOME/Library/Application Support/PixelSnap" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Caches/pl.maketheweb.pixelsnap2
-echo "Removing $HOME/Library/Caches/pl.maketheweb.pixelsnap2..."
-if [ -d "$HOME/Library/Caches/pl.maketheweb.pixelsnap2" ]; then
-    rm -rf "$HOME/Library/Caches/pl.maketheweb.pixelsnap2" 2>/dev/null || true
-elif [ -f "$HOME/Library/Caches/pl.maketheweb.pixelsnap2" ]; then
-    rm -f "$HOME/Library/Caches/pl.maketheweb.pixelsnap2" 2>/dev/null || true
+# Remove $HOME/Library/Caches/pl.maketheweb.pixelsnap*
+echo "Removing $HOME/Library/Caches/pl.maketheweb.pixelsnap*..."
+if [ -d "$HOME/Library/Caches/pl.maketheweb.pixelsnap*" ]; then
+    rm -rf "$HOME/Library/Caches/pl.maketheweb.pixelsnap*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/pl.maketheweb.pixelsnap*" ]; then
+    rm -f "$HOME/Library/Caches/pl.maketheweb.pixelsnap*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Caches/SentryCrash/PixelSnap 2
-echo "Removing $HOME/Library/Caches/SentryCrash/PixelSnap 2..."
-if [ -d "$HOME/Library/Caches/SentryCrash/PixelSnap 2" ]; then
-    rm -rf "$HOME/Library/Caches/SentryCrash/PixelSnap 2" 2>/dev/null || true
-elif [ -f "$HOME/Library/Caches/SentryCrash/PixelSnap 2" ]; then
-    rm -f "$HOME/Library/Caches/SentryCrash/PixelSnap 2" 2>/dev/null || true
+# Remove $HOME/Library/Caches/SentryCrash/PixelSnap*
+echo "Removing $HOME/Library/Caches/SentryCrash/PixelSnap*..."
+if [ -d "$HOME/Library/Caches/SentryCrash/PixelSnap*" ]; then
+    rm -rf "$HOME/Library/Caches/SentryCrash/PixelSnap*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/SentryCrash/PixelSnap*" ]; then
+    rm -f "$HOME/Library/Caches/SentryCrash/PixelSnap*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist
-echo "Removing $HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist..."
-if [ -d "$HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist" ]; then
-    rm -f "$HOME/Library/Preferences/pl.maketheweb.pixelsnap2.plist" 2>/dev/null || true
+# Remove $HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist
+echo "Removing $HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist..."
+if [ -d "$HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/pl.maketheweb.pixelsnap*.plist" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/WebKit/pl.maketheweb.pixelsnap*
+echo "Removing $HOME/Library/WebKit/pl.maketheweb.pixelsnap*..."
+if [ -d "$HOME/Library/WebKit/pl.maketheweb.pixelsnap*" ]; then
+    rm -rf "$HOME/Library/WebKit/pl.maketheweb.pixelsnap*" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/pl.maketheweb.pixelsnap*" ]; then
+    rm -f "$HOME/Library/WebKit/pl.maketheweb.pixelsnap*" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

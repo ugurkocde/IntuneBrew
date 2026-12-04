@@ -25,6 +25,14 @@ elif [ -f "/Applications/OrcaSlicer.app" ]; then
     rm -f "/Applications/OrcaSlicer.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist
+echo "Removing $HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist..."
+if [ -d "$HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist" ]; then
+    rm -rf "$HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist" ]; then
+    rm -f "$HOME/Library/Application Support/CrashReporter/OrcaSlicer_*.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/OrcaSlicer
 echo "Removing $HOME/Library/Application Support/OrcaSlicer..."
 if [ -d "$HOME/Library/Application Support/OrcaSlicer" ]; then
@@ -47,6 +55,14 @@ if [ -d "$HOME/Library/HTTPStorages/com.softfever3d.orcaslicer.binarycookies" ];
     rm -rf "$HOME/Library/HTTPStorages/com.softfever3d.orcaslicer.binarycookies" 2>/dev/null || true
 elif [ -f "$HOME/Library/HTTPStorages/com.softfever3d.orcaslicer.binarycookies" ]; then
     rm -f "$HOME/Library/HTTPStorages/com.softfever3d.orcaslicer.binarycookies" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips
+echo "Removing $HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips..."
+if [ -d "$HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips" ]; then
+    rm -rf "$HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips" ]; then
+    rm -f "$HOME/Library/Logs/DiagnosticReports/OrcaSlicer-*.ips" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.orcaslicer.OrcaSlicer.plist

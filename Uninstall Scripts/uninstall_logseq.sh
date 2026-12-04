@@ -33,6 +33,14 @@ elif [ -f "$HOME/.logseq" ]; then
     rm -f "$HOME/.logseq" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.logseq.logseq.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Logseq
 echo "Removing $HOME/Library/Application Support/Logseq..."
 if [ -d "$HOME/Library/Application Support/Logseq" ]; then
@@ -49,12 +57,12 @@ elif [ -f "$HOME/Library/Logs/Logseq" ]; then
     rm -f "$HOME/Library/Logs/Logseq" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/com.electron.logseq.plist
-echo "Removing $HOME/Library/Preferences/com.electron.logseq.plist..."
-if [ -d "$HOME/Library/Preferences/com.electron.logseq.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/com.electron.logseq.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/com.electron.logseq.plist" ]; then
-    rm -f "$HOME/Library/Preferences/com.electron.logseq.plist" 2>/dev/null || true
+# Remove $HOME/Library/Preferences/com.*.logseq.plist
+echo "Removing $HOME/Library/Preferences/com.*.logseq.plist..."
+if [ -d "$HOME/Library/Preferences/com.*.logseq.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.*.logseq.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.*.logseq.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.*.logseq.plist" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Saved Application State/com.electron.logseq.savedState

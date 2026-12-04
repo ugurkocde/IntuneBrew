@@ -31,6 +31,14 @@ elif [ -f "/Applications/Viscosity.app" ]; then
     rm -f "/Applications/Viscosity.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.viscosityvpn.viscosity.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Viscosity
 echo "Removing $HOME/Library/Application Support/Viscosity..."
 if [ -d "$HOME/Library/Application Support/Viscosity" ]; then
@@ -45,6 +53,14 @@ if [ -d "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.viscosity
     rm -rf "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.viscosityvpn.Viscosity" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.viscosityvpn.Viscosity" ]; then
     rm -f "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/com.viscosityvpn.Viscosity" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/com.viscosityvpn.Viscosity
+echo "Removing $HOME/Library/Caches/com.viscosityvpn.Viscosity..."
+if [ -d "$HOME/Library/Caches/com.viscosityvpn.Viscosity" ]; then
+    rm -rf "$HOME/Library/Caches/com.viscosityvpn.Viscosity" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.viscosityvpn.Viscosity" ]; then
+    rm -f "$HOME/Library/Caches/com.viscosityvpn.Viscosity" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/com.viscosityvpn.Viscosity
