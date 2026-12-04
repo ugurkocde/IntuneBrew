@@ -1,14 +1,14 @@
 {
   "name": "Google Antigravity",
   "description": "AI Coding Agent IDE",
-  "version": "2.35.2",
-  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-arm/Antigravity.dmg",
-  "vendor_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-arm/Antigravity.dmg",
+  "version": "2.38.0",
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
+  "vendor_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.38.0-4725664708952064/darwin-arm/Antigravity.dmg",
   "bundleId": "com.google.antigravity",
   "homepage": "https://antigravity.google/",
   "homebrew_cask": "antigravity",
   "fileName": "Antigravity.dmg",
-  "sha": "33b2123f12dee526b2d2d6bd7fe622ff328e697f51ece8c606ccdffe1aadd038",
+  "sha": "2091a419f4fc84fb253001cf16a791ce063c9a1029ac0a94e2b4635b38bcff81",
   "category": "Developer Tools",
   "publisher": "Google LLC",
   "previous_version": "2.35.2"

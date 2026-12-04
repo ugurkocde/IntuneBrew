@@ -1,23 +1,16 @@
 {
   "name": "Todoist",
   "description": "To-do list",
-  "version": "9.36.4",
-  "url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.36.4-arm64-latest.dmg",
-  "vendor_url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.36.4-arm64-latest.dmg",
+  "version": "9.37.0",
+  "url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
+  "vendor_url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
   "bundleId": "com.todoist.mac.Todoist",
   "homepage": "https://todoist.com/home",
   "homebrew_cask": "todoist-app",
-  "fileName": "Todoist-darwin-9.36.4-arm64-latest.dmg",
-  "sha": "bd0b57f45e7c7baca0ed839c917ee8cbbebbb965d1c02efd505e5ca30932631d",
+  "fileName": "Todoist-darwin-9.37.0-arm64-latest.dmg",
+  "sha": "6a12f8b1b09c94423c1fd8decf95fa46292114e9bbb1f9846b50c906116b4bd8",
   "changelog": "https://todoist.com/changelog",
   "category": "Productivity",
   "publisher": "Doist Ltd.",
-  "previous_version": "9.36.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "bd0b57f45e7c7baca0ed839c917ee8cbbebbb965d1c02efd505e5ca30932631d",
-    "url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.36.4-arm64-latest.dmg",
-    "appName": "Todoist.app",
-    "bundleId": "com.todoist.mac.Todoist"
-  }
+  "previous_version": "9.36.4"
 }

@@ -23,5 +23,7 @@
   },
   "category": "Developer Tools",
   "publisher": "Cursor, Inc.",
-  "homebrew_cask": "cursor"
+  "homebrew_cask": "cursor",
+  "deprecated": true,
+  "deprecation_reason": "cask removed from Homebrew"
 }

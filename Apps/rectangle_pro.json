@@ -1,22 +1,15 @@
 {
   "name": "Rectangle Pro",
   "description": "Window snapping tool",
-  "version": "3.102",
-  "url": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.102.dmg",
-  "vendor_url": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.102.dmg",
+  "version": "3.104",
+  "url": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.104.dmg",
+  "vendor_url": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.104.dmg",
   "bundleId": "com.knollsoft.Hookshot",
   "homepage": "https://rectangleapp.com/pro",
   "homebrew_cask": "rectangle-pro",
-  "fileName": "Rectangle Pro 3.102.dmg",
-  "sha": "25008349bf0339a60303a52a821ca6107b71cfa23df43a3c5b84e02283444619",
+  "fileName": "Rectangle Pro 3.104.dmg",
+  "sha": "5a4d08bdfb2902d7d0274e46067166708e806f165f49a1faa4cb3dc9859fadc9",
   "category": "Productivity",
   "publisher": "The Rectangle Team",
-  "previous_version": "3.102",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "25008349bf0339a60303a52a821ca6107b71cfa23df43a3c5b84e02283444619",
-    "url": "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%203.102.dmg",
-    "appName": "Rectangle Pro.app",
-    "bundleId": "com.knollsoft.Hookshot"
-  }
+  "previous_version": "3.102"
 }

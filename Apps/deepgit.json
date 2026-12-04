@@ -2,8 +2,8 @@
   "name": "DeepGit",
   "description": "Tool to investigate the history of source code",
   "version": "26.1.003",
-  "url": "https://www.syntevo.com/downloads/deepgit/deepgit-26_1_003-macos-arm64.dmg",
-  "vendor_url": "https://www.syntevo.com/downloads/deepgit/deepgit-26_1_003-macos-arm64.dmg",
+  "url": "https://download.syntevo.com/deepgit/deepgit-26_1_003-macos-arm64.dmg",
+  "vendor_url": "https://download.syntevo.com/deepgit/deepgit-26_1_003-macos-arm64.dmg",
   "bundleId": "com.syntevo.deepgit",
   "homepage": "https://www.syntevo.com/deepgit/",
   "homebrew_cask": "deepgit",
@@ -11,12 +11,5 @@
   "sha": "56b87d81e05fef9bd8c1f8b723e0835c16de251ab9ee95ccfc056293fb9abc53",
   "category": "Developer Tools",
   "publisher": "Syntevo",
-  "previous_version": "26.1.003",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "56b87d81e05fef9bd8c1f8b723e0835c16de251ab9ee95ccfc056293fb9abc53",
-    "url": "https://www.syntevo.com/downloads/deepgit/deepgit-26_1_003-macos-arm64.dmg",
-    "appName": "DeepGit.app",
-    "bundleId": "com.syntevo.deepgit"
-  }
+  "previous_version": "26.1.003"
 }

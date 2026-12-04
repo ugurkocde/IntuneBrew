@@ -1,16 +1,17 @@
 {
   "name": "Sentinel",
   "description": "Language and framework for policy as code",
-  "version": "0.41.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/sentinel_0.41.0.pkg",
-  "vendor_url": "https://releases.hashicorp.com/sentinel/0.41.0/sentinel_0.41.0_darwin_arm64.zip",
+  "version": "0.41.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d6315dc7e01f1adce434b145dd833b35663d83dc34d2d7269ed9514cf7e270c7/sentinel_0.41.1.pkg",
+  "vendor_url": "https://releases.hashicorp.com/sentinel/0.41.1/sentinel_0.41.1_darwin_arm64.zip",
   "bundleId": "com.getsentinel.sentinel",
   "homepage": "https://docs.hashicorp.com/sentinel",
-  "fileName": "sentinel_0.41.0.pkg",
+  "fileName": "sentinel_0.41.1.pkg",
   "type": "app",
   "category": "Developer Tools",
   "publisher": "HashiCorp, Inc.",
   "previous_version": "0.41.0",
-  "sha": "b1d706a7c55755fae2b0f30715dc2f136bee4ac77fd4fc4f5127fe15b851ec56",
-  "homebrew_cask": "sentinel"
+  "sha": "d6315dc7e01f1adce434b145dd833b35663d83dc34d2d7269ed9514cf7e270c7",
+  "homebrew_cask": "sentinel",
+  "packageIdentifier": "com.getsentinel.sentinel"
 }

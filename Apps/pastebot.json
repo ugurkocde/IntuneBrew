@@ -1,22 +1,15 @@
 {
   "name": "Pastebot",
   "description": "Workflow application to improve productivity",
-  "version": "3.2",
-  "url": "https://tapbots.net/pastebot3/Pastebot.32001.dmg",
-  "vendor_url": "https://tapbots.net/pastebot3/Pastebot.32001.dmg",
+  "version": "3.2.1",
+  "url": "https://tapbots.net/pastebot3/Pastebot.32100.dmg",
+  "vendor_url": "https://tapbots.net/pastebot3/Pastebot.32100.dmg",
   "bundleId": "com.tapbots.Pastebot3Mac",
   "homepage": "https://tapbots.com/pastebot/",
   "homebrew_cask": "pastebot",
-  "fileName": "Pastebot.32001.dmg",
-  "sha": "6e440fb6d7afeacb56c05e1a20e13983e5dcad6343b479ca65c6dd5b0ada447a",
+  "fileName": "Pastebot.32100.dmg",
+  "sha": "4dd3cc839503199f7cdbf77264ec997e467791d22a5ddf751172e5cb8f29343c",
   "category": "Productivity",
   "publisher": "Tapbots",
-  "previous_version": "3.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "6e440fb6d7afeacb56c05e1a20e13983e5dcad6343b479ca65c6dd5b0ada447a",
-    "url": "https://tapbots.net/pastebot3/Pastebot.32001.dmg",
-    "appName": "Pastebot.app",
-    "bundleId": "com.tapbots.Pastebot3Mac"
-  }
+  "previous_version": "3.2"
 }

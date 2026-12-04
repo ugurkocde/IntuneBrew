@@ -1,22 +1,15 @@
 {
   "name": "Typeface",
   "description": "Font manager application",
-  "version": "4.5.4",
-  "url": "https://dcdn.typefaceapp.com/Typeface-4.5.4-5320/Typeface-4.5.4-5320.dmg",
-  "vendor_url": "https://dcdn.typefaceapp.com/Typeface-4.5.4-5320/Typeface-4.5.4-5320.dmg",
+  "version": "4.6.0",
+  "url": "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg",
+  "vendor_url": "https://dcdn.typefaceapp.com/Typeface-4.6.0-5413/Typeface-4.6.0-5413.dmg",
   "bundleId": "com.criminalbird.typeface.standalone",
   "homepage": "https://typefaceapp.com/",
   "homebrew_cask": "typeface",
-  "fileName": "Typeface-4.5.4-5320.dmg",
-  "sha": "b9ff07e5216a1d3f4332039ed931c2aaf3d70b37088341af774b0707e1ac4d16",
+  "fileName": "Typeface-4.6.0-5413.dmg",
+  "sha": "5db3122d35dba0722ed9c44dee6acff2993cc3e72f38743ad54db8f38d910992",
   "category": "Design",
   "publisher": "Typeface",
-  "previous_version": "4.5.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "b9ff07e5216a1d3f4332039ed931c2aaf3d70b37088341af774b0707e1ac4d16",
-    "url": "https://dcdn.typefaceapp.com/Typeface-4.5.4-5320/Typeface-4.5.4-5320.dmg",
-    "appName": "Typeface.app",
-    "bundleId": "com.criminalbird.typeface.standalone"
-  }
+  "previous_version": "4.5.4"
 }

@@ -1,22 +1,15 @@
 {
   "name": "Raindrop.io",
   "description": "All-in-one bookmark manager",
-  "version": "5.7.9",
-  "url": "https://github.com/raindropio/desktop/releases/download/v5.7.9/Raindrop-arm64.dmg",
-  "vendor_url": "https://github.com/raindropio/desktop/releases/download/v5.7.9/Raindrop-arm64.dmg",
+  "version": "5.8.7",
+  "url": "https://github.com/raindropio/desktop/releases/download/v5.8.7/Raindrop-arm64.dmg",
+  "vendor_url": "https://github.com/raindropio/desktop/releases/download/v5.8.7/Raindrop-arm64.dmg",
   "bundleId": "io.raindrop.macapp",
   "homepage": "https://raindrop.io/",
   "homebrew_cask": "raindropio",
   "fileName": "Raindrop-arm64.dmg",
-  "sha": "be2f654e5e978de6925a8636ea11540d783caef3379eb820965b55d06b13c44d",
+  "sha": "3cdd90a0373d1b9ca2adb9af7105f7084dc045f9e41122f1f95cca1d91208cd6",
   "category": "Productivity",
   "publisher": "Raindrop.io",
-  "previous_version": "5.7.9",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "be2f654e5e978de6925a8636ea11540d783caef3379eb820965b55d06b13c44d",
-    "url": "https://github.com/raindropio/desktop/releases/download/v5.7.9/Raindrop-arm64.dmg",
-    "appName": "Raindrop.io.app",
-    "bundleId": "io.raindrop.macapp"
-  }
+  "previous_version": "5.7.9"
 }

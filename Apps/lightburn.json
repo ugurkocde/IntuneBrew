@@ -1,22 +1,15 @@
 {
   "name": "LightBurn",
   "description": "Layout, editing, and control software for laser cutters",
-  "version": "2.2.01",
-  "url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.01/LightBurn.V2.2.01.dmg",
-  "vendor_url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.01/LightBurn.V2.2.01.dmg",
+  "version": "2.2.02",
+  "url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg",
+  "vendor_url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg",
   "bundleId": "com.LightBurnSoftware.LightBurn",
   "homepage": "https://lightburnsoftware.com/",
   "homebrew_cask": "lightburn",
-  "fileName": "LightBurn.V2.2.01.dmg",
-  "sha": "62cea610010c0bc34b7a78269f3da7aacdd3c214da7f46b3ad0c94fb58436412",
+  "fileName": "LightBurn.V2.2.02.dmg",
+  "sha": "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567",
   "category": "Design",
   "publisher": "LightBurn Software",
-  "previous_version": "2.2.01",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "62cea610010c0bc34b7a78269f3da7aacdd3c214da7f46b3ad0c94fb58436412",
-    "url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.01/LightBurn.V2.2.01.dmg",
-    "appName": "LightBurn.app",
-    "bundleId": "com.LightBurnSoftware.LightBurn"
-  }
+  "previous_version": "2.2.01"
 }

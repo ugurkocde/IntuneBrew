@@ -1,22 +1,15 @@
 {
   "name": "PixelSnap",
   "description": "Screen measuring tool",
-  "version": "2.6.4",
-  "url": "https://updates.getpixelsnap.com/v2/PixelSnap-2-2.6.4.dmg",
-  "vendor_url": "https://updates.getpixelsnap.com/v2/PixelSnap-2-2.6.4.dmg",
+  "version": "2.6.5",
+  "url": "https://updates.getpixelsnap.com/v2/PixelSnap-2-2.6.5.dmg",
+  "vendor_url": "https://updates.getpixelsnap.com/v2/PixelSnap-2-2.6.5.dmg",
   "bundleId": "pl.maketheweb.pixelsnap2",
   "homepage": "https://getpixelsnap.com/",
   "homebrew_cask": "pixelsnap",
-  "fileName": "PixelSnap-2-2.6.4.dmg",
-  "sha": "0a3b1f964891900a2f7f7e6bd319651a1ed379275e7532bc32109a649fb6312d",
+  "fileName": "PixelSnap-2-2.6.5.dmg",
+  "sha": "72a75e8be630601bb990a19c9199a1ff8ec893262e7d0714c39f2a2288c26190",
   "category": "Design",
   "publisher": "PixelSnap",
-  "previous_version": "2.6.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0a3b1f964891900a2f7f7e6bd319651a1ed379275e7532bc32109a649fb6312d",
-    "url": "https://updates.getpixelsnap.com/v2/PixelSnap-2-2.6.4.dmg",
-    "appName": "PixelSnap 2.app",
-    "bundleId": "pl.maketheweb.pixelsnap2"
-  }
+  "previous_version": "2.6.4"
 }

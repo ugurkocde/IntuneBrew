@@ -13,5 +13,5 @@
   "previous_version": "0.23.1",
   "homebrew_cask": "boost-note",
   "deprecated": true,
-  "deprecation_reason": "deprecated in Homebrew: unmaintained"
+  "deprecation_reason": "disabled in Homebrew: unmaintained"
 }

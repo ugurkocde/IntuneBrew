@@ -1,22 +1,15 @@
 {
   "name": "Fellow",
   "description": "Collaborative meeting agendas, notes, and action items",
-  "version": "5.7.30",
-  "url": "https://cdn.fellow.app/desktop/5.7.30/darwin/stable/universal/Fellow-5.7.30-universal.dmg",
-  "vendor_url": "https://cdn.fellow.app/desktop/5.7.30/darwin/stable/universal/Fellow-5.7.30-universal.dmg",
+  "version": "5.7.34",
+  "url": "https://cdn.fellow.app/desktop/5.7.34/darwin/stable/universal/Fellow-5.7.34-universal.dmg",
+  "vendor_url": "https://cdn.fellow.app/desktop/5.7.34/darwin/stable/universal/Fellow-5.7.34-universal.dmg",
   "bundleId": "com.electron.fellow",
   "homepage": "https://fellow.app/",
   "homebrew_cask": "fellow",
-  "fileName": "Fellow-5.7.30-universal.dmg",
-  "sha": "2c0c725d8b2d3c39ec587d36ff6c9d36000543674f97340d5602d3afefad505b",
+  "fileName": "Fellow-5.7.34-universal.dmg",
+  "sha": "f2ec430e08b1fee6f538f7ddfca0519846da12f5b4ecfcd933fb7dc11a3222d6",
   "category": "Productivity",
   "publisher": "Fellow.app",
-  "previous_version": "5.7.30",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "2c0c725d8b2d3c39ec587d36ff6c9d36000543674f97340d5602d3afefad505b",
-    "url": "https://cdn.fellow.app/desktop/5.7.30/darwin/stable/universal/Fellow-5.7.30-universal.dmg",
-    "appName": "Fellow.app",
-    "bundleId": "com.electron.fellow"
-  }
+  "previous_version": "5.7.30"
 }

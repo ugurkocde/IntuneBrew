@@ -1,7 +1,7 @@
 {
   "name": "Dialpad",
   "description": "Cloud communication platform",
-  "version": "2611.1.1",
+  "version": "2611.4.0",
   "url": "https://download.dialpad.com/osx/arm64/dialpad.pkg",
   "vendor_url": "https://download.dialpad.com/osx/arm64/dialpad.pkg",
   "bundleId": "com.electron.dialpad",
@@ -9,8 +9,8 @@
   "homebrew_cask": "dialpad",
   "fileName": "dialpad.pkg",
   "type": "pkg",
-  "sha": "75360972c3a1661ec1e9b108468de1a0bf99cdf28f3f6319af80660c56dcdc7a",
+  "sha": "cff252cf2051ac1be41b9ce61203e1cbf00d0a9e8a78f74f04887b66e29e07e7",
   "category": "Communication",
   "publisher": "Dialpad, Inc.",
-  "previous_version": "2611.1.1"
+  "previous_version": "2611.4.0"
 }

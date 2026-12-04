@@ -1,22 +1,15 @@
 {
   "name": "Ukelele",
   "description": "Unicode keyboard layout editor",
-  "version": "3.7.1",
-  "url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.1.dmg",
-  "vendor_url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.1.dmg",
+  "version": "3.7.2",
+  "url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.2.dmg",
+  "vendor_url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.2.dmg",
   "bundleId": "org.sil.ukelele",
   "homepage": "https://software.sil.org/ukelele/",
   "homebrew_cask": "ukelele",
-  "fileName": "Ukelele_3.7.1.dmg",
-  "sha": "65231a447025a8c6ea4bd50f0c5bf0c3aa4cbe9ea484fb7808ea3ecb9080fe6b",
+  "fileName": "Ukelele_3.7.2.dmg",
+  "sha": "aa8d869ba6af498bd8e4f10181d1f81c6218e5fe3d054ff74e785b4465e898f4",
   "category": "Utilities",
   "publisher": "SIL International",
-  "previous_version": "3.7.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "65231a447025a8c6ea4bd50f0c5bf0c3aa4cbe9ea484fb7808ea3ecb9080fe6b",
-    "url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.1.dmg",
-    "appName": "Ukelele.app",
-    "bundleId": "org.sil.ukelele"
-  }
+  "previous_version": "3.7.1"
 }

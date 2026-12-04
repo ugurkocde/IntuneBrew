@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-11-27T05:24:23.166697Z",
-  "lastFullSyncAt": "2026-11-27T05:24:23.166697Z",
+  "lastPublishedAt": "2026-12-04T19:21:12.607749Z",
+  "lastFullSyncAt": "2026-12-04T19:21:12.607749Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -11,6 +11,10 @@
     },
     {
       "app": "android_studio",
+      "stage": "collection"
+    },
+    {
+      "app": "anki",
       "stage": "collection"
     },
     {
@@ -38,11 +42,19 @@
       "stage": "collection"
     },
     {
+      "app": "dockfix",
+      "stage": "collection"
+    },
+    {
       "app": "expandrive",
       "stage": "collection"
     },
     {
       "app": "filemaker_pro",
+      "stage": "collection"
+    },
+    {
+      "app": "floorp_browser",
       "stage": "collection"
     },
     {
@@ -80,6 +92,10 @@
     {
       "app": "lark",
       "stage": "collection"
+    },
+    {
+      "app": "magnific_desktop",
+      "stage": "direct_vendor_dmg"
     },
     {
       "app": "meetingbar",
@@ -122,10 +138,6 @@
       "stage": "collection"
     },
     {
-      "app": "steermouse",
-      "stage": "collection"
-    },
-    {
       "app": "sync",
       "stage": "collection"
     },
@@ -142,17 +154,13 @@
       "stage": "collection"
     },
     {
-      "app": "whispering",
-      "stage": "collection"
-    },
-    {
       "app": "xmind",
       "stage": "collection"
     }
   ],
-  "appCount": 1166,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/45941645320",
+  "appCount": 1165,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47392491386",
   "identityBackfill": {
-    "lastAttempted": "superduper"
+    "lastAttempted": "anytype"
   }
 }

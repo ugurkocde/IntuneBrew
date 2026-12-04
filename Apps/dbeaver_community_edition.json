@@ -1,14 +1,14 @@
 {
   "name": "DBeaver Community Edition",
   "description": "Universal database tool and SQL client",
-  "version": "26.2.5",
-  "url": "https://dbeaver.io/files/26.2.5/dbeaver-ce-26.2.5-macos-aarch64.dmg",
-  "vendor_url": "https://dbeaver.io/files/26.2.5/dbeaver-ce-26.2.5-macos-aarch64.dmg",
+  "version": "26.3.0",
+  "url": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
+  "vendor_url": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
   "bundleId": "org.jkiss.dbeaver.core.product",
   "homepage": "https://dbeaver.io/",
   "homebrew_cask": "dbeaver-community",
-  "fileName": "dbeaver-ce-26.2.5-macos-aarch64.dmg",
-  "sha": "2d739a95bbc3bb2f9fada4863a9f11904b94ebb34673999915809f788e849d73",
+  "fileName": "dbeaver-ce-26.3.0-macos-aarch64.dmg",
+  "sha": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:25:53Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Developer Tools",
   "publisher": "DBeaver Ltd.",
-  "previous_version": "26.2.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "2d739a95bbc3bb2f9fada4863a9f11904b94ebb34673999915809f788e849d73",
-    "url": "https://dbeaver.io/files/26.2.5/dbeaver-ce-26.2.5-macos-aarch64.dmg",
-    "appName": "DBeaver.app",
-    "bundleId": "org.jkiss.dbeaver.core.product"
-  }
+  "previous_version": "26.2.5"
 }

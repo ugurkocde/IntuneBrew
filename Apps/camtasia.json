@@ -1,14 +1,14 @@
 {
   "name": "Camtasia",
   "description": "Screen recorder and video editor",
-  "version": "2027.0.1",
-  "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.1/Camtasia.dmg",
-  "vendor_url": "https://download.techsmith.com/camtasiamac/releases/2027.0.1/Camtasia.dmg",
+  "version": "2027.0.2",
+  "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/Camtasia.dmg",
+  "vendor_url": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/Camtasia.dmg",
   "bundleId": "com.techsmith.camtasia",
   "homepage": "https://www.techsmith.com/video-editor.html",
   "homebrew_cask": "camtasia",
   "fileName": "Camtasia.dmg",
-  "sha": "1b13d2bb005e9de78fdee325bafaf982c5b4783055f9482b24ab8e6a666f02cd",
+  "sha": "df975f86cdcf1b041ea3152df2738bb6aae91d90401a8a3297aa46cd8bdbe356",
   "changelog": "https://support.techsmith.com/hc/en-us/articles/115006443267",
   "qa_info": {
     "qa_timestamp": "2025-05-19T08:06:25Z",

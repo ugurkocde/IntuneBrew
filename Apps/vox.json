@@ -1,22 +1,15 @@
 {
   "name": "VOX",
   "description": "Music player for high resolution (Hi-Res) music through the external sources",
-  "version": "3.7.7",
-  "url": "https://cdn.vox.rocks/vox-player/releases/versions/VOX-3770.1.dmg",
-  "vendor_url": "https://cdn.vox.rocks/vox-player/releases/versions/VOX-3770.1.dmg",
+  "version": "3.8.1",
+  "url": "https://cdn.vox.rocks/vox-player/releases/versions/VOX-3810.7.zip",
+  "vendor_url": "https://cdn.vox.rocks/vox-player/releases/versions/VOX-3810.7.zip",
   "bundleId": "com.coppertino.Vox",
   "homepage": "https://vox.rocks/mac-music-player",
   "homebrew_cask": "vox",
-  "fileName": "VOX-3770.1.dmg",
-  "sha": "287159bc31c99a46f71bcad02b73edd2f8fa3926d4bc1bbcfaea3beb7e03a96d",
+  "fileName": "VOX-3810.7.zip",
+  "sha": "705e2ab12eacd423cbcabd0844c338f419af4aaf4ab446a044148c453a66cb5b",
   "category": "Media",
   "publisher": "Coppertino",
-  "previous_version": "3.7.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "287159bc31c99a46f71bcad02b73edd2f8fa3926d4bc1bbcfaea3beb7e03a96d",
-    "url": "https://cdn.vox.rocks/vox-player/releases/versions/VOX-3770.1.dmg",
-    "appName": "VOX.app",
-    "bundleId": "com.coppertino.Vox"
-  }
+  "previous_version": "3.7.7"
 }

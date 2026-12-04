@@ -1,14 +1,14 @@
 {
   "name": "Bitwig Studio",
   "description": "Digital audio workstation",
-  "version": "6.1.7",
-  "url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.7/installer_mac",
-  "vendor_url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.7/installer_mac",
+  "version": "6.1.10",
+  "url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac",
+  "vendor_url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac",
   "bundleId": "com.bitwig.studio",
   "homepage": "https://www.bitwig.com/",
   "homebrew_cask": "bitwig-studio",
-  "fileName": "Bitwig-Studio-6.1.7.dmg",
-  "sha": "a02c24432010b64ab2408e5798dc5ec4c38a8f32ddb0859a1e2d808831dbda00",
+  "fileName": "Bitwig-Studio-6.1.10.dmg",
+  "sha": "e7d3a971cac3446774bcde8bba8074f92861ac6f14eb0189b55ecd8ff3624a8e",
   "qa_info": {
     "qa_timestamp": "2025-05-19T08:05:50Z",
     "qa_result": "Installation failed",
@@ -20,12 +20,5 @@
   },
   "category": "Media",
   "publisher": "Bitwig GmbH",
-  "previous_version": "6.1.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "a02c24432010b64ab2408e5798dc5ec4c38a8f32ddb0859a1e2d808831dbda00",
-    "url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.7/installer_mac",
-    "appName": "Bitwig Studio.app",
-    "bundleId": "com.bitwig.studio"
-  }
+  "previous_version": "6.1.7"
 }

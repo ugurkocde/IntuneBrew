@@ -9,7 +9,7 @@
   "homebrew_cask": "ringcentral",
   "fileName": "RingCentral-arm64.pkg",
   "type": "pkg",
-  "sha": "1b31116a591d1a99f55e83ffdc2060670d9b68f20ee16a19efb03b885fd612ab",
+  "sha": "eb8e5549f3e01227089cf53392d2cc71ab5e11d58cb2edeeff0dbb36dec2b936",
   "category": "Communication",
   "publisher": "RingCentral, Inc.",
   "previous_version": "26.3.20"

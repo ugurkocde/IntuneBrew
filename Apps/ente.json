@@ -1,14 +1,14 @@
 {
   "name": "Ente",
   "description": "Desktop client for Ente Photos",
-  "version": "1.7.31",
-  "url": "https://github.com/ente-io/photos-desktop/releases/download/v1.7.31/ente-1.7.31-universal.dmg",
-  "vendor_url": "https://github.com/ente-io/photos-desktop/releases/download/v1.7.31/ente-1.7.31-universal.dmg",
+  "version": "2.0.0",
+  "url": "https://github.com/ente-io/photos-desktop/releases/download/v2.0.0/ente-2.0.0-universal.dmg",
+  "vendor_url": "https://github.com/ente-io/photos-desktop/releases/download/v2.0.0/ente-2.0.0-universal.dmg",
   "bundleId": "io.ente.bhari-frame",
   "homepage": "https://ente.io/",
   "homebrew_cask": "ente",
-  "fileName": "ente-1.7.31-universal.dmg",
-  "sha": "4313f315ebd324c8522d9485c180074b6cff2efbfafcf2eccea746ee36b8d351",
+  "fileName": "ente-2.0.0-universal.dmg",
+  "sha": "8a7c1953abcabd0089501ec0d844cc2fd8cfdf5fca5f4fcaa3b84fae72c127a7",
   "qa_info": {
     "qa_timestamp": "2025-05-12T14:25:35Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Media",
   "publisher": "Ente",
-  "previous_version": "1.7.31",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4313f315ebd324c8522d9485c180074b6cff2efbfafcf2eccea746ee36b8d351",
-    "url": "https://github.com/ente-io/photos-desktop/releases/download/v1.7.31/ente-1.7.31-universal.dmg",
-    "appName": "ente.app",
-    "bundleId": "io.ente.bhari-frame"
-  }
+  "previous_version": "1.7.31"
 }

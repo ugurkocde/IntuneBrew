@@ -1,14 +1,14 @@
 {
   "name": "Airfoil",
   "description": "Sends audio from computer to outputs",
-  "version": "5.13.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/airfoil_5.13.0.pkg",
+  "version": "5.13.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b3ae62193b894449098868d0b0297e2b7ed7a00ec2ae60723d6bf4e14315f16f/airfoil_5.13.1.pkg",
   "vendor_url": "https://cdn.rogueamoeba.com/airfoil/mac/download/Airfoil.zip",
   "bundleId": "com.rogueamoeba.Airfoil",
   "homepage": "https://rogueamoeba.com/airfoil/mac/",
-  "fileName": "airfoil_5.13.0.pkg",
+  "fileName": "airfoil_5.13.1.pkg",
   "type": "app",
-  "sha": "b48a7c575c3db5ca90dd635376ed51aac0e8f0924df681e43660e4f39003c754",
+  "sha": "b3ae62193b894449098868d0b0297e2b7ed7a00ec2ae60723d6bf4e14315f16f",
   "previous_version": "5.13.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:29:48Z",

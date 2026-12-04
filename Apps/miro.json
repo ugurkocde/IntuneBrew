@@ -1,7 +1,7 @@
 {
   "name": "Miro",
   "description": "Online collaborative whiteboard platform",
-  "version": "0.11.196",
+  "version": "0.11.208",
   "url": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
   "vendor_url": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
   "bundleId": "com.electron.realtimeboard",
@@ -12,12 +12,5 @@
   "category": "Productivity",
   "publisher": "Miro",
   "previous_version": "0.11.196",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "18048aad5764be1ddd0662d85add7f68b592a902f2d445d206f3a277d9c2f9fc",
-    "url": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
-    "appName": "Miro.app",
-    "bundleId": "com.electron.realtimeboard"
-  },
-  "sha": "18048aad5764be1ddd0662d85add7f68b592a902f2d445d206f3a277d9c2f9fc"
+  "sha": "25a3980d620f7a5858b154539759828b4cb66ef34a448d7231f16ba70498d958"
 }

@@ -1,15 +1,22 @@
 {
   "name": "Timing",
   "description": "Automatic time and productivity tracking app",
-  "version": "2026.6.1",
-  "url": "https://updates.timingapp.com/download/Timing-2026.6.1.dmg",
-  "vendor_url": "https://updates.timingapp.com/download/Timing-2026.6.1.dmg",
+  "version": "2026.7",
+  "url": "https://updates.timingapp.com/download/Timing-2026.7.dmg",
+  "vendor_url": "https://updates.timingapp.com/download/Timing-2026.7.dmg",
   "bundleId": "info.eurocomp.Timing2",
   "homepage": "https://timingapp.com/",
   "homebrew_cask": "timing",
-  "fileName": "Timing-2026.6.1.dmg",
-  "sha": "643b740355d6cbecfcdf8223bc6c244e12f7b414aa3334bc44452578a8309612",
+  "fileName": "Timing-2026.7.dmg",
+  "sha": "951fade2150fe3ac38f370e36caa4e33f14accdeb42405d3ce77c3a0b3b39897",
   "category": "Productivity",
   "publisher": "Timing AB",
-  "previous_version": "2026.6.1"
+  "previous_version": "2026.6.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "951fade2150fe3ac38f370e36caa4e33f14accdeb42405d3ce77c3a0b3b39897",
+    "url": "https://updates.timingapp.com/download/Timing-2026.7.dmg",
+    "appName": "Timing.app",
+    "bundleId": "info.eurocomp.Timing2"
+  }
 }

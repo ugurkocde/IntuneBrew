@@ -1,22 +1,15 @@
 {
   "name": "Pika",
   "description": "Colour picker for colours onscreen",
-  "version": "2.0.3",
-  "url": "https://github.com/superhighfives/pika/releases/download/2.0.3/Pika-2.0.3.dmg",
-  "vendor_url": "https://github.com/superhighfives/pika/releases/download/2.0.3/Pika-2.0.3.dmg",
+  "version": "2.1.1",
+  "url": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
+  "vendor_url": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
   "bundleId": "com.superhighfives.Pika",
   "homepage": "https://superhighfives.com/pika",
   "homebrew_cask": "pika",
-  "fileName": "Pika-2.0.3.dmg",
-  "sha": "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f",
+  "fileName": "Pika-2.1.1.dmg",
+  "sha": "5f43ae9e2c80ad75d1247f50b68c443cb647df791642c457d3f448ce424699ed",
   "category": "Utilities",
   "publisher": "Super High Fives",
-  "previous_version": "2.0.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0c089146dd1c89a47dbb66dcca023b8af2427bf38ccd4f40c907214c037f8b3f",
-    "url": "https://github.com/superhighfives/pika/releases/download/2.0.3/Pika-2.0.3.dmg",
-    "appName": "Pika.app",
-    "bundleId": "com.superhighfives.Pika"
-  }
+  "previous_version": "2.0.3"
 }

@@ -1,22 +1,15 @@
 {
   "name": "Simplenote",
   "description": "React client for Simplenote",
-  "version": "2.27.1",
-  "url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.1/Simplenote-macOS-2.27.1.dmg",
-  "vendor_url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.1/Simplenote-macOS-2.27.1.dmg",
+  "version": "2.27.2",
+  "url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.2/Simplenote-macOS-2.27.2.dmg",
+  "vendor_url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.2/Simplenote-macOS-2.27.2.dmg",
   "bundleId": "com.automattic.simplenote",
   "homepage": "https://github.com/Automattic/simplenote-electron",
   "homebrew_cask": "simplenote",
-  "fileName": "Simplenote-macOS-2.27.1.dmg",
-  "sha": "6ff36e3488ea2fb1e8c4bb20f6646a76c3caeb91b7d90c7d31ec421383e68903",
+  "fileName": "Simplenote-macOS-2.27.2.dmg",
+  "sha": "0080503aed133ed392533df17c2cd42bbe4709ff7500c520ed55e77b9323e179",
   "category": "Productivity",
   "publisher": "Automattic, Inc.",
-  "previous_version": "2.27.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "6ff36e3488ea2fb1e8c4bb20f6646a76c3caeb91b7d90c7d31ec421383e68903",
-    "url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.1/Simplenote-macOS-2.27.1.dmg",
-    "appName": "Simplenote.app",
-    "bundleId": "com.automattic.simplenote"
-  }
+  "previous_version": "2.27.1"
 }

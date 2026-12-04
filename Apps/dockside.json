@@ -1,14 +1,14 @@
 {
   "name": "Dockside",
   "description": "Dock utility",
-  "version": "2.9.38",
-  "url": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.38/Dockside.dmg",
-  "vendor_url": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.38/Dockside.dmg",
+  "version": "2.9.41",
+  "url": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.41/Dockside.dmg",
+  "vendor_url": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.41/Dockside.dmg",
   "bundleId": "com.hachipoo.Dockside",
   "homepage": "https://hachipoo.com/dockside-app",
   "homebrew_cask": "dockside",
   "fileName": "Dockside.dmg",
-  "sha": "3f6f3aa4c0888b654b888f1ee09cbc4ba88968d3bfb64011263453519e028960",
+  "sha": "9042d0ea9b465a8c01ca7b50f885ab7e03cfd4492634e07ed3815c6d721561ce",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:27:11Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Utilities",
   "publisher": "Hachipoo",
-  "previous_version": "2.9.38",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "3f6f3aa4c0888b654b888f1ee09cbc4ba88968d3bfb64011263453519e028960",
-    "url": "https://github.com/PrajwalSD/Dockside/releases/download/v2.9.38/Dockside.dmg",
-    "appName": "Dockside.app",
-    "bundleId": "com.hachipoo.Dockside"
-  }
+  "previous_version": "2.9.38"
 }

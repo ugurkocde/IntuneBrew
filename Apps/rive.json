@@ -1,14 +1,14 @@
 {
   "name": "Rive",
   "description": "Design tool that creates functional graphics",
-  "version": "0.9.851",
-  "url": "https://releases.rive.app/macos/0.9.851/Rive.dmg",
-  "vendor_url": "https://releases.rive.app/macos/0.9.851/Rive.dmg",
+  "version": "0.9.1010",
+  "url": "https://releases.rive.app/macos/0.9.1010/Rive.dmg",
+  "vendor_url": "https://releases.rive.app/macos/0.9.1010/Rive.dmg",
   "bundleId": "app.rive.editor",
   "homepage": "https://rive.app/",
   "homebrew_cask": "rive",
   "fileName": "Rive.dmg",
-  "sha": "1a747e1e8f6c293334b9e7a8d6352e1ba242a0b1b082fc7f984fff290858493b",
+  "sha": "4c2c4c4d89588012d4c561a05937f93d75491ed5c936d44cc9ac65186e06b0e9",
   "category": "Design",
   "publisher": "Rive, Inc.",
   "previous_version": "0.9.851"

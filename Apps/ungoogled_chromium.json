@@ -4,12 +4,19 @@
   "version": "157.0.8103.78-1.1",
   "url": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/157.0.8103.78-1.1/ungoogled-chromium_157.0.8103.78-1.1_arm64-macos.dmg",
   "vendor_url": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/157.0.8103.78-1.1/ungoogled-chromium_157.0.8103.78-1.1_arm64-macos.dmg",
-  "bundleId": "org.chromium.Chromium",
+  "bundleId": "io.ungoogled-software.ungoogled-chromium",
   "homepage": "https://ungoogled-software.github.io/",
   "homebrew_cask": "ungoogled-chromium",
   "fileName": "ungoogled-chromium_157.0.8103.78-1.1_arm64-macos.dmg",
   "sha": "bdfe0ee51e47b7ff49c94778c6d9adb08a626dfbd6089570bbbb455410f1a41a",
   "category": "Browsers",
   "publisher": "ungoogled-software",
-  "previous_version": "157.0.8103.78-1.1"
+  "previous_version": "157.0.8103.78-1.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bdfe0ee51e47b7ff49c94778c6d9adb08a626dfbd6089570bbbb455410f1a41a",
+    "url": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/157.0.8103.78-1.1/ungoogled-chromium_157.0.8103.78-1.1_arm64-macos.dmg",
+    "appName": "Chromium.app",
+    "bundleId": "io.ungoogled-software.ungoogled-chromium"
+  }
 }

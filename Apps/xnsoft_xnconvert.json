@@ -4,12 +4,19 @@
   "version": "1.118.0",
   "url": "https://download.xnview.com/old_versions/XnConvert/XnConvert-1.118.0-mac.dmg",
   "vendor_url": "https://download.xnview.com/old_versions/XnConvert/XnConvert-1.118.0-mac.dmg",
-  "bundleId": "com.gilles-caulier.xnconvert",
+  "bundleId": "com.xnview.XnConvert",
   "homepage": "https://www.xnview.com/en/xnconvert/",
   "homebrew_cask": "xnconvert",
   "fileName": "XnConvert-1.118.0-mac.dmg",
   "sha": "2d1e64bcb12e9d84788cca5ca9eb97bda2d7f07eaff7ff2f0b24aafbebeae597",
   "category": "Media",
   "publisher": "XnSoft",
-  "previous_version": "1.118.0"
+  "previous_version": "1.118.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2d1e64bcb12e9d84788cca5ca9eb97bda2d7f07eaff7ff2f0b24aafbebeae597",
+    "url": "https://download.xnview.com/old_versions/XnConvert/XnConvert-1.118.0-mac.dmg",
+    "appName": "XnConvert.app",
+    "bundleId": "com.xnview.XnConvert"
+  }
 }

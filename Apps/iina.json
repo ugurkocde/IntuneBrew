@@ -1,23 +1,16 @@
 {
   "name": "IINA",
   "description": "Free and open-source media player",
-  "version": "1.5.1",
-  "url": "https://dl.iina.io/IINA.v1.5.1.dmg",
-  "vendor_url": "https://dl.iina.io/IINA.v1.5.1.dmg",
+  "version": "1.5.2",
+  "url": "https://dl.iina.io/IINA.v1.5.2.dmg",
+  "vendor_url": "https://dl.iina.io/IINA.v1.5.2.dmg",
   "bundleId": "com.colliderli.iina",
   "homepage": "https://iina.io/",
   "homebrew_cask": "iina",
-  "fileName": "IINA.v1.5.1.dmg",
-  "sha": "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd",
+  "fileName": "IINA.v1.5.2.dmg",
+  "sha": "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17",
   "changelog": "https://github.com/iina/iina/releases",
   "category": "Media",
   "publisher": "IINA Team",
-  "previous_version": "1.5.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd",
-    "url": "https://dl.iina.io/IINA.v1.5.1.dmg",
-    "appName": "IINA.app",
-    "bundleId": "com.colliderli.iina"
-  }
+  "previous_version": "1.5.1"
 }

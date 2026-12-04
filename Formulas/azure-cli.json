@@ -1,13 +1,13 @@
 {
   "name": "Azure CLI",
   "description": "Microsoft Azure CLI 2.0",
-  "version": "2.93.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/azure_cli_2.93.0.pkg",
-  "vendor_url": "https://github.com/Azure/azure-cli/releases/download/azure-cli-2.93.0/azure-cli-2.93.0-macos-arm64.tar.gz",
+  "version": "2.94.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/da7460bbe7823a685ff6afc76f8f57b5d07d4b421193731a5b3eb2baed9367f8/azure_cli_2.94.0.pkg",
+  "vendor_url": "https://github.com/Azure/azure-cli/releases/download/azure-cli-2.94.0/azure-cli-2.94.0-macos-arm64.tar.gz",
   "bundleId": "com.intunebrew.azure_cli",
   "homepage": "https://docs.microsoft.com/cli/azure/overview",
   "homebrew_formula": "azure-cli",
-  "fileName": "azure_cli_2.93.0.pkg",
+  "fileName": "azure_cli_2.94.0.pkg",
   "type": "app",
   "publisher": "Microsoft",
   "packageIdentifier": "com.intunebrew.azure_cli",
@@ -17,7 +17,7 @@
     "arm64",
     "x86_64"
   ],
-  "sha": "94dbbe7d9fad235e62c8a5166ac5d080ada58f7ad0f56b0c2ef290adeba3ff71",
+  "sha": "da7460bbe7823a685ff6afc76f8f57b5d07d4b421193731a5b3eb2baed9367f8",
   "category": "Developer Tools",
   "previous_version": "2.93.0"
 }
