@@ -1845,6 +1845,10 @@ def _stream_to_temp_file(url, user_agent, temp_file, *, https_only=False, charge
         if response is None:
             return None
         response.raise_for_status()
+        content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+        if content_type in {"text/html", "application/xhtml+xml"}:
+            print(f"Refusing to hash HTML page served as a binary: {url}")
+            return None
 
         bytes_written = 0
         first_chunk = True

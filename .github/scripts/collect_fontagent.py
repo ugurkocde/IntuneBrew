@@ -9,7 +9,7 @@ import tempfile
 
 import requests
 
-SOURCE = "https://store.insidersoftware.com/_downloads/FontAgent.dmg"
+SOURCE = "https://insider-website-downloads.s3.us-east-1.amazonaws.com/mac/FontAgent10.dmg"
 BUNDLE_ID = "com.insidersoftware.v9.fontagent"
 
 
@@ -51,15 +51,25 @@ def collect():
         dmg = stage / "FontAgent.dmg"
         digest = hashlib.sha256()
         size = 0
-        with requests.get(SOURCE, stream=True, timeout=(30, 120)) as response:
+        with requests.get(SOURCE, stream=True, timeout=(30, 120), allow_redirects=False) as response:
             response.raise_for_status()
-            with dmg.open("wb") as stream:
+            if response.status_code != 200:
+                raise ValueError(f"FontAgent vendor source unavailable: expected HTTP 200, got {response.status_code}")
+            content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+            if content_type in {"text/html", "application/xhtml+xml"}:
+                raise ValueError(f"FontAgent vendor source unavailable: received {content_type} instead of a DMG")
+            with dmg.open("w+b") as stream:
                 for chunk in response.iter_content(1024 * 1024):
                     size += len(chunk)
                     if size > 2 * 1024**3:
                         raise ValueError("FontAgent installer exceeds the download limit")
                     stream.write(chunk)
                     digest.update(chunk)
+                # The UDIF signature starts the 512-byte trailer at the end of the image.
+                if size >= 512:
+                    stream.seek(-512, 2)
+                if size < 512 or stream.read(4) != b"koly":
+                    raise ValueError("FontAgent vendor source unavailable: download has no UDIF DMG trailer")
         version = inspect_installer(dmg, stage)
     data = {**previous, "name": "FontAgent", "description": "Font management and activation for macOS",
             "version": version, "previous_version": previous.get("version", version),
