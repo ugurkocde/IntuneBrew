@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-05T00:22:55.359Z",
+  "last_full_scan": "2026-12-05T00:52:20.293Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -2733,8 +2733,8 @@
       "name": "Bdash"
     },
     "beaver_notes": {
-      "last_checked": "2026-01-17T08:37:42.051Z",
-      "bundle_id": "com.danielerolli.beaver-notes",
+      "last_checked": "2026-12-05T00:52:20.280Z",
+      "bundle_id": "com.beavernotes.beaver-notes",
       "status": "verified",
       "source": "file",
       "name": "Beaver Notes"
@@ -5199,8 +5199,8 @@
       "name": "Native Access"
     },
     "nektony_app_cleaner__uninstaller": {
-      "last_checked": "2026-01-17T08:37:42.138Z",
-      "bundle_id": "com.nektony.App-Cleaner-Pro",
+      "last_checked": "2026-12-05T00:52:20.286Z",
+      "bundle_id": "com.nektony.App-Cleaner-SIII",
       "status": "verified",
       "source": "file",
       "name": "Nektony App Cleaner & Uninstaller"
