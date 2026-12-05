@@ -738,9 +738,9 @@ class PrefetchTests(unittest.TestCase):
             self.assertEqual(collect_app_info.filename_collisions, [])
 
 
-def download_response(body=b"", status_code=200):
+def download_response(body=b"", status_code=200, headers=None):
     """Build a fake streaming response for one calculate_file_hash attempt."""
-    response = Mock(status_code=status_code)
+    response = Mock(status_code=status_code, headers=headers or {})
     if status_code >= 400:
         response.raise_for_status.side_effect = collect_app_info.requests.HTTPError(
             f"{status_code} Client Error", response=response
@@ -831,6 +831,19 @@ class CalculateFileHashTests(unittest.TestCase):
             digest = collect_app_info.calculate_file_hash("https://example.test/app.dmg")
 
         self.assertIsNone(digest)
+
+    def test_html_content_type_retries_without_reading_the_body(self):
+        page = download_response(headers={"Content-Type": "Text/HTML; charset=UTF-8"})
+        payload = b"the real installer"
+        get = Mock(side_effect=[page, download_response(payload)])
+
+        with patch.object(collect_app_info.requests, "get", get):
+            digest = collect_app_info.calculate_file_hash("https://example.test/app.dmg")
+
+        self.assertEqual(digest, hashlib.sha256(payload).hexdigest())
+        self.assertEqual(get.call_count, 2)
+        page.iter_content.assert_not_called()
+        page.close.assert_called_once()
 
     def test_empty_body_is_refused_after_every_agent(self):
         get = Mock(side_effect=lambda *a, **kw: download_response(b""))
