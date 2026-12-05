@@ -5,6 +5,7 @@
   "homepage": "https://github.com/jakehilborn/displayplacer",
   "url": "https://intunebrew.blob.core.windows.net/pkg/displayplacer_1.4.0_arm64.pkg",
   "fileName": "displayplacer_1.4.0_arm64.pkg",
+  "sha": "2f71e89889ba38c49f0955cc2dbdaa3a6bd72a7823a687977acb2001b9195f35",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/displayplacer"
 }

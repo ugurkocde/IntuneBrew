@@ -5,6 +5,7 @@
   "homepage": "https://jqlang.github.io/jq/",
   "url": "https://intunebrew.blob.core.windows.net/pkg/jq_1.8.2_arm64.pkg",
   "fileName": "jq_1.8.2_arm64.pkg",
+  "sha": "266c05570d2cc0ed6056c3d0e4666c52390533af1a947ea5821bbbec19ce0afc",
   "bundledDependencies": [
     "oniguruma"
   ],

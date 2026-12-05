@@ -5,6 +5,7 @@
   "homepage": "https://geoff.greer.fm/ag/",
   "url": "https://intunebrew.blob.core.windows.net/pkg/the_silver_searcher_2.2.0_arm64.pkg",
   "fileName": "the_silver_searcher_2.2.0_arm64.pkg",
+  "sha": "47d1312fc96b981c49b2fc62323d85513b1be98ae5f9483ef734ac2541894072",
   "bundledDependencies": [
     "pcre2",
     "xz"

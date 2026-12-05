@@ -5,6 +5,7 @@
   "homepage": "https://k9scli.io/",
   "url": "https://intunebrew.blob.core.windows.net/pkg/k9s_0.51.0_arm64.pkg",
   "fileName": "k9s_0.51.0_arm64.pkg",
+  "sha": "8282e8c829bc56f6e877830c367dcb9054cdfdae07c812f8eaf55673518d75ad",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/k9s"
 }
