@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Mothers Ruin Software",
-  "previous_version": "3.5"
+  "previous_version": "3.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6c497a59b6258c50e57dd96312f392cfeb06518258c1e6f72d8c21dae54c5a6b",
+    "url": "https://www.mothersruin.com/software/archives/Apparency-3.5.dmg",
+    "appName": "Apparency.app",
+    "bundleId": "com.mothersruin.Apparency"
+  }
 }

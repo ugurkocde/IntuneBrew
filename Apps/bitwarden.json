@@ -22,5 +22,12 @@
   },
   "category": "Security",
   "publisher": "Bitwarden, Inc.",
-  "previous_version": "2026.11.0"
+  "previous_version": "2026.11.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c6d90fe5054874736fb0b59967340f3b911e60cfd502b82d9196c50568bf2bd3",
+    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-2026.11.0-universal.dmg",
+    "appName": "Bitwarden.app",
+    "bundleId": "com.bitwarden.desktop"
+  }
 }

@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "3860379699052c06d34ce90bd7b8184db427fa715c45c83fb3be28e74b87d2b4",
   "changelog": "https://flexibits.com/fantastical/changelog",
-  "previous_version": "4.2.4",
+  "previous_version": "4.2.5",
   "qa_info": {
     "qa_timestamp": "2025-05-12T14:58:20Z",
     "qa_result": "Installation successful and verified",

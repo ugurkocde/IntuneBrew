@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Global Delight Technologies Pvt. Ltd.",
   "previous_version": "2.3.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bfec3a78aa7e975b8c61333b3f869088b200af5eee2c7adc765a5bc1f3ad3ad4",
+    "url": "https://dfvk972795zr9.cloudfront.net/Boom3Dmac/webstore/Boom3D.dmg",
+    "appName": "Boom 3D.app",
+    "bundleId": "com.globaldelight.Boom3D"
+  },
   "sha": "bfec3a78aa7e975b8c61333b3f869088b200af5eee2c7adc765a5bc1f3ad3ad4"
 }

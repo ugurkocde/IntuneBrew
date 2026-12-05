@@ -9,7 +9,7 @@
   "fileName": "bartender_7.3.0.pkg",
   "type": "app",
   "sha": "9f5ca52eae3dcf5bef2b54a2c45eef06bc399e9fefd571f6d287b834e05744ef",
-  "previous_version": "7.2.0",
+  "previous_version": "7.3.0",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:21:19Z",
     "qa_result": "Installation successful and verified",

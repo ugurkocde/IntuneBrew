@@ -11,5 +11,12 @@
   "sha": "03451c771c81efda2d9926e9bdfdf11b74a5d6b4c78734156b22229924bd2734",
   "category": "Communication",
   "publisher": "CounterPath Corporation",
-  "previous_version": "6.8.8.2"
+  "previous_version": "6.8.8.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "03451c771c81efda2d9926e9bdfdf11b74a5d6b4c78734156b22229924bd2734",
+    "url": "https://counterpath.s3.amazonaws.com/downloads/Bria_6.8.8.2_131593.dmg",
+    "appName": "Bria.app",
+    "bundleId": "com.CounterPath_Corporation.Bria"
+  }
 }

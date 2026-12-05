@@ -1,22 +1,15 @@
 {
   "name": "Missive",
   "description": "Team inbox and chat tool",
-  "version": "11.40.0",
-  "url": "https://downloads.missiveapp.com/11.40.0/Missive-11.40.0.dmg",
-  "vendor_url": "https://downloads.missiveapp.com/11.40.0/Missive-11.40.0.dmg",
+  "version": "11.41.0",
+  "url": "https://downloads.missiveapp.com/11.41.0/Missive-11.41.0.dmg",
+  "vendor_url": "https://downloads.missiveapp.com/11.41.0/Missive-11.41.0.dmg",
   "bundleId": "com.missiveapp.osx",
   "homepage": "https://missiveapp.com/",
   "homebrew_cask": "missive",
-  "fileName": "Missive-11.40.0.dmg",
-  "sha": "f5fc8c1e6c24459c6678d6bd24d1f7b72d0f7960be6ed42cdb2f2f212663b696",
+  "fileName": "Missive-11.41.0.dmg",
+  "sha": "12b59e67373fd180a6b64d7697ba76f34ee8afffee9010b358ff5979086e224f",
   "category": "Communication",
   "publisher": "Missive",
-  "previous_version": "11.40.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f5fc8c1e6c24459c6678d6bd24d1f7b72d0f7960be6ed42cdb2f2f212663b696",
-    "url": "https://downloads.missiveapp.com/11.40.0/Missive-11.40.0.dmg",
-    "appName": "Missive.app",
-    "bundleId": "com.missiveapp.osx"
-  }
+  "previous_version": "11.40.0"
 }

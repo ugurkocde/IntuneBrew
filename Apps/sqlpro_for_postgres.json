@@ -9,7 +9,7 @@
   "fileName": "sqlpro_for_postgres_2026.337.pkg",
   "type": "app",
   "sha": "6fc0d1eee2a45d32c83f5c904a281fb6da957da0d47f6a2cd1da23a6c79fb0f9",
-  "previous_version": "2026.301",
+  "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "Hankin Software",
   "homebrew_cask": "sqlpro-for-postgres"

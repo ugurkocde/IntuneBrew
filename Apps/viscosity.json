@@ -11,7 +11,7 @@
   "sha": "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef",
   "category": "Security",
   "publisher": "Sparkly Labs",
-  "previous_version": "1.13.2",
+  "previous_version": "1.13.3",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef",

@@ -9,7 +9,7 @@
   "fileName": "gitkraken_12.7.1.pkg",
   "type": "app",
   "sha": "a331f2e843f29e6b7fb8a226f766c9672d05f3e4f9ea4f1272a3da62b959ea3a",
-  "previous_version": "12.7.0",
+  "previous_version": "12.7.1",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:18:52Z",
     "qa_result": "Installation successful and verified",

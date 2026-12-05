@@ -11,5 +11,12 @@
   "sha": "48a00b77db731de45d2de8262a9047c06c43547f359730f966400eaf88fbf019",
   "category": "Security",
   "publisher": "BlueWallet",
-  "previous_version": "8.0.2"
+  "previous_version": "8.0.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "48a00b77db731de45d2de8262a9047c06c43547f359730f966400eaf88fbf019",
+    "url": "https://github.com/BlueWallet/BlueWallet/releases/download/v8.0.2/BlueWallet.8.0.2.dmg",
+    "appName": "BlueWallet.app",
+    "bundleId": "io.bluewallet.bluewallet"
+  }
 }

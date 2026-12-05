@@ -9,7 +9,7 @@
   "fileName": "vimr_0.68.0.pkg",
   "type": "app",
   "sha": "c64837c0a66216294ba4fa2b640857754f35c868017d8de10712cdbad496c367",
-  "previous_version": "0.67.0",
+  "previous_version": "0.68.0",
   "category": "Developer Tools",
   "publisher": "qvacua",
   "homebrew_cask": "vimr"

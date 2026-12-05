@@ -9,7 +9,7 @@
   "fileName": "alttab_11.11.0.pkg",
   "type": "app",
   "sha": "46079323cfb4f4249b4519bc1fb4a38cdb16282959015cd5d732da0f80425f51",
-  "previous_version": "11.10.2",
+  "previous_version": "11.11.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:30:14Z",
     "qa_result": "Installation successful and verified",

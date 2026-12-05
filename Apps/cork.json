@@ -11,6 +11,6 @@
   "sha": "ab24f84360affa90ac370951e7b8f47e49d0fd17d1aee3f2cd8038b8a08d7aa1",
   "category": "Developer Tools",
   "publisher": "Cork",
-  "previous_version": "2.1.2",
+  "previous_version": "2.1.2.2",
   "homebrew_cask": "cork"
 }

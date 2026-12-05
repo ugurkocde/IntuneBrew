@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Bruno",
-  "previous_version": "4.4.0"
+  "previous_version": "4.4.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b9e7a4d8a371578116c67c20ae2892e840324d58be5a0407b2623701dd40f2a3",
+    "url": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_arm64_mac.dmg",
+    "appName": "Bruno.app",
+    "bundleId": "com.usebruno.app"
+  }
 }

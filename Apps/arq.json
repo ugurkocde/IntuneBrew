@@ -1,16 +1,16 @@
 {
   "name": "Arq",
   "description": "Multi-cloud backup application",
-  "version": "7.52",
-  "url": "https://www.arqbackup.com/download/arqbackup/Arq7.52.pkg",
-  "vendor_url": "https://www.arqbackup.com/download/arqbackup/Arq7.52.pkg",
+  "version": "7.53",
+  "url": "https://www.arqbackup.com/download/arqbackup/Arq7.53.pkg",
+  "vendor_url": "https://www.arqbackup.com/download/arqbackup/Arq7.53.pkg",
   "bundleId": "com.haystacksoftware.Arq",
   "homepage": "https://www.arqbackup.com/",
   "homebrew_cask": "arq",
-  "fileName": "Arq7.52.pkg",
-  "sha": "05f9c98ed8bfeefbee932f2373a9c98f485d223cdc2949f5681d33dd2f06ddbc",
+  "fileName": "Arq7.53.pkg",
+  "sha": "6a463fe1d43f2b0020256274a326374c549508e00321d9295574c870d2737dc6",
   "type": "pkg",
   "category": "Utilities",
   "publisher": "Haystack Software",
-  "previous_version": "7.51.1"
+  "previous_version": "7.52"
 }

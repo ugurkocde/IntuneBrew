@@ -9,7 +9,7 @@
   "fileName": "airfoil_5.13.1.pkg",
   "type": "app",
   "sha": "b3ae62193b894449098868d0b0297e2b7ed7a00ec2ae60723d6bf4e14315f16f",
-  "previous_version": "5.13.0",
+  "previous_version": "5.13.1",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:29:48Z",
     "qa_result": "Installation successful and verified",

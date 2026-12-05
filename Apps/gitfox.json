@@ -11,6 +11,6 @@
   "sha": "28aae3127c20e60a874c0d707783cec40ae48ab7acc040202faade28de778a9e",
   "category": "Developer Tools",
   "publisher": "GitFox",
-  "previous_version": "5.4.3",
+  "previous_version": "5.4.4",
   "homebrew_cask": "gitfox"
 }

@@ -11,5 +11,12 @@
   "sha": "d6764005c644afea607e51cd28893e9c34d7ce0a76e20e9045296e5d7cb9e993",
   "category": "Browsers",
   "publisher": "Eat Biscuit",
-  "previous_version": "2.2.12"
+  "previous_version": "2.2.12",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d6764005c644afea607e51cd28893e9c34d7ce0a76e20e9045296e5d7cb9e993",
+    "url": "https://github.com/agata/dl.biscuit/releases/download/2.2.12/Biscuit-2.2.12-arm64.dmg",
+    "appName": "Biscuit.app",
+    "bundleId": "com.eatbiscult.biscult"
+  }
 }

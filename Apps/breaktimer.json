@@ -22,5 +22,12 @@
   },
   "category": "Productivity",
   "publisher": "BreakTimer",
-  "previous_version": "2.0.3"
+  "previous_version": "2.0.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2b5d3d3a8b9b85c5f41b4eb4384a341ecf6d7d2c0b377619e051a97ceb9ebfdd",
+    "url": "https://github.com/tom-james-watson/breaktimer-app/releases/download/v2.0.3/BreakTimer.dmg",
+    "appName": "BreakTimer.app",
+    "bundleId": "com.tomjwatson.breaktimer"
+  }
 }

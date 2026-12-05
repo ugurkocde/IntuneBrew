@@ -1,16 +1,16 @@
 {
   "name": "Netron",
   "description": "Visualiser for neural network, deep learning, and machine learning models",
-  "version": "9.3.8",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d94de8723000da8fe4d5f853e7d761366e1fdc185d8f2684b890eada12fa8ba4/netron_9.3.8.pkg",
-  "vendor_url": "https://github.com/lutzroeder/netron/releases/download/v9.3.8/Netron-9.3.8-mac.zip",
+  "version": "9.3.9",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/3cddeb88717cfcc1c8e1516e9133f27cb97d747487bc6c5f17168f4edb805236/netron_9.3.9.pkg",
+  "vendor_url": "https://github.com/lutzroeder/netron/releases/download/v9.3.9/Netron-9.3.9-mac.zip",
   "bundleId": "com.lutzroeder.netron",
   "homepage": "https://github.com/lutzroeder/netron",
-  "fileName": "netron_9.3.8.pkg",
+  "fileName": "netron_9.3.9.pkg",
   "type": "app",
-  "sha": "d94de8723000da8fe4d5f853e7d761366e1fdc185d8f2684b890eada12fa8ba4",
+  "sha": "3cddeb88717cfcc1c8e1516e9133f27cb97d747487bc6c5f17168f4edb805236",
   "category": "Developer Tools",
   "publisher": "Lutz Roeder",
-  "previous_version": "9.3.7",
+  "previous_version": "9.3.8",
   "homebrew_cask": "netron"
 }

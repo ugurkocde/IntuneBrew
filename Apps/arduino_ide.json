@@ -21,5 +21,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Arduino LLC",
-  "previous_version": "2.3.11"
+  "previous_version": "2.3.11",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bd70d36e125943855c27308c97702d69a7017041741a6f123734300424390bf7",
+    "url": "https://github.com/arduino/arduino-ide/releases/download/2.3.11/arduino-ide_2.3.11_macOS_ARM64.dmg",
+    "appName": "Arduino IDE.app",
+    "bundleId": "cc.arduino.IDE2"
+  }
 }

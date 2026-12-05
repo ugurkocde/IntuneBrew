@@ -1,15 +1,22 @@
 {
   "name": "Beekeeper Studio",
   "description": "Cross platform SQL editor and database management app",
-  "version": "6.3.4",
-  "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.4/Beekeeper-Studio-6.3.4-arm64.dmg",
-  "vendor_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.4/Beekeeper-Studio-6.3.4-arm64.dmg",
+  "version": "6.3.5",
+  "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
+  "vendor_url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
   "bundleId": "io.beekeeperstudio.desktop",
   "homepage": "https://www.beekeeperstudio.io/",
   "homebrew_cask": "beekeeper-studio",
-  "fileName": "Beekeeper-Studio-6.3.4-arm64.dmg",
-  "sha": "df1475a1c2249710926da33d7ce158f08b8a7c1d7a2ea360bc18e2ce48ae8097",
+  "fileName": "Beekeeper-Studio-6.3.5-arm64.dmg",
+  "sha": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
   "category": "Developer Tools",
   "publisher": "Beekeeper Studio",
-  "previous_version": "6.3.3"
+  "previous_version": "6.3.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+    "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
+    "appName": "Beekeeper Studio.app",
+    "bundleId": "io.beekeeperstudio.desktop"
+  }
 }

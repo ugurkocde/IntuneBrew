@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Bome Software",
-  "previous_version": "1.7.0"
+  "previous_version": "1.8.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "96698d2a461309f7f78fb7f975918c815a8da16f5f2eab575df8d72cdd6422d6",
+    "url": "https://download.bome.com/BomeNet1.8.0_macOS.dmg",
+    "appName": "Bome Network.app",
+    "bundleId": "com.bome.network"
+  }
 }

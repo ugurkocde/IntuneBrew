@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "a1c9cdf719202f22af71fcd2ca7040ec5f88945e808e1782f09f524d012cbeb8",
   "changelog": "https://justgetflux.com/news/pages/macversion/",
-  "previous_version": "42.2",
+  "previous_version": "42.5",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:11:18Z",
     "qa_result": "Installation successful and verified",

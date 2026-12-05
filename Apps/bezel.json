@@ -11,6 +11,6 @@
   "sha": "9171139819d7402b40ef7e9131d573aed3df9616260c9532e1d569753b82902f",
   "category": "Developer Tools",
   "publisher": "Bezel",
-  "previous_version": "5.5.1",
+  "previous_version": "5.6.0",
   "homebrew_cask": "bezel"
 }

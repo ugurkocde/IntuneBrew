@@ -11,5 +11,12 @@
   "sha": "8755ef0fe80d3aca8d39c8a0b300a23ba90682c7fa2eb5ade40f11ed5722063c",
   "category": "Productivity",
   "publisher": "Bunch",
-  "previous_version": "1.4.19"
+  "previous_version": "1.4.19",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8755ef0fe80d3aca8d39c8a0b300a23ba90682c7fa2eb5ade40f11ed5722063c",
+    "url": "https://brettterpstra.com/updates/bunch/Bunch1.4.19188.dmg",
+    "appName": "Bunch.app",
+    "bundleId": "com.brettterpstra.Bunch"
+  }
 }

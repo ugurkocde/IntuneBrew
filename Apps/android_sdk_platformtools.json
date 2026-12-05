@@ -10,7 +10,7 @@
   "type": "app",
   "category": "Developer Tools",
   "publisher": "Google LLC",
-  "previous_version": "37.0.1",
+  "previous_version": "37.0.3",
   "sha": "44a9dc7a5a295475dd0f7d369a222bddf61b43ef3a7af7cc98b218edf8ba22cf",
   "homebrew_cask": "android-platform-tools",
   "packageIdentifier": "com.google.android.platform-tools"

@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "f609bb5782a0ecf940e2ec6071782ab6bf38d3c924147ad395e010ab6182cf0e",
   "changelog": "https://support.hp.com/us-en/document/ish_5023611-5023632-16",
-  "previous_version": "2.16.0",
+  "previous_version": "2.17.1",
   "category": "Utilities",
   "publisher": "HP Inc.",
   "homebrew_cask": "hp-easy-admin"

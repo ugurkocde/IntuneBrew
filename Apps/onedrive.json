@@ -1,16 +1,16 @@
 {
   "name": "OneDrive",
   "description": "Cloud storage client",
-  "version": "26.213.1101.0009",
-  "url": "https://oneclient.sfx.ms/Mac/Installers/26.213.1101.0009/universal/OneDrive.pkg",
-  "vendor_url": "https://oneclient.sfx.ms/Mac/Installers/26.213.1101.0009/universal/OneDrive.pkg",
+  "version": "26.218.1108.0006",
+  "url": "https://oneclient.sfx.ms/Mac/Installers/26.218.1108.0006/universal/OneDrive.pkg",
+  "vendor_url": "https://oneclient.sfx.ms/Mac/Installers/26.218.1108.0006/universal/OneDrive.pkg",
   "bundleId": "com.microsoft.OneDrive",
   "homepage": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
   "homebrew_cask": "onedrive",
   "fileName": "OneDrive.pkg",
-  "sha": "4d7247e0ec87db428bc05fe111107a0265bfa6aa2294b42a4450956633056de3",
+  "sha": "ccc1ff5bcab3ce7a1d47d9e783f6766648a73cf4a15000bed28213745f91c363",
   "changelog": "https://support.microsoft.com/en-us/office/onedrive-release-notes-845dcf18-f921-435e-bf28-4e24b95e5fc0",
   "category": "Productivity",
   "publisher": "Microsoft Corporation",
-  "previous_version": "26.213.1101.0008"
+  "previous_version": "26.213.1101.0009"
 }

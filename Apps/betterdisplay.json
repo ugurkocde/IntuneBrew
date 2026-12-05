@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "BetterDisplay",
-  "previous_version": "5.3.3"
+  "previous_version": "5.3.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "856cd8a0f5fa78d270aa9b71960789d58175e7c70df8de9ec5b6d267ee7eb1c9",
+    "url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.3.3/BetterDisplay-v5.3.3.dmg",
+    "appName": "BetterDisplay.app",
+    "bundleId": "pro.betterdisplay.BetterDisplay"
+  }
 }

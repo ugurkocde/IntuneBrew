@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "5b63e27841c9ebeb60930265e5f113c39c7689b55670a71f1f62ec52611f1897",
   "changelog": "https://code.visualstudio.com/updates/",
-  "previous_version": "1.148.0",
+  "previous_version": "1.149.0",
   "category": "Developer Tools",
   "publisher": "Microsoft Corporation",
   "homebrew_cask": "visual-studio-code"

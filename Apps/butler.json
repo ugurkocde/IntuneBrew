@@ -11,5 +11,12 @@
   "sha": "fe01992fa005bc4162f7b38d9d8521b713a48f4e43fc3ebf7e787f570803fab1",
   "category": "Productivity",
   "publisher": "Many Tricks",
-  "previous_version": "4.4.9"
+  "previous_version": "4.4.9",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fe01992fa005bc4162f7b38d9d8521b713a48f4e43fc3ebf7e787f570803fab1",
+    "url": "https://manytricks.com/download/_do_not_hotlink_/butler449.dmg",
+    "appName": "Butler.app",
+    "bundleId": "com.manytricks.Butler"
+  }
 }

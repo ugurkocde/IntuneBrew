@@ -11,5 +11,12 @@
   "sha": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
   "category": "Developer Tools",
   "publisher": "Aerolite",
-  "previous_version": "1.4.2"
+  "previous_version": "1.4.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
+    "url": "https://github.com/milanvarady/Applite/releases/download/v1.4.2/Applite.dmg",
+    "appName": "Applite.app",
+    "bundleId": "dev.aerolite.Applite"
+  }
 }

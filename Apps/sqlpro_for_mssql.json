@@ -9,7 +9,7 @@
   "fileName": "sqlpro_for_mssql_2026.337.pkg",
   "type": "app",
   "sha": "4e4b7f0db9ee26aedddaef3db7c8595bf3af48dcf76b73f58231373c97d9d6b2",
-  "previous_version": "2026.301",
+  "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "The SQLPro Team",
   "homebrew_cask": "sqlpro-for-mssql"

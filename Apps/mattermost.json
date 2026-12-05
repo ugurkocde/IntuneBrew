@@ -9,7 +9,7 @@
   "fileName": "mattermost_6.4.1.pkg",
   "type": "app",
   "sha": "df87dab21b54b4eca8a524562daa4bc0c78fef5dad927a24ea3bd8c689c01a19",
-  "previous_version": "6.4.0",
+  "previous_version": "6.4.1",
   "category": "Communication",
   "publisher": "Mattermost, Inc.",
   "homebrew_cask": "mattermost"

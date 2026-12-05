@@ -9,7 +9,7 @@
   "fileName": "home_assistant_2026.12.0.pkg",
   "type": "app",
   "sha": "64fc395061964f573c812ad7b816aa564b632a9c0ddd58583466130bf93f908c",
-  "previous_version": "2026.10.3",
+  "previous_version": "2026.12.0",
   "category": "Utilities",
   "publisher": "Nabu Casa, Inc.",
   "homebrew_cask": "home-assistant"

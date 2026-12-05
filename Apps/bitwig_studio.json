@@ -20,5 +20,12 @@
   },
   "category": "Media",
   "publisher": "Bitwig GmbH",
-  "previous_version": "6.1.7"
+  "previous_version": "6.1.10",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e7d3a971cac3446774bcde8bba8074f92861ac6f14eb0189b55ecd8ff3624a8e",
+    "url": "https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_mac",
+    "appName": "Bitwig Studio.app",
+    "bundleId": "com.bitwig.studio"
+  }
 }
