@@ -2057,6 +2057,7 @@ Use `-DryRun` with `-UpdateAll` to list available updates for apps already in In
 Run the local script version containing the `-DryRun` parameter. This compares Intune versions against the IntuneBrew catalog; it does not refresh the catalog or scan Homebrew for new releases.
 
 - Authentication and read-only catalog and Intune metadata requests are still required.
+- Each app is listed with its catalog key in brackets, for example `draw.io Desktop [drawio_desktop]: 32.7.3 -> 32.7.4`. Pass that key to `-Upload` to update a single app.
 - No installers are downloaded, no apps are uploaded or updated, and no assignments are changed, even with `-PreserveAssignments`.
 - Apps not in Intune and apps managed through Apple VPP are excluded from the update plan.
 - Security holds remain in effect and are displayed separately. A completed dry run exits with code `2` if any updates are held, otherwise `0`.
