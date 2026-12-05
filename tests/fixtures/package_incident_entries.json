@@ -1,0 +1,20 @@
+{
+  "bettermouse": {
+    "version": "1.7",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/bettermouse_1.7.pkg",
+    "vendor_url": "https://better-mouse.com/wp-content/uploads/BetterMouse.1.7.9092.zip",
+    "fileName": "bettermouse_1.7.pkg",
+    "type": "app",
+    "sha": "f79cd7fb9ede7cbf03c9d14ee72c00bb00f87ee6ab2ef1399aa38152eb440960",
+    "homebrew_cask": "bettermouse"
+  },
+  "glyphs": {
+    "version": "4.2",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/glyphs_4.2.pkg",
+    "vendor_url": "https://updates.glyphsapp.com/Glyphs4.2-4206.zip",
+    "fileName": "glyphs_4.2.pkg",
+    "type": "app",
+    "sha": "f65d371d7be1c0aa62b0a07376917de8012f512bff129775a17310b50366e1a0",
+    "homebrew_cask": "glyphs"
+  }
+}
