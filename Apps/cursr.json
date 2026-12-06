@@ -11,5 +11,12 @@
   "sha": "569307aea627b30d40544b6f2daf338fd5eaa1689383922f16f3235bc66556a0",
   "category": "Utilities",
   "publisher": "Cursr",
-  "previous_version": "1.7.5"
+  "previous_version": "1.7.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "569307aea627b30d40544b6f2daf338fd5eaa1689383922f16f3235bc66556a0",
+    "url": "https://github.com/bitgapp/Cursr/releases/download/v1.7.5/Cursr-mac-arm64.dmg",
+    "appName": "Cursr.app",
+    "bundleId": "com.bitgapp.cursr"
+  }
 }

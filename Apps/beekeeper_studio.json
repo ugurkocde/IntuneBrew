@@ -11,7 +11,7 @@
   "sha": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
   "category": "Developer Tools",
   "publisher": "Beekeeper Studio",
-  "previous_version": "6.3.4",
+  "previous_version": "6.3.5",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",

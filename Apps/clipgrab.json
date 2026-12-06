@@ -11,5 +11,12 @@
   "sha": "cb0b5b47ac8c3de64487994bd03519cd5f99a63221100ac97370138802e5dd2c",
   "category": "Media",
   "publisher": "ClipGrab",
-  "previous_version": "3.9.16"
+  "previous_version": "3.9.16",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "cb0b5b47ac8c3de64487994bd03519cd5f99a63221100ac97370138802e5dd2c",
+    "url": "https://download.clipgrab.org/ClipGrab-3.9.16.dmg",
+    "appName": "ClipGrab.app",
+    "bundleId": "de.clipgrab.ClipGrab"
+  }
 }

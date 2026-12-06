@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "TuringSoftware",
-  "previous_version": "2.2.0"
+  "previous_version": "2.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6e428a419bc5deded21da0c9eafae4507fd5b2fb6e2c8cf8b59f97522f01deee",
+    "url": "https://github.com/TuringSoftware/CrystalFetch/releases/download/v2.2.0/CrystalFetch.dmg",
+    "appName": "CrystalFetch.app",
+    "bundleId": "llc.turing.CrystalFetch"
+  }
 }

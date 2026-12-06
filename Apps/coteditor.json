@@ -21,5 +21,12 @@
   },
   "category": "Developer Tools",
   "publisher": "CotEditor Team",
-  "previous_version": "7.2.0"
+  "previous_version": "7.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7df697c2108e55c1431b6f4563128e1fcb436ee56a7156df9c2846a573d42a27",
+    "url": "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg",
+    "appName": "CotEditor.app",
+    "bundleId": "com.coteditor.CotEditor"
+  }
 }

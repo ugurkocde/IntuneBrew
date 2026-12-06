@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Eltima Software",
   "previous_version": "3.18",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ccdada39ddf06ecb4bf3e3c187bb46cc995bfc37181af37d7e446701e022c9c9",
+    "url": "https://cdn.electronic.us/products/commander/mac/download/commander.dmg",
+    "appName": "Commander One.app",
+    "bundleId": "com.eltima.cmd1"
+  },
   "sha": "ccdada39ddf06ecb4bf3e3c187bb46cc995bfc37181af37d7e446701e022c9c9"
 }

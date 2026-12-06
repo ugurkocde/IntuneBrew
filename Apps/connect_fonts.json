@@ -11,5 +11,12 @@
   "sha": "ee7603cf107adc107768ec7d4bb91106375575385b2a23a3195c0ce18fb5370e",
   "category": "Design",
   "publisher": "Extensis",
-  "previous_version": "29.0.1"
+  "previous_version": "29.0.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ee7603cf107adc107768ec7d4bb91106375575385b2a23a3195c0ce18fb5370e",
+    "url": "https://bin.extensis.com/ConnectFonts-M-29-0-1.dmg",
+    "appName": "Connect Fonts.app",
+    "bundleId": "com.extensis.SuitcaseFusion"
+  }
 }

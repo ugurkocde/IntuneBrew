@@ -11,5 +11,12 @@
   "sha": "a4c55d3c4ed64b56bdd5eaffbf2a8c35214350da71015d713886cfd2ce484943",
   "category": "Productivity",
   "publisher": "ClipBook",
-  "previous_version": "2.7.2"
+  "previous_version": "2.7.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a4c55d3c4ed64b56bdd5eaffbf2a8c35214350da71015d713886cfd2ce484943",
+    "url": "https://f005.backblazeb2.com/file/clipbook/ClipBook-2.7.2.dmg",
+    "appName": "ClipBook.app",
+    "bundleId": "com.ikryanov.clipbook.v2"
+  }
 }

@@ -11,5 +11,12 @@
   "category": "Design",
   "publisher": "SweetP Productions",
   "previous_version": "8.2.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1d4dfedde407d253b03ced7dbea36bbe7b096c13da07209fc8355591160ba8a6",
+    "url": "https://sweetpproductions.com/products/colorwell/ColorWell.dmg",
+    "appName": "ColorWell.app",
+    "bundleId": "com.sweetpproductions.ColorWell"
+  },
   "sha": "1d4dfedde407d253b03ced7dbea36bbe7b096c13da07209fc8355591160ba8a6"
 }
