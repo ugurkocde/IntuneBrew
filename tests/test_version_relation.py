@@ -152,32 +152,153 @@ class AnkiMonthPaddingTests(unittest.TestCase):
         decision = policy.reconcile(i)
         self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
 
-    def test_full_sync_hold_replay_qualifies_only_anki(self):
-        fixture = Path(__file__).parent / 'fixtures/full_sync_47392491386_version_holds.json'
-        rows = json.loads(fixture.read_text())
+
+class CaskFormatTests(unittest.TestCase):
+    eligible = {
+        'brave-browser': 'SOURCE_BRAVE_CHROMIUM_PREFIX',
+        'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
+        'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
+    }
+    held = {
+        'android-studio': 'short 2026.2 and the AI build leave patch 2.11 unproven',
+        'capcut': 'both bundle fields omit revision 4841',
+        'cmux': 'build 113 does not prove revision .2 and the short equals the prior',
+        'expandrive': 'both bundle fields omit revision 923',
+        'filemaker-pro': 'both bundle fields omit revision 54',
+        'firefox@developer-edition': 'neither short 162.0 nor build 16226.12.2 proves beta b5',
+        'floorp': 'published version text <v>@<firefox> is not orderable by the catalog consumers',
+        'goodsync': 'the cask omits .4 and the replay lacks the required vendor checksum',
+        'hopper-disassembler': 'the installer identifies itself as the demo',
+        'kdenlive': 'the short 26.08 is lower than prior 26.08.2 even though the build matches',
+        'reaper': 'the _<hex>u revision suffix lacks consumer ordering and CVE support',
+        'resilio-sync': 'both bundle fields omit revision 1080',
+        'shottr': 'neither short 1.10.0 nor build 154 proves prerelease b',
+        'sync': 'the cask omits .2 and the replay lacks the required vendor checksum',
+        'utm': 'build 132 does not prove revision -2 and the short equals the prior',
+        'wechat': 'build 270604 matches the comma field but the short omits release component .12',
+    }
+    fixture = Path(__file__).parent / 'fixtures/full_sync_47392491386_version_holds.json'
+    rows = json.loads(fixture.read_text())
+
+    @staticmethod
+    def replay_request(row):
+        i = request(row['source'], row['short'], row['prior'])
+        observation = replace(i.observation, bundle_version=row['build'])
+        return replace(i, source_cask=row['cask'], observation=observation)
+
+    def test_full_sync_hold_replay_qualifies_only_proven_formats(self):
+        rows = self.rows
         self.assertEqual(len(rows), 31)
         self.assertEqual(len({row['cask'] for row in rows}), 31)
+        expected = {'anki': 'SOURCE_ANKI_MONTH_PADDING', **self.eligible}
         eligible, held = [], []
         for row in rows:
             cask = row['cask']
             with self.subTest(cask=cask):
-                i = request(row['source'], row['short'], row['prior'])
+                i = self.replay_request(row)
+                reason = 'RELATION_UNPROVEN'
                 if cask == 'bambu-studio':
-                    observation = policy.InspectionRefusal('BUILD_MALFORMED', True, SHA)
                     reason = 'BUILD_MALFORMED'
-                else:
-                    observation = replace(i.observation, bundle_version=row['build'])
-                    reason = 'RELATION_UNPROVEN'
-                decision = policy.reconcile(replace(i, source_cask=cask, observation=observation))
-                if decision.action == 'WRITE':
+                    i = replace(i, observation=policy.InspectionRefusal(reason, True, SHA))
+                decision = policy.reconcile(i)
+                if cask in expected:
                     eligible.append(cask)
-                    self.assertEqual((decision.version, decision.sha, decision.verified),
-                                     (row['short'], SHA, True))
+                    self.assertEqual((decision.action, decision.version, decision.sha,
+                                      decision.relation, decision.verified),
+                                     ('WRITE', row['short'], SHA, expected[cask], True))
                 else:
                     self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
                     held.append(cask)
-        self.assertEqual(eligible, ['anki'])
-        self.assertEqual(len(held), 30)
+        self.assertCountEqual(eligible, expected)
+        self.assertEqual(len(held), 31 - len(expected))
+
+    def test_class_a_rows_without_proof_stay_held(self):
+        rows = [row for row in self.rows if row['cask'] in self.held]
+        self.assertCountEqual([row['cask'] for row in rows], self.held)
+        self.assertEqual(len(self.held) + len(self.eligible), 19)
+        for row in rows:
+            with self.subTest(cask=row['cask'], hold_reason=self.held[row['cask']]):
+                decision = policy.reconcile(self.replay_request(row))
+                self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+
+    def test_floorp_and_reaper_suffixes_stay_held_with_or_without_capabilities(self):
+        rows = {row['cask']: row for row in self.rows}
+        floorp = rows['floorp']
+        floorp_patch = {**floorp, 'source': '12.21.10', 'short': '12.21.10@161.0'}
+        cases = [
+            {**floorp, 'short': '12.21.4@999.999', 'build': None},
+            floorp_patch,
+            {**floorp_patch, 'prior': '12.21.9@161.0'},
+            rows['reaper'],
+        ]
+        for row in cases:
+            i = self.replay_request(row)
+            for caps in (policy.CATALOG_CONSUMER_CAPABILITIES, frozenset()):
+                with self.subTest(cask=row['cask'], short=row['short'], prior=row['prior'], caps=caps):
+                    decision = policy.reconcile(replace(i, consumer_caps=caps))
+                    self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+
+    def test_format_rules_reject_mismatches_and_require_the_named_cask_and_pin(self):
+        for row in self.rows:
+            cask = row['cask']
+            if cask not in self.eligible:
+                continue
+            i = self.replay_request(row)
+            self.assertTrue(row['mismatches'], cask)
+            checks = [('other cask', replace(i, source_cask='other'), 'RELATION_UNPROVEN'),
+                      ('missing pin', replace(i, declared_sha256=None), 'RELATION_UNPROVEN'),
+                      ('wrong pin', replace(i, declared_sha256='c' * 64), 'OBSERVATION_INCONSISTENT'),
+                      ('wrong bundle', replace(i, observation=replace(i.observation, bundle_id='other')),
+                       'OBSERVATION_INCONSISTENT')]
+            checks += [(changes, self.replay_request({**row, **changes}), 'RELATION_UNPROVEN')
+                       for changes in row['mismatches']]
+            for case, inputs, reason in checks:
+                with self.subTest(cask=cask, case=case):
+                    decision = policy.reconcile(inputs)
+                    self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
+
+    def test_format_rules_preserve_prior_order(self):
+        priors = {
+            'brave-browser': ('1.100.62.0', '1.100.63.0', '158.1.100.61'),
+            'hoppscotch': ('26.11.1-0', '26.11.2-0', '26.11.0-0'),
+            'xmind': ('27.01.05089-202611160639', '27.01.05090-202611160641', '27.01.05088'),
+        }
+        for row in self.rows:
+            cask = row['cask']
+            if cask not in self.eligible:
+                continue
+            i = self.replay_request(row)
+            equal, newer, older = priors[cask]
+            for prior, action, reason in [
+                (equal, 'HOLD', 'EQUAL_ORDER_TEXT_DIFFERS'),
+                (newer, 'HOLD', 'DETECTION_REGRESSION'),
+                (older, 'WRITE', 'PROVEN_DETECTION_TEXT'),
+                ('opaque', 'HOLD', 'PRIOR_ORDER_UNKNOWN'),
+                (row['short'], 'REFRESH', 'EXACT_TEXT_UNCHANGED'),
+            ]:
+                with self.subTest(cask=cask, prior=prior):
+                    decision = policy.reconcile(replace(i, prior=replace(i.prior, version=prior)))
+                    self.assertEqual((decision.action, decision.reason), (action, reason))
+        brave = self.replay_request(next(row for row in self.rows if row['cask'] == 'brave-browser'))
+        decision = policy.reconcile(replace(brave, prior=replace(brave.prior, version='159.1.100.61')))
+        self.assertEqual((decision.action, decision.reason), ('HOLD', 'DETECTION_REGRESSION'))
+
+    def test_pinned_formats_publish_the_observed_short_through_the_collector(self):
+        import test_dmg_reconciliation as integration
+        for row in self.rows:
+            cask = row['cask']
+            if cask not in self.eligible:
+                continue
+            with self.subTest(cask=cask):
+                observation = policy.BundleObservation(integration.SHA, integration.BUNDLE,
+                                                       row['short'], row['build'])
+                _, new, report = integration.CollectorIntegrationTests.run_case(
+                    self, observation, raw=row['source'], prior=row['prior'],
+                    declared_sha=integration.SHA, cask=cask)
+                data = json.loads(new)
+                self.assertEqual((data['version'], data['sha']), (row['short'], integration.SHA))
+                self.assertEqual(report['versionEvidence'][0]['relation'], self.eligible[cask])
+                self.assertEqual(report['failures'], [])
 
 
 class StableOrdinalTests(unittest.TestCase):
@@ -244,21 +365,33 @@ class StableOrdinalTests(unittest.TestCase):
                 self.assertEqual(old, new, row['case'])
                 self.assertEqual(report['failures'][0]['reason'], row['prior_reason'])
 
-    def test_recorded_hold_corpus_releases_pitch_and_proven_hex(self):
+    def test_recorded_hold_corpus_releases_only_proven_versions(self):
         rows = json.loads((Path(__file__).parent / 'fixtures/stable_ordinal_versions.json').read_text())
         self.assertEqual(len(rows), 19)
         self.assertEqual(len({r['case'] for r in rows}), 19)
+        expected = {
+            'pitch': 'RENDER_CHANNEL',
+            'steermouse': 'SOURCE_PAREN_HEX_BUILD',
+            'cursorsense': 'SOURCE_PAREN_HEX_BUILD',
+            'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
+            'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
+        }
         writes = []
         for row in rows:
+            cask = row['case']
             i = request(row['source'], row['short'], row['prior'])
-            i = replace(i, source_cask=row['case'], observation=replace(i.observation, bundle_version=row['build']))
+            i = replace(i, source_cask=cask, observation=replace(i.observation, bundle_version=row['build']))
             d = policy.reconcile(i)
-            if row['case'] in {'pitch', 'steermouse', 'cursorsense'}:
-                self.assertEqual((d.action, d.version, d.verified), ('WRITE', row['short'], True))
-                writes.append(row['case'])
+            if cask in expected:
+                self.assertEqual((d.action, d.version, d.relation, d.verified),
+                                 ('WRITE', row['short'], expected[cask], True))
+                writes.append(cask)
+                if cask in {'hoppscotch', 'xmind'}:
+                    unpinned = policy.reconcile(replace(i, declared_sha256=None))
+                    self.assertEqual((unpinned.action, unpinned.reason), ('HOLD', row['prior_reason']))
             else:
-                self.assertEqual((d.action, d.reason), ('HOLD', row['prior_reason']), row['case'])
-        self.assertEqual(set(writes), {'pitch', 'steermouse', 'cursorsense'})
+                self.assertEqual((d.action, d.reason), ('HOLD', row['prior_reason']), cask)
+        self.assertCountEqual(writes, expected)
 
 
 if __name__ == '__main__':

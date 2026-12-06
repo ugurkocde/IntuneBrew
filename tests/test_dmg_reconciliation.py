@@ -466,7 +466,7 @@ class CollectorIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
             root = Path(directory)
             (root / 'Apps').mkdir()
-            path = root / f'Apps/{cask}.json'
+            path = root / 'Apps' / f"{c.sanitize_filename(app['name'])}.json"
             original = json.dumps(dict(app, version=prior, sha='b' * 64,
                                        url=current_url if prior_url is None else prior_url)).encode()
             path.write_bytes(original)
