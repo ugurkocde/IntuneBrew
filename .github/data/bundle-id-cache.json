@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-06T00:24:46.146Z",
+  "last_full_scan": "2026-12-06T00:54:16.792Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -1653,11 +1653,10 @@
       "name": "BitBar"
     },
     "bitfocus_companion": {
-      "last_checked": "2026-01-15T16:03:03.339Z",
-      "bundle_id": "companion.bitfocus.no",
-      "previous_bundle_id": null,
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-06T00:54:16.776Z",
+      "bundle_id": "test-companion.bitfocus.no",
+      "status": "verified",
+      "source": "file",
       "name": "Bitfocus Companion"
     },
     "blackhole_16ch": {
@@ -2988,11 +2987,10 @@
       "name": "Connect Fonts"
     },
     "connectmenow": {
-      "last_checked": "2026-01-16T00:55:29.655Z",
-      "bundle_id": "com.Tweaking4All.ConnectMeNow4",
-      "previous_bundle_id": null,
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-06T00:54:16.778Z",
+      "bundle_id": "com.Tweaking4all.ConnectMeNow4",
+      "status": "verified",
+      "source": "file",
       "name": "ConnectMeNow"
     },
     "cork": {
