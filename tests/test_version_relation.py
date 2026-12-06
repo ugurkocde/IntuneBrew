@@ -124,6 +124,62 @@ class DecisionTests(unittest.TestCase):
 
 
 
+class AnkiMonthPaddingTests(unittest.TestCase):
+    def test_only_the_pinned_anki_month_spelling_can_advance(self):
+        i = replace(request('26.09.5', '26.9.5', '26.09.4'), source_cask='anki')
+        cases = [
+            ('patch change', replace(i, observation=replace(i.observation, short_version='26.9.4')),
+             'RELATION_UNPROVEN'),
+            ('month change', replace(i, observation=replace(i.observation, short_version='26.10.5')),
+             'RELATION_UNPROVEN'),
+            ('other cask', replace(i, source_cask='another-cask'), 'RELATION_UNPROVEN'),
+            ('wrong bundle', replace(i, observation=replace(i.observation, bundle_id='org.example.wrong')),
+             'OBSERVATION_INCONSISTENT'),
+            ('missing pin', replace(i, declared_sha256=None), 'RELATION_UNPROVEN'),
+            ('wrong pin', replace(i, declared_sha256='c' * 64), 'OBSERVATION_INCONSISTENT'),
+            ('newer prior', replace(i, prior=replace(i.prior, version='26.09.6')), 'DETECTION_REGRESSION'),
+            ('equal prior', replace(i, prior=replace(i.prior, version='26.09.5')), 'EQUAL_ORDER_TEXT_DIFFERS'),
+        ]
+        for case, inputs, reason in cases:
+            with self.subTest(case=case):
+                decision = policy.reconcile(inputs)
+                self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
+
+    def test_utm_replacement_bytes_at_same_short_remain_held(self):
+        i = request('5.0.9-2', '5.0.9', '5.0.9')
+        i = replace(i, source_cask='utm', observation=replace(i.observation, bundle_version='132'))
+        self.assertNotEqual(i.prior.sha, i.observation.artifact_sha256)
+        decision = policy.reconcile(i)
+        self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+
+    def test_full_sync_hold_replay_qualifies_only_anki(self):
+        fixture = Path(__file__).parent / 'fixtures/full_sync_47392491386_version_holds.json'
+        rows = json.loads(fixture.read_text())
+        self.assertEqual(len(rows), 31)
+        self.assertEqual(len({row['cask'] for row in rows}), 31)
+        eligible, held = [], []
+        for row in rows:
+            cask = row['cask']
+            with self.subTest(cask=cask):
+                i = request(row['source'], row['short'], row['prior'])
+                if cask == 'bambu-studio':
+                    observation = policy.InspectionRefusal('BUILD_MALFORMED', True, SHA)
+                    reason = 'BUILD_MALFORMED'
+                else:
+                    observation = replace(i.observation, bundle_version=row['build'])
+                    reason = 'RELATION_UNPROVEN'
+                decision = policy.reconcile(replace(i, source_cask=cask, observation=observation))
+                if decision.action == 'WRITE':
+                    eligible.append(cask)
+                    self.assertEqual((decision.version, decision.sha, decision.verified),
+                                     (row['short'], SHA, True))
+                else:
+                    self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
+                    held.append(cask)
+        self.assertEqual(eligible, ['anki'])
+        self.assertEqual(len(held), 30)
+
+
 class StableOrdinalTests(unittest.TestCase):
     def stable_request(self, prior='2.152.0-stable.3', ordinal='4', core='2.152.0'):
         return request(core + ',stable.' + ordinal + ',8640929', core + '-stable.' + ordinal, prior)

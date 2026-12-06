@@ -370,6 +370,11 @@ def reconcile(i):
                     or (numeric_suffix_relationship(i.source_release, obs.short_version, obs.bundle_version)
                         if _sha(i.vendor_sha256)
                         and i.vendor_sha256 == i.declared_sha256 == obs.artifact_sha256 else None))
+    if (relation is None and i.source_cask == "anki" and i.bundle_id
+            and i.declared_sha256 == obs.artifact_sha256):
+        match = re.fullmatch(r"([0-9]+)\.0([1-9])\.([0-9]+)", i.source_release)
+        if match and obs.short_version == f"{match[1]}.{match[2]}.{match[3]}":
+            relation = "SOURCE_ANKI_MONTH_PADDING"
     if relation is None:
         return Decision("HOLD", reason="RELATION_UNPROVEN")
     required = {"RENDER_PLUS": "plus_build", "RENDER_PAREN_BUILD": "decorated_text",

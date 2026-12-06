@@ -457,15 +457,16 @@ class InspectorTests(unittest.TestCase):
 
 class CollectorIntegrationTests(unittest.TestCase):
     def run_case(self, observation, raw='2.0.0', prior='1.0', *, declared_sha='no_check', vendor_sha=None,
-                 current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1):
-        url = 'https://formulae.brew.sh/api/cask/fixture.json'
-        app = {'name': 'Fixture', 'version': raw.split(',')[0], 'bundleId': BUNDLE,
+                 current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1,
+                 cask='fixture', bundle_id=BUNDLE):
+        url = f'https://formulae.brew.sh/api/cask/{cask}.json'
+        app = {'name': cask.capitalize(), 'version': raw.split(',')[0], 'bundleId': bundle_id,
                'fileName': 'fixture.dmg', 'url': current_url,
-               'homebrew_cask': 'fixture', 'vendor_url': current_url}
+               'homebrew_cask': cask, 'vendor_url': current_url}
         with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
             root = Path(directory)
             (root / 'Apps').mkdir()
-            path = root / 'Apps/fixture.json'
+            path = root / f'Apps/{cask}.json'
             original = json.dumps(dict(app, version=prior, sha='b' * 64,
                                        url=current_url if prior_url is None else prior_url)).encode()
             path.write_bytes(original)
@@ -499,6 +500,19 @@ class CollectorIntegrationTests(unittest.TestCase):
         self.assertEqual(data['fileName'], 'fixture.dmg')
         self.assertEqual(set(data), set(json.loads(old)) | {'previous_version'})
         self.assertEqual(report['versionEvidence'][0]['relation'], 'PAD')
+        self.assertEqual(report['failures'], [])
+
+    def test_pinned_anki_month_padding_writes_observed_version_and_digest(self):
+        bundle_id = 'net.ankiweb.anki'
+        observation = c.BundleObservation(SHA, bundle_id, '26.9.5', '1')
+        _, new, report = self.run_case(observation, raw='26.09.5', prior='26.09.4',
+                                       declared_sha=SHA, cask='anki', bundle_id=bundle_id)
+        data = json.loads(new)
+        self.assertEqual((data['version'], data['previous_version'], data['sha']),
+                         ('26.9.5', '26.09.4', observation.artifact_sha256))
+        evidence = report['versionEvidence'][0]
+        self.assertEqual((evidence['action'], evidence['relation'], evidence['verified']),
+                         ('WRITE', 'SOURCE_ANKI_MONTH_PADDING', True))
         self.assertEqual(report['failures'], [])
 
     def test_integrity_or_unproven_release_holds_prior_file_byte_for_byte(self):
