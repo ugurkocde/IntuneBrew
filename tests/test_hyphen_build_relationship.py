@@ -18,27 +18,18 @@ def request(raw='27.1.0-58756', short='27.1.0', build='58756', prior='27.0.3-586
 
 
 class HyphenBuildTests(unittest.TestCase):
-    def test_twenty_measured_rows_publish_only_proven_versions(self):
-        pinned_formats = {
-            'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-        }
+    def test_twenty_measured_rows_write_four_and_hold_sixteen(self):
         writes = []
         for row in ROWS:
-            cask = row['case']
-            with self.subTest(case=cask):
-                i = request(row['source'], row['short'], row['build'], row['prior'], cask)
-                d = policy.reconcile(i)
-                expected = row['relation'] or pinned_formats.get(cask)
-                if expected:
+            with self.subTest(case=row['case']):
+                d = policy.reconcile(request(row['source'], row['short'], row['build'], row['prior'], row['case']))
+                if row['relation']:
                     self.assertEqual((d.action, d.version, d.sha, d.relation, d.verified),
-                                     ('WRITE', row['short'], SHA, expected, True))
-                    writes.append(cask)
-                    if cask in pinned_formats:
-                        unpinned = policy.reconcile(replace(i, declared_sha256=None))
-                        self.assertEqual((unpinned.action, unpinned.reason), ('HOLD', 'RELATION_UNPROVEN'))
+                                     ('WRITE', row['short'], SHA, row['relation'], True))
+                    writes.append(row['case'])
                 else:
                     self.assertEqual((d.action, d.reason), ('HOLD', 'RELATION_UNPROVEN'))
-        self.assertCountEqual(writes, {'parallels', '8x8-work', 'steermouse', 'cursorsense', *pinned_formats})
+        self.assertEqual(set(writes), {'parallels', '8x8-work', 'steermouse', 'cursorsense'})
 
     def test_complete_binding_and_canonical_bounded_grammar(self):
         bad = [('1.2.3-' + n, '1.2.3', n) for n in ['0', '01', 'beta', '1' * 19]]

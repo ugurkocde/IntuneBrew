@@ -13,8 +13,6 @@ _CORE = r"[0-9]+(?:\.[0-9]+)*"
 _CANON = r"(?:0|[1-9][0-9]*)"
 _BOUNDED_COMPONENT = r"(?:0|[1-9][0-9]{0,8})"
 _BOUNDED_TRIPLET = _BOUNDED_COMPONENT + r"(?:\." + _BOUNDED_COMPONENT + r"){2}"
-_ANKI_CASK = re.compile(rf"({_BOUNDED_COMPONENT})\.0([1-9])\.({_BOUNDED_COMPONENT})")
-_HOPPSCOTCH_TAG = re.compile(rf"({_BOUNDED_TRIPLET})-0")
 _PRERELEASE_CASK_PARTS = frozenset({"alpha", "beta", "dev", "developer", "canary", "nightly",
                                     "preview", "rc", "unstable", "insider", "insiders",
                                     "prerelease", "testing"})
@@ -288,24 +286,6 @@ def _paren_hex_core(value):
     return None
 
 
-def _cask_format_relationship(cask, raw, short, build):
-    """Compare only documented spellings of the same vendor release."""
-    if not isinstance(raw, str) or not isinstance(short, str):
-        return None
-    if cask == "anki":
-        # Homebrew pads a single-digit month. Year and patch must match exactly.
-        source = _ANKI_CASK.fullmatch(raw)
-        if source and short == f"{source[1]}.{source[2]}.{source[3]}":
-            return "SOURCE_ANKI_MONTH_PADDING"
-    elif cask == "hoppscotch":
-        # The desktop release tag adds a literal -0 to the version in Tauri's
-        # config. Only that tag spelling and a match in both plist fields qualify.
-        source = _HOPPSCOTCH_TAG.fullmatch(raw)
-        if source and isinstance(build, str) and source[1] == short == build:
-            return "SOURCE_HOPPSCOTCH_ZERO_TAG"
-    return None
-
-
 def paren_hex_build_relationship(raw, short, build):
     """Bind every release character to both same-file bundle version fields."""
     if (type(raw) is not str or type(short) is not str or type(build) is not str
@@ -389,10 +369,7 @@ def reconcile(i):
                     or paren_hex_build_relationship(i.source_release, obs.short_version, obs.bundle_version)
                     or (numeric_suffix_relationship(i.source_release, obs.short_version, obs.bundle_version)
                         if _sha(i.vendor_sha256)
-                        and i.vendor_sha256 == i.declared_sha256 == obs.artifact_sha256 else None)
-                    or (_cask_format_relationship(i.source_cask, i.source_release, obs.short_version,
-                                                  obs.bundle_version)
-                        if i.bundle_id and i.declared_sha256 == obs.artifact_sha256 else None))
+                        and i.vendor_sha256 == i.declared_sha256 == obs.artifact_sha256 else None))
     if relation is None:
         return Decision("HOLD", reason="RELATION_UNPROVEN")
     required = {"RENDER_PLUS": "plus_build", "RENDER_PAREN_BUILD": "decorated_text",
@@ -412,11 +389,6 @@ def reconcile(i):
             new = _paren_hex_core(short)
             if old is None:
                 old = _paren_hex_core(i.prior.version)
-        if relation == "SOURCE_HOPPSCOTCH_ZERO_TAG" and old is None and isinstance(i.prior.version, str):
-            # A strict advance in the release core is required across spellings.
-            prior = _HOPPSCOTCH_TAG.fullmatch(i.prior.version)
-            if prior:
-                old = parse_detection(prior[1])
         if relation == "SOURCE_HYPHEN_BUILD" and old is None and type(i.prior.version) is str:
             # Compare only the release core, whose strict advance wins under
             # both prerelease and build interpretations of the old suffix.

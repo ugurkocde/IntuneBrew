@@ -39,38 +39,17 @@ class ParenHexTests(unittest.TestCase):
         for obs in [replace(i.observation,bundle_id='org.example.other'),replace(i.observation,artifact_sha256='c'*64),replace(i.observation,inspector='other/1')]:
             self.assertEqual(p.reconcile(replace(i,observation=obs)).reason,'OBSERVATION_INCONSISTENT')
     def test_current_twenty_row_matrix_capability_on_and_off(self):
-        self.assertEqual(len(ROWS), 20)
-        self.assertEqual(len({r['case'] for r in ROWS}), 20)
-        pinned_formats = {
-            'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-        }
-        for enabled in [True, False]:
-            caps = p.CATALOG_CONSUMER_CAPABILITIES if enabled else frozenset({'decorated_text', 'plus_build'})
-            counts = {}
+        self.assertEqual(len(ROWS),20);self.assertEqual(len({r['case']for r in ROWS}),20)
+        for enabled in [True,False]:
+            counts={}
             for row in ROWS:
-                cask = row['case']
-                with self.subTest(cask=cask, paren_hex=enabled):
-                    i = request(row['source'], row['short'], row['build'], row['prior'], caps)
-                    i = replace(i, source_cask=cask)
-                    if row.get('already_published'):
-                        i = replace(i, prior=replace(i.prior, sha=original.SHA, url=i.url))
-                    d = p.reconcile(i)
-                    counts[d.action] = counts.get(d.action, 0) + 1
-                    if cask in {'steermouse', 'cursorsense'}:
-                        expected = (('WRITE', RELATION, 'PROVEN_DETECTION_TEXT') if enabled
-                                    else ('HOLD', RELATION, 'CONSUMER_CAPABILITY_PENDING'))
-                        self.assertEqual((d.action, d.relation, d.reason), expected)
-                    elif cask in pinned_formats:
-                        self.assertEqual((d.action, d.version, d.relation, d.verified),
-                                         ('WRITE', row['short'], pinned_formats[cask], True))
-                        unpinned = p.reconcile(replace(i, declared_sha256=None))
-                        self.assertEqual((unpinned.action, unpinned.reason), ('HOLD', row['prior_reason']))
-                    elif row.get('already_published'):
-                        self.assertEqual(d.action, 'NOOP')
-                    else:
-                        self.assertEqual((d.action, d.reason), ('HOLD', row['prior_reason']))
-            self.assertEqual(counts, {'WRITE': 3, 'HOLD': 16, 'NOOP': 1} if enabled
-                             else {'WRITE': 1, 'HOLD': 18, 'NOOP': 1})
+                i=request(row['source'],row['short'],row['build'],row['prior'],p.CATALOG_CONSUMER_CAPABILITIES if enabled else frozenset({'decorated_text','plus_build'}));i=replace(i,source_cask=row['case'])
+                if row.get('already_published'):i=replace(i,prior=replace(i.prior,sha=original.SHA,url=i.url))
+                d=p.reconcile(i);counts[d.action]=counts.get(d.action,0)+1
+                if row['case']in {'steermouse','cursorsense'}:self.assertEqual((d.action,d.relation,d.reason),('WRITE',RELATION,'PROVEN_DETECTION_TEXT')if enabled else('HOLD',RELATION,'CONSUMER_CAPABILITY_PENDING'))
+                elif row.get('already_published'):self.assertEqual(d.action,'NOOP')
+                else:self.assertEqual((d.action,d.reason),('HOLD',row['prior_reason']))
+            self.assertEqual(counts,{'WRITE':2,'HOLD':17,'NOOP':1}if enabled else{'HOLD':19,'NOOP':1})
     def test_collector_writes_two_and_preserves_remaining_bytes(self):
         for row in ROWS:
             if row.get('already_published'):continue
