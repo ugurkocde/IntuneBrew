@@ -61,6 +61,14 @@ elif [ -f "$HOME/Library/Application Support/ru.keepcoder.Telegram" ]; then
     rm -f "$HOME/Library/Application Support/ru.keepcoder.Telegram" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/Telegram*
+echo "Removing $HOME/Library/Application Support/Telegram*..."
+if [ -d "$HOME/Library/Application Support/Telegram*" ]; then
+    rm -rf "$HOME/Library/Application Support/Telegram*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/Telegram*" ]; then
+    rm -f "$HOME/Library/Application Support/Telegram*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.plausiblelabs.crashreporter.data/ru.keepcoder.Telegram
 echo "Removing $HOME/Library/Caches/com.plausiblelabs.crashreporter.data/ru.keepcoder.Telegram..."
 if [ -d "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/ru.keepcoder.Telegram" ]; then
