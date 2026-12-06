@@ -13,10 +13,7 @@ _CORE = r"[0-9]+(?:\.[0-9]+)*"
 _CANON = r"(?:0|[1-9][0-9]*)"
 _BOUNDED_COMPONENT = r"(?:0|[1-9][0-9]{0,8})"
 _BOUNDED_TRIPLET = _BOUNDED_COMPONENT + r"(?:\." + _BOUNDED_COMPONENT + r"){2}"
-_BRAVE_RELEASE = r"1\." + _BOUNDED_COMPONENT + r"\." + _BOUNDED_COMPONENT
-_BRAVE_LEGACY = re.compile(_BRAVE_RELEASE + r"\.0")
-_BRAVE_CASK = re.compile(rf"({_BRAVE_RELEASE})\.0,({_BOUNDED_COMPONENT}\.{_BOUNDED_COMPONENT})")
-_BRAVE_BUNDLE = re.compile(rf"[1-9][0-9]{{2,8}}\.({_BRAVE_RELEASE})")
+_ANKI_CASK = re.compile(rf"({_BOUNDED_COMPONENT})\.0([1-9])\.({_BOUNDED_COMPONENT})")
 _HOPPSCOTCH_TAG = re.compile(rf"({_BOUNDED_TRIPLET})-0")
 _XMIND_CASK = re.compile(r"([0-9]{2}\.[0-9]{2}\.[0-9]{5})-(20[0-9]{10})")
 _PRERELEASE_CASK_PARTS = frozenset({"alpha", "beta", "dev", "developer", "canary", "nightly",
@@ -294,12 +291,11 @@ def _paren_hex_core(value):
 
 def _cask_format_relationship(cask, raw, short, build):
     """Compare only documented spellings of the same vendor release."""
-    if cask == "brave-browser":
-        # The short version prefixes Brave's triplet with the Chromium major.
-        # Homebrew appends .0 to the triplet and lists the Sparkle build after a comma.
-        source, bundle = _BRAVE_CASK.fullmatch(raw), _BRAVE_BUNDLE.fullmatch(short)
-        if source and bundle and source[1] == bundle[1] and source[2] == build:
-            return "SOURCE_BRAVE_CHROMIUM_PREFIX"
+    if cask == "anki":
+        # Homebrew pads a single-digit month. Year and patch must match exactly.
+        source = _ANKI_CASK.fullmatch(raw)
+        if source and short == f"{source[1]}.{source[2]}.{source[3]}":
+            return "SOURCE_ANKI_MONTH_PADDING"
     elif cask == "hoppscotch":
         # The desktop release tag adds a literal -0 to the version in Tauri's
         # config. Only that tag spelling and a match in both plist fields qualify.
@@ -402,11 +398,6 @@ def reconcile(i):
                     or (_cask_format_relationship(i.source_cask, i.source_release, obs.short_version,
                                                   obs.bundle_version)
                         if i.bundle_id and i.declared_sha256 == obs.artifact_sha256 else None))
-    if (relation is None and i.source_cask == "anki" and i.bundle_id
-            and i.declared_sha256 == obs.artifact_sha256):
-        match = re.fullmatch(r"([0-9]+)\.0([1-9])\.([0-9]+)", i.source_release)
-        if match and obs.short_version == f"{match[1]}.{match[2]}.{match[3]}":
-            relation = "SOURCE_ANKI_MONTH_PADDING"
     if relation is None:
         return Decision("HOLD", reason="RELATION_UNPROVEN")
     required = {"RENDER_PLUS": "plus_build", "RENDER_PAREN_BUILD": "decorated_text",
@@ -426,22 +417,6 @@ def reconcile(i):
             new = _paren_hex_core(short)
             if old is None:
                 old = _paren_hex_core(i.prior.version)
-        if relation == "SOURCE_BRAVE_CHROMIUM_PREFIX" and old is not None:
-            prior = i.prior.version
-            new_release = new[1:]
-            if _BRAVE_LEGACY.fullmatch(prior):
-                old_release = old[:-1]
-            elif _BRAVE_BUNDLE.fullmatch(prior):
-                old_release = old[1:]
-            else:
-                old_release = None
-            if old_release is None:
-                old = None
-            elif new_release <= old_release:
-                # Check that the Brave release advances. The final numeric
-                # tuple comparison also rejects a lower Chromium major.
-                reason = "DETECTION_REGRESSION" if new_release < old_release else "EQUAL_ORDER_TEXT_DIFFERS"
-                return Decision("HOLD", relation=relation, reason=reason)
         if old is None and isinstance(i.prior.version, str):
             prior_format = {"SOURCE_HOPPSCOTCH_ZERO_TAG": _HOPPSCOTCH_TAG,
                             "SOURCE_XMIND_BUILD_TIMESTAMP": _XMIND_CASK}.get(relation)

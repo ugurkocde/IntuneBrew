@@ -145,6 +145,37 @@ class AnkiMonthPaddingTests(unittest.TestCase):
                 decision = policy.reconcile(inputs)
                 self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
 
+    def test_anki_month_padding_requires_bounded_canonical_year_and_patch(self):
+        for year, patch in [('026', '5'), ('26', '05'), ('1000000000', '5'),
+                            ('26', '9007199254740992'), ('26', '9007199254740993')]:
+            with self.subTest(year=year, patch=patch):
+                i = request(f'{year}.09.{patch}', f'{year}.9.{patch}', f'{year}.09.4')
+                decision = policy.reconcile(replace(i, source_cask='anki'))
+                self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+
+        bounded = request('999999999.09.999999999', '999999999.9.999999999', '999999999.9.999999998')
+        decision = policy.reconcile(replace(bounded, source_cask='anki'))
+        self.assertEqual((decision.action, decision.relation), ('WRITE', 'SOURCE_ANKI_MONTH_PADDING'))
+
+    def test_anki_month_padding_respects_custom_legacy_transform(self):
+        i = replace(request('26.09.5', '26.9.5', '26.09.4'), source_cask='anki')
+        decision = policy.reconcile(replace(i, legacy_version='26.9.6'))
+        self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+        exact = policy.reconcile(replace(i, legacy_version='26.9.5'))
+        self.assertEqual((exact.action, exact.relation), ('WRITE', 'BRANCH_EXACT'))
+
+    def test_anki_month_padding_respects_exact_and_opaque_priors(self):
+        i = replace(request('26.09.5', '26.9.5', '26.9.5'), source_cask='anki')
+        for prior, action, reason in [
+            (i.prior, 'REFRESH', 'EXACT_TEXT_UNCHANGED'),
+            (replace(i.prior, sha=SHA, url=i.url), 'NOOP', 'EXACT_TEXT_UNCHANGED'),
+            (replace(i.prior, version='opaque'), 'HOLD', 'PRIOR_ORDER_UNKNOWN'),
+        ]:
+            with self.subTest(action=action):
+                decision = policy.reconcile(replace(i, prior=prior))
+                self.assertEqual((decision.action, decision.reason, decision.relation),
+                                 (action, reason, 'SOURCE_ANKI_MONTH_PADDING'))
+
     def test_utm_replacement_bytes_at_same_short_remain_held(self):
         i = request('5.0.9-2', '5.0.9', '5.0.9')
         i = replace(i, source_cask='utm', observation=replace(i.observation, bundle_version='132'))
@@ -155,12 +186,12 @@ class AnkiMonthPaddingTests(unittest.TestCase):
 
 class CaskFormatTests(unittest.TestCase):
     eligible = {
-        'brave-browser': 'SOURCE_BRAVE_CHROMIUM_PREFIX',
         'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
         'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
     }
     held = {
         'android-studio': 'short 2026.2 and the AI build leave patch 2.11 unproven',
+        'brave-browser': 'the Chromium-prefixed version is not orderable against recorded 1.x versions',
         'capcut': 'both bundle fields omit revision 4841',
         'cmux': 'build 113 does not prove revision .2 and the short equals the prior',
         'expandrive': 'both bundle fields omit revision 923',
@@ -259,7 +290,6 @@ class CaskFormatTests(unittest.TestCase):
 
     def test_format_rules_preserve_prior_order(self):
         priors = {
-            'brave-browser': ('1.100.62.0', '1.100.63.0', '158.1.100.61'),
             'hoppscotch': ('26.11.1-0', '26.11.2-0', '26.11.0-0'),
             'xmind': ('27.01.05089-202611160639', '27.01.05090-202611160641', '27.01.05088'),
         }
@@ -279,9 +309,6 @@ class CaskFormatTests(unittest.TestCase):
                 with self.subTest(cask=cask, prior=prior):
                     decision = policy.reconcile(replace(i, prior=replace(i.prior, version=prior)))
                     self.assertEqual((decision.action, decision.reason), (action, reason))
-        brave = self.replay_request(next(row for row in self.rows if row['cask'] == 'brave-browser'))
-        decision = policy.reconcile(replace(brave, prior=replace(brave.prior, version='159.1.100.61')))
-        self.assertEqual((decision.action, decision.reason), ('HOLD', 'DETECTION_REGRESSION'))
 
     def test_pinned_formats_publish_the_observed_short_through_the_collector(self):
         import test_dmg_reconciliation as integration
