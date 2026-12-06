@@ -21,7 +21,6 @@ class HyphenBuildTests(unittest.TestCase):
     def test_twenty_measured_rows_publish_only_proven_versions(self):
         pinned_formats = {
             'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-            'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
         }
         writes = []
         for row in ROWS:

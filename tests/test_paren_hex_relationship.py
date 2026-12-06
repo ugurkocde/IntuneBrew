@@ -43,7 +43,6 @@ class ParenHexTests(unittest.TestCase):
         self.assertEqual(len({r['case'] for r in ROWS}), 20)
         pinned_formats = {
             'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-            'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
         }
         for enabled in [True, False]:
             caps = p.CATALOG_CONSUMER_CAPABILITIES if enabled else frozenset({'decorated_text', 'plus_build'})
@@ -70,8 +69,8 @@ class ParenHexTests(unittest.TestCase):
                         self.assertEqual(d.action, 'NOOP')
                     else:
                         self.assertEqual((d.action, d.reason), ('HOLD', row['prior_reason']))
-            self.assertEqual(counts, {'WRITE': 4, 'HOLD': 15, 'NOOP': 1} if enabled
-                             else {'WRITE': 2, 'HOLD': 17, 'NOOP': 1})
+            self.assertEqual(counts, {'WRITE': 3, 'HOLD': 16, 'NOOP': 1} if enabled
+                             else {'WRITE': 1, 'HOLD': 18, 'NOOP': 1})
     def test_collector_writes_two_and_preserves_remaining_bytes(self):
         for row in ROWS:
             if row.get('already_published'):continue

@@ -135,6 +135,8 @@ class AnkiMonthPaddingTests(unittest.TestCase):
             ('other cask', replace(i, source_cask='another-cask'), 'RELATION_UNPROVEN'),
             ('wrong bundle', replace(i, observation=replace(i.observation, bundle_id='org.example.wrong')),
              'OBSERVATION_INCONSISTENT'),
+            ('empty bundle', replace(i, bundle_id='', observation=replace(i.observation, bundle_id='')),
+             'RELATION_UNPROVEN'),
             ('missing pin', replace(i, declared_sha256=None), 'RELATION_UNPROVEN'),
             ('wrong pin', replace(i, declared_sha256='c' * 64), 'OBSERVATION_INCONSISTENT'),
             ('newer prior', replace(i, prior=replace(i.prior, version='26.09.6')), 'DETECTION_REGRESSION'),
@@ -187,7 +189,6 @@ class AnkiMonthPaddingTests(unittest.TestCase):
 class CaskFormatTests(unittest.TestCase):
     eligible = {
         'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-        'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
     }
     held = {
         'android-studio': 'short 2026.2 and the AI build leave patch 2.11 unproven',
@@ -207,6 +208,8 @@ class CaskFormatTests(unittest.TestCase):
         'sync': 'the cask omits .2 and the replay lacks the required vendor checksum',
         'utm': 'build 132 does not prove revision -2 and the short equals the prior',
         'wechat': 'build 270604 matches the comma field but the short omits release component .12',
+        'xmind': ('the build timestamp distinguishes distinct builds of the same short version; '
+                  'dropping it loses ordering between them'),
     }
     fixture = Path(__file__).parent / 'fixtures/full_sync_47392491386_version_holds.json'
     rows = json.loads(fixture.read_text())
@@ -279,6 +282,8 @@ class CaskFormatTests(unittest.TestCase):
             checks = [('other cask', replace(i, source_cask='other'), 'RELATION_UNPROVEN'),
                       ('missing pin', replace(i, declared_sha256=None), 'RELATION_UNPROVEN'),
                       ('wrong pin', replace(i, declared_sha256='c' * 64), 'OBSERVATION_INCONSISTENT'),
+                      ('empty bundle', replace(i, bundle_id='', observation=replace(i.observation, bundle_id='')),
+                       'RELATION_UNPROVEN'),
                       ('wrong bundle', replace(i, observation=replace(i.observation, bundle_id='other')),
                        'OBSERVATION_INCONSISTENT')]
             checks += [(changes, self.replay_request({**row, **changes}), 'RELATION_UNPROVEN')
@@ -288,27 +293,45 @@ class CaskFormatTests(unittest.TestCase):
                     decision = policy.reconcile(inputs)
                     self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
 
-    def test_format_rules_preserve_prior_order(self):
-        priors = {
-            'hoppscotch': ('26.11.1-0', '26.11.2-0', '26.11.0-0'),
-            'xmind': ('27.01.05089-202611160639', '27.01.05090-202611160641', '27.01.05088'),
-        }
-        for row in self.rows:
-            cask = row['cask']
-            if cask not in self.eligible:
-                continue
-            i = self.replay_request(row)
-            equal, newer, older = priors[cask]
-            for prior, action, reason in [
-                (equal, 'HOLD', 'EQUAL_ORDER_TEXT_DIFFERS'),
-                (newer, 'HOLD', 'DETECTION_REGRESSION'),
-                (older, 'WRITE', 'PROVEN_DETECTION_TEXT'),
-                ('opaque', 'HOLD', 'PRIOR_ORDER_UNKNOWN'),
-                (row['short'], 'REFRESH', 'EXACT_TEXT_UNCHANGED'),
-            ]:
-                with self.subTest(cask=cask, prior=prior):
-                    decision = policy.reconcile(replace(i, prior=replace(i.prior, version=prior)))
-                    self.assertEqual((decision.action, decision.reason), (action, reason))
+    def test_hoppscotch_zero_tag_preserves_prior_order(self):
+        i = self.replay_request(next(row for row in self.rows if row['cask'] == 'hoppscotch'))
+        for prior, action, reason in [
+            ('26.11.2-0', 'HOLD', 'DETECTION_REGRESSION'),
+            ('26.11.0-0', 'WRITE', 'PROVEN_DETECTION_TEXT'),
+            ('opaque', 'HOLD', 'PRIOR_ORDER_UNKNOWN'),
+        ]:
+            with self.subTest(prior=prior):
+                decision = policy.reconcile(replace(i, prior=replace(i.prior, version=prior)))
+                self.assertEqual((decision.action, decision.reason), (action, reason))
+
+    def test_hoppscotch_zero_tag_never_writes_a_tie(self):
+        i = self.replay_request(next(row for row in self.rows if row['cask'] == 'hoppscotch'))
+        for prior, action, reason in [
+            (replace(i.prior, version='26.11.1-0'), 'HOLD', 'EQUAL_ORDER_TEXT_DIFFERS'),
+            (replace(i.prior, version='26.11.1'), 'REFRESH', 'EXACT_TEXT_UNCHANGED'),
+            (policy.PriorEntry('26.11.1', SHA, i.url), 'NOOP', 'EXACT_TEXT_UNCHANGED'),
+        ]:
+            with self.subTest(prior=prior.version, expected_action=action):
+                decision = policy.reconcile(replace(i, prior=prior))
+                self.assertEqual((decision.action, decision.reason), (action, reason))
+
+    def test_xmind_timestamped_builds_cannot_replace_the_same_short_version(self):
+        import test_dmg_reconciliation as integration
+        row = next(row for row in self.rows if row['cask'] == 'xmind')
+        short = row['short']
+        prior_url = f"https://example.invalid/xmind-{row['source']}.dmg"
+        for timestamp in ('202611160639', '202611160641'):
+            with self.subTest(timestamp=timestamp):
+                source = f'{short}-{timestamp}'
+                observation = policy.BundleObservation(integration.SHA, integration.BUNDLE,
+                                                       short, f'{timestamp}0')
+                old, new, report = integration.CollectorIntegrationTests.run_case(
+                    self, observation, raw=source, prior=short, declared_sha=integration.SHA,
+                    cask='xmind', prior_url=prior_url,
+                    current_url=f'https://example.invalid/xmind-{source}.dmg')
+                self.assertEqual(new, old)
+                evidence = report['versionEvidence'][0]
+                self.assertEqual((evidence['action'], evidence['reason']), ('HOLD', 'RELATION_UNPROVEN'))
 
     def test_pinned_formats_publish_the_observed_short_through_the_collector(self):
         import test_dmg_reconciliation as integration
@@ -401,7 +424,6 @@ class StableOrdinalTests(unittest.TestCase):
             'steermouse': 'SOURCE_PAREN_HEX_BUILD',
             'cursorsense': 'SOURCE_PAREN_HEX_BUILD',
             'hoppscotch': 'SOURCE_HOPPSCOTCH_ZERO_TAG',
-            'xmind': 'SOURCE_XMIND_BUILD_TIMESTAMP',
         }
         writes = []
         for row in rows:
@@ -413,7 +435,7 @@ class StableOrdinalTests(unittest.TestCase):
                 self.assertEqual((d.action, d.version, d.relation, d.verified),
                                  ('WRITE', row['short'], expected[cask], True))
                 writes.append(cask)
-                if cask in {'hoppscotch', 'xmind'}:
+                if cask == 'hoppscotch':
                     unpinned = policy.reconcile(replace(i, declared_sha256=None))
                     self.assertEqual((unpinned.action, unpinned.reason), ('HOLD', row['prior_reason']))
             else:

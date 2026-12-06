@@ -15,7 +15,6 @@ _BOUNDED_COMPONENT = r"(?:0|[1-9][0-9]{0,8})"
 _BOUNDED_TRIPLET = _BOUNDED_COMPONENT + r"(?:\." + _BOUNDED_COMPONENT + r"){2}"
 _ANKI_CASK = re.compile(rf"({_BOUNDED_COMPONENT})\.0([1-9])\.({_BOUNDED_COMPONENT})")
 _HOPPSCOTCH_TAG = re.compile(rf"({_BOUNDED_TRIPLET})-0")
-_XMIND_CASK = re.compile(r"([0-9]{2}\.[0-9]{2}\.[0-9]{5})-(20[0-9]{10})")
 _PRERELEASE_CASK_PARTS = frozenset({"alpha", "beta", "dev", "developer", "canary", "nightly",
                                     "preview", "rc", "unstable", "insider", "insiders",
                                     "prerelease", "testing"})
@@ -291,6 +290,8 @@ def _paren_hex_core(value):
 
 def _cask_format_relationship(cask, raw, short, build):
     """Compare only documented spellings of the same vendor release."""
+    if not isinstance(raw, str) or not isinstance(short, str):
+        return None
     if cask == "anki":
         # Homebrew pads a single-digit month. Year and patch must match exactly.
         source = _ANKI_CASK.fullmatch(raw)
@@ -300,14 +301,8 @@ def _cask_format_relationship(cask, raw, short, build):
         # The desktop release tag adds a literal -0 to the version in Tauri's
         # config. Only that tag spelling and a match in both plist fields qualify.
         source = _HOPPSCOTCH_TAG.fullmatch(raw)
-        if source and source[1] == short == build:
+        if source and isinstance(build, str) and source[1] == short == build:
             return "SOURCE_HOPPSCOTCH_ZERO_TAG"
-    elif cask == "xmind":
-        # The DMG filename carries a minute-resolution timestamp. Match all
-        # twelve digits in CFBundleVersion, which appends a literal zero.
-        source = _XMIND_CASK.fullmatch(raw)
-        if source and source[1] == short and source[2] + "0" == build:
-            return "SOURCE_XMIND_BUILD_TIMESTAMP"
     return None
 
 
@@ -417,14 +412,11 @@ def reconcile(i):
             new = _paren_hex_core(short)
             if old is None:
                 old = _paren_hex_core(i.prior.version)
-        if old is None and isinstance(i.prior.version, str):
-            prior_format = {"SOURCE_HOPPSCOTCH_ZERO_TAG": _HOPPSCOTCH_TAG,
-                            "SOURCE_XMIND_BUILD_TIMESTAMP": _XMIND_CASK}.get(relation)
-            if prior_format:
-                # A strict advance in the release core is required across spellings.
-                prior = prior_format.fullmatch(i.prior.version)
-                if prior:
-                    old = parse_detection(prior[1])
+        if relation == "SOURCE_HOPPSCOTCH_ZERO_TAG" and old is None and isinstance(i.prior.version, str):
+            # A strict advance in the release core is required across spellings.
+            prior = _HOPPSCOTCH_TAG.fullmatch(i.prior.version)
+            if prior:
+                old = parse_detection(prior[1])
         if relation == "SOURCE_HYPHEN_BUILD" and old is None and type(i.prior.version) is str:
             # Compare only the release core, whose strict advance wins under
             # both prerelease and build interpretations of the old suffix.
