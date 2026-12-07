@@ -29,12 +29,12 @@ elif [ -f "/Applications/GrandPerspective.app" ]; then
     rm -f "/Applications/GrandPerspective.app" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/net.courceforge.grandperspectiv
-echo "Removing $HOME/Library/Application Scripts/net.courceforge.grandperspectiv..."
-if [ -d "$HOME/Library/Application Scripts/net.courceforge.grandperspectiv" ]; then
-    rm -rf "$HOME/Library/Application Scripts/net.courceforge.grandperspectiv" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/net.courceforge.grandperspectiv" ]; then
-    rm -f "$HOME/Library/Application Scripts/net.courceforge.grandperspectiv" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/net.*.grandperspectiv
+echo "Removing $HOME/Library/Application Scripts/net.*.grandperspectiv..."
+if [ -d "$HOME/Library/Application Scripts/net.*.grandperspectiv" ]; then
+    rm -rf "$HOME/Library/Application Scripts/net.*.grandperspectiv" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/net.*.grandperspectiv" ]; then
+    rm -f "$HOME/Library/Application Scripts/net.*.grandperspectiv" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/net.sourceforge.grandperspectiv.sfl*
