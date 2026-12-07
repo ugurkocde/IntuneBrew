@@ -11,5 +11,12 @@
   "sha": "940fa9fe7feee5d3cbb3aff3904944d81a5fadbefc48d069881f7e5073e5ebd1",
   "category": "Developer Tools",
   "publisher": "The Eclipse Foundation",
-  "previous_version": "4.41"
+  "previous_version": "4.41",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "940fa9fe7feee5d3cbb3aff3904944d81a5fadbefc48d069881f7e5073e5ebd1",
+    "url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-committers-2026-09-R-macosx-cocoa-aarch64.dmg&r=1",
+    "appName": "Eclipse.app",
+    "bundleId": "epp.package.committers"
+  }
 }

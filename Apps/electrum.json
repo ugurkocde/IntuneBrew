@@ -4,12 +4,19 @@
   "version": "4.8.4",
   "url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
   "vendor_url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
-  "bundleId": "org.electrum.electrum",
+  "bundleId": "Electrum",
   "homepage": "https://electrum.org/",
   "homebrew_cask": "electrum",
   "fileName": "electrum-4.8.4.dmg",
   "sha": "f0cd2d62961fb7e528fe05b7899ce1836118453ca17cf3c5205e91c936820832",
   "category": "Security",
   "publisher": "Electrum Technologies GmbH",
-  "previous_version": "4.8.4"
+  "previous_version": "4.8.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f0cd2d62961fb7e528fe05b7899ce1836118453ca17cf3c5205e91c936820832",
+    "url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
+    "appName": "Electrum.app",
+    "bundleId": "Electrum"
+  }
 }

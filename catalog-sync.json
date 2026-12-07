@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-06T00:53:15.646248Z",
-  "lastFullSyncAt": "2026-12-06T00:53:15.646248Z",
+  "lastPublishedAt": "2026-12-07T00:54:16.997500Z",
+  "lastFullSyncAt": "2026-12-07T00:54:16.997500Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -27,10 +27,6 @@
     },
     {
       "app": "capcut",
-      "stage": "collection"
-    },
-    {
-      "app": "cloudcompare",
       "stage": "collection"
     },
     {
@@ -87,10 +83,6 @@
     },
     {
       "app": "keeper_password_manager",
-      "stage": "collection"
-    },
-    {
-      "app": "klokki",
       "stage": "collection"
     },
     {
@@ -154,6 +146,10 @@
       "stage": "collection"
     },
     {
+      "app": "waterfox",
+      "stage": "collection"
+    },
+    {
       "app": "wechat_for_mac",
       "stage": "collection"
     },
@@ -163,8 +159,8 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47587718478",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47722375253",
   "identityBackfill": {
-    "lastAttempted": "dockside"
+    "lastAttempted": "grandperspective"
   }
 }

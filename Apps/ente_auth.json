@@ -21,5 +21,12 @@
   },
   "category": "Security",
   "publisher": "Ente",
-  "previous_version": "4.4.27"
+  "previous_version": "4.4.27",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9c05d588b612d697f50d5b54cce1677cfac3c38a9aa32910279f68cd81f6c718",
+    "url": "https://github.com/ente-io/ente/releases/download/auth-v4.4.27/ente-auth-v4.4.27.dmg",
+    "appName": "Ente Auth.app",
+    "bundleId": "io.ente.auth.mac"
+  }
 }

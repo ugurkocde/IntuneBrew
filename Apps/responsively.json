@@ -1,22 +1,15 @@
 {
   "name": "Responsively",
   "description": "Modified browser that helps in responsive web development",
-  "version": "1.18.0",
-  "url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v1.18.0/ResponsivelyApp-1.18.0-arm64.dmg",
-  "vendor_url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v1.18.0/ResponsivelyApp-1.18.0-arm64.dmg",
+  "version": "2.0.0",
+  "url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v2.0.0/ResponsivelyApp-2.0.0-arm64.dmg",
+  "vendor_url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v2.0.0/ResponsivelyApp-2.0.0-arm64.dmg",
   "bundleId": "app.responsively",
   "homepage": "https://responsively.app/",
   "homebrew_cask": "responsively",
-  "fileName": "ResponsivelyApp-1.18.0-arm64.dmg",
-  "sha": "870ef97ae7b23758411841f0c35058ddd36ba2dce51b1f8a48063664dc12d92b",
+  "fileName": "ResponsivelyApp-2.0.0-arm64.dmg",
+  "sha": "1c8b3d6a423effbb2a2eb0e2a342da5bad9f309632df40c46e557c76933fab1e",
   "category": "Developer Tools",
   "publisher": "Responsively",
-  "previous_version": "1.18.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "870ef97ae7b23758411841f0c35058ddd36ba2dce51b1f8a48063664dc12d92b",
-    "url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v1.18.0/ResponsivelyApp-1.18.0-arm64.dmg",
-    "appName": "ResponsivelyApp.app",
-    "bundleId": "app.responsively"
-  }
+  "previous_version": "1.18.0"
 }

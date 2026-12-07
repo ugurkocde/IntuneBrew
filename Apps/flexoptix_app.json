@@ -11,5 +11,12 @@
   "sha": "bbeca029f0588cb60f41052f12f7a80b4f43d07b113aeab592e0f05c0b667252",
   "category": "Utilities",
   "publisher": "Flexoptix GmbH",
-  "previous_version": "5.71.0-latest"
+  "previous_version": "5.71.0-latest",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bbeca029f0588cb60f41052f12f7a80b4f43d07b113aeab592e0f05c0b667252",
+    "url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.71.0-latest-arm64.dmg",
+    "appName": "FLEXOPTIX App.app",
+    "bundleId": "net.flexoptix.flexoptix.app"
+  }
 }
