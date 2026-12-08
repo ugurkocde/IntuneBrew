@@ -11,12 +11,5 @@
   "category": "Developer Tools",
   "publisher": "OK JSON",
   "previous_version": "3.1.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4e7f12d931ecc33e538d229edbe225106f8c4255c7d571233a9a72d42fbce5a7",
-    "url": "https://okjson.app/download/okjson-latest.dmg",
-    "appName": "OK JSON.app",
-    "bundleId": "net.shinystone.OKJSON"
-  },
-  "sha": "4e7f12d931ecc33e538d229edbe225106f8c4255c7d571233a9a72d42fbce5a7"
+  "sha": "9d1b4c9eedecaf7806ff1d52c021195a85c5358a4fa418265e655e2e68f59d22"
 }

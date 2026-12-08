@@ -11,5 +11,12 @@
   "sha": "2ea37b232fa894cc6ef7542ccb580b308160f15bb150e757ad65d637412c3267",
   "category": "Utilities",
   "publisher": "Low Tech Guys",
-  "previous_version": "1.7.3"
+  "previous_version": "1.7.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2ea37b232fa894cc6ef7542ccb580b308160f15bb150e757ad65d637412c3267",
+    "url": "https://files.lowtechguys.com/releases/IsThereNet-1.7.3.dmg",
+    "appName": "IsThereNet.app",
+    "bundleId": "com.lowtechguys.IsThereNet"
+  }
 }

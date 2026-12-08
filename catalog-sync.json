@@ -1,10 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-07T00:54:16.997500Z",
-  "lastFullSyncAt": "2026-12-07T00:54:16.997500Z",
+  "lastPublishedAt": "2026-12-08T00:46:13.231805Z",
+  "lastFullSyncAt": "2026-12-08T00:46:13.231805Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
+    {
+      "app": "a_better_finder_rename",
+      "stage": "collection"
+    },
     {
       "app": "alfred",
       "stage": "packaging"
@@ -159,8 +163,8 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47722375253",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47953338834",
   "identityBackfill": {
-    "lastAttempted": "grandperspective"
+    "lastAttempted": "lunacy"
   }
 }

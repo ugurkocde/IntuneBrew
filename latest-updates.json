@@ -1,82 +1,75 @@
 {
-  "lastChecked": "2026-12-07T00:54:16.997500Z",
+  "lastChecked": "2026-12-08T00:46:13.231805Z",
   "updates": [
     {
-      "appName": "bettertouchtool",
-      "previousVersion": "6.1211",
-      "newVersion": "6.1216",
+      "appName": "appflowy",
+      "previousVersion": "0.15.1",
+      "newVersion": "0.15.2",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bettertouchtool.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/appflowy.png"
     },
     {
-      "appName": "biscuit",
-      "previousVersion": "2.2.12",
-      "newVersion": "2.2.13",
+      "appName": "cursorsense",
+      "previousVersion": "2.5.1(2F17)",
+      "newVersion": "2.5.2(2F3A)",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/biscuit.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/cursorsense.png"
     },
     {
-      "appName": "bitfocus companion",
-      "previousVersion": "5.1.3",
-      "newVersion": "5.1.4",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bitfocus_companion.png"
+      "appName": "duckduckgo",
+      "previousVersion": "1.218.0",
+      "newVersion": "1.219.0",
+      "changelog": "https://github.com/duckduckgo/macos-browser/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/duckduckgo.png"
     },
     {
-      "appName": "grandperspective",
-      "previousVersion": "3.8.1",
-      "newVersion": "3.8.2",
+      "appName": "fsnotes",
+      "previousVersion": "7.6.2",
+      "newVersion": "7.6.4",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/grandperspective.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fsnotes.png"
     },
     {
-      "appName": "meta",
-      "previousVersion": "2.6.7",
-      "newVersion": "2.7",
+      "appName": "melodics",
+      "previousVersion": "5.0.2055",
+      "newVersion": "5.0.2083",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/meta.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/melodics.png"
     },
     {
-      "appName": "onlyswitch",
-      "previousVersion": "3.7.0",
-      "newVersion": "3.8.0",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onlyswitch.png"
+      "appName": "postman",
+      "previousVersion": "12.39.6",
+      "newVersion": "12.40.0",
+      "changelog": "https://www.postman.com/release-notes/postman-app/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/postman.png"
     },
     {
-      "appName": "paseo",
-      "previousVersion": "0.19.2",
-      "newVersion": "0.19.3",
+      "appName": "rustdesk",
+      "previousVersion": "1.5.3",
+      "newVersion": "1.5.4",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/paseo.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/rustdesk.png"
     },
     {
-      "appName": "responsively",
-      "previousVersion": "1.18.0",
-      "newVersion": "2.0.0",
+      "appName": "secretive",
+      "previousVersion": "4.0.1",
+      "newVersion": "4.1.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/responsively.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/secretive.png"
     },
     {
-      "appName": "stats",
-      "previousVersion": "3.1.2",
-      "newVersion": "3.1.3",
-      "changelog": "https://github.com/exelban/stats/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/stats.png"
+      "appName": "webcatalog",
+      "previousVersion": "83.2.0",
+      "newVersion": "84.0.3",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/webcatalog.png"
     },
     {
-      "appName": "syncovery",
-      "previousVersion": "12.11.2",
-      "newVersion": "12.11.5",
+      "appName": "wins",
+      "previousVersion": "3.6.1",
+      "newVersion": "4.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/syncovery.png"
-    },
-    {
-      "appName": "vorssaint",
-      "previousVersion": "3.4.5",
-      "newVersion": "3.4.6",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/vorssaint.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wins.png"
     }
   ]
 }

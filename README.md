@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1165-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -676,25 +676,25 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-07T00:54:16.997500Z*
+*Last checked: 2026-12-08T00:46:13.231805Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| bettertouchtool | 6.1211 | 6.1216 |
-| biscuit | 2.2.12 | 2.2.13 |
-| bitfocus companion | 5.1.3 | 5.1.4 |
-| grandperspective | 3.8.1 | 3.8.2 |
-| meta | 2.6.7 | 2.7 |
-| onlyswitch | 3.7.0 | 3.8.0 |
-| paseo | 0.19.2 | 0.19.3 |
-| responsively | 1.18.0 | 2.0.0 |
-| stats | 3.1.2 | 3.1.3 |
-| syncovery | 12.11.2 | 12.11.5 |
-| vorssaint | 3.4.5 | 3.4.6 |
+| appflowy | 0.15.1 | 0.15.2 |
+| cursorsense | 2.5.1(2F17) | 2.5.2(2F3A) |
+| duckduckgo | 1.218.0 | 1.219.0 |
+| fsnotes | 7.6.2 | 7.6.4 |
+| melodics | 5.0.2055 | 5.0.2083 |
+| postman | 12.39.6 | 12.40.0 |
+| rustdesk | 1.5.3 | 1.5.4 |
+| secretive | 4.0.1 | 4.1.0 |
+| webcatalog | 83.2.0 | 84.0.3 |
+| wins | 3.6.1 | 4.0 |
 
-38 app updates could not be published. See [catalog sync status](catalog-sync.json).
+39 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -787,7 +787,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/apidog.png' width='32' height='32'> Apidog | 2.8.56 |
 | <img src='Logos/apifox.png' width='32' height='32'> Apifox | 2.8.55 |
 | <img src='Logos/apparency.png' width='32' height='32'> Apparency | 3.5 |
-| <img src='Logos/appflowy.png' width='32' height='32'> AppFlowy | 0.15.1 |
+| <img src='Logos/appflowy.png' width='32' height='32'> AppFlowy | 0.15.2 |
 | <img src='Logos/appgate_sdp_client_for_macos.png' width='32' height='32'> AppGate SDP Client for macOS | 7.0.0 |
 | <img src='Logos/applite.png' width='32' height='32'> Applite | 1.4.2 |
 | <img src='Logos/aptible_toolbelt.png' width='32' height='32'> Aptible Toolbelt | 1.0.8 |
@@ -950,7 +950,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/cryptomator.png' width='32' height='32'> Cryptomator | 1.19.7 |
 | <img src='Logos/crystalfetch.png' width='32' height='32'> Crystalfetch | 2.2.0 |
 | <img src='Logos/curio.png' width='32' height='32'> Curio | 32.0.4 |
-| <img src='Logos/cursorsense.png' width='32' height='32'> CursorSense | 2.5.1(2F17) |
+| <img src='Logos/cursorsense.png' width='32' height='32'> CursorSense | 2.5.2(2F3A) |
 | <img src='Logos/cursr.png' width='32' height='32'> Cursr | 1.7.5 |
 | <img src='Logos/customshortcuts.png' width='32' height='32'> CustomShortcuts | 2.0 |
 | <img src='Logos/cyberduck.png' width='32' height='32'> Cyberduck | 9.6.0 |
@@ -1010,7 +1010,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/droplr.png' width='32' height='32'> Droplr | 5.9.19 |
 | <img src='Logos/dropshare.png' width='32' height='32'> Dropshare | 6.17 |
 | <img src='Logos/dropzone.png' width='32' height='32'> Dropzone | 4.80.77 |
-| <img src='Logos/duckduckgo.png' width='32' height='32'> DuckDuckGo | 1.218.0 |
+| <img src='Logos/duckduckgo.png' width='32' height='32'> DuckDuckGo | 1.219.0 |
 | <img src='Logos/duet.png' width='32' height='32'> Duet | 3.20.3.0 |
 | <img src='Logos/duoconnect.png' width='32' height='32'> DuoConnect | 2.0.9 |
 | <img src='Logos/dymo_connect.png' width='32' height='32'> Dymo Connect | 1.6.1.4 |
@@ -1100,7 +1100,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/freemacsoft_appcleaner.png' width='32' height='32'> FreeMacSoft AppCleaner | 3.7 |
 | <img src='Logos/front.png' width='32' height='32'> Front | 3.82.4 |
 | <img src='Logos/fsmonitor.png' width='32' height='32'> FSMonitor | 2.0 |
-| <img src='Logos/fsnotes.png' width='32' height='32'> FSNotes | 7.6.2 |
+| <img src='Logos/fsnotes.png' width='32' height='32'> FSNotes | 7.6.4 |
 | <img src='Logos/funter.png' width='32' height='32'> Funter | 7.1.4 |
 | <img src='Logos/fuset.png' width='32' height='32'> FUSE-T | 1.2.9 |
 | <img src='Logos/garmin_express.png' width='32' height='32'> Garmin Express | 8.0.0.0 |
@@ -1308,7 +1308,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/megasync.png' width='32' height='32'> MEGAsync | 7.0.0 |
 | <img src='Logos/meld_for_macos.png' width='32' height='32'> Meld for macOS | 3.22.3+105 |
 | <img src='Logos/mellel.png' width='32' height='32'> Mellel | 6.8.1 |
-| <img src='Logos/melodics.png' width='32' height='32'> Melodics | 5.0.2055 |
+| <img src='Logos/melodics.png' width='32' height='32'> Melodics | 5.0.2083 |
 | <img src='Logos/mem.png' width='32' height='32'> Mem | 0.43.0 |
 | <img src='Logos/memory_cleaner.png' width='32' height='32'> Memory Cleaner | 5.5.5 |
 | <img src='Logos/memory_tracker_by_timely.png' width='32' height='32'> Memory Tracker by Timely | 2023.11 |
@@ -1515,7 +1515,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/popsql.png' width='32' height='32'> PopSQL | 1.0.135 |
 | <img src='Logos/positron.png' width='32' height='32'> Positron | 2026.11.1-4 |
 | <img src='Logos/postico.png' width='32' height='32'> Postico | 2.3.5 |
-| <img src='Logos/postman.png' width='32' height='32'> Postman | 12.39.6 |
+| <img src='Logos/postman.png' width='32' height='32'> Postman | 12.40.0 |
 | <img src='Logos/powerphotos.png' width='32' height='32'> PowerPhotos | 3.5.2 |
 | <img src='Logos/powershell_preview.png' width='32' height='32'> PowerShell Preview | 7.7.0-rc.1 |
 | <img src='Logos/pppc_utility.png' width='32' height='32'> PPPC Utility | 2.0.0 |
@@ -1604,7 +1604,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/rsyncui.png' width='32' height='32'> RsyncUI | 3.5.0 |
 | <img src='Logos/rubymine.png' width='32' height='32'> RubyMine | 2026.3.1 |
 | <img src='Logos/runjs.png' width='32' height='32'> RunJS | 4.1.0 |
-| <img src='Logos/rustdesk.png' width='32' height='32'> RustDesk | 1.5.3 |
+| <img src='Logos/rustdesk.png' width='32' height='32'> RustDesk | 1.5.4 |
 | <img src='Logos/rustrover.png' width='32' height='32'> RustRover | 2026.3.1.1 |
 | <img src='Logos/sabnzbd.png' width='32' height='32'> SABnzbd | 5.1.3 |
 | <img src='Logos/safe_exam_browser.png' width='32' height='32'> Safe Exam Browser | 3.7.2 |
@@ -1621,7 +1621,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/scribus.png' width='32' height='32'> Scribus | 1.6.7 |
 | <img src='Logos/scrivener.png' width='32' height='32'> Scrivener | 3.5.2 |
 | <img src='Logos/scroll_reverser.png' width='32' height='32'> Scroll Reverser | 2.1.1 |
-| <img src='Logos/secretive.png' width='32' height='32'> Secretive | 4.0.1 |
+| <img src='Logos/secretive.png' width='32' height='32'> Secretive | 4.1.0 |
 | <img src='Logos/securesafe.png' width='32' height='32'> SecureSafe | 2.25.4 |
 | <img src='Logos/selfcontrol.png' width='32' height='32'> SelfControl | 4.0.2 |
 | <img src='Logos/sempliva_tiles.png' width='32' height='32'> Sempliva Tiles | 1.3.2 |
@@ -1835,7 +1835,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | ❌ Wazuh Agent | 4.14.11 |
 | <img src='Logos/wealthfolio.png' width='32' height='32'> Wealthfolio | 3.13.1 |
 | <img src='Logos/weasis.png' width='32' height='32'> Weasis | 4.8.1 |
-| <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 83.2.0 |
+| <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 84.0.3 |
 | <img src='Logos/webex.png' width='32' height='32'> Webex | 46.11.0.36194 |
 | <img src='Logos/webex_teams.png' width='32' height='32'> Webex Teams | 45.6.1.32593 |
 | <img src='Logos/webstorm.png' width='32' height='32'> WebStorm | 2026.3.0.1 |
@@ -1851,7 +1851,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/winbox.png' width='32' height='32'> WinBox | 4.5.102000 |
 | <img src='Logos/windowkeys.png' width='32' height='32'> WindowKeys | 3.0.1 |
 | <img src='Logos/windows_app.png' width='32' height='32'> Windows App | 11.4.5 |
-| <img src='Logos/wins.png' width='32' height='32'> Wins | 3.6.1 |
+| <img src='Logos/wins.png' width='32' height='32'> Wins | 4.0 |
 | <img src='Logos/winzip.png' width='32' height='32'> WinZip | 12.0.7282 |
 | <img src='Logos/wirecast.png' width='32' height='32'> Wirecast | 16.5.5 |
 | <img src='Logos/wireshark.png' width='32' height='32'> Wireshark | 5.0.0 |
