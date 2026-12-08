@@ -4,12 +4,19 @@
   "version": "8.24",
   "url": "https://cdn.electronic.us/products/elmedia/mac/download/elmediaplayer.dmg",
   "vendor_url": "https://cdn.electronic.us/products/elmedia/mac/download/elmediaplayer.dmg",
-  "bundleId": "com.Eltima.ElmediaPlayer.LSSharedFileList",
+  "bundleId": "com.Eltima.ElmediaPlayer",
   "homepage": "https://www.electronic.us/products/elmedia/",
   "homebrew_cask": "elmedia-player",
   "fileName": "elmediaplayer.dmg",
   "category": "Media",
   "publisher": "Electronic Team",
   "previous_version": "8.24",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6f4921532a8a924af4d949a08b9bcfe13330654d7408b90f57f560c1b525849f",
+    "url": "https://cdn.electronic.us/products/elmedia/mac/download/elmediaplayer.dmg",
+    "appName": "Elmedia Player.app",
+    "bundleId": "com.Eltima.ElmediaPlayer"
+  },
   "sha": "6f4921532a8a924af4d949a08b9bcfe13330654d7408b90f57f560c1b525849f"
 }

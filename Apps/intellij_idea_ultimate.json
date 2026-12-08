@@ -11,5 +11,12 @@
   "sha": "89d8c21ea4022bb97f491cb8bec23e4df2290bd9cebb41591b2ca6e946f26d30",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1"
+  "previous_version": "2026.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "89d8c21ea4022bb97f491cb8bec23e4df2290bd9cebb41591b2ca6e946f26d30",
+    "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.dmg",
+    "appName": "IntelliJ IDEA.app",
+    "bundleId": "com.jetbrains.intellij"
+  }
 }

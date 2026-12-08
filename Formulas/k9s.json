@@ -1,11 +1,11 @@
 {
   "name": "k9s",
   "description": "Kubernetes CLI To Manage Your Clusters In Style!",
-  "version": "0.51.0",
+  "version": "0.60.0",
   "homepage": "https://k9scli.io/",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/k9s_0.51.0_arm64.pkg",
-  "fileName": "k9s_0.51.0_arm64.pkg",
-  "sha": "8282e8c829bc56f6e877830c367dcb9054cdfdae07c812f8eaf55673518d75ad",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/k9s_0.60.0_arm64.pkg",
+  "fileName": "k9s_0.60.0_arm64.pkg",
+  "sha": "4d20928cf52a77167cbd3e93d3910a95302d37d7d09ac9dd28f375920cadd449",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/k9s"
 }

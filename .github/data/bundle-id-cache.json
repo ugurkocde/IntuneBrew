@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-06T02:06:53.643Z",
+  "last_full_scan": "2026-12-08T00:47:04.273Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -1391,16 +1391,15 @@
       "name": "Elgato Stream Deck"
     },
     "elgato_wave_link": {
-      "last_checked": "2026-01-15T14:20:23.344Z",
-      "bundle_id": "com.elgato.WaveLink",
-      "previous_bundle_id": "com.elgato.pkg.WaveLink",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-07T00:56:46.004Z",
+      "bundle_id": "com.elgato.WaveLink3",
+      "status": "verified",
+      "source": "file",
       "name": "Elgato Wave Link"
     },
     "elmedia_player": {
-      "last_checked": "2026-01-17T08:37:42.082Z",
-      "bundle_id": "com.Eltima.ElmediaPlayer.LSSharedFileList",
+      "last_checked": "2026-12-07T00:56:46.004Z",
+      "bundle_id": "com.Eltima.ElmediaPlayer",
       "status": "verified",
       "source": "file",
       "name": "Elmedia Player"
@@ -2079,8 +2078,8 @@
       "name": "Electron"
     },
     "electron_cash": {
-      "last_checked": "2026-01-17T08:37:42.081Z",
-      "bundle_id": "org.electroncash.ElectronCash",
+      "last_checked": "2026-12-07T00:55:17.418Z",
+      "bundle_id": "org.electroncash.Electron-Cash",
       "status": "verified",
       "source": "file",
       "name": "Electron Cash"
@@ -3163,10 +3162,16 @@
       "name": "ElectronMail"
     },
     "electrum": {
-      "last_checked": "2026-01-17T10:34:29.116Z",
-      "bundle_id": "org.electrum.electrum",
-      "status": "verified",
-      "source": "file",
+      "last_checked": "2026-12-07T00:56:46.004Z",
+      "bundle_id": "Electrum",
+      "status": "unknown",
+      "methods_tried": [
+        "mac_app_store",
+        "pkg_inspection",
+        "github_search",
+        "openai_improved",
+        "openai_alternative"
+      ],
       "name": "Electrum"
     },
     "etrecheck": {
@@ -3892,8 +3897,8 @@
       "name": "Jabra Direct"
     },
     "jami": {
-      "last_checked": "2026-01-17T08:37:42.110Z",
-      "bundle_id": "net.jami.jami",
+      "last_checked": "2026-12-08T00:47:04.265Z",
+      "bundle_id": "cx.ring",
       "status": "verified",
       "source": "file",
       "name": "Jami"

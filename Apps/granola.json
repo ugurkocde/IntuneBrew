@@ -11,5 +11,12 @@
   "sha": "4c5dacf959cd663fea12535414d573d7586128aa379135c2b8d442e015577f7d",
   "category": "Productivity",
   "publisher": "Granola AI",
-  "previous_version": "7.907.0"
+  "previous_version": "7.907.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4c5dacf959cd663fea12535414d573d7586128aa379135c2b8d442e015577f7d",
+    "url": "https://dr2v7l5emb758.cloudfront.net/7.907.0/Granola-7.907.0-mac-universal.dmg",
+    "appName": "Granola.app",
+    "bundleId": "com.granola.app"
+  }
 }

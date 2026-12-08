@@ -1,22 +1,15 @@
 {
   "name": "Biscuit",
   "description": "Browser to organise apps",
-  "version": "2.2.12",
-  "url": "https://github.com/agata/dl.biscuit/releases/download/2.2.12/Biscuit-2.2.12-arm64.dmg",
-  "vendor_url": "https://github.com/agata/dl.biscuit/releases/download/2.2.12/Biscuit-2.2.12-arm64.dmg",
+  "version": "2.2.13",
+  "url": "https://github.com/agata/dl.biscuit/releases/download/2.2.13/Biscuit-2.2.13-arm64.dmg",
+  "vendor_url": "https://github.com/agata/dl.biscuit/releases/download/2.2.13/Biscuit-2.2.13-arm64.dmg",
   "bundleId": "com.eatbiscult.biscult",
   "homepage": "https://eatbiscuit.com/",
   "homebrew_cask": "biscuit",
-  "fileName": "Biscuit-2.2.12-arm64.dmg",
-  "sha": "d6764005c644afea607e51cd28893e9c34d7ce0a76e20e9045296e5d7cb9e993",
+  "fileName": "Biscuit-2.2.13-arm64.dmg",
+  "sha": "d2294c2ba607aab1389d9e6df8d8495f25f6b4f7065c0dd5117ad5511a305d83",
   "category": "Browsers",
   "publisher": "Eat Biscuit",
-  "previous_version": "2.2.12",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d6764005c644afea607e51cd28893e9c34d7ce0a76e20e9045296e5d7cb9e993",
-    "url": "https://github.com/agata/dl.biscuit/releases/download/2.2.12/Biscuit-2.2.12-arm64.dmg",
-    "appName": "Biscuit.app",
-    "bundleId": "com.eatbiscult.biscult"
-  }
+  "previous_version": "2.2.13"
 }

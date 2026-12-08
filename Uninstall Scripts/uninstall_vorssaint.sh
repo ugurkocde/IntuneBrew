@@ -29,6 +29,14 @@ elif [ -f "/Applications/Vorssaint.app" ]; then
     rm -f "/Applications/Vorssaint.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file
+echo "Removing $HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file..."
+if [ -d "$HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.vorssaint.utils.finder-new-file" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.vorssaint.utils
 echo "Removing $HOME/Library/Application Support/com.vorssaint.utils..."
 if [ -d "$HOME/Library/Application Support/com.vorssaint.utils" ]; then
@@ -45,6 +53,14 @@ elif [ -f "$HOME/Library/Caches/com.vorssaint.utils" ]; then
     rm -f "$HOME/Library/Caches/com.vorssaint.utils" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Containers/com.vorssaint.utils.finder-new-file
+echo "Removing $HOME/Library/Containers/com.vorssaint.utils.finder-new-file..."
+if [ -d "$HOME/Library/Containers/com.vorssaint.utils.finder-new-file" ]; then
+    rm -rf "$HOME/Library/Containers/com.vorssaint.utils.finder-new-file" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.vorssaint.utils.finder-new-file" ]; then
+    rm -f "$HOME/Library/Containers/com.vorssaint.utils.finder-new-file" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/HTTPStorages/com.vorssaint.utils
 echo "Removing $HOME/Library/HTTPStorages/com.vorssaint.utils..."
 if [ -d "$HOME/Library/HTTPStorages/com.vorssaint.utils" ]; then
@@ -53,12 +69,12 @@ elif [ -f "$HOME/Library/HTTPStorages/com.vorssaint.utils" ]; then
     rm -f "$HOME/Library/HTTPStorages/com.vorssaint.utils" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/com.vorssaint.utils.plist
-echo "Removing $HOME/Library/Preferences/com.vorssaint.utils.plist..."
-if [ -d "$HOME/Library/Preferences/com.vorssaint.utils.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/com.vorssaint.utils.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/com.vorssaint.utils.plist" ]; then
-    rm -f "$HOME/Library/Preferences/com.vorssaint.utils.plist" 2>/dev/null || true
+# Remove $HOME/Library/Preferences/com.vorssaint.utils*.plist
+echo "Removing $HOME/Library/Preferences/com.vorssaint.utils*.plist..."
+if [ -d "$HOME/Library/Preferences/com.vorssaint.utils*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.vorssaint.utils*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.vorssaint.utils*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.vorssaint.utils*.plist" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Saved Application State/com.vorssaint.utils.savedState

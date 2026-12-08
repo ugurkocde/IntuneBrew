@@ -1,15 +1,15 @@
 {
   "name": "Syncovery",
   "description": "File synchronisation and backup software",
-  "version": "12.11.2",
-  "url": "https://www.syncovery.com/release/SyncoveryMac12.11.2-Apple.dmg",
-  "vendor_url": "https://www.syncovery.com/release/SyncoveryMac12.11.2-Apple.dmg",
+  "version": "12.11.5",
+  "url": "https://www.syncovery.com/release/SyncoveryMac12.11.5-Apple.dmg",
+  "vendor_url": "https://www.syncovery.com/release/SyncoveryMac12.11.5-Apple.dmg",
   "bundleId": "com.superflexible.Syncovery",
   "homepage": "https://www.syncovery.com/",
   "homebrew_cask": "syncovery",
-  "fileName": "SyncoveryMac12.11.2-Apple.dmg",
-  "sha": "7ce5b09ed91a67ccf18270f9b9938f1fb67e24ea5415f1f0748d12da0f7df349",
+  "fileName": "SyncoveryMac12.11.5-Apple.dmg",
+  "sha": "2e80511842dcd7df974f8d7eb914ea48f6cbc841c35cc451e6149e59c80b3bb8",
   "category": "Utilities",
   "publisher": "Syncovery",
-  "previous_version": "12.11.2"
+  "previous_version": "12.11.5"
 }

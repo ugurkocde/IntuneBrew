@@ -12,5 +12,12 @@
   "category": "Utilities",
   "publisher": "HazeOver",
   "previous_version": "1.10",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fa5c4494e0174eee44c0cfb405e2307bbb55dea7f41a574b2487f6169a8aaec8",
+    "url": "https://hazeover.com/HazeOver.dmg",
+    "appName": "HazeOver.app",
+    "bundleId": "com.pointum.hazeover"
+  },
   "sha": "fa5c4494e0174eee44c0cfb405e2307bbb55dea7f41a574b2487f6169a8aaec8"
 }

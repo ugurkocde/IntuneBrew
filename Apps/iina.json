@@ -12,5 +12,12 @@
   "changelog": "https://github.com/iina/iina/releases",
   "category": "Media",
   "publisher": "IINA Team",
-  "previous_version": "1.5.2"
+  "previous_version": "1.5.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17",
+    "url": "https://dl.iina.io/IINA.v1.5.2.dmg",
+    "appName": "IINA.app",
+    "bundleId": "com.colliderli.iina"
+  }
 }

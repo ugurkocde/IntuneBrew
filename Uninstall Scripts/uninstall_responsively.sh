@@ -25,12 +25,28 @@ elif [ -f "/Applications/ResponsivelyApp.app" ]; then
     rm -f "/Applications/ResponsivelyApp.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/app.responsively.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/ResponsivelyApp
 echo "Removing $HOME/Library/Application Support/ResponsivelyApp..."
 if [ -d "$HOME/Library/Application Support/ResponsivelyApp" ]; then
     rm -rf "$HOME/Library/Application Support/ResponsivelyApp" 2>/dev/null || true
 elif [ -f "$HOME/Library/Application Support/ResponsivelyApp" ]; then
     rm -f "$HOME/Library/Application Support/ResponsivelyApp" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/ResponsivelyApp
+echo "Removing $HOME/Library/Logs/ResponsivelyApp..."
+if [ -d "$HOME/Library/Logs/ResponsivelyApp" ]; then
+    rm -rf "$HOME/Library/Logs/ResponsivelyApp" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/ResponsivelyApp" ]; then
+    rm -f "$HOME/Library/Logs/ResponsivelyApp" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/app.responsively.plist

@@ -21,7 +21,7 @@
   },
   "category": "Utilities",
   "publisher": "Low Tech Guys",
-  "previous_version": "3.8.3",
+  "previous_version": "3.8.5",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "c46d476b59db6ba1bdf5c2db36464974fcd50b9a89877bab0b16732c1cde60a2",

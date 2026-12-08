@@ -1,15 +1,15 @@
 {
   "name": "WebCatalog",
   "description": "Tool to run web apps like desktop apps",
-  "version": "83.2.0",
-  "url": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-83.2.0-universal.dmg",
-  "vendor_url": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-83.2.0-universal.dmg",
+  "version": "84.0.3",
+  "url": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-84.0.3-universal.dmg",
+  "vendor_url": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-84.0.3-universal.dmg",
   "bundleId": "com.webcatalog.jordan",
   "homepage": "https://webcatalog.io/",
   "homebrew_cask": "webcatalog",
-  "fileName": "WebCatalog-83.2.0-universal.dmg",
-  "sha": "a8fcf20ac56b2b429a47c9628a883ea4f8212904174c34ba0ebdce332affb5bf",
+  "fileName": "WebCatalog-84.0.3-universal.dmg",
+  "sha": "99e4359752c0b00e4b341fe4cbee4afa49e38304de12a84e336e12da8954787e",
   "category": "Productivity",
   "publisher": "WebCatalog",
-  "previous_version": "82.7.0"
+  "previous_version": "83.2.0"
 }

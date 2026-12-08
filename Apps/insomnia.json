@@ -12,5 +12,12 @@
   "changelog": "https://github.com/Kong/insomnia/releases",
   "category": "Developer Tools",
   "publisher": "Kong, Inc.",
-  "previous_version": "13.5.0"
+  "previous_version": "13.5.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bf10dc8e0bd59636938b9122fc957632f74e5a8843b6f511101c9083c3a73337",
+    "url": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.dmg",
+    "appName": "Insomnia.app",
+    "bundleId": "com.insomnia.app"
+  }
 }

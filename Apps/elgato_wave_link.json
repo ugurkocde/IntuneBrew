@@ -4,7 +4,7 @@
   "version": "3.5.0",
   "url": "https://edge.elgato.com/egc/macos/ewlm/release/ElgatoWaveLink-3.5.0.3633.dmg",
   "vendor_url": "https://edge.elgato.com/egc/macos/ewlm/release/ElgatoWaveLink-3.5.0.3633.dmg",
-  "bundleId": "com.elgato.WaveLink",
+  "bundleId": "com.elgato.WaveLink3",
   "homepage": "https://www.elgato.com/ww/en/s/downloads",
   "homebrew_cask": "elgato-wave-link",
   "fileName": "ElgatoWaveLink-3.5.0.3633.dmg",
@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "Elgato",
-  "previous_version": "3.5.0"
+  "previous_version": "3.5.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e464493fdbdeb5a7e6cdd68f1d3c6972de3e12241caea1b6ebf1782d30001b85",
+    "url": "https://edge.elgato.com/egc/macos/ewlm/release/ElgatoWaveLink-3.5.0.3633.dmg",
+    "appName": "Elgato Wave Link.app",
+    "bundleId": "com.elgato.WaveLink3"
+  }
 }
