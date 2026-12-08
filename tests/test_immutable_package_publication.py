@@ -101,9 +101,10 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
         self.assertIsNone(select(recipe_current, recipe_previous, 'example'))
 
     def test_incident_entries_rebuild_then_reuse_the_replacement(self):
+        entries = json.loads((Path(__file__).parent / 'fixtures/package_incident_entries.json').read_text())
         for key in ('bettermouse', 'glyphs'):
             with self.subTest(key=key):
-                previous = json.loads((ROOT / f'Apps/{key}.json').read_text())
+                previous = entries[key]
                 current = {**previous, 'url': previous['vendor_url']}
                 self.assertIsNone(reuse_cached_package.published_package_url(current, previous, key))
                 replacement_url = publish_app_package.PACKAGE_ROOT + f'packages/{self.sha}/{previous["fileName"]}'
