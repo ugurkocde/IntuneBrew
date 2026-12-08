@@ -1,15 +1,22 @@
 {
   "name": "Mullvad Browser",
   "description": "Web browser focused on privacy and on minimizing tracking and fingerprinting",
-  "version": "16.0.3",
-  "url": "https://cdn.mullvad.net/browser/16.0.3/mullvad-browser-macos-16.0.3.dmg",
-  "vendor_url": "https://cdn.mullvad.net/browser/16.0.3/mullvad-browser-macos-16.0.3.dmg",
+  "version": "16.0.4",
+  "url": "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg",
+  "vendor_url": "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg",
   "bundleId": "net.mullvad.mullvadbrowser",
   "homepage": "https://mullvad.net/browser",
   "homebrew_cask": "mullvad-browser",
-  "fileName": "mullvad-browser-macos-16.0.3.dmg",
-  "sha": "28d7053a27eead62a8e551d2dbf460745508571c561f6226d00c867ef1e6c9b4",
+  "fileName": "mullvad-browser-macos-16.0.4.dmg",
+  "sha": "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08",
   "category": "Browsers",
   "publisher": "Mullvad VPN AB",
-  "previous_version": "16.0.3"
+  "previous_version": "16.0.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08",
+    "url": "https://cdn.mullvad.net/browser/16.0.4/mullvad-browser-macos-16.0.4.dmg",
+    "appName": "Mullvad Browser.app",
+    "bundleId": "net.mullvad.mullvadbrowser"
+  }
 }

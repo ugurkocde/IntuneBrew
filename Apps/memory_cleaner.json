@@ -11,5 +11,12 @@
   "sha": "315abffee4aed44c6d901052dab1c823360d68f396e2a348929a1f8ea96db968",
   "category": "Utilities",
   "publisher": "Nektony Ltd.",
-  "previous_version": "5.5.5"
+  "previous_version": "5.5.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "315abffee4aed44c6d901052dab1c823360d68f396e2a348929a1f8ea96db968",
+    "url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=280",
+    "appName": "Memory Cleaner 5.app",
+    "bundleId": "com.nektony.Memory-Cleaner-SIII"
+  }
 }

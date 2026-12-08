@@ -1,22 +1,15 @@
 {
   "name": "TickTick",
   "description": "To-do & task list manager",
-  "version": "8.2.60",
-  "url": "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg",
-  "vendor_url": "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg",
+  "version": "8.2.70",
+  "url": "https://download.ticktick.app/download/mac/TickTick_8.2.70_929.dmg",
+  "vendor_url": "https://download.ticktick.app/download/mac/TickTick_8.2.70_929.dmg",
   "bundleId": "com.TickTick.task.mac",
   "homepage": "https://www.ticktick.com/home",
   "homebrew_cask": "ticktick",
-  "fileName": "TickTick_8.2.60_927.dmg",
-  "sha": "84cd179906e12d89f4586c9bf06e5032f165b7832fd02e16f87e41c272ef8651",
+  "fileName": "TickTick_8.2.70_929.dmg",
+  "sha": "b7f2328f3755b6a19feab249fff1d26da0bf97306850ea1c524e98004ed7ecde",
   "category": "Productivity",
   "publisher": "Appest Co., Ltd.",
-  "previous_version": "8.2.60",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "84cd179906e12d89f4586c9bf06e5032f165b7832fd02e16f87e41c272ef8651",
-    "url": "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg",
-    "appName": "TickTick.app",
-    "bundleId": "com.TickTick.task.mac"
-  }
+  "previous_version": "8.2.60"
 }

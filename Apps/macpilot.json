@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Koingo Software",
   "previous_version": "18.1.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "10e45e134d6530a13e09bf0be5779fb32a742c88d7c06446f5d57d5ab7448de2",
+    "url": "https://www.koingosw.com/products/macpilot/download/macpilot.dmg",
+    "appName": "MacPilot.app",
+    "bundleId": "com.koingosw.MacPilot"
+  },
   "sha": "10e45e134d6530a13e09bf0be5779fb32a742c88d7c06446f5d57d5ab7448de2"
 }

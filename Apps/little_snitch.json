@@ -1,23 +1,16 @@
 {
   "name": "Little Snitch",
   "description": "Host-based application firewall",
-  "version": "6.5",
-  "url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-6.5.dmg",
-  "vendor_url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-6.5.dmg",
+  "version": "7.0",
+  "url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
+  "vendor_url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
   "bundleId": "at.obdev.littlesnitch",
   "homepage": "https://www.obdev.at/products/littlesnitch/index.html",
   "homebrew_cask": "little-snitch",
-  "fileName": "LittleSnitch-6.5.dmg",
-  "sha": "a83763bbf416676231bcd9c414b16a36c31cc85c14aa0de43cabaf1ef97fa8ba",
+  "fileName": "LittleSnitch-7.0.dmg",
+  "sha": "dc71a9f8f8e1c2d1b5ab52c043a4d7b163f1c042381eae5676886e1c37ce5fcd",
   "changelog": "https://www.obdev.at/products/littlesnitch/releasenotes.html",
   "category": "Security",
   "publisher": "Objective Development Software GmbH",
-  "previous_version": "6.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "a83763bbf416676231bcd9c414b16a36c31cc85c14aa0de43cabaf1ef97fa8ba",
-    "url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-6.5.dmg",
-    "appName": "Little Snitch.app",
-    "bundleId": "at.obdev.littlesnitch"
-  }
+  "previous_version": "6.5"
 }

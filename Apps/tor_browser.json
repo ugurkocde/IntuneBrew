@@ -1,22 +1,15 @@
 {
   "name": "Tor Browser",
   "description": "Web browser focusing on security",
-  "version": "16.0.3",
-  "url": "https://www.torproject.org/dist/torbrowser/16.0.3/tor-browser-macos-16.0.3.dmg",
-  "vendor_url": "https://www.torproject.org/dist/torbrowser/16.0.3/tor-browser-macos-16.0.3.dmg",
+  "version": "16.0.4",
+  "url": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
+  "vendor_url": "https://www.torproject.org/dist/torbrowser/16.0.4/tor-browser-macos-16.0.4.dmg",
   "bundleId": "org.torproject.torbrowser",
   "homepage": "https://www.torproject.org/",
   "homebrew_cask": "tor-browser",
-  "fileName": "tor-browser-macos-16.0.3.dmg",
-  "sha": "9655e0a29702e60653cbcf5c547858b0fbff95535471ef8d7aa94e6013619e05",
+  "fileName": "tor-browser-macos-16.0.4.dmg",
+  "sha": "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1",
   "category": "Browsers",
   "publisher": "The Tor Project",
-  "previous_version": "16.0.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9655e0a29702e60653cbcf5c547858b0fbff95535471ef8d7aa94e6013619e05",
-    "url": "https://www.torproject.org/dist/torbrowser/16.0.3/tor-browser-macos-16.0.3.dmg",
-    "appName": "Tor Browser.app",
-    "bundleId": "org.torproject.torbrowser"
-  }
+  "previous_version": "16.0.3"
 }

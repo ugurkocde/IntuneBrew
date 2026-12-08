@@ -12,5 +12,12 @@
   "category": "Productivity",
   "publisher": "Miro",
   "previous_version": "0.11.208",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "25a3980d620f7a5858b154539759828b4cb66ef34a448d7231f16ba70498d958",
+    "url": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
+    "appName": "Miro.app",
+    "bundleId": "com.electron.realtimeboard"
+  },
   "sha": "25a3980d620f7a5858b154539759828b4cb66ef34a448d7231f16ba70498d958"
 }

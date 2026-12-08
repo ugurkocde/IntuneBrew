@@ -11,5 +11,12 @@
   "sha": "d759c7793510dd32b6e93f256e18e3a648464729aeff9fcd6b02643bf4e41f35",
   "category": "Media",
   "publisher": "MultiViewer",
-  "previous_version": "2.18.0"
+  "previous_version": "2.18.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d759c7793510dd32b6e93f256e18e3a648464729aeff9fcd6b02643bf4e41f35",
+    "url": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg",
+    "appName": "MultiViewer.app",
+    "bundleId": "com.electron.multiviewer-for-f1"
+  }
 }

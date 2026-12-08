@@ -11,5 +11,12 @@
   "sha": "6c735aa65e8139fb4fad6733c3237fdddb37fd081fde04be297f92c5d5a38668",
   "category": "Utilities",
   "publisher": "Unknown",
-  "previous_version": "2.2"
+  "previous_version": "2.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6c735aa65e8139fb4fad6733c3237fdddb37fd081fde04be297f92c5d5a38668",
+    "url": "https://multitouch.app/downloads/multitouch2.2.dmg",
+    "appName": "Multitouch.app",
+    "bundleId": "com.brassmonkery.Multitouch"
+  }
 }

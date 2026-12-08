@@ -11,5 +11,12 @@
   "sha": "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686",
   "category": "Utilities",
   "publisher": "Lunar",
-  "previous_version": "6.11.3"
+  "previous_version": "6.11.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686",
+    "url": "https://files.lunar.fyi/releases/Lunar-6.11.3.dmg",
+    "appName": "Lunar.app",
+    "bundleId": "fyi.lunar.Lunar"
+  }
 }

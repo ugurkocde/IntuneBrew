@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "MEGA Limited",
   "previous_version": "7.0.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "661ea371fcda8275a160a716a59e9a969ccde0c18b51842e55a3458bee4dd319",
+    "url": "https://mega.nz/MEGAsyncSetupArm64.dmg",
+    "appName": "MEGAsync.app",
+    "bundleId": "mega.mac"
+  },
   "sha": "661ea371fcda8275a160a716a59e9a969ccde0c18b51842e55a3458bee4dd319"
 }

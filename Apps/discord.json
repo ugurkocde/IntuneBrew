@@ -1,14 +1,14 @@
 {
   "name": "Discord",
   "description": "Voice and text chat software",
-  "version": "0.0.425",
-  "url": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.425/Discord.dmg",
-  "vendor_url": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.425/Discord.dmg",
+  "version": "0.0.426",
+  "url": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.426/Discord.dmg",
+  "vendor_url": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.426/Discord.dmg",
   "bundleId": "com.hnc.Discord",
   "homepage": "https://discord.com/",
   "homebrew_cask": "discord",
   "fileName": "Discord.dmg",
-  "sha": "771f23f0f5e9c79560e61c991b75f313c05ecf3f7c923518acf0d4c0775f3e6e",
+  "sha": "0a35144e88882bf11af124679beb7a681d8b7b161880dad9613728e13509853f",
   "changelog": "https://discord.com/tags/changelog",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:26:31Z",

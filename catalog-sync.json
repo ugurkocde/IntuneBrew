@@ -1,14 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-08T00:46:13.231805Z",
-  "lastFullSyncAt": "2026-12-08T00:46:13.231805Z",
+  "lastPublishedAt": "2026-12-08T20:23:41.530756Z",
+  "lastFullSyncAt": "2026-12-08T20:23:41.530756Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
-    {
-      "app": "a_better_finder_rename",
-      "stage": "collection"
-    },
     {
       "app": "alfred",
       "stage": "packaging"
@@ -20,6 +16,10 @@
     {
       "app": "anki",
       "stage": "collection"
+    },
+    {
+      "app": "azure_cli",
+      "stage": "packaging"
     },
     {
       "app": "bambu_studio",
@@ -60,10 +60,6 @@
     {
       "app": "floorp_browser",
       "stage": "collection"
-    },
-    {
-      "app": "fontagent",
-      "stage": "scraper"
     },
     {
       "app": "goodsync",
@@ -110,6 +106,10 @@
       "stage": "collection"
     },
     {
+      "app": "mural",
+      "stage": "collection"
+    },
+    {
       "app": "nvidia_geforce_now",
       "stage": "collection"
     },
@@ -138,10 +138,6 @@
       "stage": "collection"
     },
     {
-      "app": "sync",
-      "stage": "collection"
-    },
-    {
       "app": "trae",
       "stage": "collection"
     },
@@ -163,8 +159,8 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/47953338834",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48146013190",
   "identityBackfill": {
-    "lastAttempted": "lunacy"
+    "lastAttempted": "openshot-video-editor"
   }
 }

@@ -11,5 +11,12 @@
   "sha": "12b59e67373fd180a6b64d7697ba76f34ee8afffee9010b358ff5979086e224f",
   "category": "Communication",
   "publisher": "Missive",
-  "previous_version": "11.41.0"
+  "previous_version": "11.41.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "12b59e67373fd180a6b64d7697ba76f34ee8afffee9010b358ff5979086e224f",
+    "url": "https://downloads.missiveapp.com/11.41.0/Missive-11.41.0.dmg",
+    "appName": "Missive.app",
+    "bundleId": "com.missiveapp.osx"
+  }
 }

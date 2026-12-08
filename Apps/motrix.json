@@ -11,5 +11,12 @@
   "sha": "48ce1359fc5386b0b15887609875eae30c881a8729b7682d18b1a7b30b9055aa",
   "category": "Utilities",
   "publisher": "Motrix Team",
-  "previous_version": "2.5.2"
+  "previous_version": "2.5.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "48ce1359fc5386b0b15887609875eae30c881a8729b7682d18b1a7b30b9055aa",
+    "url": "https://github.com/agalwood/Motrix/releases/download/v2.5.2/Motrix-2.5.2-arm64.dmg",
+    "appName": "Motrix.app",
+    "bundleId": "app.motrix.native"
+  }
 }

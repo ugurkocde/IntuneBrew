@@ -1,23 +1,16 @@
 {
   "name": "Transmission",
   "description": "Open-source BitTorrent client",
-  "version": "4.1.4",
-  "url": "https://github.com/transmission/transmission/releases/download/4.1.4/Transmission-4.1.4.dmg",
-  "vendor_url": "https://github.com/transmission/transmission/releases/download/4.1.4/Transmission-4.1.4.dmg",
+  "version": "4.1.5",
+  "url": "https://github.com/transmission/transmission/releases/download/4.1.5/Transmission-4.1.5.dmg",
+  "vendor_url": "https://github.com/transmission/transmission/releases/download/4.1.5/Transmission-4.1.5.dmg",
   "bundleId": "org.m0k.transmission",
   "homepage": "https://transmissionbt.com/",
   "homebrew_cask": "transmission",
-  "fileName": "Transmission-4.1.4.dmg",
-  "sha": "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59",
+  "fileName": "Transmission-4.1.5.dmg",
+  "sha": "84c012b4660c33a1b511f7e8cfce45192e7131f399ff4744de348ad922e50782",
   "changelog": "https://github.com/transmission/transmission/releases/",
   "category": "Utilities",
   "publisher": "The Transmission Project",
-  "previous_version": "4.1.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "495c5d21d515c8deb859b0db6692fd5606644a1613c2cac87c1d3e7672755a59",
-    "url": "https://github.com/transmission/transmission/releases/download/4.1.4/Transmission-4.1.4.dmg",
-    "appName": "Transmission.app",
-    "bundleId": "org.m0k.transmission"
-  }
+  "previous_version": "4.1.4"
 }

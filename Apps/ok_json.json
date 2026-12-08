@@ -1,7 +1,7 @@
 {
   "name": "OK JSON",
   "description": "Scriptable JSON formatter and editor",
-  "version": "3.1.2",
+  "version": "3.1.4",
   "url": "https://okjson.app/download/okjson-latest.dmg",
   "vendor_url": "https://okjson.app/download/okjson-latest.dmg",
   "bundleId": "net.shinystone.OKJSON",

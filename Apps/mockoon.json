@@ -11,5 +11,12 @@
   "sha": "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f",
   "category": "Developer Tools",
   "publisher": "Mockoon",
-  "previous_version": "9.11.0"
+  "previous_version": "9.11.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0f1a41b56d7b67474854c2f65fed638f6975a84535db469225da84aa3dadad8f",
+    "url": "https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon.setup.9.11.0.arm64.dmg",
+    "appName": "Mockoon.app",
+    "bundleId": "com.mockoon.app"
+  }
 }

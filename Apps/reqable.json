@@ -1,14 +1,14 @@
 {
   "name": "Reqable",
   "description": "Advanced API Debugging Proxy",
-  "version": "3.3.17",
-  "url": "https://github.com/reqable/reqable-app/releases/download/3.3.17/reqable-app-macos-arm64.dmg",
-  "vendor_url": "https://github.com/reqable/reqable-app/releases/download/3.3.17/reqable-app-macos-arm64.dmg",
+  "version": "3.3.18",
+  "url": "https://github.com/reqable/reqable-app/releases/download/3.3.18/reqable-app-macos-arm64.dmg",
+  "vendor_url": "https://github.com/reqable/reqable-app/releases/download/3.3.18/reqable-app-macos-arm64.dmg",
   "bundleId": "com.reqable.macosx",
   "homepage": "https://reqable.com/",
   "homebrew_cask": "reqable",
   "fileName": "reqable-app-macos-arm64.dmg",
-  "sha": "9293c0eb1babc445a4ed2bc4044cb474edef1ef5d52492817944c1d5c769deaf",
+  "sha": "aa7dc80dbb314bc120064ce7387141fdf48fd5f414ab05c0097d3c7a8396a23a",
   "category": "Developer Tools",
   "publisher": "Reqable",
   "previous_version": "3.3.17"

@@ -11,5 +11,12 @@
   "sha": "e2e4262153343d954a0887128bc0c6dbe7895fc1ef17984df4572bfd31e885f7",
   "category": "Developer Tools",
   "publisher": "MassCode",
-  "previous_version": "6.4.0"
+  "previous_version": "6.4.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e2e4262153343d954a0887128bc0c6dbe7895fc1ef17984df4572bfd31e885f7",
+    "url": "https://github.com/massCodeIO/massCode/releases/download/v6.4.0/massCode-6.4.0-arm64.dmg",
+    "appName": "massCode.app",
+    "bundleId": "io.masscode.app"
+  }
 }

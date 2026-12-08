@@ -11,5 +11,12 @@
   "sha": "cebd5d26c046441ac43a7ca701ef8ff6e213a94844c4550e62146b3adb45e0ae",
   "category": "Productivity",
   "publisher": "Milanote",
-  "previous_version": "3.18.154"
+  "previous_version": "3.18.154",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "cebd5d26c046441ac43a7ca701ef8ff6e213a94844c4550e62146b3adb45e0ae",
+    "url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.154.dmg",
+    "appName": "Milanote.app",
+    "bundleId": "com.milanote.app"
+  }
 }

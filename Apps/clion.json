@@ -1,14 +1,14 @@
 {
   "name": "CLion",
   "description": "C and C++ IDE",
-  "version": "2026.3.0.3",
-  "url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg",
-  "vendor_url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg",
+  "version": "2026.3.1",
+  "url": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.dmg",
+  "vendor_url": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.dmg",
   "bundleId": "com.jetbrains.CLion",
   "homepage": "https://www.jetbrains.com/clion/",
   "homebrew_cask": "clion",
-  "fileName": "CLion-2026.3.0.3-aarch64.dmg",
-  "sha": "676c5cd7c9a8adf51023926ed5185f87fd96fa1bb4e21c2fca83df41b971a3d5",
+  "fileName": "CLion-2026.3.1-aarch64.dmg",
+  "sha": "a693fb353911c37600dc3ade09982647b9092214c0be34540fd9cf357f1249a8",
   "changelog": "https://www.jetbrains.com/clion/whatsnew/",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:48:18Z",
@@ -22,12 +22,5 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.0.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "676c5cd7c9a8adf51023926ed5185f87fd96fa1bb4e21c2fca83df41b971a3d5",
-    "url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg",
-    "appName": "CLion.app",
-    "bundleId": "com.jetbrains.CLion"
-  }
+  "previous_version": "2026.3.0.3"
 }

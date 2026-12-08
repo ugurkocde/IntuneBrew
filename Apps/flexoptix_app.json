@@ -1,22 +1,15 @@
 {
   "name": "FLEXOPTIX App",
   "description": "Connect to your FLEXBOX without cables and configure transceivers",
-  "version": "5.71.0-latest",
-  "url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.71.0-latest-arm64.dmg",
-  "vendor_url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.71.0-latest-arm64.dmg",
+  "version": "5.72.0-latest",
+  "url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.72.0-latest-arm64.dmg",
+  "vendor_url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.72.0-latest-arm64.dmg",
   "bundleId": "net.flexoptix.flexoptix.app",
   "homepage": "https://www.flexoptix.net/en/flexoptix-app/#",
   "homebrew_cask": "flexoptix",
-  "fileName": "FLEXOPTIX App-5.71.0-latest-arm64.dmg",
-  "sha": "bbeca029f0588cb60f41052f12f7a80b4f43d07b113aeab592e0f05c0b667252",
+  "fileName": "FLEXOPTIX App-5.72.0-latest-arm64.dmg",
+  "sha": "41962b9739cf5c4d305da486f5a116cc93300875d0e0fd19da732608d42520b8",
   "category": "Utilities",
   "publisher": "Flexoptix GmbH",
-  "previous_version": "5.71.0-latest",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "bbeca029f0588cb60f41052f12f7a80b4f43d07b113aeab592e0f05c0b667252",
-    "url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/FLEXOPTIX%20App-5.71.0-latest-arm64.dmg",
-    "appName": "FLEXOPTIX App.app",
-    "bundleId": "net.flexoptix.flexoptix.app"
-  }
+  "previous_version": "5.71.0-latest"
 }
