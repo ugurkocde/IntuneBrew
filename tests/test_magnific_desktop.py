@@ -1,8 +1,10 @@
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -42,7 +44,7 @@ class MagnificDesktopCollectorTests(unittest.TestCase):
                 inspect=fake_inspect,
                 fetch_manifest=fake_manifest,
             )
-            expected_url_157 = "https://cdn.magnific.com/ait/magnific-desktop/1.5.7/macos-aarch64.dmg"
+            expected_url_157 = "https://cdn.magnific.com/ait/magnific-desktop/1.5.7/Magnific_1.5.7_aarch64.dmg"
             self.assertEqual(manifest_urls, [self.spec.manifest_url])
             self.assertEqual(
                 calls,
@@ -61,8 +63,8 @@ class MagnificDesktopCollectorTests(unittest.TestCase):
                 return collect.SignedBundleObservation(
                     artifact_sha256="b" * 64,
                     bundle_id=bundle_id,
-                    short_version="1.6.0",
-                    bundle_version="1.6.0",
+                    short_version="2.0.6",
+                    bundle_version="2.0.6",
                     team_id=team_id,
                 )
 
@@ -70,16 +72,40 @@ class MagnificDesktopCollectorTests(unittest.TestCase):
                 self.spec,
                 apps_folder=root,
                 inspect=fake_upgrade,
-                fetch_manifest=lambda _url: {"version": "1.6.0"},
+                fetch_manifest=lambda _url: {"version": "2.0.6"},
             )
-            expected_url_160 = "https://cdn.magnific.com/ait/magnific-desktop/1.6.0/macos-aarch64.dmg"
-            self.assertEqual(second["version"], "1.6.0")
+            expected_url_206 = "https://cdn.magnific.com/ait/magnific-desktop/2.0.6/Magnific_2.0.6_aarch64.dmg"
+            self.assertEqual(second["version"], "2.0.6")
             self.assertEqual(second["previous_version"], "1.5.7")
-            self.assertEqual(second["url"], expected_url_160)
+            self.assertEqual(second["url"], expected_url_206)
             saved = json.loads((Path(root) / "magnific_desktop.json").read_text())
-            self.assertEqual(saved["version"], "1.6.0")
-            self.assertEqual(saved["url"], expected_url_160)
+            self.assertEqual(saved["version"], "2.0.6")
+            self.assertEqual(saved["url"], expected_url_206)
             self.assertEqual(saved["sha"], "b" * 64)
+
+    def test_legacy_template_404_fails_at_download(self):
+        old_spec = replace(
+            self.spec,
+            url_template="https://cdn.magnific.com/ait/magnific-desktop/{version}/macos-aarch64.dmg",
+        )
+        _, url = collect._resolve_direct_vendor_versioned_url(
+            old_spec, fetch_manifest=lambda _url: {"version": "2.0.6"}
+        )
+        response = mock.Mock(
+            status_code=404, url=url, headers={"content-type": "application/x-apple-diskimage"}
+        )
+        target = io.BytesIO()
+        with mock.patch.object(
+            collect.requests.adapters.HTTPAdapter, "send", return_value=response
+        ) as send:
+            with self.assertRaises(collect.CatalogVersionHold) as refusal:
+                collect._stream_direct_vendor_dmg(url, target)
+
+        self.assertEqual(refusal.exception.code, "STABLE_DOWNLOAD_REFUSED")
+        self.assertEqual(send.call_args.args[0].url, url)
+        self.assertEqual(target.getvalue(), b"")
+        response.iter_content.assert_not_called()
+        response.close.assert_called_once()
 
     def test_refusal_preserves_existing_catalog_entry(self):
         with tempfile.TemporaryDirectory() as root:
@@ -603,7 +629,6 @@ class MagnificDesktopCollectorTests(unittest.TestCase):
 
     def test_stream_direct_vendor_dmg_rejects_redirect_without_draining(self):
         from http.server import BaseHTTPRequestHandler, HTTPServer
-        import io
         import threading
 
         redirect_body_sent = {"bytes": 0}
@@ -714,6 +739,29 @@ class MagnificDesktopCollectorTests(unittest.TestCase):
                 )
             self.assertEqual(result, ("1.5.7", "1.5.7"))
             run_codesign.assert_called_once()
+
+    def test_signed_dmg_rejects_wrong_team_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._make_fake_app(root / "Magnific.app", version="2.0.6")
+            fixture_signer = "ABCDEFGHIJ"
+
+            def fake_codesign(command, **_kwargs):
+                requirement = command[4]
+                matches = f'certificate leaf[subject.OU] = "{fixture_signer}"' in requirement
+                return mock.Mock(returncode=0 if matches else 1)
+
+            with mock.patch.object(collect.subprocess, "run", side_effect=fake_codesign) as run:
+                result = collect._mounted_bundle_metadata(
+                    root, self.spec.bundle_id, team_id=self.spec.team_id
+                )
+
+            self.assertIsInstance(result, collect.InspectionRefusal)
+            self.assertEqual((result.code, result.integrity), ("SIGNATURE_UNVERIFIED", True))
+            run.assert_called_once()
+            self.assertIn(
+                f'certificate leaf[subject.OU] = "{self.spec.team_id}"', run.call_args.args[0][4]
+            )
 
     def test_signed_dmg_fails_closed_on_unreadable_volume_metadata_or_descendant(self):
         for rel_parts in ((".Trashes",), (".Trashes", "nested")):
