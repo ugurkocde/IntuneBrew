@@ -124,6 +124,130 @@ class DecisionTests(unittest.TestCase):
 
 
 
+class CatalogVersionHoldTests(unittest.TestCase):
+    class_a_hold_reasons = {
+        'android-studio': 'short 2026.2 and the AI build leave patch 2.11 unproven',
+        'anki': 'the month spelling differs and the build field does not prove equivalence',
+        'brave-browser': 'the Chromium-prefixed version and recorded 1.x version use different schemes',
+        'capcut': 'both bundle fields omit revision 4841',
+        'cmux': 'build 113 does not prove revision .2 and the short equals the prior',
+        'expandrive': 'both bundle fields omit revision 923',
+        'filemaker-pro': 'both bundle fields omit revision 54',
+        'firefox@developer-edition': 'neither short 162.0 nor build 16226.12.2 proves beta b5',
+        'floorp': 'the <v>@<firefox> suffix has no supported catalog ordering',
+        'goodsync': 'the cask omits .4 and the replay lacks the required vendor checksum',
+        'hopper-disassembler': 'the installer identifies itself as the demo',
+        'hoppscotch': 'the bundle fields omit the hotfix tag suffix',
+        'kdenlive': 'short 26.08 is lower than prior 26.08.2 even though the build matches the source',
+        'reaper': 'the _<hex>u revision suffix lacks consumer ordering and CVE support',
+        'resilio-sync': 'both bundle fields omit revision 1080',
+        'shottr': 'neither short 1.10.0 nor build 154 proves prerelease b',
+        'sync': 'the cask omits .2 and the replay lacks the required vendor checksum',
+        'utm': 'build 132 does not prove revision -2 and the short equals the prior',
+        'wechat': 'build 270604 matches the comma field but the short omits release component .12',
+        'xmind': 'the timestamp distinguishes builds that share the same short version',
+    }
+    fixture = Path(__file__).parent / 'fixtures/full_sync_47392491386_version_holds.json'
+    rows = json.loads(fixture.read_text())
+    rows_by_cask = {row['cask']: row for row in rows}
+
+    @staticmethod
+    def replay_request(row):
+        i = request(row['source'], row['short'], row['prior'])
+        observation = replace(i.observation, bundle_version=row['build'])
+        return replace(i, source_cask=row['cask'], observation=observation)
+
+    def assert_collector_holds(self, row, *, prior_source=None):
+        import test_dmg_reconciliation as integration
+
+        cask = row['cask']
+        observation = policy.BundleObservation(integration.SHA, integration.BUNDLE,
+                                               row['short'], row['build'])
+        prior_source = row['prior'] if prior_source is None else prior_source
+        old, new, report = integration.CollectorIntegrationTests.run_case(
+            self, observation, raw=row['source'], prior=row['prior'],
+            declared_sha=integration.SHA, cask=cask,
+            prior_url=f'https://example.invalid/{cask}-{prior_source}.dmg',
+            current_url=f"https://example.invalid/{cask}-{row['source']}.dmg")
+        self.assertEqual(old, new)
+        self.assertEqual([(e['cask'], e['action'], e['reason']) for e in report['versionEvidence']],
+                         [(cask, 'HOLD', 'RELATION_UNPROVEN')])
+        self.assertEqual(report['failures'],
+                         [{'cask': cask, 'stage': 'collection', 'reason': 'RELATION_UNPROVEN'}])
+
+    def test_full_sync_hold_replay_preserves_each_reason_code(self):
+        self.assertEqual(len(self.rows), 31)
+        self.assertEqual(len(self.rows_by_cask), 31)
+        self.assertIn('bambu-studio', self.rows_by_cask)
+        for row in self.rows:
+            cask = row['cask']
+            with self.subTest(cask=cask):
+                i = self.replay_request(row)
+                reason = 'RELATION_UNPROVEN'
+                if cask == 'bambu-studio':
+                    reason = 'BUILD_MALFORMED'
+                    i = replace(i, observation=policy.InspectionRefusal(reason, True, SHA))
+                decision = policy.reconcile(i)
+                self.assertEqual((decision.action, decision.reason), ('HOLD', reason))
+
+    def test_class_a_rows_hold_and_preserve_catalog_bytes(self):
+        self.assertEqual(len(self.class_a_hold_reasons), 20)
+        for cask, reason in self.class_a_hold_reasons.items():
+            with self.subTest(cask=cask, hold_reason=reason):
+                self.assert_collector_holds(self.rows_by_cask[cask])
+
+    def test_anki_month_spelling_stays_held_with_changed_build_or_large_components(self):
+        row = self.rows_by_cask['anki']
+        for prior in (row['prior'], row['short']):
+            with self.subTest(changed_build='2', prior=prior):
+                self.assert_collector_holds({**row, 'build': '2', 'prior': prior})
+
+        cases = [('026', '5'), ('26', '05'), ('1000000000', '5'),
+                 ('26', '9007199254740992'), ('26', '9007199254740993'),
+                 ('999999999', '999999999')]
+        for year, patch in cases:
+            with self.subTest(year=year, patch=patch):
+                self.assert_collector_holds({**row, 'source': f'{year}.09.{patch}',
+                                             'short': f'{year}.9.{patch}', 'prior': f'{year}.09.4'})
+
+    def test_brave_cross_scheme_versions_stay_held(self):
+        row = self.rows_by_cask['brave-browser']
+        for prior in (row['prior'], '158.1.100.61', '159.1.100.61'):
+            with self.subTest(prior=prior):
+                self.assert_collector_holds({**row, 'prior': prior})
+
+    def test_hoppscotch_tags_and_distinct_builds_stay_held(self):
+        row = self.rows_by_cask['hoppscotch']
+        changes = [{}, *row['mismatches'], {'build': '26.11.1.1'}, {'prior': '26.11.1-1'}]
+        for change in changes:
+            with self.subTest(change=change):
+                self.assert_collector_holds({**row, **change})
+
+    def test_xmind_older_and_newer_timestamps_stay_held_at_the_same_short_version(self):
+        row = self.rows_by_cask['xmind']
+        for timestamp in ('202611160639', '202611160641'):
+            with self.subTest(timestamp=timestamp):
+                self.assert_collector_holds({**row, 'source': f"{row['short']}-{timestamp}",
+                                             'build': f'{timestamp}0', 'prior': row['short']},
+                                            prior_source=row['source'])
+
+    def test_floorp_and_reaper_suffixes_stay_held_with_or_without_capabilities(self):
+        floorp = self.rows_by_cask['floorp']
+        floorp_patch = {**floorp, 'source': '12.21.10', 'short': '12.21.10@161.0'}
+        cases = [
+            {**floorp, 'short': '12.21.4@999.999', 'build': None},
+            floorp_patch,
+            {**floorp_patch, 'prior': '12.21.9@161.0'},
+            self.rows_by_cask['reaper'],
+        ]
+        for row in cases:
+            i = self.replay_request(row)
+            for caps in (policy.CATALOG_CONSUMER_CAPABILITIES, frozenset()):
+                with self.subTest(cask=row['cask'], short=row['short'], prior=row['prior'], caps=caps):
+                    decision = policy.reconcile(replace(i, consumer_caps=caps))
+                    self.assertEqual((decision.action, decision.reason), ('HOLD', 'RELATION_UNPROVEN'))
+
+
 class StableOrdinalTests(unittest.TestCase):
     def stable_request(self, prior='2.152.0-stable.3', ordinal='4', core='2.152.0'):
         return request(core + ',stable.' + ordinal + ',8640929', core + '-stable.' + ordinal, prior)

@@ -457,11 +457,12 @@ class InspectorTests(unittest.TestCase):
 
 class CollectorIntegrationTests(unittest.TestCase):
     def run_case(self, observation, raw='2.0.0', prior='1.0', *, declared_sha='no_check', vendor_sha=None,
-                 current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1):
-        url = 'https://formulae.brew.sh/api/cask/fixture.json'
+                 current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1,
+                 cask='fixture'):
+        url = f'https://formulae.brew.sh/api/cask/{cask}.json'
         app = {'name': 'Fixture', 'version': raw.split(',')[0], 'bundleId': BUNDLE,
                'fileName': 'fixture.dmg', 'url': current_url,
-               'homebrew_cask': 'fixture', 'vendor_url': current_url}
+               'homebrew_cask': cask, 'vendor_url': current_url}
         with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
             root = Path(directory)
             (root / 'Apps').mkdir()
