@@ -1,7 +1,7 @@
 {
   "app_name": "Gimp",
   "app_key": "gimp",
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-08",
   "total_cves": 114,
   "summary": {
     "critical": 1,
