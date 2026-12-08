@@ -179,7 +179,8 @@ class IdentityStreamingAndProgressTests(unittest.TestCase):
         import io
         from types import SimpleNamespace
         budget = c.IdentityBudget(byte_limit=5)
-        response = SimpleNamespace(raise_for_status=lambda: None, iter_content=lambda **kw: iter([b'ab', b'cd']))
+        response = SimpleNamespace(headers={}, raise_for_status=lambda: None,
+                                   iter_content=lambda **kw: iter([b'ab', b'cd']))
         with patch.object(c, '_https_discovery_response', side_effect=lambda *a: contextlib.nullcontext(response)):
             self.assertEqual(c._stream_to_temp_file('https://example.test/a.dmg', 'fixture', io.BytesIO(), https_only=True, charge=budget.charge), 4)
             with self.assertRaises(c._IdentityBudgetExceeded):
