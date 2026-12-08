@@ -16,12 +16,17 @@ cleanup() {
 trap cleanup EXIT
 hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount_dir" >/dev/null
 mounted=true
-payload=$(find "$mount_dir" -type d -name '*.app' -print -quit)
+find_payload() (
+  cd "$mount_dir" &&
+    find . \( -path './.Trashes' -o -path './.Spotlight-V100' -o -path './.fseventsd' \) \
+      -type d -prune -o "$@" -print -quit
+)
+payload=$(find_payload -type d -name '*.app')
 if [ -z "$payload" ]; then
-  payload=$(find "$mount_dir" -name '*.pkg' -print -quit)
+  payload=$(find_payload -name '*.pkg')
 fi
 if [ -z "$payload" ]; then
   echo 'Nested disk image contains no app or installer package' >&2
   exit 1
 fi
-ditto "$payload" "$extracted_dir/$(basename "$payload")"
+ditto "$mount_dir/$payload" "$extracted_dir/$(basename "$payload")"
