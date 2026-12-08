@@ -1732,9 +1732,9 @@ function Invoke-CveDataRequest {
     }
 }
 
-# Prefer the working directory's full CVE dataset and use the published compact feed when absent.
+# Prefer the working directory's full CVE dataset and use the compact feed for catalog manifests.
 function Get-AppCveInfo {
-    param([string]$appKey)
+    param([string]$appKey, [switch]$LocalOnly)
 
     $keyPattern = '^[a-z0-9][a-z0-9._-]*\z'
     try {
@@ -1749,8 +1749,9 @@ function Get-AppCveInfo {
             }
         }
 
-        if ($appKey -cnotmatch $keyPattern -or $appKey.Contains('..')) { throw 'Invalid CVE app key.' }
-        $response = Invoke-CveDataRequest ('https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/CVE-Holds/' + $appKey + '.json')
+        if ($LocalOnly) { return $null }
+        if ($localKey -cnotmatch $keyPattern -or $localKey.Contains('..')) { throw 'Invalid CVE app key.' }
+        $response = Invoke-CveDataRequest ('https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/CVE-Holds/' + $localKey + '.json')
         if ($response.StatusCode -eq 404) { return $null }
         if ($response.StatusCode -ne 200 -or $response.Content -isnot [string] -or
             [Text.Encoding]::UTF8.GetByteCount($response.Content) -gt 16MB) { throw 'Invalid CVE response.' }
@@ -1760,14 +1761,14 @@ function Get-AppCveInfo {
         $keys = @($compact.PSObject.Properties.Name)
         if ($keys.Count -ne 4 -or @($keys | Where-Object { $_ -cnotin @('schema_version', 'app_key', 'source_sha256', 'vulnerabilities') }).Count -ne 0 -or
             ($compact.schema_version -isnot [int] -and $compact.schema_version -isnot [long]) -or $compact.schema_version -ne 1 -or
-            $compact.app_key -isnot [string] -or $compact.app_key -cne $appKey -or
+            $compact.app_key -isnot [string] -or $compact.app_key -cne $localKey -or
             $compact.source_sha256 -isnot [string] -or $compact.source_sha256 -cnotmatch '^[0-9a-f]{64}\z') {
             throw 'Malformed compact CVE envelope.'
         }
         return (ConvertTo-CveDataset $compact)
     }
     catch {
-        $subject = if ($appKey -cmatch $keyPattern) { "CVE data for $appKey" } else { 'CVE data' }
+        $subject = if ($localKey -cmatch $keyPattern -and -not $localKey.Contains('..')) { "CVE data for $localKey" } else { 'CVE data' }
         Write-Host "$subject could not be validated." -ForegroundColor Red
         return [pscustomobject]@{ vulnerabilities = @(); DataError = $true }
     }
@@ -2338,7 +2339,7 @@ function Get-IntuneApp {
                     # Use originalAppName for consistency if appKey is derived from the name
                     $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1]) # This uses the JSON filename, which is fine
                     
-                    $cveInfo = Get-AppCveInfo -appKey $appKey
+                    $cveInfo = Get-AppCveInfo -appKey $appKey -LocalOnly:($jsonUrl -eq 'local-upload://selected' -or $jsonUrl.StartsWith('file://'))
                     $securityImpact = Get-CveUpdateImpact -CurrentVersion $intuneVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
                     if ($cveInfo.DataError -eq $true -and $SecurityHoldLevel -ne 'None') {
                         $securityImpact.Held = -not $IgnoreSecurityHold
