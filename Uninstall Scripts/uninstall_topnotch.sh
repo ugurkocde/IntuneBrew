@@ -17,6 +17,10 @@ fi
 echo "Stopping TopNotch if running..."
 pkill -f "TopNotch" 2>/dev/null || true
 
+# Kill application with bundle ID pl.maketheweb.TopNotch if running
+echo "Stopping application with bundle ID pl.maketheweb.TopNotch if running..."
+killall -9 "pl.maketheweb.TopNotch" 2>/dev/null || true
+
 # Remove /Applications/TopNotch.app
 echo "Removing /Applications/TopNotch.app..."
 if [ -d "/Applications/TopNotch.app" ]; then

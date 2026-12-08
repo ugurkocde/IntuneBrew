@@ -25,12 +25,44 @@ elif [ -f "/Applications/Aurora HDR.app" ]; then
     rm -f "/Applications/Aurora HDR.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019
+echo "Removing $HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019..."
+if [ -d "$HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019" ]; then
+    rm -rf "$HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019" ]; then
+    rm -f "$HOME/Library/Application Scripts/DPA6233TPQ.com.macphun.aurorahdr2019" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.macphun.aurorahdr2019.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.macphun.auroraHDR2019
 echo "Removing $HOME/Library/Caches/com.macphun.auroraHDR2019..."
 if [ -d "$HOME/Library/Caches/com.macphun.auroraHDR2019" ]; then
     rm -rf "$HOME/Library/Caches/com.macphun.auroraHDR2019" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.macphun.auroraHDR2019" ]; then
     rm -f "$HOME/Library/Caches/com.macphun.auroraHDR2019" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019
+echo "Removing $HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019..."
+if [ -d "$HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019" ]; then
+    rm -rf "$HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019" ]; then
+    rm -f "$HOME/Library/Group Containers/DPA6233TPQ.com.macphun.aurorahdr2019" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.macphun.aurorahdr2019
+echo "Removing $HOME/Library/HTTPStorages/com.macphun.aurorahdr2019..."
+if [ -d "$HOME/Library/HTTPStorages/com.macphun.aurorahdr2019" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.macphun.aurorahdr2019" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.macphun.aurorahdr2019" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.macphun.aurorahdr2019" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.macphun.auroraHDR2019.plist
