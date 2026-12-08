@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-08T15:19:00.114Z",
+  "last_full_scan": "2026-12-08T20:24:38.611Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -7049,8 +7049,8 @@
       "name": "Simplenote"
     },
     "sirimote": {
-      "last_checked": "2026-01-17T08:37:42.173Z",
-      "bundle_id": "com.EvenDevelopment.SiriMote",
+      "last_checked": "2026-12-08T20:24:38.606Z",
+      "bundle_id": "at.EternalStorms.SiriMote-nonappstore",
       "status": "verified",
       "source": "file",
       "name": "SiriMote"
