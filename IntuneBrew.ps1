@@ -1671,30 +1671,105 @@ catch {
 
 # Core Functions
 
-# Gets CVE information for an app from the CVE JSON file
-function Get-AppCveInfo {
-    param(
-        [string]$appKey
-    )
-    
-    if ([string]::IsNullOrEmpty($appKey)) {
-        return $null
-    }
-    
-    # Convert app key to lowercase and remove any spaces
-    $appKey = $appKey.ToLower().Replace(" ", "_")
-    $cvePath = Join-Path $PWD "CVE\$appKey.json"
-    
-    if (-not (Test-Path $cvePath)) {
-        return $null
-    }
-    
+# The stream reader is independently testable without making a network request.
+function Read-BoundedCveContent {
+    param([IO.Stream]$Stream, [Threading.CancellationToken]$CancellationToken,
+        [ValidateRange(1, 2147483647)][int]$TimeoutMilliseconds = 20000,
+        [Diagnostics.Stopwatch]$RequestTimer = [Diagnostics.Stopwatch]::StartNew())
+    $body = [IO.MemoryStream]::new()
     try {
-        $cveInfo = Get-Content $cvePath -Raw | ConvertFrom-Json
-        return (ConvertTo-CveDataset $cveInfo)
+        $buffer = [byte[]]::new(8192)
+        while ($true) {
+            $read = $Stream.ReadAsync($buffer, 0, $buffer.Length, $CancellationToken)
+            $remaining = $TimeoutMilliseconds - $RequestTimer.ElapsedMilliseconds
+            # .NET Framework can leave an in-flight read pending after token cancellation.
+            if ($remaining -le 0 -or -not $read.Wait([int]$remaining)) {
+                # The transport disposes the stream and response. Observe any late fault with
+                # a managed delegate so completion does not need a PowerShell runspace.
+                $task = [Linq.Expressions.Expression]::Parameter([Threading.Tasks.Task], 'task')
+                $fault = [Linq.Expressions.Expression]::Property($task, 'Exception')
+                $observeFault = [Linq.Expressions.Expression]::Lambda([Action[Threading.Tasks.Task]], $fault, $task).Compile()
+                $null = $read.ContinueWith($observeFault, [Threading.CancellationToken]::None,
+                    [Threading.Tasks.TaskContinuationOptions]'OnlyOnFaulted, ExecuteSynchronously', [Threading.Tasks.TaskScheduler]::Default)
+                throw [TimeoutException]::new('CVE response body read timed out.')
+            }
+            $count = $read.GetAwaiter().GetResult()
+            if ($count -eq 0) { break }
+            if ($body.Length + $count -gt 16MB) { throw 'CVE response exceeds size limit.' }
+            $body.Write($buffer, 0, $count)
+        }
+        return [Text.UTF8Encoding]::new($false, $true).GetString($body.ToArray())
+    }
+    finally { $body.Dispose() }
+}
+
+# Fixed public trust root, redirects disabled, and a bounded streaming read (16 MiB/20 seconds).
+# Kept separate so offline tests never need a network or Graph connection.
+function Invoke-CveDataRequest {
+    param([string]$Uri, [ValidateRange(1, 2147483647)][int]$TimeoutMilliseconds = 20000)
+    if ($Uri -cnotmatch '^https://raw\.githubusercontent\.com/ugurkocde/IntuneBrew/main/CVE-Holds/[a-z0-9][a-z0-9._-]*\.json\z' -or
+        $Uri.Contains('..')) { throw 'Invalid CVE feed URL.' }
+    $handler = $null; $client = $null; $deadline = $null; $response = $null; $stream = $null
+    try {
+        $handler = [Net.Http.HttpClientHandler]::new()
+        $handler.AllowAutoRedirect = $false
+        $client = [Net.Http.HttpClient]::new($handler)
+        $deadline = [Threading.CancellationTokenSource]::new()
+        $requestTimer = [Diagnostics.Stopwatch]::StartNew()
+        $deadline.CancelAfter($TimeoutMilliseconds)
+        $response = $client.GetAsync($Uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead, $deadline.Token).GetAwaiter().GetResult()
+        $status = [int]$response.StatusCode
+        if ($status -ne 200) { return [pscustomobject]@{ StatusCode = $status; Content = $null } }
+        $limit = 16MB
+        if ($response.Content.Headers.ContentLength -gt $limit) { throw 'CVE response exceeds size limit.' }
+        $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+        return [pscustomobject]@{ StatusCode = 200; Content = (Read-BoundedCveContent $stream $deadline.Token $TimeoutMilliseconds $requestTimer) }
+    }
+    finally {
+        foreach ($resource in @($stream, $response, $client, $handler, $deadline)) {
+            if ($null -ne $resource) { $resource.Dispose() }
+        }
+    }
+}
+
+# Prefer the working directory's full CVE dataset and use the compact feed for catalog manifests.
+function Get-AppCveInfo {
+    param([string]$appKey, [switch]$LocalOnly)
+
+    $keyPattern = '^[a-z0-9][a-z0-9._-]*\z'
+    try {
+        # Preserve the local filename normalization used by existing checkouts.
+        $localKey = $appKey.ToLower().Replace(' ', '_')
+        if ($localKey -and $localKey -notmatch '[/\\:]' -and
+            $localKey.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -eq -1) {
+            $cvePath = Join-Path $PWD "CVE/$localKey.json"
+            if (Test-Path -LiteralPath $cvePath -ErrorAction Stop) {
+                $cveInfo = Get-Content -LiteralPath $cvePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+                return (ConvertTo-CveDataset $cveInfo)
+            }
+        }
+
+        if ($LocalOnly) { return $null }
+        if ($localKey -cnotmatch $keyPattern -or $localKey.Contains('..')) { throw 'Invalid CVE app key.' }
+        $response = Invoke-CveDataRequest ('https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/CVE-Holds/' + $localKey + '.json')
+        if ($response.StatusCode -eq 404) { return $null }
+        if ($response.StatusCode -ne 200 -or $response.Content -isnot [string] -or
+            [Text.Encoding]::UTF8.GetByteCount($response.Content) -gt 16MB) { throw 'Invalid CVE response.' }
+
+        $compact = $response.Content | ConvertFrom-Json -NoEnumerate -ErrorAction Stop
+        if ($compact -isnot [pscustomobject]) { throw 'Malformed compact CVE dataset.' }
+        $keys = @($compact.PSObject.Properties.Name)
+        if ($keys.Count -ne 4 -or @($keys | Where-Object { $_ -cnotin @('schema_version', 'app_key', 'source_sha256', 'vulnerabilities') }).Count -ne 0 -or
+            ($compact.schema_version -isnot [int] -and $compact.schema_version -isnot [long]) -or $compact.schema_version -ne 1 -or
+            $compact.app_key -isnot [string] -or $compact.app_key -cne $localKey -or
+            $compact.source_sha256 -isnot [string] -or $compact.source_sha256 -cnotmatch '^[0-9a-f]{64}\z') {
+            throw 'Malformed compact CVE envelope.'
+        }
+        return (ConvertTo-CveDataset $compact)
     }
     catch {
-        Write-Host "CVE data for $appKey could not be validated." -ForegroundColor Red
+        $subject = if ($localKey -cmatch $keyPattern -and -not $localKey.Contains('..')) { "CVE data for $localKey" } else { 'CVE data' }
+        Write-Host "$subject could not be validated." -ForegroundColor Red
         return [pscustomobject]@{ vulnerabilities = @(); DataError = $true }
     }
 }
@@ -2264,7 +2339,7 @@ function Get-IntuneApp {
                     # Use originalAppName for consistency if appKey is derived from the name
                     $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1]) # This uses the JSON filename, which is fine
                     
-                    $cveInfo = Get-AppCveInfo -appKey $appKey
+                    $cveInfo = Get-AppCveInfo -appKey $appKey -LocalOnly:($jsonUrl -eq 'local-upload://selected' -or $jsonUrl.StartsWith('file://'))
                     $securityImpact = Get-CveUpdateImpact -CurrentVersion $intuneVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
                     if ($cveInfo.DataError -eq $true -and $SecurityHoldLevel -ne 'None') {
                         $securityImpact.Held = -not $IgnoreSecurityHold

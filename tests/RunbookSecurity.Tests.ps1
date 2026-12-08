@@ -165,8 +165,9 @@ $script:requests = 0; $script:response = @{ StatusCode = 200; Content = $dataset
 function Invoke-CveDataRequest {
     param($Uri)
     $script:requests++
-    if ($Uri -cnotmatch '^https://raw\.githubusercontent\.com/ugurkocde/IntuneBrew/main/CVE-Holds/fixture[a-z0-9_]*\.json\z') { throw 'Wrong feed trust root or key.' }
-    if ($script:requestThrows) { throw 'mock timeout' }
+    $script:lastCveUri = $Uri
+    if ($Uri -cnotmatch '^https://raw\.githubusercontent\.com/ugurkocde/IntuneBrew/main/CVE-Holds/(?:fixture[a-z0-9_]*|my_?app)\.json\z') { throw 'Wrong feed trust root or key.' }
+    if ($script:requestThrows) { throw [TimeoutException]::new('Mock CVE body read timeout.') }
     return $script:response
 }
 $SecurityHoldLevel = 'None'; $IgnoreSecurityHold = $false; $url = 'https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/fixture.json'
@@ -281,36 +282,129 @@ $intuneAppVersions = @(1..12 | ForEach-Object { [pscustomobject]@{ Name="Fake$_"
     if ($LASTEXITCODE -ne 0) { throw 'All-held unattended run did not exit 0.' }
 }
 finally { Remove-Item $fixture -Force }
-# The CLI also validates local datasets: configured malformed data is held, an absent file stays unavailable.
+# Both scripts ship standalone. Keep their transport and bounded reader identical.
 $cliAst = $asts['IntuneBrew.ps1']
-$localReader = $cliAst.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-AppCveInfo' }, $true)
-Invoke-Expression $localReader.Extent.Text
+foreach ($name in @('Read-BoundedCveContent', 'Invoke-CveDataRequest', 'Get-AppCveInfo')) {
+    $cliReader = $cliAst.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true)
+    if (-not $cliReader) { throw "Missing CLI function $name" }
+    if ($name -eq 'Get-AppCveInfo') {
+        Invoke-Expression $cliReader.Extent.Text
+    }
+    else {
+        $runbookReader = $asts['IntuneBrew_Runbook.ps1'].Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true)
+        if ($cliReader.Extent.Text -cne $runbookReader.Extent.Text) { throw "CVE transport drift: $name" }
+    }
+}
+
 $localDirectory = Join-Path ([IO.Path]::GetTempPath()) ('LocalCve-' + [guid]::NewGuid().ToString('N'))
 $null = [IO.Directory]::CreateDirectory((Join-Path $localDirectory 'CVE'))
 Push-Location $localDirectory
 try {
-    if ($null -ne (Get-AppCveInfo 'absent')) { throw 'Missing local CVE file changed semantics.' }
+    $script:response = @{ StatusCode = 200; Content = $dataset }
+    $before = $script:requests
     $localFile = Join-Path $localDirectory 'CVE/fixture.json'
-    $dataset | Set-Content $localFile
-    if ((Get-AppCveInfo 'fixture').vulnerabilities.Count -ne 1) { throw 'Valid local dataset rejected.' }
-    '{}' | Set-Content $localFile
-    $cveInfo = Get-AppCveInfo 'fixture'
-    if ($cveInfo.DataError -ne $true) { throw 'Malformed local dataset was not marked.' }
+    '{"vulnerabilities":[]}' | Set-Content -LiteralPath $localFile
+    $local = Get-AppCveInfo 'Fixture'
+    if ($null -eq $local -or $local.DataError -or $local.vulnerabilities.Count -ne 0 -or $script:requests -ne $before) {
+        throw 'A local CVE file did not take precedence.'
+    }
+    $local = Get-AppCveInfo 'Fixture' -LocalOnly
+    if ($null -eq $local -or $local.DataError -or $local.vulnerabilities.Count -ne 0 -or $script:requests -ne $before) {
+        throw 'A local-only lookup did not read the local CVE file.'
+    }
+    $customKey = 'fixture' + [char]0xE9
+    '{"vulnerabilities":[]}' | Set-Content -LiteralPath (Join-Path $localDirectory "CVE/$customKey.json")
+    if ($null -eq (Get-AppCveInfo $customKey) -or $script:requests -ne $before) {
+        throw 'A custom local key was incorrectly restricted to the published feed keys.'
+    }
+    '{}' | Set-Content -LiteralPath $localFile
+    $localError = Get-AppCveInfo 'fixture'
+    if (-not $localError.DataError -or $script:requests -ne $before) { throw 'Malformed local data fell through to the remote feed.' }
+    Remove-Item -LiteralPath $localFile
+
+    $local = Get-AppCveInfo 'fixture' -LocalOnly
+    if ($null -ne $local -or $script:requests -ne $before) {
+        throw "Local-only CVE lookup with no file must return null without a feed request. Requests made: $($script:requests - $before)."
+    }
+
+    $remote = Get-AppCveInfo 'fixture'
+    if ($remote.DataError -or $remote.vulnerabilities.Count -ne 1 -or $script:requests -ne $before + 1 -or
+        -not (Get-CveUpdateImpact '1' '2' $remote.vulnerabilities -HoldLevel High).Held) {
+        throw 'The compact feed did not reach the CLI hold evaluator.'
+    }
+    $script:response = @{ StatusCode = 404 }
+    if ($null -ne (Get-AppCveInfo 'fixture') -or $script:requests -ne $before + 2) { throw 'CLI 404 did not mean unavailable.' }
+
+    $before = $script:requests
+    foreach ($key in @('', '../fixture', 'Fixture/Other', 'fixture\other', 'fixture?other', '-fixture', "fixture`n", 'A..B', ('missing' + [char]0xE9))) {
+        if (-not (Get-AppCveInfo $key).DataError -or $script:requests -ne $before) {
+            throw 'Invalid CLI app key reached the transport or failed open.'
+        }
+    }
+
+    foreach ($case in @(@('MyApp', 'myapp'), @('My App', 'my_app'))) {
+        $key, $feedKey = $case
+        $before = $script:requests
+        $script:response = @{ StatusCode = 200; Content = $dataset.Replace('"fixture"', ('"' + $feedKey + '"')) }
+        $remote = Get-AppCveInfo $key
+        if ($null -eq $remote -or $remote.DataError -or $remote.vulnerabilities.Count -ne 1 -or
+            $script:requests -ne $before + 1 -or
+            $script:lastCveUri -cne "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/CVE-Holds/$feedKey.json") {
+            throw "CLI did not use the normalized feed key for $key."
+        }
+        $script:response.Content = $dataset.Replace('"fixture"', ('"' + $key + '"'))
+        if (-not (Get-AppCveInfo $key).DataError -or $script:requests -ne $before + 2) {
+            throw "CLI accepted a feed envelope with the unnormalized key $key."
+        }
+    }
+
+    $lookup = @($cliAst.FindAll({
+        param($node)
+        $node -is [Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Get-AppCveInfo'
+    }, $true))
+    if ($lookup.Count -ne 1) { throw 'Expected a single CLI CVE lookup call site.' }
+    $appKey = 'fixture'
+    $script:response = @{ StatusCode = 200; Content = $dataset }
+    $before = $script:requests
+    foreach ($jsonUrl in @('local-upload://selected', 'file:///local/fixture.json')) {
+        if ($null -ne (Invoke-Expression $lookup[0].Extent.Text) -or $script:requests -ne $before) {
+            throw "CLI CVE call site used the feed for $jsonUrl."
+        }
+    }
+    $jsonUrl = 'https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/fixture.json'
+    $remote = Invoke-Expression $lookup[0].Extent.Text
+    if ($null -eq $remote -or $remote.DataError -or $script:requests -ne $before + 1) {
+        throw 'CLI CVE call site did not use the feed for a catalog manifest.'
+    }
+
+    foreach ($badResponse in @(@{ StatusCode = 302 }, @{ StatusCode = 500 }, @{ StatusCode = 200; Content = ('x' * (16MB + 1)) },
+            @{ StatusCode = 200; Content = 'not json' }, @{ StatusCode = 200; Content = "[$dataset]" },
+            @{ StatusCode = 200; Content = $dataset.Replace('"fixture"', '"other"') },
+            @{ StatusCode = 200; Content = (New-TestCompact @(@{ cve_id = ''; severity = 'HIGH' })) })) {
+        $script:response = $badResponse
+        if (-not (Get-AppCveInfo 'fixture').DataError) { throw 'Invalid CLI feed was not marked as a data error.' }
+    }
+    $script:requestThrows = $true
+    $remoteError = Get-AppCveInfo 'fixture'
+    if (-not $remoteError.DataError) { throw 'CLI feed read failure failed open.' }
+
     $source = $sources['IntuneBrew.ps1']
     $start = $source.IndexOf('                    if ($cveInfo.DataError')
     $end = $source.IndexOf('                    Write-CveUpdateImpact', $start)
-    foreach ($level in @('None', 'High')) {
-        foreach ($ignore in @($false, $true)) {
-            $SecurityHoldLevel = $level; $IgnoreSecurityHold = $ignore
-            $securityImpact = [pscustomobject]@{ Held = $false }
-            Invoke-Expression $source.Substring($start, $end - $start)
-            if ($securityImpact.Held -ne ($level -ne 'None' -and -not $ignore)) { throw 'Malformed local CVE hold bypassed configured policy.' }
+    foreach ($cveInfo in @($localError, $remoteError)) {
+        foreach ($level in @('None', 'High')) {
+            foreach ($ignore in @($false, $true)) {
+                $SecurityHoldLevel = $level; $IgnoreSecurityHold = $ignore
+                $securityImpact = [pscustomobject]@{ Held = $false }
+                Invoke-Expression $source.Substring($start, $end - $start)
+                if ($securityImpact.Held -ne ($level -ne 'None' -and -not $ignore)) { throw 'CVE data error bypassed configured CLI policy.' }
+            }
         }
     }
 }
 finally { Pop-Location; Remove-Item $localDirectory -Recurse -Force }
 
-Write-Host 'Shared CVE grammar/hold parity, strict config/feed, stalled reads, both lookup paths, upload pin and unattended selection checks passed.'
+Write-Host 'Shared CVE evaluator and transport parity, strict config/feed, stalled reads, CLI local-only sources and normalized catalog fallback, both lookup paths, upload pin and unattended selection checks passed.'
 
 if ($env:OS -eq 'Windows_NT' -and $PSVersionTable.PSEdition -ne 'Desktop') {
     $windowsPowerShell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
