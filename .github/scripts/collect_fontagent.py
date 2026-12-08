@@ -51,25 +51,33 @@ def collect():
         dmg = stage / "FontAgent.dmg"
         digest = hashlib.sha256()
         size = 0
-        with requests.get(SOURCE, stream=True, timeout=(30, 120), allow_redirects=False) as response:
-            response.raise_for_status()
-            if response.status_code != 200:
-                raise ValueError(f"FontAgent vendor source unavailable: expected HTTP 200, got {response.status_code}")
-            content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
-            if content_type in {"text/html", "application/xhtml+xml"}:
-                raise ValueError(f"FontAgent vendor source unavailable: received {content_type} instead of a DMG")
-            with dmg.open("w+b") as stream:
-                for chunk in response.iter_content(1024 * 1024):
-                    size += len(chunk)
-                    if size > 2 * 1024**3:
-                        raise ValueError("FontAgent installer exceeds the download limit")
-                    stream.write(chunk)
-                    digest.update(chunk)
-                # The UDIF signature starts the 512-byte trailer at the end of the image.
-                if size >= 512:
-                    stream.seek(-512, 2)
-                if size < 512 or stream.read(4) != b"koly":
-                    raise ValueError("FontAgent vendor source unavailable: download has no UDIF DMG trailer")
+        with requests.Session() as session:
+            request = session.prepare_request(requests.Request("GET", SOURCE))
+            settings = session.merge_environment_settings(request.url, {}, True, None, None)
+            # Send through the adapter so redirect responses leave raw bodies unread
+            # while keeping TLS, proxy and CA settings from the Requests session.
+            response = session.get_adapter(request.url).send(request, timeout=(30, 120), **settings)
+            try:
+                response.raise_for_status()
+                if response.status_code != 200:
+                    raise ValueError(f"FontAgent vendor source unavailable: expected HTTP 200, got {response.status_code}")
+                content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+                if content_type in {"text/html", "application/xhtml+xml"}:
+                    raise ValueError(f"FontAgent vendor source unavailable: received {content_type} instead of a DMG")
+                with dmg.open("w+b") as stream:
+                    for chunk in response.iter_content(1024 * 1024):
+                        size += len(chunk)
+                        if size > 2 * 1024**3:
+                            raise ValueError("FontAgent installer exceeds the download limit")
+                        stream.write(chunk)
+                        digest.update(chunk)
+                    # The UDIF signature starts the 512-byte trailer at the end of the image.
+                    if size >= 512:
+                        stream.seek(-512, 2)
+                    if size < 512 or stream.read(4) != b"koly":
+                        raise ValueError("FontAgent vendor source unavailable: download has no UDIF DMG trailer")
+            finally:
+                response.close()
         version = inspect_installer(dmg, stage)
     data = {**previous, "name": "FontAgent", "description": "Font management and activation for macOS",
             "version": version, "previous_version": previous.get("version", version),
