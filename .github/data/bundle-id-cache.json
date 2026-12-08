@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-08T00:22:33.919Z",
+  "last_full_scan": "2026-12-08T00:47:04.273Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -3897,8 +3897,8 @@
       "name": "Jabra Direct"
     },
     "jami": {
-      "last_checked": "2026-01-17T08:37:42.110Z",
-      "bundle_id": "net.jami.jami",
+      "last_checked": "2026-12-08T00:47:04.265Z",
+      "bundle_id": "cx.ring",
       "status": "verified",
       "source": "file",
       "name": "Jami"
