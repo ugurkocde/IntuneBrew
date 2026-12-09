@@ -3643,7 +3643,8 @@ def main():
             app_info = get_homebrew_app_info(url)
             display_name = app_info['name']
             supported_apps.append(display_name)
-            file_name = f"{sanitize_filename(display_name)}.json"
+            # Keep Spotify's rollback baseline and output key together across display-name changes.
+            file_name = "spotify.json" if get_cask_token(url) == "spotify" else f"{sanitize_filename(display_name)}.json"
             file_path = os.path.join(apps_folder, file_name)
 
             if not claim_app_file(file_path, app_info.get("homebrew_cask")):

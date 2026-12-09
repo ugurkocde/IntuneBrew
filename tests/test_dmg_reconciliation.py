@@ -458,7 +458,7 @@ class InspectorTests(unittest.TestCase):
 class CollectorIntegrationTests(unittest.TestCase):
     def run_case(self, observation, raw='2.0.0', prior='1.0', *, declared_sha='no_check', vendor_sha=None,
                  current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1,
-                 cask='fixture', app_fields=None):
+                 cask='fixture', app_fields=None, catalog_file='fixture.json', prior_name=None):
         url = f'https://formulae.brew.sh/api/cask/{cask}.json'
         app = {'name': 'Fixture', 'version': raw.split(',')[0], 'bundleId': BUNDLE,
                'fileName': 'fixture.dmg', 'url': current_url,
@@ -467,8 +467,8 @@ class CollectorIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
             root = Path(directory)
             (root / 'Apps').mkdir()
-            path = root / 'Apps/fixture.json'
-            original = json.dumps(dict(app, version=prior, sha='b' * 64,
+            path = root / 'Apps' / catalog_file
+            original = json.dumps(dict(app, name=prior_name or app['name'], version=prior, sha='b' * 64,
                                        url=current_url if prior_url is None else prior_url)).encode()
             path.write_bytes(original)
             stack.enter_context(contextlib.chdir(root))
@@ -488,6 +488,7 @@ class CollectorIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.dict(os.environ, {'CATALOG_COLLECTION_REPORT': str(root / 'report.json')}))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
             c.main()
+            self.assertEqual(list((root / 'Apps').glob('*.json')), [path])
             result = path.read_bytes()
             report = json.loads((root / 'report.json').read_text())
             hash_again.assert_not_called()
@@ -534,8 +535,8 @@ class CollectorIntegrationTests(unittest.TestCase):
     def spotify_case(self, observation, **overrides):
         inputs = {
             'cask': 'spotify', 'raw': '1.2.3.4', 'prior': '1.2.3.4',
-            'current_url': c.SPOTIFY_DMG_URL,
-            'app_fields': {'bundleId': c.SPOTIFY_BUNDLE_ID, 'fileName': 'SpotifyARM64.dmg'},
+            'current_url': c.SPOTIFY_DMG_URL, 'catalog_file': 'spotify.json', 'prior_name': 'Spotify',
+            'app_fields': {'name': 'Spotify', 'bundleId': c.SPOTIFY_BUNDLE_ID, 'fileName': 'SpotifyARM64.dmg'},
         }
         return self.run_case(observation, **(inputs | overrides))
 
@@ -580,6 +581,20 @@ class CollectorIntegrationTests(unittest.TestCase):
                 old, new, report = self.spotify_case(None, expected_inspections=0, **changed)
                 self.assertEqual(old, new)
                 self.assertEqual(report['failures'][0]['reason'], 'SPOTIFY_SOURCE_CHANGED')
+
+    def test_spotify_display_name_change_cannot_bypass_existing_catalog_version(self):
+        renamed = {'name': 'Spotify Desktop', 'bundleId': c.SPOTIFY_BUNDLE_ID, 'fileName': 'SpotifyARM64.dmg'}
+        for version in ('1.2.3.3', '1.2.4.5'):
+            with self.subTest(version=version):
+                observation = c.SignedBundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, version,
+                                                        team_id=c.SPOTIFY_TEAM_ID)
+                old, new, report = self.spotify_case(observation, app_fields=renamed)
+                if version == '1.2.3.3':
+                    self.assertEqual(old, new)
+                    self.assertEqual(report['failures'][0]['reason'], 'DETECTION_REGRESSION')
+                else:
+                    self.assertEqual((json.loads(new)['version'], json.loads(new)['sha']), (version, SHA))
+                    self.assertEqual(report['failures'], [])
 
     def test_spotify_never_uses_unsigned_identity_observation(self):
         with patch.object(c, 'inspect_dmg_artifact') as inspect:
