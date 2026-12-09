@@ -11,5 +11,12 @@
   "sha": "857ab9d87e8530c3ce7f5461cc75b0f558e404cb0a4b77465e61bb71adf841bc",
   "category": "Productivity",
   "publisher": "Rize AI, Inc.",
-  "previous_version": "3.0.183"
+  "previous_version": "3.0.183",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "857ab9d87e8530c3ce7f5461cc75b0f558e404cb0a4b77465e61bb71adf841bc",
+    "url": "https://github.com/rize-io/lua/releases/download/v3.0.183/Rize-3.0.183-arm64.dmg",
+    "appName": "Rize.app",
+    "bundleId": "io.rize"
+  }
 }

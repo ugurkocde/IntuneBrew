@@ -11,5 +11,12 @@
   "sha": "aea06877ff32bba0c9627b162e3bb44473551936708e6a931b95a1ece4127454",
   "category": "Utilities",
   "publisher": "Royal Apps Ltd",
-  "previous_version": "6.4.5.1000"
+  "previous_version": "6.4.5.1000",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "aea06877ff32bba0c9627b162e3bb44473551936708e6a931b95a1ece4127454",
+    "url": "https://royaltsx-v6.royalapps.com/updates/royaltsx_6.4.5.1000.dmg",
+    "appName": "Royal TSX.app",
+    "bundleId": "com.lemonmojo.RoyalTSX.App"
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "lastChecked": "2026-12-09T00:52:28.949897Z",
+  "lastChecked": "2026-12-09T07:30:50.722514Z",
   "updates": [
     {
-      "appName": "alfred",
-      "previousVersion": "5.8.1",
-      "newVersion": "6.0.5",
-      "changelog": "https://www.alfredapp.com/changelog/",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/alfred.png"
+      "appName": "magnific desktop",
+      "previousVersion": "1.5.7",
+      "newVersion": "2.0.6",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/magnific_desktop.png"
     }
   ]
 }

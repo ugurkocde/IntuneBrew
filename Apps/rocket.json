@@ -11,5 +11,12 @@
   "sha": "a6050156f5cf583fdd8d7f2714967d0d06f9547f91ef9d3ba094f076e0a58c34",
   "category": "Utilities",
   "publisher": "Matthew Palmer",
-  "previous_version": "1.9.5"
+  "previous_version": "1.9.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a6050156f5cf583fdd8d7f2714967d0d06f9547f91ef9d3ba094f076e0a58c34",
+    "url": "https://macrelease.matthewpalmer.net/distribution/appcasts/Rocket-88.dmg",
+    "appName": "Rocket.app",
+    "bundleId": "net.matthewpalmer.Rocket"
+  }
 }

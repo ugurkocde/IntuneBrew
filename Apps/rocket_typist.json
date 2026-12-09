@@ -11,5 +11,12 @@
   "category": "Productivity",
   "publisher": "Witt Software",
   "previous_version": "3.5.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "752123287e8d00b43421b55df5a9512a098337099620e95598472a76f1fc0502",
+    "url": "https://witt-software.com/downloads/rockettypist/Rocket%20Typist.dmg",
+    "appName": "Rocket Typist.app",
+    "bundleId": "com.witt-software.Rocket-Typist-2"
+  },
   "sha": "752123287e8d00b43421b55df5a9512a098337099620e95598472a76f1fc0502"
 }

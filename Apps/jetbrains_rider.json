@@ -11,5 +11,12 @@
   "sha": "47a55d620ed21e92b98a9cabec6c1112e5b7d503a053809a58f189dd759283f3",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1"
+  "previous_version": "2026.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "47a55d620ed21e92b98a9cabec6c1112e5b7d503a053809a58f189dd759283f3",
+    "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.dmg",
+    "appName": "Rider.app",
+    "bundleId": "com.jetbrains.rider"
+  }
 }

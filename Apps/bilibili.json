@@ -11,12 +11,5 @@
   "category": "Media",
   "publisher": "bilibili",
   "previous_version": "1.21.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "84eda3c917da21a4e1f5ff262a6afaea7a16af8dfba951a48bd722721020aae1",
-    "url": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
-    "appName": "\u54d4\u54e9\u54d4\u54e9.app",
-    "bundleId": "com.bilibili.bilibiliPC"
-  },
-  "sha": "84eda3c917da21a4e1f5ff262a6afaea7a16af8dfba951a48bd722721020aae1"
+  "sha": "b49a37c6cdda98c7ddfc4f9453cb6c36cc142f30d0915b56dba93178c7b326e1"
 }

@@ -12,5 +12,12 @@
   "changelog": "https://docs.posit.co/ide/news/",
   "category": "Developer Tools",
   "publisher": "Posit, Inc.",
-  "previous_version": "2026.11.0+203"
+  "previous_version": "2026.11.0+203",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8af768450f9f38586bf48958d348b41ffc4f3d42c9d225cb6d4f2b8e8b986135",
+    "url": "https://download1.rstudio.org/electron/macos/RStudio-2026.11.0-203.dmg",
+    "appName": "RStudio.app",
+    "bundleId": "com.rstudio.desktop"
+  }
 }

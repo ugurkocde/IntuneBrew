@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-09T00:52:28.949897Z",
-  "lastFullSyncAt": "2026-12-09T00:52:28.949897Z",
+  "lastPublishedAt": "2026-12-09T07:30:50.722514Z",
+  "lastFullSyncAt": "2026-12-09T07:30:50.722514Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -86,10 +86,6 @@
       "stage": "collection"
     },
     {
-      "app": "magnific_desktop",
-      "stage": "direct_vendor_dmg"
-    },
-    {
       "app": "meetingbar",
       "stage": "collection"
     },
@@ -108,10 +104,6 @@
     {
       "app": "oracle_java_standard_edition_development_kit_documentation",
       "stage": "packaging"
-    },
-    {
-      "app": "orca_slicer",
-      "stage": "collection"
     },
     {
       "app": "reaper",
@@ -155,8 +147,8 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48195670376",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48248518207",
   "identityBackfill": {
-    "lastAttempted": "resilio-sync"
+    "lastAttempted": "streamlabs"
   }
 }

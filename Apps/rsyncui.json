@@ -11,5 +11,12 @@
   "sha": "89feade62f9ce5ec50eba07d081f4c09092b66e07876cb29d6dab3d12da87f00",
   "category": "Utilities",
   "publisher": "rsyncOSX",
-  "previous_version": "3.6.0"
+  "previous_version": "3.6.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "89feade62f9ce5ec50eba07d081f4c09092b66e07876cb29d6dab3d12da87f00",
+    "url": "https://github.com/rsyncOSX/RsyncUI/releases/download/v3.6.0/RsyncUI.3.6.0.dmg",
+    "appName": "RsyncUI.app",
+    "bundleId": "no.blogspot.RsyncUI"
+  }
 }

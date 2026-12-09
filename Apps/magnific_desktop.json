@@ -1,11 +1,11 @@
 {
   "name": "Magnific Desktop",
   "description": "Desktop application for Magnific AI image upscaling and editing",
-  "version": "1.5.7",
+  "version": "2.0.6",
   "previous_version": "1.5.7",
-  "url": "https://cdn.magnific.com/ait/magnific-desktop/1.5.7/macos-aarch64.dmg",
-  "vendor_url": "https://cdn.magnific.com/ait/magnific-desktop/1.5.7/macos-aarch64.dmg",
-  "sha": "baefaa332785d0d7154cd6446530cf12b1b5958b743645ada7247008569ea7ff",
+  "url": "https://cdn.magnific.com/ait/magnific-desktop/2.0.6/Magnific_2.0.6_aarch64.dmg",
+  "vendor_url": "https://cdn.magnific.com/ait/magnific-desktop/2.0.6/Magnific_2.0.6_aarch64.dmg",
+  "sha": "f1f4e8f80722b551b43a25cfc7b3b5451511d91bb68316fdb05d45b64216f752",
   "bundleId": "com.freepik.magnific.desktop",
   "homepage": "https://www.magnific.com/desktop",
   "fileName": "Magnific-Desktop-arm64.dmg",
@@ -14,8 +14,8 @@
   "custom_source": "magnific_desktop",
   "bundleIdEvidence": {
     "inspector": "signed-dmg-inspector/1",
-    "artifactSha256": "baefaa332785d0d7154cd6446530cf12b1b5958b743645ada7247008569ea7ff",
-    "url": "https://cdn.magnific.com/ait/magnific-desktop/1.5.7/macos-aarch64.dmg",
+    "artifactSha256": "f1f4e8f80722b551b43a25cfc7b3b5451511d91bb68316fdb05d45b64216f752",
+    "url": "https://cdn.magnific.com/ait/magnific-desktop/2.0.6/Magnific_2.0.6_aarch64.dmg",
     "bundleId": "com.freepik.magnific.desktop",
     "teamId": "CCAL5Z426N"
   }
