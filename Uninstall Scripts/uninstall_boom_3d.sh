@@ -57,20 +57,28 @@ elif [ -f "$HOME/Library/Application Support/com.globaldelight.Boom3D" ]; then
     rm -f "$HOME/Library/Application Support/com.globaldelight.Boom3D" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/com.globaldelight.Boom3D.plist
-echo "Removing $HOME/Library/Preferences/com.globaldelight.Boom3D.plist..."
-if [ -d "$HOME/Library/Preferences/com.globaldelight.Boom3D.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/com.globaldelight.Boom3D.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/com.globaldelight.Boom3D.plist" ]; then
-    rm -f "$HOME/Library/Preferences/com.globaldelight.Boom3D.plist" 2>/dev/null || true
+# Remove $HOME/Library/Caches/com.globaldelight.Boom3D
+echo "Removing $HOME/Library/Caches/com.globaldelight.Boom3D..."
+if [ -d "$HOME/Library/Caches/com.globaldelight.Boom3D" ]; then
+    rm -rf "$HOME/Library/Caches/com.globaldelight.Boom3D" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.globaldelight.Boom3D" ]; then
+    rm -f "$HOME/Library/Caches/com.globaldelight.Boom3D" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist
-echo "Removing $HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist..."
-if [ -d "$HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist" ]; then
-    rm -f "$HOME/Library/Preferences/com.globaldelight.Boom3DHelper.plist" 2>/dev/null || true
+# Remove $HOME/Library/HTTPStorages/com.globaldelight.Boom3D
+echo "Removing $HOME/Library/HTTPStorages/com.globaldelight.Boom3D..."
+if [ -d "$HOME/Library/HTTPStorages/com.globaldelight.Boom3D" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.globaldelight.Boom3D" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.globaldelight.Boom3D" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.globaldelight.Boom3D" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Preferences/com.globaldelight.Boom3D*.plist
+echo "Removing $HOME/Library/Preferences/com.globaldelight.Boom3D*.plist..."
+if [ -d "$HOME/Library/Preferences/com.globaldelight.Boom3D*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.globaldelight.Boom3D*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.globaldelight.Boom3D*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.globaldelight.Boom3D*.plist" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"
