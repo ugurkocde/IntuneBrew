@@ -31,7 +31,8 @@ from version_relation import (BundleObservation, InspectionRefusal, PriorEntry, 
                               CATALOG_CONSUMER_CAPABILITIES, plan, reconcile,
                               numeric_suffix_relationship, SignedBundleObservation,
                               identity_plan, reconcile_identity, IDENTITY_INSPECTOR_VERSION, INSPECTOR_VERSION,
-                              RecoveryInput, availability_recovery, versioned_dmg_url)
+                              RecoveryInput, availability_recovery, versioned_dmg_url,
+                              signed_mutable_dmg_version)
 
 
 def get_filename_from_url(url, app_name=None, version=None, default_ext=".dmg"):
@@ -95,6 +96,11 @@ VENDOR_STABLE_SOURCES = {
     'rotato': StableSource('https://rotato.app/download/latest', 'UDGLB23X37',
                            frozenset({'rotato.app', 'download.rota.to'})),
 }
+
+# Spotify's official ARM64 endpoint rotates without a versioned redirect or checksum.
+SPOTIFY_DMG_URL = 'https://download.scdn.co/SpotifyARM64.dmg'
+SPOTIFY_BUNDLE_ID = 'com.spotify.client'
+SPOTIFY_TEAM_ID = '2FNC3A47ZF'
 
 # zip, tar etc
 app_urls = [
@@ -2562,6 +2568,9 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
     global identity_last_attempted
     prior = prior or {}
     app_info.pop('bundleIdEvidence', None)
+    if cask == 'spotify':
+        # The signed Spotify path must inspect and bind the version and checksum itself.
+        return None
     selection = _identity_selection(app_info, raw_cask, cask)
     if selection is None:
         _identity_record(cask, 'UNVERIFIED', 'INELIGIBLE')
@@ -2613,10 +2622,53 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
     return observation
 
 
+def _reconcile_spotify_dmg(app_info, prior, raw_cask):
+    if (not isinstance(raw_cask, dict) or type(raw_cask.get('version')) is not str
+            or raw_cask.get('url') != SPOTIFY_DMG_URL or raw_cask.get('sha256') != 'no_check'
+            or app_info.get('url') != SPOTIFY_DMG_URL
+            or app_info.get('vendor_url', SPOTIFY_DMG_URL) != SPOTIFY_DMG_URL
+            or app_info.get('bundleId') != SPOTIFY_BUNDLE_ID
+            or app_info.get('homebrew_formula') or app_info.get('type')
+            or app_info.get('fileName') != 'SpotifyARM64.dmg'
+            or (prior and prior.get('bundleId') != SPOTIFY_BUNDLE_ID)):
+        raise CatalogVersionHold('SPOTIFY_SOURCE_CHANGED')
+    if shutil.which('hdiutil') is None:
+        raise CatalogVersionHold('SPOTIFY_INSPECTOR_UNAVAILABLE')
+
+    with _stable_budget(WARP_DOWNLOAD_DEADLINE):
+        observation = inspect_dmg_artifact(
+            SPOTIFY_DMG_URL, SPOTIFY_BUNDLE_ID, team_id=SPOTIFY_TEAM_ID,
+            _cleanup_deadline=lambda: signal.setitimer(signal.ITIMER_REAL, 0),
+        )
+    decision = signed_mutable_dmg_version(
+        observation, bundle_id=SPOTIFY_BUNDLE_ID, team_id=SPOTIFY_TEAM_ID,
+        url=SPOTIFY_DMG_URL,
+        prior=PriorEntry(prior.get('version'), prior.get('sha'), prior.get('url')) if prior else None,
+    )
+    if len(version_evidence) < 5000:
+        version_evidence.append({
+            'cask': 'spotify', 'action': decision.action, 'reason': decision.reason,
+            'relation': decision.relation, 'sourceRelease': raw_cask['version'][:256],
+            'verified': decision.verified,
+        })
+    if decision.action == 'HOLD':
+        raise CatalogVersionHold(decision.reason)
+    app_info.update(version=decision.version, sha=decision.sha, bundleIdEvidence={
+        'inspector': observation.inspector, 'artifactSha256': decision.sha,
+        'url': SPOTIFY_DMG_URL, 'bundleId': SPOTIFY_BUNDLE_ID, 'teamId': SPOTIFY_TEAM_ID,
+    })
+    _identity_record('spotify', 'VERIFIED_MATCH', 'SIGNED_VENDOR_ARTIFACT', liveBytesVerified=True)
+
+
 def reconcile_vendor_dmg(app_info, prior, raw_cask, cask, *, observation=None):
     """Apply the common rule at the vendor-DMG boundary, before any file write."""
     prior = prior or {}
     supplied = observation is not None
+    if cask == 'spotify':
+        if supplied:
+            raise CatalogVersionHold('SPOTIFY_UNEXPECTED_OBSERVATION')
+        _reconcile_spotify_dmg(app_info, prior, raw_cask)
+        return
     if supplied and (not isinstance(observation, BundleObservation) or cask in VENDOR_STABLE_SOURCES):
         raise CatalogVersionHold('BUNDLE_ID_OBSERVATION_INVALID')
     if not supplied and _recover_vendor_stable(app_info, prior, raw_cask, cask):
