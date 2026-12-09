@@ -11,5 +11,12 @@
   "category": "Productivity",
   "publisher": "Polymail, Inc.",
   "previous_version": "2.4.3007",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3765039b9a24547ad570d263030144fcf41f4cc6dfe75e183b98b1204d66fb42",
+    "url": "https://builds.polymail.io/macos-arm/current",
+    "appName": "Polymail.app",
+    "bundleId": "io.polymail.osx"
+  },
   "sha": "3765039b9a24547ad570d263030144fcf41f4cc6dfe75e183b98b1204d66fb42"
 }

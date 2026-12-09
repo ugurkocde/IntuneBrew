@@ -12,5 +12,12 @@
   "changelog": "https://github.com/containers/podman-desktop/releases",
   "category": "Developer Tools",
   "publisher": "Red Hat, Inc.",
-  "previous_version": "1.31.0"
+  "previous_version": "1.31.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596",
+    "url": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
+    "appName": "Podman Desktop.app",
+    "bundleId": "io.podmandesktop.PodmanDesktop"
+  }
 }

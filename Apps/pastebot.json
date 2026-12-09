@@ -11,5 +11,12 @@
   "sha": "4dd3cc839503199f7cdbf77264ec997e467791d22a5ddf751172e5cb8f29343c",
   "category": "Productivity",
   "publisher": "Tapbots",
-  "previous_version": "3.2.1"
+  "previous_version": "3.2.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4dd3cc839503199f7cdbf77264ec997e467791d22a5ddf751172e5cb8f29343c",
+    "url": "https://tapbots.net/pastebot3/Pastebot.32100.dmg",
+    "appName": "Pastebot.app",
+    "bundleId": "com.tapbots.Pastebot3Mac"
+  }
 }

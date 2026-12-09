@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1165-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -678,69 +678,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-08T20:23:41.530756Z*
+*Last checked: 2026-12-09T00:52:28.949897Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| altair graphql client | 8.5.12 | 8.5.13 |
-| bettertouchtool | 6.1216 | 6.1223 |
-| blender | 5.3.0 | 5.3.1 |
-| boom 3d | 2.3.2 | 3.0.0 |
-| clion | 2026.3.0.3 | 2026.3.1 |
-| discord | 0.0.425 | 0.0.426 |
-| docker desktop | 4.101.0 | 4.102.0 |
-| easydict | 2.27.0 | 2.28.1 |
-| elgato stream deck | 7.6.1.23033 | 8.0.0.24582 |
-| flexoptix app | 5.71.0-latest | 5.72.0-latest |
-| fontagent | 10.2.9 | 10.5.0 |
-| gather town | 1.43.3 | 1.44.2 |
-| github copilot cli | 1.0.121 | 1.0.122 |
-| goland | 2026.3.0.1 | 2026.3.1 |
-| goose | 1.61.1 | 1.62.0 |
-| grammarly desktop | 1.215.0 | 1.216.0 |
-| hepta | 1.119.1 | 1.119.2 |
-| homebrew | 0.6.0 | 0.7.0 |
-| jetbrains rider | 2026.3.0.2 | 2026.3.1 |
-| langdock | 1.1.8 | 1.1.9 |
-| little snitch | 6.5 | 7.0 |
-| morgen | 4.5.0 | 4.6.0 |
-| mullvad browser | 16.0.3 | 16.0.4 |
-| native access | 3.27.0 | 3.27.1 |
-| ok json | 3.1.2 | 3.1.4 |
-| onlyswitch | 3.8.0 | 3.8.1 |
-| openshot video editor | 4.1.1 | 4.3.0 |
-| openwhispr | 1.12.2 | 1.12.5 |
-| opera | 141.0 | 142.0 |
-| pale moon | 35.0.3 | 35.1.0 |
-| paseo | 0.19.3 | 0.20.2 |
-| pitch | 2.156.0-stable.4 | 2.157.0-stable.1 |
-| postman | 12.40.0 | 12.40.1 |
-| pycharm | 2026.3.0.2 | 2026.3.1 |
-| qspace pro | 7.0.4 | 7.1.2 |
-| rectangle pro | 3.104 | 3.106 |
-| reqable | 3.3.17 | 3.3.18 |
-| rsyncui | 3.5.0 | 3.6.0 |
-| sirimote | 1.4.6 | 1.4.7 |
-| sketch | 2026.4.1 | 2026.4.2 |
-| slack | 4.53.292 | 4.53.304 |
-| splice | 5.4.15 | 5.5.0 |
-| surfshark | 4.31.0 | 4.31.1 |
-| swinsian | 3.0.8 | 3.1.0 |
-| teamviewer | 15.82.6 | 15.84.7 |
-| ticktick | 8.2.60 | 8.2.70 |
-| topnotch | 1.3.2 | 1.4 |
-| tor browser | 16.0.3 | 16.0.4 |
-| transfer | 2.5 | 2.5.1 |
-| transmission | 4.1.4 | 4.1.5 |
-| tuple | 3.4.5 | 3.4.6 |
-| ultimaker cura | 5.14.0 | 5.14.1 |
-| webcatalog | 84.0.3 | 85.1.0 |
-| webstorm | 2026.3.0.1 | 2026.3.1 |
-| xquartz | 2.8.6 | 2.8.7 |
+| alfred | 5.8.1 | 6.0.5 |
 
-38 app updates could not be published. See [catalog sync status](catalog-sync.json).
+37 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

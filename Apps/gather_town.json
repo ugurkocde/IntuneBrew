@@ -9,7 +9,7 @@
   "fileName": "gather_town_1.44.2.pkg",
   "type": "app",
   "sha": "7840b41a1b1ef4f7685161b8587f5d5075013fd66a4056e0ba360e0769691e10",
-  "previous_version": "1.43.3",
+  "previous_version": "1.44.2",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:15:32Z",
     "qa_result": "Installation successful and verified",

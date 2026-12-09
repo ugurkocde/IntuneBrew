@@ -11,5 +11,12 @@
   "sha": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
   "category": "Developer Tools",
   "publisher": "PopSQL",
-  "previous_version": "1.0.135"
+  "previous_version": "1.0.135",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
+    "url": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
+    "appName": "PopSQL.app",
+    "bundleId": "org.electron.popsql"
+  }
 }

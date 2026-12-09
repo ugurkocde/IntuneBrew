@@ -11,5 +11,12 @@
   "sha": "22552bb46e197a7306da6afa2c2605d45454d4ee268d68e6b5b5488d90847703",
   "category": "Media",
   "publisher": "Charlie Monroe",
-  "previous_version": "4.1.4"
+  "previous_version": "4.1.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "22552bb46e197a7306da6afa2c2605d45454d4ee268d68e6b5b5488d90847703",
+    "url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4205.dmg",
+    "appName": "Permute 4.app",
+    "bundleId": "com.charliemonroe.Permute-4"
+  }
 }

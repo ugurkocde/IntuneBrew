@@ -11,7 +11,7 @@
   "sha": "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08",
   "category": "Browsers",
   "publisher": "Mullvad VPN AB",
-  "previous_version": "16.0.3",
+  "previous_version": "16.0.4",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08",

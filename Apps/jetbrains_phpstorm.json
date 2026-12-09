@@ -11,5 +11,12 @@
   "sha": "f3a57b6fc83ee85a5c8a4b81282f0b7ff530fd9b7275ecd7a583b5060e37cc4f",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1"
+  "previous_version": "2026.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f3a57b6fc83ee85a5c8a4b81282f0b7ff530fd9b7275ecd7a583b5060e37cc4f",
+    "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1-aarch64.dmg",
+    "appName": "PhpStorm.app",
+    "bundleId": "com.jetbrains.PhpStorm"
+  }
 }

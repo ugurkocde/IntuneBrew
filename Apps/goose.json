@@ -9,7 +9,7 @@
   "fileName": "goose_1.62.0.pkg",
   "type": "app",
   "sha": "3aab1fd96cc9ce16830eb22004e0bf103d30e8869887da8f545e0ff018ef7c86",
-  "previous_version": "1.61.1",
+  "previous_version": "1.62.0",
   "category": "Developer Tools",
   "publisher": "Block, Inc.",
   "homebrew_cask": "block-goose"

@@ -11,5 +11,12 @@
   "sha": "1eb1359b68954391462b05deda28c683125bb7df06c0c8b92ce2f83a680bafe3",
   "category": "Productivity",
   "publisher": "Pitch Technologies GmbH",
-  "previous_version": "2.156.0-stable.4"
+  "previous_version": "2.157.0-stable.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1eb1359b68954391462b05deda28c683125bb7df06c0c8b92ce2f83a680bafe3",
+    "url": "https://desktop-app-builds.pitch.com/Pitch-2.157.0-stable.1-ci8739521.dmg",
+    "appName": "Pitch.app",
+    "bundleId": "io.pitch.pitch-macos"
+  }
 }

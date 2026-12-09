@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "86d487c418aae80e561a1197e1e4550a8f0370f560090fe17276eee47a916f92",
   "changelog": "https://www.sketch.com/updates/",
-  "previous_version": "2026.4.1",
+  "previous_version": "2026.4.2",
   "category": "Design",
   "publisher": "Bohemian Coding",
   "homebrew_cask": "sketch"

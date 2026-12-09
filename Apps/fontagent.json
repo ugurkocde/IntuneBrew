@@ -2,7 +2,7 @@
   "name": "FontAgent",
   "description": "Font management and activation for macOS",
   "version": "10.5.0",
-  "previous_version": "10.2.9",
+  "previous_version": "10.5.0",
   "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fec9414a70bf5ce4e674d0a4af9e411ee99fac73186befc16db1843d96537e83/fontagent_10.5.0.pkg",
   "vendor_url": "https://insider-website-downloads.s3.us-east-1.amazonaws.com/mac/FontAgent10.dmg",
   "sha": "fec9414a70bf5ce4e674d0a4af9e411ee99fac73186befc16db1843d96537e83",

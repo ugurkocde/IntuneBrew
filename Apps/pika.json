@@ -11,5 +11,12 @@
   "sha": "5f43ae9e2c80ad75d1247f50b68c443cb647df791642c457d3f448ce424699ed",
   "category": "Utilities",
   "publisher": "Super High Fives",
-  "previous_version": "2.1.1"
+  "previous_version": "2.1.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5f43ae9e2c80ad75d1247f50b68c443cb647df791642c457d3f448ce424699ed",
+    "url": "https://github.com/superhighfives/pika/releases/download/2.1.1/Pika-2.1.1.dmg",
+    "appName": "Pika.app",
+    "bundleId": "com.superhighfives.Pika"
+  }
 }
