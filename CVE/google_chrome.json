@@ -1,7 +1,7 @@
 {
   "app_name": "Google Chrome",
   "app_key": "google_chrome",
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-09",
   "total_cves": 7947,
   "summary": {
     "critical": 626,
@@ -14,7 +14,7 @@
     {
       "cve_id": "CVE-2025-10585",
       "published_date": "2025-09-24",
-      "last_modified_date": "2026-07-14",
+      "last_modified_date": "2026-12-08",
       "description": "Type confusion in V8 in Google Chrome prior to 140.0.7339.185 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)",
       "base_score": 9.8,
       "severity": "CRITICAL",
@@ -518,7 +518,7 @@
     {
       "cve_id": "CVE-2025-13223",
       "published_date": "2025-11-17",
-      "last_modified_date": "2026-07-14",
+      "last_modified_date": "2026-12-08",
       "description": "Type Confusion in V8 in Google Chrome prior to 142.0.7444.175 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -50645,7 +50645,7 @@
     {
       "cve_id": "CVE-2026-6305",
       "published_date": "2026-04-15",
-      "last_modified_date": "2026-10-26",
+      "last_modified_date": "2026-12-08",
       "description": "Heap buffer overflow in PDFium in Google Chrome prior to 147.0.7727.101 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted PDF file. (Chromium security severity: High)",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -50666,7 +50666,7 @@
     {
       "cve_id": "CVE-2026-6306",
       "published_date": "2026-04-15",
-      "last_modified_date": "2026-10-26",
+      "last_modified_date": "2026-12-08",
       "description": "Heap buffer overflow in PDFium in Google Chrome prior to 147.0.7727.101 allowed a remote attacker to execute arbitrary code inside a sandbox via a crafted PDF file. (Chromium security severity: High)",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -50981,7 +50981,7 @@
     {
       "cve_id": "CVE-2026-6361",
       "published_date": "2026-04-15",
-      "last_modified_date": "2026-10-26",
+      "last_modified_date": "2026-12-08",
       "description": "Heap buffer overflow in PDFium in Google Chrome on Windows prior to 147.0.7727.101 allowed a remote attacker who convinced a user to engage in specific UI gestures to execute arbitrary code inside a sandbox via a crafted PDF file. (Chromium security severity: High)",
       "base_score": 8.3,
       "severity": "HIGH",
@@ -52304,7 +52304,7 @@
     {
       "cve_id": "CVE-2026-4455",
       "published_date": "2026-03-20",
-      "last_modified_date": "2026-06-17",
+      "last_modified_date": "2026-12-08",
       "description": "Heap buffer overflow in PDFium in Google Chrome prior to 146.0.7680.153 allowed a remote attacker to potentially exploit heap corruption via a crafted PDF file. (Chromium security severity: High)",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -52997,7 +52997,7 @@
     {
       "cve_id": "CVE-2026-2648",
       "published_date": "2026-02-18",
-      "last_modified_date": "2026-06-17",
+      "last_modified_date": "2026-12-08",
       "description": "Heap buffer overflow in PDFium in Google Chrome prior to 145.0.7632.109 allowed a remote attacker to perform an out of bounds memory write via a crafted PDF file. (Chromium security severity: High)",
       "base_score": 8.8,
       "severity": "HIGH",
