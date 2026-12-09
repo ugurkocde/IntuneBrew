@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-09T07:06:59.761Z",
+  "last_full_scan": "2026-12-09T07:25:44.156Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -2505,8 +2505,8 @@
       "name": "GIMP"
     },
     "git_credential_manager": {
-      "last_checked": "2026-01-17T08:37:42.092Z",
-      "bundle_id": "com.microsoft.GitCredentialManager",
+      "last_checked": "2026-12-09T07:25:44.140Z",
+      "bundle_id": "com.microsoft.gitcredentialmanager",
       "status": "verified",
       "source": "file",
       "name": "Git Credential Manager"
