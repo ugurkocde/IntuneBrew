@@ -136,6 +136,45 @@ def availability_recovery(i):
                     'VERIFIED_VENDOR_STABLE_RECOVERY', True)
 
 
+def signed_mutable_dmg_version(observation, *, bundle_id, team_id, url, prior=None):
+    """Use version and digest from the same signed file at a pinned mutable URL."""
+    if isinstance(observation, InspectionRefusal):
+        return Decision('HOLD', reason=observation.code)
+    if (not isinstance(observation, SignedBundleObservation)
+            or observation.inspector != SIGNED_INSPECTOR_VERSION
+            or observation.bundle_id != bundle_id or observation.team_id != team_id
+            or not _sha(observation.artifact_sha256)):
+        return Decision('HOLD', reason='SIGNED_MUTABLE_OBSERVATION_UNVERIFIED')
+
+    numeric = _BOUNDED_COMPONENT + r"(?:\." + _BOUNDED_COMPONENT + r")*"
+
+    def number(value):
+        if type(value) is str and 0 < len(value) <= 64 and re.fullmatch(numeric, value):
+            return tuple(int(part) for part in value.split('.'))
+        return None
+
+    version, digest = observation.short_version, observation.artifact_sha256
+    current = number(version)
+    if current is None:
+        return Decision('HOLD', reason='SIGNED_MUTABLE_VERSION_UNPROVEN')
+    action = 'WRITE'
+    if prior is not None:
+        previous = number(prior.version)
+        if previous is None:
+            return Decision('HOLD', reason='PRIOR_ORDER_UNKNOWN')
+        width = max(len(current), len(previous))
+        current += (0,) * (width - len(current))
+        previous += (0,) * (width - len(previous))
+        if current < previous:
+            return Decision('HOLD', reason='DETECTION_REGRESSION')
+        if current == previous:
+            if version != prior.version:
+                return Decision('HOLD', reason='EQUAL_ORDER_TEXT_DIFFERS')
+            action = 'NOOP' if digest == prior.sha and url == prior.url else 'REFRESH'
+    return Decision(action, version, digest, 'SIGNED_MUTABLE_DMG',
+                    'VERIFIED_SIGNED_MUTABLE_DMG', True)
+
+
 def plan(i):
     """Called only for eligible vendor DMGs; never reuses positive metadata."""
     if i.source_cask == "unraid-usb-creator":

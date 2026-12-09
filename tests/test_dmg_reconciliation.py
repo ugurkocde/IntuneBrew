@@ -458,16 +458,17 @@ class InspectorTests(unittest.TestCase):
 class CollectorIntegrationTests(unittest.TestCase):
     def run_case(self, observation, raw='2.0.0', prior='1.0', *, declared_sha='no_check', vendor_sha=None,
                  current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1,
-                 cask='fixture'):
+                 cask='fixture', app_fields=None, catalog_file='fixture.json', prior_name=None):
         url = f'https://formulae.brew.sh/api/cask/{cask}.json'
         app = {'name': 'Fixture', 'version': raw.split(',')[0], 'bundleId': BUNDLE,
                'fileName': 'fixture.dmg', 'url': current_url,
                'homebrew_cask': cask, 'vendor_url': current_url}
+        app.update(app_fields or {})
         with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack:
             root = Path(directory)
             (root / 'Apps').mkdir()
-            path = root / 'Apps/fixture.json'
-            original = json.dumps(dict(app, version=prior, sha='b' * 64,
+            path = root / 'Apps' / catalog_file
+            original = json.dumps(dict(app, name=prior_name or app['name'], version=prior, sha='b' * 64,
                                        url=current_url if prior_url is None else prior_url)).encode()
             path.write_bytes(original)
             stack.enter_context(contextlib.chdir(root))
@@ -487,6 +488,7 @@ class CollectorIntegrationTests(unittest.TestCase):
             stack.enter_context(patch.dict(os.environ, {'CATALOG_COLLECTION_REPORT': str(root / 'report.json')}))
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
             c.main()
+            self.assertEqual(list((root / 'Apps').glob('*.json')), [path])
             result = path.read_bytes()
             report = json.loads((root / 'report.json').read_text())
             hash_again.assert_not_called()
@@ -529,6 +531,94 @@ class CollectorIntegrationTests(unittest.TestCase):
                 self.assertEqual(json.loads(new)['version'], short)
                 self.assertEqual(json.loads(new)['fileName'], 'fixture.dmg')
                 self.assertEqual(report['failures'], [])
+
+    def spotify_case(self, observation, **overrides):
+        inputs = {
+            'cask': 'spotify', 'raw': '1.2.3.4', 'prior': '1.2.3.4',
+            'current_url': c.SPOTIFY_DMG_URL, 'catalog_file': 'spotify.json', 'prior_name': 'Spotify',
+            'app_fields': {'name': 'Spotify', 'bundleId': c.SPOTIFY_BUNDLE_ID, 'fileName': 'SpotifyARM64.dmg'},
+        }
+        return self.run_case(observation, **(inputs | overrides))
+
+    def test_spotify_publishes_one_signed_version_and_checksum_pair_when_cask_lags(self):
+        observation = c.SignedBundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, '1.2.4.5',
+                                                '867', team_id=c.SPOTIFY_TEAM_ID)
+        _, new, report = self.spotify_case(observation)
+        result = json.loads(new)
+        self.assertEqual((result['version'], result['previous_version'], result['sha']),
+                         ('1.2.4.5', '1.2.3.4', SHA))
+        self.assertEqual((result['url'], result['fileName']),
+                         (c.SPOTIFY_DMG_URL, 'SpotifyARM64.dmg'))
+        self.assertEqual(result['bundleIdEvidence'], {
+            'inspector': observation.inspector, 'artifactSha256': SHA,
+            'url': c.SPOTIFY_DMG_URL, 'bundleId': c.SPOTIFY_BUNDLE_ID, 'teamId': c.SPOTIFY_TEAM_ID,
+        })
+        self.assertEqual(report['failures'], [])
+        self.assertEqual(report['identityEvidence'][0]['status'], 'VERIFIED_MATCH')
+
+    def test_spotify_refuses_unverified_or_regressed_artifact_without_changing_catalog(self):
+        observations = [
+            (c.InspectionRefusal('DOWNLOAD_FAILED', False), 'DOWNLOAD_FAILED'),
+            (c.InspectionRefusal('SIGNATURE_UNVERIFIED', True), 'SIGNATURE_UNVERIFIED'),
+            (c.BundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, '1.2.4.5'),
+             'SIGNED_MUTABLE_OBSERVATION_UNVERIFIED'),
+            (c.SignedBundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, '1.2.4.5', team_id='WRONGTEAM1'),
+             'SIGNED_MUTABLE_OBSERVATION_UNVERIFIED'),
+            (c.SignedBundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, '1.2.3.3', team_id=c.SPOTIFY_TEAM_ID),
+             'DETECTION_REGRESSION'),
+        ]
+        for observation, reason in observations:
+            with self.subTest(reason=reason):
+                old, new, report = self.spotify_case(observation)
+                self.assertEqual(old, new)
+                self.assertEqual(report['failures'][0]['reason'], reason)
+
+    def test_spotify_changed_source_holds_before_downloading(self):
+        for changed in [{'declared_sha': 'f' * 64},
+                        {'current_url': 'https://example.invalid/SpotifyARM64.dmg'},
+                        {'app_fields': {'bundleId': BUNDLE, 'fileName': 'SpotifyARM64.dmg'}}]:
+            with self.subTest(changed=changed):
+                old, new, report = self.spotify_case(None, expected_inspections=0, **changed)
+                self.assertEqual(old, new)
+                self.assertEqual(report['failures'][0]['reason'], 'SPOTIFY_SOURCE_CHANGED')
+
+    def test_spotify_display_name_change_cannot_bypass_existing_catalog_version(self):
+        renamed = {'name': 'Spotify Desktop', 'bundleId': c.SPOTIFY_BUNDLE_ID, 'fileName': 'SpotifyARM64.dmg'}
+        for version in ('1.2.3.3', '1.2.4.5'):
+            with self.subTest(version=version):
+                observation = c.SignedBundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, version,
+                                                        team_id=c.SPOTIFY_TEAM_ID)
+                old, new, report = self.spotify_case(observation, app_fields=renamed)
+                if version == '1.2.3.3':
+                    self.assertEqual(old, new)
+                    self.assertEqual(report['failures'][0]['reason'], 'DETECTION_REGRESSION')
+                else:
+                    self.assertEqual((json.loads(new)['version'], json.loads(new)['sha']), (version, SHA))
+                    self.assertEqual(report['failures'], [])
+
+    def test_spotify_never_uses_unsigned_identity_observation(self):
+        with patch.object(c, 'inspect_dmg_artifact') as inspect:
+            with self.assertRaisesRegex(c.CatalogVersionHold, 'SPOTIFY_UNEXPECTED_OBSERVATION'):
+                c.reconcile_vendor_dmg({}, {}, {}, 'spotify',
+                                       observation=c.BundleObservation(SHA, c.SPOTIFY_BUNDLE_ID, '1.2.4.5'))
+        inspect.assert_not_called()
+
+
+    def test_signed_mutable_policy_preserves_exact_version_text_and_detects_noop(self):
+        prior = c.PriorEntry('1.2.3.4', SHA, c.SPOTIFY_DMG_URL)
+        for version, sha, expected in [
+            ('1.2.3.4', SHA, 'NOOP'), ('1.2.3.4', 'b' * 64, 'REFRESH'),
+            ('1.2.3.4.0', SHA, 'HOLD'), ('1.2.3.5-beta', SHA, 'HOLD'),
+            ('1.2.3.5', 'not-a-digest', 'HOLD'),
+        ]:
+            with self.subTest(version=version, expected=expected):
+                decision = c.signed_mutable_dmg_version(
+                    c.SignedBundleObservation(sha, c.SPOTIFY_BUNDLE_ID, version,
+                                              team_id=c.SPOTIFY_TEAM_ID),
+                    bundle_id=c.SPOTIFY_BUNDLE_ID, team_id=c.SPOTIFY_TEAM_ID,
+                    url=c.SPOTIFY_DMG_URL, prior=prior,
+                )
+                self.assertEqual(decision.action, expected)
 
 
 if __name__ == '__main__':
