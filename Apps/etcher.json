@@ -29,5 +29,7 @@
     "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9-arm64.dmg",
     "appName": "balenaEtcher.app",
     "bundleId": "io.balena.etcher"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "cask removed from Homebrew"
 }

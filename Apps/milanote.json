@@ -1,22 +1,15 @@
 {
   "name": "Milanote",
   "description": "Organise your ideas and projects into visual boards",
-  "version": "3.18.154",
-  "url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.154.dmg",
-  "vendor_url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.154.dmg",
+  "version": "3.18.156",
+  "url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.156.dmg",
+  "vendor_url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.156.dmg",
   "bundleId": "com.milanote.app",
   "homepage": "https://www.milanote.com/",
   "homebrew_cask": "milanote",
-  "fileName": "Milanote-3.18.154.dmg",
-  "sha": "cebd5d26c046441ac43a7ca701ef8ff6e213a94844c4550e62146b3adb45e0ae",
+  "fileName": "Milanote-3.18.156.dmg",
+  "sha": "4358b6a6c7f38f2814001adef7af8353afa45c2986a1fd7dc39416b1f275c666",
   "category": "Productivity",
   "publisher": "Milanote",
-  "previous_version": "3.18.154",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "cebd5d26c046441ac43a7ca701ef8ff6e213a94844c4550e62146b3adb45e0ae",
-    "url": "https://milanote-app-releases.s3.amazonaws.com/Milanote-3.18.154.dmg",
-    "appName": "Milanote.app",
-    "bundleId": "com.milanote.app"
-  }
+  "previous_version": "3.18.154"
 }

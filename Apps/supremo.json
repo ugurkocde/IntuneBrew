@@ -11,5 +11,12 @@
   "sha": "878611cd82a49c6a9f26c35a1ed473e97546f3f1083f39ae20f212ffa3e79307",
   "category": "Utilities",
   "publisher": "Supremo",
-  "previous_version": "4.12.0.3004"
+  "previous_version": "4.12.0.3004",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "878611cd82a49c6a9f26c35a1ed473e97546f3f1083f39ae20f212ffa3e79307",
+    "url": "https://assets.nanosystems.com/AutoUpdateS/macOS/standard/stable/Supremo_4.12.0.3004.dmg",
+    "appName": "Supremo.app",
+    "bundleId": "Supremo"
+  }
 }

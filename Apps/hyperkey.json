@@ -1,22 +1,15 @@
 {
   "name": "Hyperkey",
   "description": "Convert your caps lock key or any of your modifier keys to the hyper key",
-  "version": "1.56",
-  "url": "https://hyperkey.app/downloads/Hyperkey1.56.dmg",
-  "vendor_url": "https://hyperkey.app/downloads/Hyperkey1.56.dmg",
+  "version": "1.58",
+  "url": "https://hyperkey.app/downloads/Hyperkey1.58.dmg",
+  "vendor_url": "https://hyperkey.app/downloads/Hyperkey1.58.dmg",
   "bundleId": "com.knollsoft.Hyperkey",
   "homepage": "https://hyperkey.app/",
   "homebrew_cask": "hyperkey",
-  "fileName": "Hyperkey1.56.dmg",
-  "sha": "5be4f3abb629688795aa87ac6490c1a693b140847bbf36d38362fac97dfb7f1e",
+  "fileName": "Hyperkey1.58.dmg",
+  "sha": "b90d7fa8b7f3aeab44ae4b57f26e501dda5e64b7ec12a3abc23bf7cfb92c538e",
   "category": "Utilities",
   "publisher": "Hyperkey",
-  "previous_version": "1.56",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "5be4f3abb629688795aa87ac6490c1a693b140847bbf36d38362fac97dfb7f1e",
-    "url": "https://hyperkey.app/downloads/Hyperkey1.56.dmg",
-    "appName": "Hyperkey.app",
-    "bundleId": "com.knollsoft.Hyperkey"
-  }
+  "previous_version": "1.56"
 }

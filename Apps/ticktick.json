@@ -11,5 +11,12 @@
   "sha": "b7f2328f3755b6a19feab249fff1d26da0bf97306850ea1c524e98004ed7ecde",
   "category": "Productivity",
   "publisher": "Appest Co., Ltd.",
-  "previous_version": "8.2.70"
+  "previous_version": "8.2.70",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b7f2328f3755b6a19feab249fff1d26da0bf97306850ea1c524e98004ed7ecde",
+    "url": "https://download.ticktick.app/download/mac/TickTick_8.2.70_929.dmg",
+    "appName": "TickTick.app",
+    "bundleId": "com.TickTick.task.mac"
+  }
 }

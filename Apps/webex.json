@@ -1,7 +1,7 @@
 {
   "name": "Webex",
   "description": "Video communication and virtual meeting platform",
-  "version": "46.11.0.36194",
+  "version": "46.12.0.36362",
   "url": "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg",
   "vendor_url": "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg",
   "bundleId": "Cisco-Systems.Spark",
@@ -11,5 +11,12 @@
   "category": "Communication",
   "publisher": "Cisco Systems, Inc.",
   "previous_version": "46.11.0.36194",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b3f05160c3c382712a7217bf29d8370ec2fcdede1c63a14e513446ae151094cf",
+    "url": "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg",
+    "appName": "Webex.app",
+    "bundleId": "Cisco-Systems.Spark"
+  },
   "sha": "b3f05160c3c382712a7217bf29d8370ec2fcdede1c63a14e513446ae151094cf"
 }

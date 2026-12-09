@@ -1,22 +1,15 @@
 {
   "name": "010 Editor",
   "description": "Text editor",
-  "version": "17.0.2",
-  "url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.2.dmg",
-  "vendor_url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.2.dmg",
+  "version": "17.0.3",
+  "url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.3.dmg",
+  "vendor_url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.3.dmg",
   "bundleId": "com.SweetScape.010Editor",
   "homepage": "https://www.sweetscape.com/",
   "homebrew_cask": "010-editor",
-  "fileName": "010EditorMacARM64Installer17.0.2.dmg",
-  "sha": "116e188dfd6308907220e1812efe3527569a40235a03708069b7f708fbd106cb",
+  "fileName": "010EditorMacARM64Installer17.0.3.dmg",
+  "sha": "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a",
   "category": "Developer Tools",
   "publisher": "SweetScape Software",
-  "previous_version": "17.0.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "116e188dfd6308907220e1812efe3527569a40235a03708069b7f708fbd106cb",
-    "url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.2.dmg",
-    "appName": "010 Editor.app",
-    "bundleId": "com.SweetScape.010Editor"
-  }
+  "previous_version": "17.0.2"
 }

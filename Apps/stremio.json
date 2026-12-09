@@ -4,12 +4,19 @@
   "version": "5.1.26",
   "url": "https://dl.strem.io/stremio-shell-macos/v5.1.26/Stremio_arm64.dmg",
   "vendor_url": "https://dl.strem.io/stremio-shell-macos/v5.1.26/Stremio_arm64.dmg",
-  "bundleId": "com.smartcodeltd.stremio",
+  "bundleId": "com.westbridge.stremio5-mac",
   "homepage": "https://www.strem.io/",
   "homebrew_cask": "stremio",
   "fileName": "Stremio_arm64.dmg",
   "sha": "f85286f24856e78d7160eb493e6e86994871979a10bc02aa55470c893346fbb4",
   "category": "Media",
   "publisher": "Stremio",
-  "previous_version": "5.1.26"
+  "previous_version": "5.1.26",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f85286f24856e78d7160eb493e6e86994871979a10bc02aa55470c893346fbb4",
+    "url": "https://dl.strem.io/stremio-shell-macos/v5.1.26/Stremio_arm64.dmg",
+    "appName": "Stremio.app",
+    "bundleId": "com.westbridge.stremio5-mac"
+  }
 }

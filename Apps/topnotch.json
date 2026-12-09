@@ -11,5 +11,12 @@
   "sha": "593333b790adf01f45fd514d9a699ba5bac68766748be1722abe758159553dcf",
   "category": "Utilities",
   "publisher": "TopNotch",
-  "previous_version": "1.4"
+  "previous_version": "1.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "593333b790adf01f45fd514d9a699ba5bac68766748be1722abe758159553dcf",
+    "url": "https://updates.topnotch.app/TopNotch-1.4.dmg",
+    "appName": "TopNotch.app",
+    "bundleId": "pl.maketheweb.TopNotch"
+  }
 }

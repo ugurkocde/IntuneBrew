@@ -1,22 +1,15 @@
 {
   "name": "Ditto",
   "description": "Screen mirroring and digital signage",
-  "version": "1.11.10",
-  "url": "https://download.airsquirrels.com/Ditto/App/Mac/Ditto-1.11.10.dmg",
-  "vendor_url": "https://download.airsquirrels.com/Ditto/App/Mac/Ditto-1.11.10.dmg",
+  "version": "1.11.11",
+  "url": "https://download.airsquirrels.com/Ditto/App/Mac/Ditto-1.11.11.dmg",
+  "vendor_url": "https://download.airsquirrels.com/Ditto/App/Mac/Ditto-1.11.11.dmg",
   "bundleId": "com.squirrels.Ditto",
   "homepage": "https://www.airsquirrels.com/ditto",
   "homebrew_cask": "ditto",
-  "fileName": "Ditto-1.11.10.dmg",
-  "sha": "9882c093c86f12743b6fd1e8cf980f2a74d1ee5e887cd77c8ed7ca6d2e0ef9fb",
+  "fileName": "Ditto-1.11.11.dmg",
+  "sha": "f16ad061a2b005eaa4d6ce2d0d1c8f3fed9e421e3e5fc3b12cd4ca86a7bb0904",
   "category": "Utilities",
   "publisher": "AirSquirrels",
-  "previous_version": "1.11.10",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9882c093c86f12743b6fd1e8cf980f2a74d1ee5e887cd77c8ed7ca6d2e0ef9fb",
-    "url": "https://download.airsquirrels.com/Ditto/App/Mac/Ditto-1.11.10.dmg",
-    "appName": "Ditto.app",
-    "bundleId": "com.squirrels.Ditto"
-  }
+  "previous_version": "1.11.10"
 }

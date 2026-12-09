@@ -11,5 +11,12 @@
   "sha": "38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de",
   "category": "Utilities",
   "publisher": "Vorssaint",
-  "previous_version": "3.4.6"
+  "previous_version": "3.4.6",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de",
+    "url": "https://github.com/vorssaint/vorssaint-utils/releases/download/v3.4.6/Vorssaint-3.4.6.dmg",
+    "appName": "Vorssaint.app",
+    "bundleId": "com.vorssaint.utils"
+  }
 }

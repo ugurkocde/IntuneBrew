@@ -11,5 +11,12 @@
   "sha": "aa8d869ba6af498bd8e4f10181d1f81c6218e5fe3d054ff74e785b4465e898f4",
   "category": "Utilities",
   "publisher": "SIL International",
-  "previous_version": "3.7.2"
+  "previous_version": "3.7.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "aa8d869ba6af498bd8e4f10181d1f81c6218e5fe3d054ff74e785b4465e898f4",
+    "url": "https://software.sil.org/downloads/r/ukelele/Ukelele_3.7.2.dmg",
+    "appName": "Ukelele.app",
+    "bundleId": "org.sil.ukelele"
+  }
 }

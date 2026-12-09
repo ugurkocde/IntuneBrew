@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Hamrick Software",
   "previous_version": "9.8.60",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a68c46670b1489aed19a8421f6f8ee2078ebf5dfa4e07745c32031f70832c120",
+    "url": "https://www.hamrick.com/files/vuea6498.dmg",
+    "appName": "VueScan.app",
+    "bundleId": "com.hamrick.vuescan"
+  },
   "sha": "a68c46670b1489aed19a8421f6f8ee2078ebf5dfa4e07745c32031f70832c120"
 }

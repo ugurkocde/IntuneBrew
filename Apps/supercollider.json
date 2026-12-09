@@ -11,5 +11,12 @@
   "sha": "ed264b32752d27fc86e506dd0a7eb36de7c19ebce73c3fdf2ed5514f8c73f02e",
   "category": "Developer Tools",
   "publisher": "The SuperCollider Team",
-  "previous_version": "3.14.1"
+  "previous_version": "3.14.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ed264b32752d27fc86e506dd0a7eb36de7c19ebce73c3fdf2ed5514f8c73f02e",
+    "url": "https://github.com/supercollider/supercollider/releases/download/Version-3.14.1/SuperCollider-3.14.1-macOS-universal.dmg",
+    "appName": "SuperCollider.app",
+    "bundleId": "net.sourceforge.supercollider"
+  }
 }

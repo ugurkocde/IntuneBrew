@@ -11,5 +11,12 @@
   "sha": "0dc86277e6dbf81f3b254f36e789fc3fac1a2abc17f23b29b924f41c00a58343",
   "category": "Productivity",
   "publisher": "WebCatalog",
-  "previous_version": "85.1.0"
+  "previous_version": "85.1.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0dc86277e6dbf81f3b254f36e789fc3fac1a2abc17f23b29b924f41c00a58343",
+    "url": "https://cdn-2.webcatalog.io/webcatalog/WebCatalog-85.1.0-universal.dmg",
+    "appName": "WebCatalog.app",
+    "bundleId": "com.webcatalog.jordan"
+  }
 }

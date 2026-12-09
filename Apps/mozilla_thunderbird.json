@@ -1,21 +1,21 @@
 {
   "name": "Mozilla Thunderbird",
   "description": "Customizable email client",
-  "version": "161.0",
-  "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/161.0/mac/en-US/Thunderbird%20161.0.dmg",
-  "vendor_url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/161.0/mac/en-US/Thunderbird%20161.0.dmg",
+  "version": "162.0",
+  "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+  "vendor_url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
   "bundleId": "org.mozilla.thunderbird",
   "homepage": "https://www.thunderbird.net/en-US/",
   "homebrew_cask": "thunderbird",
-  "fileName": "Thunderbird 161.0.dmg",
-  "sha": "bbeb4b6682efcc8164c1f5d6795e9793839e106bdfd0a8d13ab4e8d8af9f98f4",
+  "fileName": "Thunderbird 162.0.dmg",
+  "sha": "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
   "category": "Communication",
   "publisher": "Mozilla Foundation",
   "previous_version": "161.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "bbeb4b6682efcc8164c1f5d6795e9793839e106bdfd0a8d13ab4e8d8af9f98f4",
-    "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/161.0/mac/en-US/Thunderbird%20161.0.dmg",
+    "artifactSha256": "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
+    "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
     "appName": "Thunderbird.app",
     "bundleId": "org.mozilla.thunderbird"
   }

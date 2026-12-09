@@ -12,5 +12,12 @@
   "changelog": "https://www.sync.com/blog/",
   "category": "Productivity",
   "publisher": "Sync.com",
-  "previous_version": "2.2.66.2"
+  "previous_version": "2.2.66.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7639cc7b2d334de1335b8ad643de3f419463248cc2c5d3769b91cae75f32568f",
+    "url": "https://www10.sync.com/download/apple/Sync-2.2.66.dmg",
+    "appName": "Sync.app",
+    "bundleId": "com.sync.desktop"
+  }
 }

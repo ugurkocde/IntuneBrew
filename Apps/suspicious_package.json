@@ -12,5 +12,12 @@
   "changelog": "https://www.mothersruin.com/software/SuspiciousPackage/relnotes.html",
   "category": "Developer Tools",
   "publisher": "Mothers Ruin",
-  "previous_version": "4.8"
+  "previous_version": "4.8",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "cbe17b1a1c1d6137e8f36443622863773709d415c0aeec68e41b29ce3fad297f",
+    "url": "https://www.mothersruin.com/software/archives/SuspiciousPackage-4.8.dmg",
+    "appName": "Suspicious Package.app",
+    "bundleId": "com.mothersruin.SuspiciousPackageApp"
+  }
 }

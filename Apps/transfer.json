@@ -11,5 +11,12 @@
   "sha": "42853921d26c90419d2f34fefe7a20e9932e59baf3a2775bdfdecd334dc10471",
   "category": "Utilities",
   "publisher": "IntuitiBits",
-  "previous_version": "2.5.1"
+  "previous_version": "2.5.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "42853921d26c90419d2f34fefe7a20e9932e59baf3a2775bdfdecd334dc10471",
+    "url": "https://www.intuitibits.com/downloads/Transfer_2.5.1.dmg",
+    "appName": "Transfer.app",
+    "bundleId": "com.adriangranados.Transfer"
+  }
 }

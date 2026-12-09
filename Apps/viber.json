@@ -11,5 +11,12 @@
   "category": "Communication",
   "publisher": "Viber Media, Inc.",
   "previous_version": "1.0.0.117",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "375817b3ff9b7274564caa9068a73a11a0127df9102971864abdf896de559cd9",
+    "url": "https://download.viber.com/desktop/mac/online/Viber.dmg",
+    "appName": "Viber.app",
+    "bundleId": "com.viber.osx"
+  },
   "sha": "375817b3ff9b7274564caa9068a73a11a0127df9102971864abdf896de559cd9"
 }

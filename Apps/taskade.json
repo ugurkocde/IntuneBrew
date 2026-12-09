@@ -11,5 +11,12 @@
   "sha": "a24f1101e40e6708628648ca0093a7a033f23e98cadfe26fb2850b84e5f77080",
   "category": "Productivity",
   "publisher": "Taskade, Inc.",
-  "previous_version": "4.7.4"
+  "previous_version": "4.7.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a24f1101e40e6708628648ca0093a7a033f23e98cadfe26fb2850b84e5f77080",
+    "url": "https://apps.taskade.com/updates/Taskade-4.7.4-universal.dmg",
+    "appName": "Taskade.app",
+    "bundleId": "com.taskade"
+  }
 }

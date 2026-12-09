@@ -11,5 +11,12 @@
   "sha": "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1",
   "category": "Productivity",
   "publisher": "Typora",
-  "previous_version": "1.14.18"
+  "previous_version": "1.14.18",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "734b0186d671b2de087d39c1d72235c1f46022376f54d90999579e2effa963f1",
+    "url": "https://downloads.typora.io/mac/Typora-1.14.18.dmg",
+    "appName": "Typora.app",
+    "bundleId": "abnerworks.Typora"
+  }
 }

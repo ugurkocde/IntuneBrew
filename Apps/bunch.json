@@ -1,22 +1,15 @@
 {
   "name": "Bunch",
   "description": "Automation tool",
-  "version": "1.4.19",
-  "url": "https://brettterpstra.com/updates/bunch/Bunch1.4.19188.dmg",
-  "vendor_url": "https://brettterpstra.com/updates/bunch/Bunch1.4.19188.dmg",
+  "version": "1.4.34",
+  "url": "https://cdn3.brettterpstra.com/updates/bunch/Bunch1.4.34205.dmg",
+  "vendor_url": "https://cdn3.brettterpstra.com/updates/bunch/Bunch1.4.34205.dmg",
   "bundleId": "com.brettterpstra.Bunch",
   "homepage": "https://bunchapp.co/",
   "homebrew_cask": "bunch",
-  "fileName": "Bunch1.4.19188.dmg",
-  "sha": "8755ef0fe80d3aca8d39c8a0b300a23ba90682c7fa2eb5ade40f11ed5722063c",
+  "fileName": "Bunch1.4.34205.dmg",
+  "sha": "84bb7163e4ebcfb64828b870e2be20ad743999f3993520f78358af6104679abd",
   "category": "Productivity",
   "publisher": "Bunch",
-  "previous_version": "1.4.19",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "8755ef0fe80d3aca8d39c8a0b300a23ba90682c7fa2eb5ade40f11ed5722063c",
-    "url": "https://brettterpstra.com/updates/bunch/Bunch1.4.19188.dmg",
-    "appName": "Bunch.app",
-    "bundleId": "com.brettterpstra.Bunch"
-  }
+  "previous_version": "1.4.19"
 }

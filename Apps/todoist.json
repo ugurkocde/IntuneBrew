@@ -12,5 +12,12 @@
   "changelog": "https://todoist.com/changelog",
   "category": "Productivity",
   "publisher": "Doist Ltd.",
-  "previous_version": "9.37.0"
+  "previous_version": "9.37.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6a12f8b1b09c94423c1fd8decf95fa46292114e9bbb1f9846b50c906116b4bd8",
+    "url": "https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg",
+    "appName": "Todoist.app",
+    "bundleId": "com.todoist.mac.Todoist"
+  }
 }
