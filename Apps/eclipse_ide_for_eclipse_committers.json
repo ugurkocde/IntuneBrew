@@ -1,21 +1,21 @@
 {
   "name": "Eclipse IDE for Eclipse Committers",
   "description": "Eclipse integrated development environment",
-  "version": "4.41",
-  "url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-committers-2026-09-R-macosx-cocoa-aarch64.dmg&r=1",
-  "vendor_url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-committers-2026-09-R-macosx-cocoa-aarch64.dmg&r=1",
+  "version": "4.42.0",
+  "url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-committers-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
+  "vendor_url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-committers-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
   "bundleId": "epp.package.committers",
   "homepage": "https://eclipse.org/",
   "homebrew_cask": "eclipse-ide",
-  "fileName": "Eclipse-IDE-for-Eclipse-Committers-4.41.dmg",
-  "sha": "940fa9fe7feee5d3cbb3aff3904944d81a5fadbefc48d069881f7e5073e5ebd1",
+  "fileName": "Eclipse-IDE-for-Eclipse-Committers-4.42.dmg",
+  "sha": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",
   "category": "Developer Tools",
   "publisher": "The Eclipse Foundation",
   "previous_version": "4.41",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "940fa9fe7feee5d3cbb3aff3904944d81a5fadbefc48d069881f7e5073e5ebd1",
-    "url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-committers-2026-09-R-macosx-cocoa-aarch64.dmg&r=1",
+    "artifactSha256": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",
+    "url": "https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-committers-2026-12-R-macosx-cocoa-aarch64.dmg&r=1",
     "appName": "Eclipse.app",
     "bundleId": "epp.package.committers"
   }

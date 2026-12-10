@@ -688,45 +688,12 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| adguard | 2.20.4.2641 | 2.20.5.2645 |
-| adobe acrobat reader | 26.003.22110 | 26.003.22210 |
-| anki | 26.09.4 | 26.11 |
-| anydesk | 9.8.1 | 9.8.2 |
-| bettertouchtool | 6.1225 | 6.1230 |
-| capacities | 1.74.3 | 1.74.9 |
-| claude | 18.57950.1 | 18.57950.2 |
-| clop | 3.8.5 | 3.8.6 |
-| dangerzone | 0.11.1 | 0.11.2 |
-| devonthink | 4.4.2 | 4.5 |
-| eclipse ide for java and dsl developers | 4.41 | 4.42 |
-| eclipse ide for java ee developers | 4.41 | 4.42 |
-| eclipse ide for php developers | 4.41 | 4.42 |
-| eclipse modeling tools | 4.41 | 4.42 |
-| fluidvoice | 1.6.13 | 1.6.14 |
-| github copilot cli | 1.0.123 | 1.0.124 |
-| github desktop | 3.7.2-c8f8c5f2 | 4.0.0-0f104a18 |
-| grammarly desktop | 1.216.0 | 1.217.0 |
-| imazing | 3.6.7 | 3.7.0 |
-| kiro | 1.6.42 | 1.7.2 |
-| librewolf | 161.0.1 | 162.0 |
-| macpilot | 18.1.2 | 18.1.3 |
-| microsoft visual studio code | 1.149.1 | 1.150.0 |
-| modern csv | 3.0.1 | 3.0.2 |
-| nextpad | 1.1.3 | 1.1.4 |
-| opencode | 2.5.0 | 2.5.1 |
-| remote desktop manager | 2026.3.3.1 | 2027.1.0.3 |
-| simple comic | 1.12.0 | 1.12.1 |
-| sonic visualiser | 5.2.1 | 5.2.2 |
-| soundsource | 6.2.0 | 6.3.0 |
-| unity hub | 4.0.2 | 4.0.3 |
-| vellum | 4.2.2 | 4.2.3 |
-| vivaldi | 8.3.4191.52 | 8.3.4191.55 |
-| wavebox | 158.3.43.2 | 159.3.49.2 |
-| whatsapp | 26.48.23 | 26.49.16 |
-| yoink | 3.7.6 | 3.7.7 |
-| zed | 1.31.0 | 1.32.0 |
+| eclipse for rcp and rap developers | 4.41 | 4.42.0 |
+| eclipse ide for cc developers | 4.41 | 4.42.0 |
+| eclipse ide for eclipse committers | 4.41 | 4.42.0 |
+| eclipse ide for java developers | 4.41 | 4.42.0 |
 
-41 app updates could not be published. See [catalog sync status](catalog-sync.json).
+31 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
