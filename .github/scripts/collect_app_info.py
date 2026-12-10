@@ -1260,6 +1260,7 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/openwhispr.json",
     "https://formulae.brew.sh/api/cask/nextpad++.json",
     "https://formulae.brew.sh/api/cask/unsloth.json",
+    "https://formulae.brew.sh/api/cask/markdown-preview.json",
 ]
 
 # PKG in DMG URLs
