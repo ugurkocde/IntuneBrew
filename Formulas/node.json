@@ -1,11 +1,11 @@
 {
   "name": "node",
   "description": "Open-source, cross-platform JavaScript runtime environment",
-  "version": "26.14.0",
+  "version": "26.15.0",
   "homepage": "https://nodejs.org/",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/node_26.14.0_arm64.pkg",
-  "fileName": "node_26.14.0_arm64.pkg",
-  "sha": "e1ef3948e3fea7d67c57d7b6554e0454bec5d4b8fc0ddd968baacbab2831a4a5",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/node_26.15.0_arm64.pkg",
+  "fileName": "node_26.15.0_arm64.pkg",
+  "sha": "27a89ae10db4af0989a82fe16b15c8559d9a8f9e3fe44d6841564182a9385e5f",
   "bundledDependencies": [
     "abseil",
     "ada-url",

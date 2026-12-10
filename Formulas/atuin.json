@@ -1,11 +1,11 @@
 {
   "name": "atuin",
   "description": "Improved shell history for zsh, bash, fish and nushell",
-  "version": "18.26.0",
+  "version": "18.27.0",
   "homepage": "https://atuin.sh/",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/atuin_18.26.0_arm64.pkg",
-  "fileName": "atuin_18.26.0_arm64.pkg",
-  "sha": "21f2535072f104c0de670a0faca935d6775c79fdf3f7a0303c045805ccdb4655",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/atuin_18.27.0_arm64.pkg",
+  "fileName": "atuin_18.27.0_arm64.pkg",
+  "sha": "1e6fd435926758f3e6ae19647d056125fc8b1dc311d9ba05ae5e38932f0a835b",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/atuin"
 }
