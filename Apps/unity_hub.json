@@ -1,22 +1,15 @@
 {
   "name": "Unity Hub",
   "description": "Management tool for Unity",
-  "version": "4.0.2",
-  "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.2/UnityHubSetup-4.0.2-arm64.dmg",
-  "vendor_url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.2/UnityHubSetup-4.0.2-arm64.dmg",
+  "version": "4.0.3",
+  "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
+  "vendor_url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.3/UnityHubSetup-4.0.3-arm64.dmg",
   "bundleId": "com.unity3d.unityhub",
   "homepage": "https://unity3d.com/get-unity/download",
   "homebrew_cask": "unity-hub",
-  "fileName": "UnityHubSetup-4.0.2-arm64.dmg",
-  "sha": "60d4379bf01e62e1c65886c4edc9d554254bd9a0b85c5523e937651b557ea622",
+  "fileName": "UnityHubSetup-4.0.3-arm64.dmg",
+  "sha": "3b14576660cc4ce6c3bdaf36666026353f63ec30b75f971a819af8a0bcf80fec",
   "category": "Developer Tools",
   "publisher": "Unity Technologies",
-  "previous_version": "4.0.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "60d4379bf01e62e1c65886c4edc9d554254bd9a0b85c5523e937651b557ea622",
-    "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.2/UnityHubSetup-4.0.2-arm64.dmg",
-    "appName": "Unity Hub.app",
-    "bundleId": "com.unity3d.unityhub"
-  }
+  "previous_version": "4.0.2"
 }

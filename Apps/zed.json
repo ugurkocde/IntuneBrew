@@ -1,16 +1,23 @@
 {
   "name": "Zed",
   "description": "Multiplayer code editor",
-  "version": "1.31.0",
-  "url": "https://github.com/zed-industries/zed/releases/download/v1.31.0/Zed-aarch64.dmg",
-  "vendor_url": "https://github.com/zed-industries/zed/releases/download/v1.31.0/Zed-aarch64.dmg",
+  "version": "1.32.0",
+  "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+  "vendor_url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
   "bundleId": "dev.zed.Zed",
   "homepage": "https://zed.dev/",
   "homebrew_cask": "zed",
   "fileName": "Zed-aarch64.dmg",
-  "sha": "bc101faab896a34f4f10f09ccb39edbbccc06aa4ba8b220703b6173d7284abf0",
+  "sha": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",
   "changelog": "https://zed.dev/releases/stable",
   "category": "Developer Tools",
   "publisher": "Zed",
-  "previous_version": "1.31.0"
+  "previous_version": "1.31.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",
+    "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
+    "appName": "Zed.app",
+    "bundleId": "dev.zed.Zed"
+  }
 }

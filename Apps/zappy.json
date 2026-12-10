@@ -11,5 +11,12 @@
   "sha": "fc838e7aec7c54ed61893b607bc7a974294ac2630975dfed47385d2b3157b9b3",
   "category": "Productivity",
   "publisher": "Zapier, Inc.",
-  "previous_version": "5.0.1"
+  "previous_version": "5.0.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fc838e7aec7c54ed61893b607bc7a974294ac2630975dfed47385d2b3157b9b3",
+    "url": "https://zappy.zapier.com/releases/zappy_5.0.1.dmg",
+    "appName": "Zappy.app",
+    "bundleId": "com.blackbeltlabs.Zappy"
+  }
 }

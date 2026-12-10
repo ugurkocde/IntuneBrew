@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-09T14:06:23.144660Z",
-  "lastFullSyncAt": "2026-12-09T14:06:23.144660Z",
+  "lastPublishedAt": "2026-12-10T01:12:54.583124Z",
+  "lastFullSyncAt": "2026-12-10T01:12:54.583124Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -10,7 +10,7 @@
       "stage": "collection"
     },
     {
-      "app": "anki",
+      "app": "axure_rp",
       "stage": "collection"
     },
     {
@@ -43,6 +43,26 @@
     },
     {
       "app": "dockfix",
+      "stage": "collection"
+    },
+    {
+      "app": "eclipse_for_rcp_and_rap_developers",
+      "stage": "collection"
+    },
+    {
+      "app": "eclipse_ide_for_cc_developers",
+      "stage": "collection"
+    },
+    {
+      "app": "eclipse_ide_for_eclipse_committers",
+      "stage": "collection"
+    },
+    {
+      "app": "eclipse_ide_for_java_developers",
+      "stage": "collection"
+    },
+    {
+      "app": "eclipse_installer",
       "stage": "collection"
     },
     {
@@ -102,6 +122,10 @@
       "stage": "packaging"
     },
     {
+      "app": "pale_moon",
+      "stage": "collection"
+    },
+    {
       "app": "reaper",
       "stage": "collection"
     },
@@ -147,8 +171,8 @@
     }
   ],
   "appCount": 1164,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48312314012",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48439828579",
   "identityBackfill": {
-    "lastAttempted": "yed"
+    "lastAttempted": "alcove"
   }
 }

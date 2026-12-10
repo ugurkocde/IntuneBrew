@@ -11,7 +11,7 @@
   "sha": "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
   "category": "Communication",
   "publisher": "Mozilla Foundation",
-  "previous_version": "161.0",
+  "previous_version": "162.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",

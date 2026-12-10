@@ -4,12 +4,19 @@
   "version": "26.10.0",
   "url": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
   "vendor_url": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
-  "bundleId": "com.oracle.workbench.MySQLWorkbench",
+  "bundleId": "com.oracle.mysqlworkbench",
   "homepage": "https://www.mysql.com/products/workbench/",
   "homebrew_cask": "mysqlworkbench",
   "fileName": "mysql-workbench-26.10.0-macos-arm64.dmg",
   "sha": "b0ea97a20a0ff368247ddd3b90dbb2f4ad866a43e0e722d4b1a13f43bbba51ed",
   "category": "Developer Tools",
   "publisher": "Oracle Corporation",
-  "previous_version": "26.10.0"
+  "previous_version": "26.10.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b0ea97a20a0ff368247ddd3b90dbb2f4ad866a43e0e722d4b1a13f43bbba51ed",
+    "url": "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-26.10.0-macos-arm64.dmg",
+    "appName": "MySQL Workbench.app",
+    "bundleId": "com.oracle.mysqlworkbench"
+  }
 }

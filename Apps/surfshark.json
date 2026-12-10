@@ -11,5 +11,12 @@
   "sha": "2e6fd121e8b791c282fd2ed99fbc328ff68d56bd50f57e02bf03b7eef377a296",
   "category": "Security",
   "publisher": "Surfshark Ltd.",
-  "previous_version": "4.31.1"
+  "previous_version": "4.31.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2e6fd121e8b791c282fd2ed99fbc328ff68d56bd50f57e02bf03b7eef377a296",
+    "url": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
+    "appName": "Surfshark.app",
+    "bundleId": "com.surfshark.vpnclient.macos.direct"
+  }
 }

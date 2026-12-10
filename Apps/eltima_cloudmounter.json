@@ -4,12 +4,19 @@
   "version": "4.19",
   "url": "https://cdn.electronic.us/products/cloudmounter/mac/download/cloudmounter.dmg",
   "vendor_url": "https://cdn.electronic.us/products/cloudmounter/mac/download/cloudmounter.dmg",
-  "bundleId": "com.eltima.cloudmounter-setapp",
+  "bundleId": "com.eltima.cloudmounter",
   "homepage": "https://mac.eltima.com/mount-cloud-drive.html",
   "homebrew_cask": "cloudmounter",
   "fileName": "cloudmounter.dmg",
   "category": "Utilities",
   "publisher": "Eltima Software",
   "previous_version": "4.19",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8a77ae188df4c21bc506b017b6263dba8a54773d23a4bdafa0e3b43912fa471e",
+    "url": "https://cdn.electronic.us/products/cloudmounter/mac/download/cloudmounter.dmg",
+    "appName": "CloudMounter.app",
+    "bundleId": "com.eltima.cloudmounter"
+  },
   "sha": "8a77ae188df4c21bc506b017b6263dba8a54773d23a4bdafa0e3b43912fa471e"
 }

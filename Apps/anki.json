@@ -1,14 +1,14 @@
 {
   "name": "Anki",
   "description": "Memory training application",
-  "version": "26.09.4",
-  "url": "https://github.com/ankitects/anki/releases/download/26.09.4/anki-26.09.4-mac-apple.dmg",
-  "vendor_url": "https://github.com/ankitects/anki/releases/download/26.09.4/anki-26.09.4-mac-apple.dmg",
+  "version": "26.11",
+  "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
+  "vendor_url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
   "bundleId": "net.ankiweb.anki",
   "homepage": "https://apps.ankiweb.net/",
   "homebrew_cask": "anki",
-  "fileName": "anki-26.09.4-mac-apple.dmg",
-  "sha": "527b968b88d54cb0308d1de7a1ee193109863546e1cb62dcd016bd93bd816684",
+  "fileName": "anki-26.11-mac-apple.dmg",
+  "sha": "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0",
   "changelog": "https://github.com/ankitects/anki/releases",
   "qa_info": {
     "qa_timestamp": "2025-05-19T06:52:25Z",
@@ -22,12 +22,5 @@
   },
   "category": "Productivity",
   "publisher": "Ankitects Pty Ltd",
-  "previous_version": "26.09.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "527b968b88d54cb0308d1de7a1ee193109863546e1cb62dcd016bd93bd816684",
-    "url": "https://github.com/ankitects/anki/releases/download/26.09.4/anki-26.09.4-mac-apple.dmg",
-    "appName": "Anki.app",
-    "bundleId": "net.ankiweb.anki"
-  }
+  "previous_version": "26.09.4"
 }

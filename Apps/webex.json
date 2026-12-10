@@ -10,7 +10,7 @@
   "fileName": "Webex.dmg",
   "category": "Communication",
   "publisher": "Cisco Systems, Inc.",
-  "previous_version": "46.11.0.36194",
+  "previous_version": "46.12.0.36362",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "b3f05160c3c382712a7217bf29d8370ec2fcdede1c63a14e513446ae151094cf",

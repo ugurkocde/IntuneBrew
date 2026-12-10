@@ -11,5 +11,12 @@
   "sha": "68e57c3dcb8275b175ac1b67f7d94945c84e0a7c4da6e1ab6b6e8fcd64458793",
   "category": "Productivity",
   "publisher": "Zettlr Project",
-  "previous_version": "4.11.0"
+  "previous_version": "4.11.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "68e57c3dcb8275b175ac1b67f7d94945c84e0a7c4da6e1ab6b6e8fcd64458793",
+    "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-arm64.dmg",
+    "appName": "Zettlr.app",
+    "bundleId": "com.zettlr.app"
+  }
 }

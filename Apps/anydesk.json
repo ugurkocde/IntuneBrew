@@ -1,7 +1,7 @@
 {
   "name": "AnyDesk",
   "description": "Allows connection to a computer remotely",
-  "version": "9.8.1",
+  "version": "9.8.2",
   "url": "https://download.anydesk.com/anydesk.dmg",
   "vendor_url": "https://download.anydesk.com/anydesk.dmg",
   "bundleId": "com.philandro.anydesk",
@@ -22,5 +22,5 @@
   "category": "Productivity",
   "publisher": "AnyDesk Software GmbH",
   "previous_version": "9.8.1",
-  "sha": "b2ce747fc441e4d4331c26c0d0b562b22090d6fd08fa86db6d086dc8b5197db1"
+  "sha": "9a78613aa69626b3e586624b9e10aa681ea8cf407bb4e9a7d64f5e8b77fd14c7"
 }

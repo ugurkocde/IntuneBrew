@@ -1,14 +1,14 @@
 {
   "name": "Clop",
   "description": "Image, video and clipboard optimiser",
-  "version": "3.8.5",
-  "url": "https://files.lowtechguys.com/releases/Clop-3.8.5.dmg",
-  "vendor_url": "https://files.lowtechguys.com/releases/Clop-3.8.5.dmg",
+  "version": "3.8.6",
+  "url": "https://files.lowtechguys.com/releases/Clop-3.8.6.dmg",
+  "vendor_url": "https://files.lowtechguys.com/releases/Clop-3.8.6.dmg",
   "bundleId": "com.lowtechguys.Clop",
   "homepage": "https://lowtechguys.com/clop/",
   "homebrew_cask": "clop",
-  "fileName": "Clop-3.8.5.dmg",
-  "sha": "c46d476b59db6ba1bdf5c2db36464974fcd50b9a89877bab0b16732c1cde60a2",
+  "fileName": "Clop-3.8.6.dmg",
+  "sha": "d98e0a9457371822d058c155e11ceb76b1822e0a33694cfb75299461c7ef1d22",
   "qa_info": {
     "qa_timestamp": "2025-05-13T07:19:24Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Utilities",
   "publisher": "Low Tech Guys",
-  "previous_version": "3.8.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c46d476b59db6ba1bdf5c2db36464974fcd50b9a89877bab0b16732c1cde60a2",
-    "url": "https://files.lowtechguys.com/releases/Clop-3.8.5.dmg",
-    "appName": "Clop.app",
-    "bundleId": "com.lowtechguys.Clop"
-  }
+  "previous_version": "3.8.5"
 }

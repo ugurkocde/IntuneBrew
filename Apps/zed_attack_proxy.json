@@ -11,5 +11,12 @@
   "sha": "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8",
   "category": "Security",
   "publisher": "OWASP Foundation",
-  "previous_version": "2.17.1"
+  "previous_version": "2.17.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8",
+    "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2.17.1_aarch64.dmg",
+    "appName": "ZAP.app",
+    "bundleId": "org.zaproxy.zap.ZAP"
+  }
 }

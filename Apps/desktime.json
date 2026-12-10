@@ -11,5 +11,12 @@
   "sha": "8a697758665f3206adf580e4d82062518d1d15395a0306312201299f5b9cf2bd",
   "category": "Productivity",
   "publisher": "DeskTime",
-  "previous_version": "6.4.0"
+  "previous_version": "6.4.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8a697758665f3206adf580e4d82062518d1d15395a0306312201299f5b9cf2bd",
+    "url": "https://desktime.com/storage/updates/electro-builder-auto-updater/stable/DeskTime-6.4.0-arm64.dmg",
+    "appName": "DeskTime.app",
+    "bundleId": "com.desktime.DeskTime"
+  }
 }

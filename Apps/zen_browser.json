@@ -12,5 +12,12 @@
   "changelog": "https://zen-browser.app/release-notes/",
   "category": "Browsers",
   "publisher": "Unknown",
-  "previous_version": "1.25.1b"
+  "previous_version": "1.25.1b",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6b609c0da6f2cc92e3fc6d3345466601c18a7ace46ad6dbaaff96e0ab2ccd471",
+    "url": "https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.macos-universal.dmg",
+    "appName": "Zen.app",
+    "bundleId": "app.zen-browser.zen"
+  }
 }

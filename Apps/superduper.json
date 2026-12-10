@@ -4,12 +4,19 @@
   "version": "4.0.12",
   "url": "https://www.shirt-pocket.com/downloads/SuperDuper-4.0.12.dmg",
   "vendor_url": "https://www.shirt-pocket.com/downloads/SuperDuper-4.0.12.dmg",
-  "bundleId": "com.blacey.SuperDuper",
+  "bundleId": "com.shirtpocket.SuperDuper4",
   "homepage": "https://www.shirt-pocket.com/SuperDuper/SuperDuperDescription.html",
   "homebrew_cask": "superduper",
   "fileName": "SuperDuper-4.0.12.dmg",
   "sha": "1a66f2ead8d3bb9f8011842b47e453d067562e0f42a9333ba016a2436581bed5",
   "category": "Utilities",
   "publisher": "Shirt Pocket",
-  "previous_version": "4.0.12"
+  "previous_version": "4.0.12",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1a66f2ead8d3bb9f8011842b47e453d067562e0f42a9333ba016a2436581bed5",
+    "url": "https://www.shirt-pocket.com/downloads/SuperDuper-4.0.12.dmg",
+    "appName": "SuperDuper!.app",
+    "bundleId": "com.shirtpocket.SuperDuper4"
+  }
 }

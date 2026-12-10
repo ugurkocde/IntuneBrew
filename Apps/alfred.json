@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "b3fabcbe77ef1f139e3c74a6c89bc85477475314cb57351ca81b2e5cf0979a05",
   "changelog": "https://www.alfredapp.com/changelog/",
-  "previous_version": "6.0.5",
+  "previous_version": "6.0.6",
   "qa_info": {
     "qa_timestamp": "2025-05-13T07:13:09Z",
     "qa_result": "Installation successful and verified",

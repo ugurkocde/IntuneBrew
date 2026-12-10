@@ -11,5 +11,12 @@
   "sha": "90730bd03bab6f0f8eecf011eca4167b233160a3f5260448dadd7104e09179c3",
   "category": "Utilities",
   "publisher": "Plentycom",
-  "previous_version": "5.8.3(0A13)"
+  "previous_version": "5.8.3(0A13)",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "90730bd03bab6f0f8eecf011eca4167b233160a3f5260448dadd7104e09179c3",
+    "url": "https://plentycom.jp/ctrl/files_sm/SteerMouse5.8.3.dmg",
+    "appName": "SteerMouse.app",
+    "bundleId": "jp.plentycom.app.SteerMouse"
+  }
 }

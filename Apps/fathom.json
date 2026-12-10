@@ -21,5 +21,12 @@
   },
   "category": "Productivity",
   "publisher": "Fathom, Inc.",
-  "previous_version": "3.15.1"
+  "previous_version": "3.15.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3b291688dbe524197e0a5f9d81967a9bd541418ee605abb10bdea4440ed1751e",
+    "url": "https://electron-update.fathom.video/download/file/Fathom-darwin-arm64-3.15.1.dmg",
+    "appName": "Fathom.app",
+    "bundleId": "video.fathom.electron"
+  }
 }

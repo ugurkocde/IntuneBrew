@@ -4,12 +4,19 @@
   "version": "5.14.3",
   "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-arm64.dmg",
   "vendor_url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-arm64.dmg",
-  "bundleId": "org.zulip.zulip-electron.helper",
+  "bundleId": "org.zulip.zulip-electron",
   "homepage": "https://zulipchat.com/apps/",
   "homebrew_cask": "zulip",
   "fileName": "Zulip-5.14.3-arm64.dmg",
   "sha": "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4",
   "category": "Communication",
   "publisher": "Zulip, Inc.",
-  "previous_version": "5.14.3"
+  "previous_version": "5.14.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4",
+    "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-5.14.3-arm64.dmg",
+    "appName": "Zulip.app",
+    "bundleId": "org.zulip.zulip-electron"
+  }
 }
