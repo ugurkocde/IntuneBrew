@@ -329,5 +329,64 @@ class StableOrdinalTests(unittest.TestCase):
         self.assertEqual(set(writes), {'pitch', 'steermouse', 'cursorsense'})
 
 
+class TrainDatePadTests(unittest.TestCase):
+    def test_train_date_pad_relationship(self):
+        cases = [('4.42,2026-12', '4.42.0'), ('4.42,2026-09', '4.42.0.0'),
+                 ('4.42.0,2026-12', '4.42'), ('2026.12,2026-12', '2026.12.0')]
+        for raw, short in cases:
+            with self.subTest(raw=raw, short=short):
+                self.assertEqual(policy.relationship(raw, short), 'TRAIN_DATE_PAD')
+
+    def test_train_date_near_misses_stay_unproven(self):
+        cases = [('4.42,2026-13', '4.42.0'), ('4.42,2026-00', '4.42.0'),
+                 ('4.42,2026-9', '4.42.0'), ('4.42,2026-12-01', '4.42.0'),
+                 ('4.42,2026-12,3', '4.42.0'), ('4.42,26-12', '4.42.0'),
+                 ('4.42,2026-12', '4.43.0'), ('4.42,2026-12', '4.42.1'),
+                 ('4.42,2026-12', '4.42.0.1'), ('4.42,2026-12', '1.43.0'),
+                 ('4.42,2026-12', '4.42.00'), ('4.42,202612', '4.42.0')]
+        for raw, short in cases:
+            with self.subTest(raw=raw, short=short):
+                self.assertIsNone(policy.relationship(raw, short))
+
+    def test_train_date_write_refresh_and_order(self):
+        i = request('4.42,2026-12', '4.42.0', '4.41')
+        d = policy.reconcile(i)
+        self.assertEqual((d.action, d.version, d.sha, d.relation, d.verified),
+                         ('WRITE', '4.42.0', SHA, 'TRAIN_DATE_PAD', True))
+        refresh = policy.reconcile(request('4.42,2026-12', '4.42.0', '4.42.0'))
+        self.assertEqual(refresh.action, 'REFRESH')
+        same = replace(request('4.42,2026-12', '4.42.0', '4.42.0'),
+                       prior=policy.PriorEntry('4.42.0', SHA, 'https://example.invalid/app.dmg'))
+        self.assertEqual(policy.reconcile(same).action, 'NOOP')
+        regressed = policy.reconcile(request('4.42,2026-12', '4.42.0', '4.43'))
+        self.assertEqual((regressed.action, regressed.reason), ('HOLD', 'DETECTION_REGRESSION'))
+        new_app = policy.reconcile(request('4.42,2026-12', '4.42.0', None))
+        self.assertEqual(new_app.action, 'WRITE')
+
+    def test_train_date_stays_sha_and_identity_bound(self):
+        i = request('4.42,2026-12', '4.42.0', '4.41')
+        for observation in [replace(i.observation, artifact_sha256='b' * 64),
+                            replace(i.observation, bundle_id='org.example.wrong'),
+                            replace(i.observation, inspector='other')]:
+            d = policy.reconcile(replace(i, observation=observation))
+            self.assertEqual((d.action, d.reason), ('HOLD', 'OBSERVATION_INCONSISTENT'))
+
+    def test_collector_publishes_train_date_and_preserves_installer_hold(self):
+        import test_dmg_reconciliation as integration
+        obs = integration.c.BundleObservation(integration.SHA, integration.BUNDLE, '4.42.0', '4.42.0.20261203-0453')
+        old, new, report = integration.CollectorIntegrationTests.run_case(
+            self, obs, raw='4.42,2026-12', prior='4.41', declared_sha=integration.SHA, cask='eclipse-java')
+        self.assertEqual((json.loads(new)['version'], json.loads(new)['sha']), ('4.42.0', integration.SHA))
+        self.assertEqual(report['versionEvidence'][0]['relation'], 'TRAIN_DATE_PAD')
+        self.assertEqual(report['failures'], [])
+
+        installer = integration.c.BundleObservation(integration.SHA, integration.BUNDLE, '1.43.0', '1.43.0.v20261201-1337')
+        old, new, report = integration.CollectorIntegrationTests.run_case(
+            self, installer, raw='4.42,2026-12', prior='4.41', declared_sha=integration.SHA, cask='eclipse-installer')
+        self.assertEqual(old, new)
+        self.assertEqual(report['failures'],
+                         [{'cask': 'eclipse-installer', 'stage': 'collection', 'reason': 'RELATION_UNPROVEN'}])
+
+
 if __name__ == '__main__':
     unittest.main()
