@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-10T00:24:56.407Z",
+  "last_full_scan": "2026-12-10T01:13:59.221Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -2099,11 +2099,10 @@
       "name": "Elgato Control Center"
     },
     "eltima_cloudmounter": {
-      "last_checked": "2026-01-15T17:14:22.102Z",
-      "bundle_id": "com.eltima.cloudmounter-setapp",
-      "previous_bundle_id": null,
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-10T01:13:59.202Z",
+      "bundle_id": "com.eltima.cloudmounter",
+      "status": "verified",
+      "source": "file",
       "name": "Eltima CloudMounter"
     },
     "em_client": {
@@ -5160,8 +5159,8 @@
       "name": "Mx Power Gadget"
     },
     "mysql_workbench": {
-      "last_checked": "2026-01-17T08:37:42.137Z",
-      "bundle_id": "com.oracle.workbench.MySQLWorkbench",
+      "last_checked": "2026-12-10T01:13:59.208Z",
+      "bundle_id": "com.oracle.mysqlworkbench",
       "status": "verified",
       "source": "file",
       "name": "MySQL Workbench"
@@ -6797,8 +6796,8 @@
       "name": "Scratch"
     },
     "screaming_frog_seo_spider": {
-      "last_checked": "2026-01-17T08:37:42.169Z",
-      "bundle_id": "com.screamingfrog.ScreamingFrogSEOSpider",
+      "last_checked": "2026-12-10T01:13:59.212Z",
+      "bundle_id": "uk.co.screamingfrog.seo.spider",
       "status": "verified",
       "source": "file",
       "name": "Screaming Frog SEO Spider"
@@ -7476,8 +7475,8 @@
       "name": "SuperCollider"
     },
     "superduper": {
-      "last_checked": "2026-01-17T08:37:42.180Z",
-      "bundle_id": "com.blacey.SuperDuper",
+      "last_checked": "2026-12-10T01:13:59.215Z",
+      "bundle_id": "com.shirtpocket.SuperDuper4",
       "status": "verified",
       "source": "file",
       "name": "SuperDuper!"
@@ -8742,8 +8741,8 @@
       "name": "Zotero"
     },
     "zulip": {
-      "last_checked": "2026-01-17T08:38:03.499Z",
-      "bundle_id": "org.zulip.zulip-electron.helper",
+      "last_checked": "2026-12-10T01:13:59.221Z",
+      "bundle_id": "org.zulip.zulip-electron",
       "status": "verified",
       "source": "file",
       "name": "Zulip"
