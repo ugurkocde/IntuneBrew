@@ -35,12 +35,36 @@ if [ -f "/Applications/Pacifist.app/Pacifist.app/Contents/Resources/usr/bin/paci
     rm -f "/Applications/Pacifist.app/Pacifist.app/Contents/Resources/usr/bin/pacifist" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/*com.charlessoft.pacifist*
+echo "Removing $HOME/Library/Application Scripts/*com.charlessoft.pacifist*..."
+if [ -d "$HOME/Library/Application Scripts/*com.charlessoft.pacifist*" ]; then
+    rm -rf "$HOME/Library/Application Scripts/*com.charlessoft.pacifist*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/*com.charlessoft.pacifist*" ]; then
+    rm -f "$HOME/Library/Application Scripts/*com.charlessoft.pacifist*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*
 echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*..."
 if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*" ]; then
     rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*" 2>/dev/null || true
 elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*" ]; then
     rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.charlessoft.pacifist.sfl*" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.charlessoft.pacifist
+echo "Removing $HOME/Library/Containers/com.charlessoft.pacifist..."
+if [ -d "$HOME/Library/Containers/com.charlessoft.pacifist" ]; then
+    rm -rf "$HOME/Library/Containers/com.charlessoft.pacifist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.charlessoft.pacifist" ]; then
+    rm -f "$HOME/Library/Containers/com.charlessoft.pacifist" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite
+echo "Removing $HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite..."
+if [ -d "$HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite" ]; then
+    rm -rf "$HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite" ]; then
+    rm -f "$HOME/Library/Group Containers/HRLUCP7QP4.com.charlessoft.pacifist.suite" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.charlessoft.pacifist.plist

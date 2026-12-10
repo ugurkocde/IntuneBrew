@@ -33,6 +33,14 @@ elif [ -f "/Applications/{'target': 'Eclipse PHP.app'}" ]; then
     rm -f "/Applications/{'target': 'Eclipse PHP.app'}" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/epp.package.php.plist
+echo "Removing $HOME/Library/Preferences/epp.package.php.plist..."
+if [ -d "$HOME/Library/Preferences/epp.package.php.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/epp.package.php.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/epp.package.php.plist" ]; then
+    rm -f "$HOME/Library/Preferences/epp.package.php.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/org.eclipse.platform.ide.plist
 echo "Removing $HOME/Library/Preferences/org.eclipse.platform.ide.plist..."
 if [ -d "$HOME/Library/Preferences/org.eclipse.platform.ide.plist" ]; then

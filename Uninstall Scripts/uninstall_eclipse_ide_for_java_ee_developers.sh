@@ -53,6 +53,14 @@ elif [ -f "$HOME/Library/Cookies/org.eclipse.platform.ide.binarycookies" ]; then
     rm -f "$HOME/Library/Cookies/org.eclipse.platform.ide.binarycookies" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/epp.package.jee.plist
+echo "Removing $HOME/Library/Preferences/epp.package.jee.plist..."
+if [ -d "$HOME/Library/Preferences/epp.package.jee.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/epp.package.jee.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/epp.package.jee.plist" ]; then
+    rm -f "$HOME/Library/Preferences/epp.package.jee.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/org.eclipse.platform.ide.plist
 echo "Removing $HOME/Library/Preferences/org.eclipse.platform.ide.plist..."
 if [ -d "$HOME/Library/Preferences/org.eclipse.platform.ide.plist" ]; then

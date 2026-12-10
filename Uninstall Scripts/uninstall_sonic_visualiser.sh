@@ -17,6 +17,10 @@ fi
 echo "Stopping Sonic Visualiser if running..."
 pkill -f "Sonic Visualiser" 2>/dev/null || true
 
+# Kill application with bundle ID org.sonicvisualiser.SonicVisualiser if running
+echo "Stopping application with bundle ID org.sonicvisualiser.SonicVisualiser if running..."
+killall -9 "org.sonicvisualiser.SonicVisualiser" 2>/dev/null || true
+
 # Remove /Applications/Sonic Visualiser.app
 echo "Removing /Applications/Sonic Visualiser.app..."
 if [ -d "/Applications/Sonic Visualiser.app" ]; then

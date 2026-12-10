@@ -25,12 +25,36 @@ elif [ -f "/Applications/RsyncUI.app" ]; then
     rm -f "/Applications/RsyncUI.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate
+echo "Removing $HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate..."
+if [ -d "$HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate" ]; then
+    rm -rf "$HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate" ]; then
+    rm -f "$HOME/Library/Application Scripts/no.blogspot.RsyncUI.WidgetEstimate" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/no.blogspot.RsyncUI
 echo "Removing $HOME/Library/Caches/no.blogspot.RsyncUI..."
 if [ -d "$HOME/Library/Caches/no.blogspot.RsyncUI" ]; then
     rm -rf "$HOME/Library/Caches/no.blogspot.RsyncUI" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/no.blogspot.RsyncUI" ]; then
     rm -f "$HOME/Library/Caches/no.blogspot.RsyncUI" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate
+echo "Removing $HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate..."
+if [ -d "$HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate" ]; then
+    rm -rf "$HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate" ]; then
+    rm -f "$HOME/Library/Containers/no.blogspot.RsyncUI.WidgetEstimate" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/no.blogspot.RsyncUI
+echo "Removing $HOME/Library/HTTPStorages/no.blogspot.RsyncUI..."
+if [ -d "$HOME/Library/HTTPStorages/no.blogspot.RsyncUI" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/no.blogspot.RsyncUI" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/no.blogspot.RsyncUI" ]; then
+    rm -f "$HOME/Library/HTTPStorages/no.blogspot.RsyncUI" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/no.blogspot.RsyncUI.plist

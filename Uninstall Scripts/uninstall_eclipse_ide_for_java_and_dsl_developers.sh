@@ -17,6 +17,10 @@ fi
 echo "Stopping Eclipse IDE for Java and DSL Developers if running..."
 pkill -f "Eclipse IDE for Java and DSL Developers" 2>/dev/null || true
 
+# Kill application with bundle ID epp.package.dsl if running
+echo "Stopping application with bundle ID epp.package.dsl if running..."
+killall -9 "epp.package.dsl" 2>/dev/null || true
+
 # Remove /Applications/Eclipse.app
 echo "Removing /Applications/Eclipse.app..."
 if [ -d "/Applications/Eclipse.app" ]; then

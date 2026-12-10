@@ -101,5 +101,13 @@ elif [ -f "$HOME/Library/Preferences/com.hegenberg.BetterTouchTool.plist" ]; the
     rm -f "$HOME/Library/Preferences/com.hegenberg.BetterTouchTool.plist" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/WebKit/com.hegenberg.BetterTouchTool
+echo "Removing $HOME/Library/WebKit/com.hegenberg.BetterTouchTool..."
+if [ -d "$HOME/Library/WebKit/com.hegenberg.BetterTouchTool" ]; then
+    rm -rf "$HOME/Library/WebKit/com.hegenberg.BetterTouchTool" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.hegenberg.BetterTouchTool" ]; then
+    rm -f "$HOME/Library/WebKit/com.hegenberg.BetterTouchTool" 2>/dev/null || true
+fi
+
 echo "Uninstallation complete!"
 exit 0

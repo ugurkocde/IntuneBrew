@@ -25,6 +25,14 @@ elif [ -f "/Applications/SiriMote.app" ]; then
     rm -f "/Applications/SiriMote.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore
+echo "Removing $HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore..."
+if [ -d "$HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore" ]; then
+    rm -f "$HOME/Library/HTTPStorages/at.EternalStorms.SiriMote-nonappstore" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/at.EternalStorms.SiriMote-nonappstore.plist
 echo "Removing $HOME/Library/Preferences/at.EternalStorms.SiriMote-nonappstore.plist..."
 if [ -d "$HOME/Library/Preferences/at.EternalStorms.SiriMote-nonappstore.plist" ]; then
