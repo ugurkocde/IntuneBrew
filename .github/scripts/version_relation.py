@@ -248,6 +248,12 @@ def relationship(raw, short):
         if longer.startswith(shorter) and re.fullmatch(r"(?:\.0)+", longer[len(shorter):]):
             return "PAD"
     fields = raw.split(",")
+    if (len(fields) == 2 and re.fullmatch(_CORE, fields[0])
+            and re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", fields[1])
+            and re.fullmatch(_CORE, short)):
+        longer, shorter = sorted((fields[0], short), key=len, reverse=True)
+        if longer.startswith(shorter) and re.fullmatch(r"(?:\.0)+", longer[len(shorter):]):
+            return "TRAIN_DATE_PAD"
     if (len(fields) < 2 or not re.fullmatch(_CORE, fields[0])
             or not re.fullmatch(r"[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*", fields[1])
             or not all(re.fullmatch(_CANON, f) for f in fields[2:])):
