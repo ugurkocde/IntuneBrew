@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1164-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1165-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -693,7 +693,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | eclipse ide for eclipse committers | 4.41 | 4.42.0 |
 | eclipse ide for java developers | 4.41 | 4.42.0 |
 
-31 app updates could not be published. See [catalog sync status](catalog-sync.json).
+32 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
