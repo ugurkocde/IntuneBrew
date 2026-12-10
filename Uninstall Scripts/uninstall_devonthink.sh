@@ -89,6 +89,14 @@ elif [ -f "$HOME/Library/Group Containers/679S2QUWR8.think*" ]; then
     rm -f "$HOME/Library/Group Containers/679S2QUWR8.think*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/HTTPStorages/com.devon-technologies.think
+echo "Removing $HOME/Library/HTTPStorages/com.devon-technologies.think..."
+if [ -d "$HOME/Library/HTTPStorages/com.devon-technologies.think" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.devon-technologies.think" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.devon-technologies.think" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.devon-technologies.think" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Metadata/com.devon-technologies.think*
 echo "Removing $HOME/Library/Metadata/com.devon-technologies.think*..."
 if [ -d "$HOME/Library/Metadata/com.devon-technologies.think*" ]; then
