@@ -102,7 +102,8 @@ Version 0.3.7: Fix Parse Errors
 .PARAMETER IgnoreVersionDetection
  Set Intune's Ignore app version detection option for created or updated PKG/DMG apps.
  Unlike -IgnoreAppVersion, this does not suppress catalog update comparisons.
- Omit the parameter to preserve the detection setting on existing apps. Use -IgnoreVersionDetection:$false to turn it off.
+ By default, rolling-bootstrap apps use bundle ID detection. Other apps keep their existing detection setting.
+ Use -IgnoreVersionDetection:$false to enable version detection explicitly.
 .PARAMETER AllowNetworkPaths
  Allow network file URIs in explicitly selected local JSON manifests. Local installers always require a SHA256 hash.
 
@@ -237,6 +238,7 @@ function New-LocalUploadInfo {
         name = $metadata.name.Trim(); version = $metadata.version.Trim(); bundleId = $metadata.bundleId.Trim()
         description = $(if ($metadata.description) { $metadata.description } else { $metadata.name })
         homepage = $metadata.homepage; fileName = $item.Name; url = $uri.AbsoluteUri; sha = $hash
+        packaging_recipe = $metadata.packaging_recipe
         localManifestDirectory = $item.DirectoryName
     }
 }
@@ -337,11 +339,21 @@ $requiredPermissions = @(
     "Group.Read.All" # Read group names for assignment
 )
 
-# Only an explicit parameter changes an existing Intune detection setting.
+Set-Variable -Name RollingBootstrapRecipes -Scope Script -Option Constant -Value @('logi-options-silent-v1')
+
 function Set-IntuneVersionDetection {
-    param([hashtable]$Payload, [System.Collections.IDictionary]$Options)
+    param([hashtable]$Payload, [System.Collections.IDictionary]$Options, $Manifest)
+
+    $recipe = $Manifest.packaging_recipe
+    $usesRollingBootstrap = $recipe -is [string] -and $script:RollingBootstrapRecipes -ccontains $recipe
     if ($Options.ContainsKey('IgnoreVersionDetection')) {
         $Payload['ignoreVersionDetection'] = [bool]$Options['IgnoreVersionDetection']
+        if (-not $Payload['ignoreVersionDetection'] -and $usesRollingBootstrap) {
+            Write-Warning 'Version detection will mismatch on macOS 15+ for this self-updating app. The installer selects a different build than the catalog version.'
+        }
+    }
+    elseif ($usesRollingBootstrap) {
+        $Payload['ignoreVersionDetection'] = $true
     }
 }
 
@@ -1262,7 +1274,7 @@ if ($LocalFile) {
         $app["roleScopeTagIds"] = @($ScopeTagIds)
     }
     
-    Set-IntuneVersionDetection -Payload $app -Options $PSBoundParameters
+    Set-IntuneVersionDetection -Payload $app -Options $PSBoundParameters -Manifest $null
 
     $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
     $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($app | ConvertTo-Json -Depth 10)
@@ -1335,7 +1347,7 @@ if ($LocalFile) {
         "@odata.type"           = "#microsoft.graph.$appType"
         committedContentVersion = $contentVersion.id
     }
-    Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters
+    Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $null
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json)
     
     # Add logo if one was selected
@@ -1896,6 +1908,7 @@ function Get-GitHubAppInfo {
             homepage    = $response.homepage
             fileName    = $response.fileName
             sha         = $response.sha
+            packaging_recipe = $response.packaging_recipe
             localManifestDirectory = if ($localPath) { Split-Path -Parent $localPath } else { $null }
         }
     }
@@ -3071,7 +3084,7 @@ foreach ($app in $appsToUpload) {
             $newAppPayload["roleScopeTagIds"] = @($ScopeTagIds)
         }
 
-        Set-IntuneVersionDetection -Payload $newAppPayload -Options $PSBoundParameters
+        Set-IntuneVersionDetection -Payload $newAppPayload -Options $PSBoundParameters -Manifest $appInfo
 
         $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
         $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($newAppPayload | ConvertTo-Json -Depth 10) -ErrorAction Stop
@@ -3252,7 +3265,7 @@ foreach ($app in $appsToUpload) {
         Write-Host "⚠️ Warning: Pre-install and post-install scripts are only supported for PKG apps. Scripts will be ignored for $appDisplayName." -ForegroundColor Yellow
     }
 
-    Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters
+    Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $appInfo
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
     $uploadStage = 'finalized'
 
