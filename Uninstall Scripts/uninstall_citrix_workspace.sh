@@ -23,6 +23,12 @@ launchctl unload -w /Library/LaunchAgents/com.citrix.AuthManager_Mac.plist 2>/de
 launchctl unload -w /Library/LaunchDaemons/com.citrix.AuthManager_Mac.plist 2>/dev/null || true
 launchctl unload -w ~/Library/LaunchAgents/com.citrix.AuthManager_Mac.plist 2>/dev/null || true
 
+# Unload service com.citrix.CitrixEpaAgent
+echo "Unloading service com.citrix.CitrixEpaAgent..."
+launchctl unload -w /Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/com.citrix.CitrixEpaAgent.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist 2>/dev/null || true
+
 # Unload service com.citrix.ctxusbd
 echo "Unloading service com.citrix.ctxusbd..."
 launchctl unload -w /Library/LaunchAgents/com.citrix.ctxusbd.plist 2>/dev/null || true
@@ -113,6 +119,14 @@ elif [ -f "/Library/Logs/Citrix Workspace" ]; then
     rm -f "/Library/Logs/Citrix Workspace" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension
+echo "Removing $HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension..."
+if [ -d "$HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.citrix.receiver.nomas.QuickAccessExtension" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Citrix Receiver
 echo "Removing $HOME/Library/Application Support/Citrix Receiver..."
 if [ -d "$HOME/Library/Application Support/Citrix Receiver" ]; then
@@ -175,6 +189,14 @@ if [ -d "$HOME/Library/Caches/com.citrix.receiver*" ]; then
     rm -rf "$HOME/Library/Caches/com.citrix.receiver*" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/com.citrix.receiver*" ]; then
     rm -f "$HOME/Library/Caches/com.citrix.receiver*" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension
+echo "Removing $HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension..."
+if [ -d "$HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension" ]; then
+    rm -rf "$HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension" ]; then
+    rm -f "$HOME/Library/Containers/com.citrix.receiver.nomas.QuickAccessExtension" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/com.citrix.CitrixReceiverLauncher

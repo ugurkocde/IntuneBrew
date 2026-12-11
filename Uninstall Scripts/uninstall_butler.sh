@@ -17,6 +17,10 @@ fi
 echo "Stopping Butler if running..."
 pkill -f "Butler" 2>/dev/null || true
 
+# Kill application with bundle ID com.manytricks.Butler if running
+echo "Stopping application with bundle ID com.manytricks.Butler if running..."
+killall -9 "com.manytricks.Butler" 2>/dev/null || true
+
 # Remove /Applications/Butler.app
 echo "Removing /Applications/Butler.app..."
 if [ -d "/Applications/Butler.app" ]; then

@@ -21,12 +21,12 @@ pkill -f "PrusaSlicer" 2>/dev/null || true
 echo "Stopping application with bundle ID com.prusa3d.slic3r/ if running..."
 killall -9 "com.prusa3d.slic3r/" 2>/dev/null || true
 
-# Remove /Applications/Original Prusa Drivers/PrusaSlicer.app
-echo "Removing /Applications/Original Prusa Drivers/PrusaSlicer.app..."
-if [ -d "/Applications/Original Prusa Drivers/PrusaSlicer.app" ]; then
-    rm -rf "/Applications/Original Prusa Drivers/PrusaSlicer.app" 2>/dev/null || true
-elif [ -f "/Applications/Original Prusa Drivers/PrusaSlicer.app" ]; then
-    rm -f "/Applications/Original Prusa Drivers/PrusaSlicer.app" 2>/dev/null || true
+# Remove /Applications/PrusaSlicer.app
+echo "Removing /Applications/PrusaSlicer.app..."
+if [ -d "/Applications/PrusaSlicer.app" ]; then
+    rm -rf "/Applications/PrusaSlicer.app" 2>/dev/null || true
+elif [ -f "/Applications/PrusaSlicer.app" ]; then
+    rm -f "/Applications/PrusaSlicer.app" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/PrusaSlicer
