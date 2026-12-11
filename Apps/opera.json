@@ -2,22 +2,15 @@
   "name": "Opera",
   "description": "Web browser",
   "version": "142.0",
-  "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.9/mac/Opera_142.0.6098.9_Setup.dmg",
-  "vendor_url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.9/mac/Opera_142.0.6098.9_Setup.dmg",
+  "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
+  "vendor_url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
   "bundleId": "com.operasoftware.Opera",
   "homepage": "https://www.opera.com/",
   "homebrew_cask": "opera",
-  "fileName": "Opera_142.0.6098.9_Setup.dmg",
-  "sha": "9a4b1427b32aa5d35631be07730deab1e11337fd86d10aa02b503a9b14e7f130",
+  "fileName": "Opera_142.0.6098.32_Setup.dmg",
+  "sha": "8ccba3b1cf16e0068272d06e2cba449d06685e92d6431b722618571b7ab2faa3",
   "changelog": "https://blogs.opera.com/desktop/",
   "category": "Browsers",
   "publisher": "Opera Software AS",
-  "previous_version": "142.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9a4b1427b32aa5d35631be07730deab1e11337fd86d10aa02b503a9b14e7f130",
-    "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.9/mac/Opera_142.0.6098.9_Setup.dmg",
-    "appName": "Opera.app",
-    "bundleId": "com.operasoftware.Opera"
-  }
+  "previous_version": "142.0"
 }

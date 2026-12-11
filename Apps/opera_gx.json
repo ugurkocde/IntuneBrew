@@ -1,22 +1,15 @@
 {
   "name": "Opera GX",
   "description": "Alternate version of the Opera web browser to complement gaming",
-  "version": "141.0",
-  "url": "https://get.geo.opera.com/pub/opera_gx/141.0.6089.56/mac/Opera_GX_141.0.6089.56_Setup.dmg",
-  "vendor_url": "https://get.geo.opera.com/pub/opera_gx/141.0.6089.56/mac/Opera_GX_141.0.6089.56_Setup.dmg",
+  "version": "142.0",
+  "url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.35/mac/Opera_GX_142.0.6098.35_Setup.dmg",
+  "vendor_url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.35/mac/Opera_GX_142.0.6098.35_Setup.dmg",
   "bundleId": "com.operasoftware.OperaGX",
   "homepage": "https://www.opera.com/gx",
   "homebrew_cask": "opera-gx",
-  "fileName": "Opera_GX_141.0.6089.56_Setup.dmg",
-  "sha": "e7a328b4032c7b5be934bfd2e7320e5cad8aea61b8b4a46afe81828fc6fdc494",
+  "fileName": "Opera_GX_142.0.6098.35_Setup.dmg",
+  "sha": "31a539ddf5826840f22b0a03a5a6e1cbc11f1a5814d3107a2d1bf32bbd801f02",
   "category": "Browsers",
   "publisher": "Opera Software AS",
-  "previous_version": "141.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "e7a328b4032c7b5be934bfd2e7320e5cad8aea61b8b4a46afe81828fc6fdc494",
-    "url": "https://get.geo.opera.com/pub/opera_gx/141.0.6089.56/mac/Opera_GX_141.0.6089.56_Setup.dmg",
-    "appName": "Opera GX.app",
-    "bundleId": "com.operasoftware.OperaGX"
-  }
+  "previous_version": "141.0"
 }

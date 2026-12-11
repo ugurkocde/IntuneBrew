@@ -1,16 +1,20 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-10T15:50:16.430331Z",
-  "lastFullSyncAt": "2026-12-10T01:12:54.583124Z",
+  "lastPublishedAt": "2026-12-11T01:05:06.944714Z",
+  "lastFullSyncAt": "2026-12-11T01:05:06.944714Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
     {
-      "app": "android_studio",
+      "app": "ableton_live_lite",
       "stage": "collection"
     },
     {
-      "app": "axure_rp",
+      "app": "ableton_live_suite",
+      "stage": "collection"
+    },
+    {
+      "app": "android_studio",
       "stage": "collection"
     },
     {
@@ -43,22 +47,6 @@
     },
     {
       "app": "dockfix",
-      "stage": "collection"
-    },
-    {
-      "app": "eclipse_for_rcp_and_rap_developers",
-      "stage": "collection"
-    },
-    {
-      "app": "eclipse_ide_for_cc_developers",
-      "stage": "collection"
-    },
-    {
-      "app": "eclipse_ide_for_eclipse_committers",
-      "stage": "collection"
-    },
-    {
-      "app": "eclipse_ide_for_java_developers",
       "stage": "collection"
     },
     {
@@ -122,7 +110,7 @@
       "stage": "packaging"
     },
     {
-      "app": "pale_moon",
+      "app": "prusaslicer",
       "stage": "collection"
     },
     {
@@ -162,17 +150,13 @@
       "stage": "collection"
     },
     {
-      "app": "wechat_for_mac",
-      "stage": "collection"
-    },
-    {
       "app": "xmind",
       "stage": "collection"
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48582123571",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48681811112",
   "identityBackfill": {
-    "lastAttempted": "alcove"
+    "lastAttempted": "darkmodebuddy"
   }
 }

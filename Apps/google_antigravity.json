@@ -11,5 +11,12 @@
   "sha": "214f72fd8735ee604a47c3d3a26046dbb34794cbf13681fa7fbd7afa27edf727",
   "category": "Developer Tools",
   "publisher": "Google LLC",
-  "previous_version": "2.39.0"
+  "previous_version": "2.39.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "214f72fd8735ee604a47c3d3a26046dbb34794cbf13681fa7fbd7afa27edf727",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-arm/Antigravity.dmg",
+    "appName": "Antigravity.app",
+    "bundleId": "com.google.antigravity"
+  }
 }

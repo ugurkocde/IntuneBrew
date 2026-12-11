@@ -1,7 +1,7 @@
 {
   "name": "Amadine",
   "description": "Vector graphic and illustration software",
-  "version": "1.8.5",
+  "version": "1.8.6",
   "url": "https://belightsoft.s3.amazonaws.com/Amadine.dmg",
   "vendor_url": "https://belightsoft.s3.amazonaws.com/Amadine.dmg",
   "bundleId": "com.belightsoft.Amadine",
@@ -22,5 +22,12 @@
   "category": "Design",
   "publisher": "Nektony Ltd.",
   "previous_version": "1.8.5",
-  "sha": "dc322f4e3aa985426d4504945d8871a38cf0920cf7e2cf15cc3965b4493d2710"
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "57ff47bcc250a554ba5aae41cab3e027945866003472363f4a7401f8ab994657",
+    "url": "https://belightsoft.s3.amazonaws.com/Amadine.dmg",
+    "appName": "Amadine.app",
+    "bundleId": "com.belightsoft.Amadine"
+  },
+  "sha": "57ff47bcc250a554ba5aae41cab3e027945866003472363f4a7401f8ab994657"
 }

@@ -11,7 +11,7 @@
   "sha": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",
   "category": "Developer Tools",
   "publisher": "The Eclipse Foundation",
-  "previous_version": "4.41",
+  "previous_version": "4.42.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",

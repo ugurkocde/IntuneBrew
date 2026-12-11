@@ -22,5 +22,12 @@
   },
   "category": "Design",
   "publisher": "Blender Foundation",
-  "previous_version": "5.3.1"
+  "previous_version": "5.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "06033f8b57a87dc29cd93ad0046cb9b8aabfdcc7f03414bf31d652670da7288f",
+    "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
+    "appName": "Blender.app",
+    "bundleId": "org.blenderfoundation.blender"
+  }
 }

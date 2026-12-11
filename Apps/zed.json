@@ -12,7 +12,7 @@
   "changelog": "https://zed.dev/releases/stable",
   "category": "Developer Tools",
   "publisher": "Zed",
-  "previous_version": "1.31.0",
+  "previous_version": "1.32.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae",

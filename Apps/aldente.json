@@ -11,5 +11,12 @@
   "sha": "47ef3b30415a049173ca564ec4d34bcedf22806934e613d1f9bf0723c88d7cdb",
   "category": "Utilities",
   "publisher": "AppHouseKitchen",
-  "previous_version": "1.40.3"
+  "previous_version": "1.40.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "47ef3b30415a049173ca564ec4d34bcedf22806934e613d1f9bf0723c88d7cdb",
+    "url": "https://apphousekitchen.com/aldente/AlDente1.40.3.dmg",
+    "appName": "AlDente.app",
+    "bundleId": "com.apphousekitchen.aldente-pro"
+  }
 }

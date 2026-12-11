@@ -1,22 +1,15 @@
 {
   "name": "GitHub Copilot for Xcode",
   "description": "Xcode extension for GitHub Copilot",
-  "version": "0.51.0",
-  "url": "https://githubcopilotide.z13.web.core.windows.net/0.51.0/GitHubCopilotForXcode.dmg",
-  "vendor_url": "https://githubcopilotide.z13.web.core.windows.net/0.51.0/GitHubCopilotForXcode.dmg",
+  "version": "0.52.0",
+  "url": "https://githubcopilotide.z13.web.core.windows.net/0.52.0/GitHubCopilotForXcode.dmg",
+  "vendor_url": "https://githubcopilotide.z13.web.core.windows.net/0.52.0/GitHubCopilotForXcode.dmg",
   "bundleId": "com.github.CopilotForXcode",
   "homepage": "https://github.com/github/CopilotForXcode",
   "homebrew_cask": "github-copilot-for-xcode",
   "fileName": "GitHubCopilotForXcode.dmg",
-  "sha": "4bdf74338a366f166bbe85fa2e06616036de7bde41fa154becc95e6ec34adbf0",
+  "sha": "df0210a4fede845f0ad8f53be610675eeb81155b3667f3e365a1c068f3122939",
   "category": "Developer Tools",
   "publisher": "GitHub, Inc.",
-  "previous_version": "0.51.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4bdf74338a366f166bbe85fa2e06616036de7bde41fa154becc95e6ec34adbf0",
-    "url": "https://githubcopilotide.z13.web.core.windows.net/0.51.0/GitHubCopilotForXcode.dmg",
-    "appName": "GitHub Copilot for Xcode.app",
-    "bundleId": "com.github.CopilotForXcode"
-  }
+  "previous_version": "0.51.0"
 }

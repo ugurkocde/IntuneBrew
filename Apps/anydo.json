@@ -22,5 +22,12 @@
   },
   "category": "Productivity",
   "publisher": "Any.do, Inc.",
-  "previous_version": "5.0.68"
+  "previous_version": "5.0.68",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3906b4b436d23105988c22a1ba7936f7ede08be9747256a2e622338c1c846c4a",
+    "url": "https://electron-app.any.do/Anydo-5.0.68-universal.dmg",
+    "appName": "Anydo.app",
+    "bundleId": "com.anydo.mac"
+  }
 }

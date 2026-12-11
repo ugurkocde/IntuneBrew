@@ -1,22 +1,15 @@
 {
   "name": "Butler",
   "description": "Arrange your tasks in a customisable configuration",
-  "version": "4.4.9",
-  "url": "https://manytricks.com/download/_do_not_hotlink_/butler449.dmg",
-  "vendor_url": "https://manytricks.com/download/_do_not_hotlink_/butler449.dmg",
+  "version": "4.4.10",
+  "url": "https://manytricks.com/download/_do_not_hotlink_/butler4410.dmg",
+  "vendor_url": "https://manytricks.com/download/_do_not_hotlink_/butler4410.dmg",
   "bundleId": "com.manytricks.Butler",
   "homepage": "https://manytricks.com/butler/",
   "homebrew_cask": "butler",
-  "fileName": "butler449.dmg",
-  "sha": "fe01992fa005bc4162f7b38d9d8521b713a48f4e43fc3ebf7e787f570803fab1",
+  "fileName": "butler4410.dmg",
+  "sha": "baeaca4722975395082c81676e7fb8c44bc47e7ca8c4c666a325a390573dd6b5",
   "category": "Productivity",
   "publisher": "Many Tricks",
-  "previous_version": "4.4.9",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "fe01992fa005bc4162f7b38d9d8521b713a48f4e43fc3ebf7e787f570803fab1",
-    "url": "https://manytricks.com/download/_do_not_hotlink_/butler449.dmg",
-    "appName": "Butler.app",
-    "bundleId": "com.manytricks.Butler"
-  }
+  "previous_version": "4.4.9"
 }

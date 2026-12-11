@@ -22,5 +22,12 @@
   },
   "category": "Communication",
   "publisher": "Amazon.com, Inc.",
-  "previous_version": "5.23.22533"
+  "previous_version": "5.23.22533",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6db57a44e3db098f46f4ecfb5aa04e0a6e5e8f5fabd609a6fa15d3d89081f234",
+    "url": "https://clients.chime.aws/mac-nme/AmazonChime-5.23.22533.dmg",
+    "appName": "Amazon Chime.app",
+    "bundleId": "com.amazon.Amazon-Chime"
+  }
 }

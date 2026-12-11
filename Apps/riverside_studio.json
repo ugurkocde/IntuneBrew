@@ -1,7 +1,7 @@
 {
   "name": "Riverside Studio",
   "description": "Podcast and video recorder",
-  "version": "1.35.2",
+  "version": "1.36.0",
   "url": "https://assets.riverside.fm/mac-desktop-app/current-release/RiversideStudio.dmg",
   "vendor_url": "https://assets.riverside.fm/mac-desktop-app/current-release/RiversideStudio.dmg",
   "bundleId": "RVS-Riverside.fm-Mac",
@@ -11,12 +11,5 @@
   "category": "Media",
   "publisher": "Riverside.fm",
   "previous_version": "1.35.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "259f1c2d5018162b7c9895217be1d1c236f0c233f1d64478fc1df6c1422b99ae",
-    "url": "https://assets.riverside.fm/mac-desktop-app/current-release/RiversideStudio.dmg",
-    "appName": "Riverside.app",
-    "bundleId": "RVS-Riverside.fm-Mac"
-  },
-  "sha": "259f1c2d5018162b7c9895217be1d1c236f0c233f1d64478fc1df6c1422b99ae"
+  "sha": "0e63ef8f7862be4a36830f0178e4fa6e8f12d63e87c8922be7f9b4b6907ff3a9"
 }

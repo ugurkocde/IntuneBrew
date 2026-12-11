@@ -11,5 +11,12 @@
   "sha": "65398843725498c2835e2df2e8da2e35e9ce5f83d7632f012eb12a2d8705087a",
   "category": "Developer Tools",
   "publisher": "qishibo",
-  "previous_version": "1.7.4"
+  "previous_version": "1.7.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "65398843725498c2835e2df2e8da2e35e9ce5f83d7632f012eb12a2d8705087a",
+    "url": "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.4/Another-Redis-Desktop-Manager-mac-1.7.4-arm64.dmg",
+    "appName": "Another Redis Desktop Manager.app",
+    "bundleId": "me.qii404.another-redis-desktop-manager"
+  }
 }

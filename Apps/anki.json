@@ -22,5 +22,12 @@
   },
   "category": "Productivity",
   "publisher": "Ankitects Pty Ltd",
-  "previous_version": "26.09.4"
+  "previous_version": "26.11",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0",
+    "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-mac-apple.dmg",
+    "appName": "Anki.app",
+    "bundleId": "net.ankiweb.anki"
+  }
 }

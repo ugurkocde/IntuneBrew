@@ -21,6 +21,13 @@
   },
   "category": "Productivity",
   "publisher": "AnyDesk Software GmbH",
-  "previous_version": "9.8.1",
+  "previous_version": "9.8.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9a78613aa69626b3e586624b9e10aa681ea8cf407bb4e9a7d64f5e8b77fd14c7",
+    "url": "https://download.anydesk.com/anydesk.dmg",
+    "appName": "AnyDesk.app",
+    "bundleId": "com.philandro.anydesk"
+  },
   "sha": "9a78613aa69626b3e586624b9e10aa681ea8cf407bb4e9a7d64f5e8b77fd14c7"
 }

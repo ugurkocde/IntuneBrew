@@ -21,5 +21,12 @@
   },
   "category": "Productivity",
   "publisher": "Antinote",
-  "previous_version": "2.1.3"
+  "previous_version": "2.1.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c81e53c397f7ce3ce03a0059140df59899d4401c0afcac593de7be713e01af50",
+    "url": "https://antinote.io/updates/Antinote_2.1.3.dmg",
+    "appName": "Antinote.app",
+    "bundleId": "com.chabomakers.Antinote"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "9441a156afe2ca6a5e12ddbc8f4098605a6e5c90ca7ce0dfcb373e53d1fd4c10",
   "category": "Productivity",
   "publisher": "Anytype",
-  "previous_version": "0.57.7"
+  "previous_version": "0.57.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9441a156afe2ca6a5e12ddbc8f4098605a6e5c90ca7ce0dfcb373e53d1fd4c10",
+    "url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
+    "appName": "Anytype.app",
+    "bundleId": "com.anytype.anytype"
+  }
 }

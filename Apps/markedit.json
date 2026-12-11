@@ -1,22 +1,15 @@
 {
   "name": "MarkEdit",
   "description": "Markdown editor",
-  "version": "1.37.1",
-  "url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.37.1/MarkEdit-1.37.1.dmg",
-  "vendor_url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.37.1/MarkEdit-1.37.1.dmg",
+  "version": "1.38.0",
+  "url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.38.0/MarkEdit-1.38.0.dmg",
+  "vendor_url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.38.0/MarkEdit-1.38.0.dmg",
   "bundleId": "app.cyan.markedit",
   "homepage": "https://github.com/MarkEdit-app/MarkEdit",
   "homebrew_cask": "markedit",
-  "fileName": "MarkEdit-1.37.1.dmg",
-  "sha": "49549d9c074cf3a85b3fd281e76df0dfe65d4b575596cb4379fbba27c920d0a3",
+  "fileName": "MarkEdit-1.38.0.dmg",
+  "sha": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
   "category": "Productivity",
   "publisher": "MarkEdit",
-  "previous_version": "1.37.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "49549d9c074cf3a85b3fd281e76df0dfe65d4b575596cb4379fbba27c920d0a3",
-    "url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.37.1/MarkEdit-1.37.1.dmg",
-    "appName": "MarkEdit.app",
-    "bundleId": "app.cyan.markedit"
-  }
+  "previous_version": "1.37.1"
 }

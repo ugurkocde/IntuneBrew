@@ -1,14 +1,14 @@
 {
   "name": "CotEditor",
   "description": "Plain-text editor for web pages, program source codes and more",
-  "version": "7.2.0",
-  "url": "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg",
-  "vendor_url": "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg",
+  "version": "7.2.1",
+  "url": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
+  "vendor_url": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg",
   "bundleId": "com.coteditor.CotEditor",
   "homepage": "https://coteditor.com/",
   "homebrew_cask": "coteditor",
-  "fileName": "CotEditor_7.2.0.dmg",
-  "sha": "7df697c2108e55c1431b6f4563128e1fcb436ee56a7156df9c2846a573d42a27",
+  "fileName": "CotEditor_7.2.1.dmg",
+  "sha": "6665e670faaba5c246ce603240f65d50537b45b184154bd9c640bdedf13829ae",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:49:51Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Developer Tools",
   "publisher": "CotEditor Team",
-  "previous_version": "7.2.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "7df697c2108e55c1431b6f4563128e1fcb436ee56a7156df9c2846a573d42a27",
-    "url": "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg",
-    "appName": "CotEditor.app",
-    "bundleId": "com.coteditor.CotEditor"
-  }
+  "previous_version": "7.2.0"
 }

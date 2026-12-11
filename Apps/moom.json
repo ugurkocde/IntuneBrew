@@ -1,22 +1,15 @@
 {
   "name": "Moom",
   "description": "Utility to move and zoom windows\u2014on one display",
-  "version": "4.6.0",
-  "url": "https://manytricks.com/download/_do_not_hotlink_/moom460.dmg",
-  "vendor_url": "https://manytricks.com/download/_do_not_hotlink_/moom460.dmg",
+  "version": "4.6.1",
+  "url": "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg",
+  "vendor_url": "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg",
   "bundleId": "com.manytricks.Moom",
   "homepage": "https://manytricks.com/moom/",
   "homebrew_cask": "moom",
-  "fileName": "moom460.dmg",
-  "sha": "45217254124fce56c48c84687c9abf78507e84e2df4a860ad3801433357b87e9",
+  "fileName": "moom461.dmg",
+  "sha": "c380c5c3b1e27fe4a4211fa33f0ece2e79ec980ac5e0ec39009d4defa62224b9",
   "category": "Utilities",
   "publisher": "Many Tricks",
-  "previous_version": "4.6.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "45217254124fce56c48c84687c9abf78507e84e2df4a860ad3801433357b87e9",
-    "url": "https://manytricks.com/download/_do_not_hotlink_/moom460.dmg",
-    "appName": "Moom.app",
-    "bundleId": "com.manytricks.Moom"
-  }
+  "previous_version": "4.6.0"
 }
