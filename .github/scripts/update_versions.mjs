@@ -36,7 +36,7 @@ export async function synchronize(supabase, apps, notify) {
   // recipient delivery ledger skips successful recipients on retry. Call it
   // even with nothing pending: the same request runs the daily known exploited
   // vulnerability scan, which must not depend on a new app version shipping.
-  await notify(pending.map(row => ({appName:row.app_name, version:row.version, changelog:row.changelog || ''})));
+  const notificationError = await notify(pending.map(row => ({appName:row.app_name, version:row.version, changelog:row.changelog || ''})));
   // Bound database filter URLs while acknowledging the delivered digest.
   for (let start = 0; start < pending.length; start += 100) {
     const batch = pending.slice(start, start + 100);
@@ -44,6 +44,7 @@ export async function synchronize(supabase, apps, notify) {
       .update({notification_sent_at:new Date().toISOString()}).in('id', batch.map(row => row.id));
     if (error) throw error;
   }
+  if (notificationError) throw notificationError;
   // Never delete undelivered rows; retain two most recent versions per app.
   const all = await readAllVersions(supabase);
   const groups = new Map();
@@ -62,6 +63,44 @@ export async function synchronize(supabase, apps, notify) {
   console.log(`Synchronized ${apps.length} apps; delivered ${pending.length} pending updates`);
 }
 
+function appDeliverySucceeded(data, updateCount) {
+  if (!data || typeof data !== 'object') return false;
+  const {success, message, results, webhookResults, kevAlerts, criticalAlerts} = data;
+
+  const sent = webhookResults?.sent;
+  if (success === true && Array.isArray(results) && results.every(result => result?.success === true) &&
+      Number.isSafeInteger(sent) && sent >= 0 && sent === webhookResults.total) {
+    return message !== 'No app updates provided' || (updateCount === 0 && results.length === 0 && sent === 0);
+  }
+
+  // Both zero-recipient branches omit the app delivery fields.
+  return (message === 'No users to notify' ||
+      message === 'No users found with email addresses. Users need to update their notification preferences to receive emails.') &&
+    success === undefined && results === undefined && webhookResults === undefined &&
+    [kevAlerts, criticalAlerts].every(alerts =>
+      [alerts?.scanned, alerts?.alertsSent, alerts?.errors].every(count => Number.isSafeInteger(count) && count >= 0));
+}
+
+export async function sendNotifications(updates) {
+  const response = await fetch(process.env.NOTIFICATIONS_API_URL || 'https://www.intunebrew.com/api/notifications/send', {
+    method:'POST', redirect:'error', headers:{'Content-Type':'application/json', Authorization:`Bearer ${process.env.NOTIFICATIONS_API_KEY}`},
+    body:JSON.stringify({updates}), signal:AbortSignal.timeout(330_000)
+  });
+  const data = await response.json().catch(() => null);
+  if ((response.status === 200 || response.status === 502) && appDeliverySucceeded(data, updates.length)) {
+    if (response.status === 200) return;
+    // Let synchronization acknowledge the app digest before reporting the HTTP failure.
+    return new Error(`Notification delivery failed (${response.status}); app updates delivered`);
+  }
+
+  const results = Array.isArray(data?.results) ? data.results : [];
+  const reasons = [...new Set(results.filter(result => result?.success === false)
+    .map(result => (typeof result.error === 'string' && result.error ? result.error : 'recipient delivery failed')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[recipient]')
+      .replace(/https?:\/\/\S+/g, '[URL]').slice(0, 200)))];
+  throw new Error(`Notification delivery failed (${response.status}); pending updates retained for retry${reasons.length ? ': ' + reasons.join('; ') : ''}`);
+}
+
 async function main() {
   const {createClient} = await import('@supabase/supabase-js');
   for (const key of ['SUPABASE_URL','SUPABASE_KEY','NOTIFICATIONS_API_KEY']) {
@@ -78,21 +117,7 @@ async function main() {
       description:data.description || '', changelog:data.changelog || '', homepage:data.homepage || '', url:data.url || ''});
   }
   const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
-  await synchronize(supabase, apps, async updates => {
-    const response = await fetch(process.env.NOTIFICATIONS_API_URL || 'https://www.intunebrew.com/api/notifications/send', {
-      method:'POST', redirect:'error', headers:{'Content-Type':'application/json', Authorization:`Bearer ${process.env.NOTIFICATIONS_API_KEY}`},
-      body:JSON.stringify({updates}), signal:AbortSignal.timeout(330_000)
-    });
-    const data = await response.json();
-    if (!response.ok || data.success === false || data.results?.some(result => result.success === false) ||
-        (data.webhookResults && data.webhookResults.sent < data.webhookResults.total)) {
-      const reasons = [...new Set((data.results || []).filter(result => result.success === false)
-        .map(result => String(result.error || 'recipient delivery failed')
-          .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[recipient]')
-          .replace(/https?:\/\/\S+/g, '[URL]').slice(0, 200)))];
-      throw new Error(`Notification delivery failed (${response.status}); pending updates retained for retry${reasons.length ? ': ' + reasons.join('; ') : ''}`);
-    }
-  });
+  await synchronize(supabase, apps, sendNotifications);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(error => { console.error(error.message); process.exitCode=1; });
