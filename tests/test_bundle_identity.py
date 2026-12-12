@@ -23,6 +23,19 @@ class IdentityPlanTests(unittest.TestCase):
         self.assertEqual(c.identity_plan(evidence, evidence['url'], None, 'b'*64, evidence['appName'], evidence['bundleId']), 'INSPECT')
         self.assertEqual(c.identity_plan(None, *args[1:]), 'INSPECT')
 
+    def test_build_only_evidence_requires_same_release_and_declared_checksum(self):
+        version = '11.0.0.4150'
+        evidence = dict(inspector=c.IDENTITY_INSPECTOR_VERSION, artifactSha256=SHA,
+                        url='https://example.test/app.dmg', appName='Fixture.app',
+                        bundleId='org.example.fixture', buildOnlyVersion=version)
+        for declared, expected, action in [
+                (SHA, version, 'REUSE'), (SHA, '11.0.0.4151', 'INSPECT'),
+                (None, version, 'INSPECT'), ('no_check', version, 'INSPECT'),
+                ('b' * 64, version, 'INSPECT'), (SHA, None, 'INSPECT')]:
+            with self.subTest(declared=declared, expected=expected):
+                self.assertEqual(c.identity_plan(evidence, evidence['url'], declared, SHA,
+                    evidence['appName'], evidence['bundleId'], expected_build=expected), action)
+
     def test_budget_bounds_attempts_bytes_and_time(self):
         with patch.object(c.time, 'monotonic', return_value=10):
             budget = c.IdentityBudget(artifacts=1, byte_limit=4, seconds=2)

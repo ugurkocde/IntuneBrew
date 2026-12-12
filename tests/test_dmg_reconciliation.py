@@ -29,7 +29,9 @@ VOLUME_METADATA_NAMES = ('.Trashes', '.TemporaryItems', '.Spotlight-V100',
 def fake_app(root, name='Fixture', short='2.0', build=None, bundle=BUNDLE):
     contents = Path(root) / (name + '.app') / 'Contents'
     contents.mkdir(parents=True)
-    data = {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short}
+    data = {'CFBundleIdentifier': bundle}
+    if short is not None:
+        data['CFBundleShortVersionString'] = short
     if build is not None:
         data['CFBundleVersion'] = build
     with (contents / 'Info.plist').open('wb') as f:
@@ -458,7 +460,8 @@ class InspectorTests(unittest.TestCase):
 class CollectorIntegrationTests(unittest.TestCase):
     def run_case(self, observation, raw='2.0.0', prior='1.0', *, declared_sha='no_check', vendor_sha=None,
                  current_url='https://example.invalid/fixture.dmg', prior_url=None, expected_inspections=1,
-                 cask='fixture', app_fields=None, catalog_file='fixture.json', prior_name=None):
+                 cask='fixture', app_fields=None, catalog_file='fixture.json', prior_name=None,
+                 prior_sha='b' * 64, cask_app=None, prepare_mount=None, prior_proof=None):
         url = f'https://formulae.brew.sh/api/cask/{cask}.json'
         app = {'name': 'Fixture', 'version': raw.split(',')[0], 'bundleId': BUNDLE,
                'fileName': 'fixture.dmg', 'url': current_url,
@@ -468,19 +471,43 @@ class CollectorIntegrationTests(unittest.TestCase):
             root = Path(directory)
             (root / 'Apps').mkdir()
             path = root / 'Apps' / catalog_file
-            original = json.dumps(dict(app, name=prior_name or app['name'], version=prior, sha='b' * 64,
-                                       url=current_url if prior_url is None else prior_url)).encode()
+            previous = dict(app, name=prior_name or app['name'], version=prior, sha=prior_sha,
+                            url=current_url if prior_url is None else prior_url)
+            if prior_proof is not None:
+                previous['bundleIdEvidence'] = prior_proof
+            original = json.dumps(previous).encode()
             path.write_bytes(original)
             stack.enter_context(contextlib.chdir(root))
             for name in ['app_urls', 'pkg_in_pkg_urls', 'pkg_urls', 'pkg_in_dmg_urls', 'custom_scrapers']:
                 stack.enter_context(patch.object(c, name, []))
             stack.enter_context(patch.object(c, 'homebrew_cask_urls', [url]))
-            stack.enter_context(patch.dict(c.cask_cache, {url: {'version': raw, 'sha256': declared_sha,
-                                                             'url': app['url']}}, clear=True))
+            cask_data = {'version': raw, 'url': app['url']}
+            if declared_sha is not None:
+                cask_data['sha256'] = declared_sha
+            if cask_app is not None:
+                cask_data['artifacts'] = [{'app': [cask_app]}]
+            stack.enter_context(patch.dict(c.cask_cache, {url: cask_data}, clear=True))
             stack.enter_context(patch.object(c, 'prefetch_cask_data'))
-            stack.enter_context(patch.object(c, 'get_homebrew_app_info', return_value=dict(app)))
+            fresh_app = dict(app)
+            if declared_sha == SHA:
+                fresh_app['sha'] = SHA
+            stack.enter_context(patch.object(c, 'get_homebrew_app_info', return_value=fresh_app))
             stack.enter_context(patch.object(c.shutil, 'which', return_value='/fake/hdiutil'))
-            inspect = stack.enter_context(patch.object(c, 'inspect_dmg_artifact', return_value=observation))
+            if prepare_mount is None:
+                inspect = stack.enter_context(patch.object(c, 'inspect_dmg_artifact', return_value=observation))
+            else:
+                def stream(url, agent, target, **kwargs):
+                    return target.write(ARTIFACT)
+
+                def mount(args, **kwargs):
+                    self.assertEqual(args[:2], ['hdiutil', 'attach'])
+                    target = Path(args[args.index('-mountpoint') + 1])
+                    prepare_mount(target)
+                    return SimpleNamespace(returncode=0)
+
+                stack.enter_context(patch.object(c, '_stream_to_temp_file', side_effect=stream))
+                stack.enter_context(patch.object(c.subprocess, 'run', side_effect=mount))
+                inspect = stack.enter_context(patch.object(c, 'inspect_dmg_artifact', wraps=c.inspect_dmg_artifact))
             stack.enter_context(patch.object(c, 'read_vendor_sha256', return_value=vendor_sha))
             hash_again = stack.enter_context(patch.object(c, 'calculate_file_hash', side_effect=AssertionError('second download')))
             stack.enter_context(patch.object(c, 'update_readme_apps'))
@@ -510,6 +537,118 @@ class CollectorIntegrationTests(unittest.TestCase):
             old, new, report = self.run_case(obs)
             self.assertEqual(old, new)
             self.assertEqual(report['failures'][0]['reason'], reason)
+
+    def test_build_only_axure_corrects_same_pinned_artifact(self):
+        version = '11.0.0.4150'
+        bundle_id = 'com.axure.AxureRP11'
+        app_name = 'Axure RP 11.app'
+        url = 'https://axure.cachefly.net/versions/11-0/AxureRP-Setup-4150.dmg'
+
+        def prepare(root):
+            fake_app(root, 'Axure RP 11', short=None, build=version, bundle=bundle_id)
+
+        _, published, report = self.run_case(
+            None, raw=version, prior=version, declared_sha=SHA, prior_sha=SHA,
+            current_url=url, cask='axure-rp', cask_app=app_name, prepare_mount=prepare,
+            app_fields={'name': 'Axure RP', 'bundleId': 'com.axure.AxureRP'}, catalog_file='axure_rp.json')
+        data = json.loads(published)
+        self.assertEqual((data['version'], data['bundleId'], data['sha']), (version, bundle_id, SHA))
+        self.assertEqual(data['bundleIdEvidence'], {
+            'inspector': c.IDENTITY_INSPECTOR_VERSION, 'artifactSha256': SHA, 'url': url,
+            'appName': app_name, 'bundleId': bundle_id, 'buildOnlyVersion': version,
+        })
+        self.assertEqual(c.identity_evidence[-1]['status'], 'CORRECTED')
+        self.assertTrue(report['versionEvidence'][0]['verified'])
+        self.assertEqual(report['failures'], [])
+
+    def test_build_only_version_path_accepts_exact_checksum_bound_build(self):
+        version = '11.0.0.4150'
+        _, published, report = self.run_case(
+            None, raw=version, declared_sha=SHA,
+            prepare_mount=lambda root: fake_app(root, short=None, build=version))
+        self.assertEqual(json.loads(published)['version'], version)
+        self.assertTrue(report['versionEvidence'][0]['verified'])
+
+    def test_build_only_refusals_preserve_prior_manifest(self):
+        version = '11.0.0.4150'
+        cases = [
+            ('empty short', '', version, version, SHA, '1.0', 'SHORT_MALFORMED'),
+            ('non-string short', 42, version, version, SHA, '1.0', 'SHORT_MALFORMED'),
+            ('malformed short', '11.0\n', version, version, SHA, '1.0', 'SHORT_MALFORMED'),
+            ('version mismatch', None, version, '11.0.0.4151', SHA, '1.0', 'SHORT_MALFORMED'),
+            ('missing checksum', None, version, version, None, '1.0', 'SHORT_MALFORMED'),
+            ('no_check', None, version, version, 'no_check', '1.0', 'SHORT_MALFORMED'),
+            ('checksum mismatch', None, version, version, 'c' * 64, '1.0', 'CHECKSUM_MISMATCH'),
+            ('regression', None, version, version, SHA, '11.0.0.4151', 'DETECTION_REGRESSION'),
+        ]
+        for malformed in ('4150', '11.0', '11.0.0.4150b', '11.0.0.4150 ', 'v11.0.0.4150'):
+            cases.append(('malformed build', None, malformed, malformed, SHA, '1.0', 'SHORT_MALFORMED'))
+        for malformed in (None, 4150):
+            cases.append(('missing or non-string build', None, malformed, version, SHA, '1.0', 'SHORT_MALFORMED'))
+        for label, short, build, raw, declared, prior, reason in cases:
+            with self.subTest(case=label, build=build):
+                before, after, report = self.run_case(
+                    None, raw=raw, prior=prior, declared_sha=declared, cask_app='Fixture.app',
+                    prepare_mount=lambda root: fake_app(root, short=short, build=build))
+                self.assertEqual(before, after)
+                expected = reason if reason == 'DETECTION_REGRESSION' else 'BUNDLE_ID_' + reason
+                self.assertEqual(report['failures'][0]['reason'], expected)
+
+    def test_build_only_identity_reuse_requires_current_cask_binding(self):
+        version = '11.0.0.4150'
+        url = 'https://example.invalid/fixture.dmg'
+        proof = dict(inspector=c.IDENTITY_INSPECTOR_VERSION, artifactSha256=SHA,
+                     url=url, appName='Fixture.app', bundleId=BUNDLE, buildOnlyVersion=version)
+        for raw, declared, inspections in [
+                (version, SHA, 0), ('11.0.0.4151', SHA, 1), (version, 'no_check', 1)]:
+            with self.subTest(raw=raw, declared=declared):
+                before, after, report = self.run_case(
+                    None, raw=raw, prior=version, declared_sha=declared, prior_sha=SHA,
+                    cask_app='Fixture.app', prior_proof=proof, expected_inspections=inspections,
+                    prepare_mount=lambda root: fake_app(root, short=None, build=version))
+                if inspections:
+                    self.assertEqual(before, after)
+                    self.assertEqual(report['failures'][0]['reason'], 'BUNDLE_ID_SHORT_MALFORMED')
+                else:
+                    self.assertEqual(json.loads(after)['bundleIdEvidence'], proof)
+                    self.assertEqual(report['failures'], [])
+
+        with patch.object(c.IdentityBudget, 'reserve', return_value=False):
+            before, after, report = self.run_case(
+                None, raw='11.0.0.4151', prior=version, declared_sha=SHA, prior_sha=SHA,
+                cask_app='Fixture.app', prior_proof=proof, expected_inspections=0)
+        self.assertEqual(before, after)
+        self.assertEqual(report['failures'][0]['reason'], 'BUNDLE_ID_IDENTITY_BUDGET_EXHAUSTED')
+
+    def test_build_only_missing_identity_is_discovered_from_cask_app(self):
+        version = '11.0.0.4150'
+        _, published, report = self.run_case(
+            None, raw=version, declared_sha=SHA, cask_app='Fixture.app', app_fields={'bundleId': None},
+            prepare_mount=lambda root: fake_app(root, short=None, build=version))
+        data = json.loads(published)
+        self.assertEqual((data['version'], data['bundleId']), (version, BUNDLE))
+        self.assertEqual(data['bundleIdEvidence']['artifactSha256'], SHA)
+        self.assertEqual(report['failures'], [])
+
+    def test_build_only_ambiguous_bundle_id_preserves_prior_manifest(self):
+        version = '11.0.0.4150'
+
+        def prepare(root):
+            fake_app(root, short=None, build=version)
+            fake_app(root / 'Other', short=None, build=version)
+
+        before, after, report = self.run_case(None, raw=version, declared_sha=SHA, prepare_mount=prepare)
+        self.assertEqual(before, after)
+        self.assertEqual(report['failures'][0]['reason'], 'AMBIGUOUS')
+
+    def test_present_short_still_controls_version_with_matching_build(self):
+        _, published, report = self.run_case(
+            None, raw='11.0.0.4150', declared_sha=SHA, cask_app='Fixture.app',
+            prepare_mount=lambda root: fake_app(root, short='11.0.0', build='11.0.0.4150'))
+        data = json.loads(published)
+        self.assertEqual(data['version'], '11.0.0')
+        self.assertNotIn('buildOnlyVersion', data['bundleIdEvidence'])
+        self.assertEqual(report['versionEvidence'][0]['relation'], 'SOURCE_BUILD_EXACT')
 
     def test_plus_build_stays_held_until_consumer_rollout(self):
         with patch.object(c, 'CATALOG_CONSUMER_CAPABILITIES', frozenset({'decorated_text'})):
