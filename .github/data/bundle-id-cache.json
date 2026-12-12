@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-12T01:08:54.008Z",
+  "last_full_scan": "2026-12-12T13:18:41.648Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -2496,11 +2496,10 @@
       "name": "gifox"
     },
     "gimp": {
-      "last_checked": "2026-01-15T18:05:53.251Z",
-      "bundle_id": "org.gnome.gimp",
-      "previous_bundle_id": "org.gimp.gimp-2.10",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-12T13:18:41.637Z",
+      "bundle_id": "org.gimp.gimp",
+      "status": "verified",
+      "source": "file",
       "name": "GIMP"
     },
     "git_credential_manager": {
