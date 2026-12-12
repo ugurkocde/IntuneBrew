@@ -32,7 +32,7 @@ from version_relation import (BundleObservation, InspectionRefusal, PriorEntry, 
                               numeric_suffix_relationship, SignedBundleObservation,
                               identity_plan, reconcile_identity, IDENTITY_INSPECTOR_VERSION, INSPECTOR_VERSION,
                               RecoveryInput, availability_recovery, versioned_dmg_url,
-                              signed_mutable_dmg_version)
+                              signed_mutable_dmg_version, valid_build_only_version)
 
 
 def get_filename_from_url(url, app_name=None, version=None, default_ext=".dmg"):
@@ -1925,7 +1925,7 @@ def calculate_file_hash(url):
             except Exception as e:
                 print(f"Warning: Could not delete temporary file: {str(e)}")
 
-def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=None):
+def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=None, expected_build=None):
     """Read exactly one matching real app, never following a symlink out of a DMG."""
     mount = Path(mount_point).resolve()
     candidates = []
@@ -2088,9 +2088,13 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
         def valid(value):
             return type(value) is str and 0 < len(value) <= 64 and value.isprintable()
         short = info.get("CFBundleShortVersionString")
-        if not valid(short):
-            return InspectionRefusal("SHORT_MALFORMED", True)
         build = info.get("CFBundleVersion")
+        if "CFBundleShortVersionString" not in info:
+            if not valid_build_only_version(build) or type(expected_build) is not str or build != expected_build:
+                return InspectionRefusal("SHORT_MALFORMED", True)
+            # Keep the absent field visible so the inspector can tag the fallback.
+        elif not valid(short):
+            return InspectionRefusal("SHORT_MALFORMED", True)
         if "CFBundleVersion" in info and not valid(build):
             return InspectionRefusal("BUILD_MALFORMED", True)
         if team_id is not None:
@@ -2111,8 +2115,8 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
 
 
 def inspect_dmg_artifact(url, bundle_id, declared_sha256=None, *, team_id=None,
-                         _cleanup_deadline=None, app_name=None, _download_charge=None,
-                         _stream_dmg=None):
+                         _cleanup_deadline=None, app_name=None, expected_build=None,
+                         _download_charge=None, _stream_dmg=None):
     """Hash the one downloaded file before mounting; return bounded evidence only."""
     if app_name is not None and team_id is not None:
         return InspectionRefusal('SIGNATURE_IDENTITY_INVALID', True)
@@ -2157,19 +2161,21 @@ def inspect_dmg_artifact(url, bundle_id, declared_sha256=None, *, team_id=None,
         )
         if result.returncode != 0:
             return InspectionRefusal("MOUNT_FAILED", False, digest)
-        if app_name is not None:
-            metadata = _mounted_bundle_metadata(mount_point, bundle_id, app_name=app_name)
-        elif team_id is not None:
-            metadata = _mounted_bundle_metadata(mount_point, bundle_id, team_id)
-        else:
-            metadata = _mounted_bundle_metadata(mount_point, bundle_id)
+        # A matching download digest is only a cask pin if one was declared.
+        if declared_sha256 is None or team_id is not None:
+            expected_build = None
+        metadata = _mounted_bundle_metadata(mount_point, bundle_id, team_id,
+                                            app_name=app_name, expected_build=expected_build)
         if isinstance(metadata, InspectionRefusal):
             return InspectionRefusal(metadata.code, metadata.integrity, digest)
         if app_name is not None:
-            return BundleObservation(digest, metadata[0], metadata[1], metadata[2])
+            bundle_id, short, build = metadata
+        else:
+            short, build = metadata
         if team_id is not None:
-            return SignedBundleObservation(digest, bundle_id, metadata[0], metadata[1], team_id=team_id)
-        return BundleObservation(digest, bundle_id, metadata[0], metadata[1])
+            return SignedBundleObservation(digest, bundle_id, short, build, team_id=team_id)
+        return BundleObservation(digest, bundle_id, build if short is None else short, build,
+                                 build_only=short is None)
     except Exception:
         return InspectionRefusal("INTERNAL_ERROR", False, digest)
     finally:
@@ -2520,6 +2526,7 @@ def discover_missing_bundle_id(app_info, prior, raw_cask, cask):
     try:
         with _stable_budget(WARP_DOWNLOAD_DEADLINE):
             observation = inspect_dmg_artifact(source_url, None, declared, app_name=app_name,
+                expected_build=raw_cask.get('version'),
                 _cleanup_deadline=lambda: signal.setitimer(signal.ITIMER_REAL, 0))
     except CatalogVersionHold as error:
         raise CatalogVersionHold('BUNDLE_ID_' + error.code) from None
@@ -2580,13 +2587,19 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
     if not app_info.get('bundleId'):
         observation = discover_missing_bundle_id(app_info, prior, raw_cask, cask)
     else:
-        if identity_plan(prior.get('bundleIdEvidence'), app_info['url'], declared,
+        proof = prior.get('bundleIdEvidence')
+        cask_version = raw_cask.get('version')
+        pinned_version = cask_version if cask_version == prior.get('version') else None
+        if identity_plan(proof, app_info['url'], declared,
                          app_info.get('sha') if declared else prior.get('sha'),
-                         app_name, app_info['bundleId']) == 'REUSE':
-            app_info['bundleIdEvidence'] = dict(prior['bundleIdEvidence'])
+                         app_name, app_info['bundleId'], expected_build=pinned_version) == 'REUSE':
+            app_info['bundleIdEvidence'] = dict(proof)
             _identity_record(cask, 'VERIFIED_MATCH', 'BOUND_EVIDENCE_REUSED', liveBytesVerified=False)
             return None
+        prior_build_only = isinstance(proof, dict) and 'buildOnlyVersion' in proof
         if not identity_budget.reserve():
+            if prior_build_only:
+                raise CatalogVersionHold('BUNDLE_ID_IDENTITY_BUDGET_EXHAUSTED')
             _identity_record(cask, 'DEFERRED', 'IDENTITY_DEFERRED')
             return None
         identity_last_attempted = cask
@@ -2594,14 +2607,14 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
             remaining = max(0.001, identity_budget.deadline - time.monotonic())
             with _stable_budget(min(WARP_DOWNLOAD_DEADLINE, remaining)):
                 observation = inspect_dmg_artifact(app_info['url'], None, declared,
-                    app_name=app_name, _download_charge=identity_budget.charge,
+                    app_name=app_name, expected_build=cask_version, _download_charge=identity_budget.charge,
                     _cleanup_deadline=lambda: signal.setitimer(signal.ITIMER_REAL, 0))
         except CatalogVersionHold as error:
             if error.code not in {'STABLE_DEADLINE_EXCEEDED', 'STABLE_DEADLINE_UNAVAILABLE'}:
                 raise
             observation = InspectionRefusal('IDENTITY_DEADLINE', False)
         if isinstance(observation, InspectionRefusal):
-            if observation.integrity or observation.code not in {
+            if prior_build_only or observation.integrity or observation.code not in {
                     "DOWNLOAD_FAILED", "MOUNT_FAILED", "IDENTITY_BUDGET_EXHAUSTED", "IDENTITY_DEADLINE"}:
                 raise CatalogVersionHold('BUNDLE_ID_' + observation.code)
             _identity_record(cask, 'DEFERRED', observation.code)
@@ -2618,6 +2631,8 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
     app_info['bundleIdEvidence'] = dict(inspector=IDENTITY_INSPECTOR_VERSION,
         artifactSha256=observation.artifact_sha256, url=app_info['url'],
         appName=app_name, bundleId=observation.bundle_id)
+    if observation.build_only:
+        app_info['bundleIdEvidence']['buildOnlyVersion'] = observation.short_version
     _identity_record(cask, 'CORRECTED' if prior.get('bundleId') != observation.bundle_id
                      else 'VERIFIED_MATCH', liveBytesVerified=True)
     return observation
@@ -2693,7 +2708,8 @@ def reconcile_vendor_dmg(app_info, prior, raw_cask, cask, *, observation=None):
     else:
         decision = plan(ReconcileInput(**values))
     if not supplied and decision.action == "INSPECT":
-        observation = inspect_dmg_artifact(app_info["url"], app_info["bundleId"], declared)
+        observation = inspect_dmg_artifact(app_info["url"], app_info["bundleId"], declared,
+                                           expected_build=raw_cask["version"])
         decision = reconcile(ReconcileInput(**values, observation=observation))
     if (decision.action == "HOLD" and decision.reason == "RELATION_UNPROVEN" and declared
             and isinstance(observation, BundleObservation)

@@ -1,5 +1,5 @@
 """Pure, conservative relationships between cask releases and DMG detection text."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 
 
@@ -25,6 +25,7 @@ class BundleObservation:
     short_version: str
     bundle_version: str = None
     inspector: str = INSPECTOR_VERSION
+    build_only: bool = field(default=False, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,11 @@ def generic_legacy_truncate(raw):
 
 def _sha(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def valid_build_only_version(value):
+    return (type(value) is str and len(value) <= 64
+            and re.fullmatch(r"[0-9]+(?:\.[0-9]+){2,}", value) is not None)
 
 
 def versioned_dmg_url(url, version):
@@ -189,15 +195,20 @@ def plan(i):
     return Decision("INSPECT", reason="CHANGED_DETECTION_VERSION")
 
 
-def identity_plan(evidence, url, declared, entry_sha, app_name, bundle_id):
+def identity_plan(evidence, url, declared, entry_sha, app_name, bundle_id, *, expected_build=None):
     """Reuse only identity proof bound to the complete current artifact selection.
 
     For no_check sources this proves the catalog-pinned bytes, not today's URL
     contents. A changed catalog digest always invalidates that proof.
+    Build-only proof also requires the same cask version and a declared checksum.
     """
     expected = {"inspector": IDENTITY_INSPECTOR_VERSION,
                 "artifactSha256": entry_sha, "url": url,
                 "appName": app_name, "bundleId": bundle_id}
+    if isinstance(evidence, dict) and 'buildOnlyVersion' in evidence:
+        if not _sha(declared) or not valid_build_only_version(expected_build):
+            return "INSPECT"
+        expected['buildOnlyVersion'] = expected_build
     if (_sha(entry_sha) and (declared is None or declared == entry_sha)
             and type(bundle_id) is str and re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', bundle_id)
             and isinstance(evidence, dict) and evidence == expected):
@@ -208,6 +219,10 @@ def identity_plan(evidence, url, declared, entry_sha, app_name, bundle_id):
 def reconcile_identity(i, prior_bundle_id):
     """Keep version proof separate from a correction of the same pinned bytes."""
     decision = reconcile(i)
+    if (decision.action == "HOLD" and isinstance(i.observation, BundleObservation)
+            and i.observation.build_only):
+        # Build-only identity proof depends on accepting that exact version.
+        return decision
     known = (bool(prior_bundle_id) and isinstance(i.observation, BundleObservation)
              and i.observation.bundle_id == i.bundle_id)
     changed = known and i.bundle_id != prior_bundle_id
@@ -395,6 +410,11 @@ def reconcile(i):
             or obs.inspector != INSPECTOR_VERSION or not _sha(obs.artifact_sha256)
             or (i.declared_sha256 is not None and i.declared_sha256 != obs.artifact_sha256)):
         return Decision("HOLD", reason="OBSERVATION_INCONSISTENT")
+    if obs.build_only and (not _sha(i.declared_sha256)
+                           or not valid_build_only_version(obs.bundle_version)
+                           or obs.short_version != obs.bundle_version
+                           or obs.bundle_version != i.source_release):
+        return Decision("HOLD", reason="BUILD_ONLY_UNPROVEN")
     if (not isinstance(i.source_release, str) or not isinstance(obs.short_version, str)
             or not 0 < len(obs.short_version) <= 64 or not obs.short_version.isprintable()):
         return Decision("HOLD", reason="RELATION_UNPROVEN")
