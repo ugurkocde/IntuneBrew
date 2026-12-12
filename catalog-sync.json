@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-12T13:17:48.299421Z",
+  "lastPublishedAt": "2026-12-12T13:44:20.251191Z",
   "lastFullSyncAt": "2026-12-12T13:17:48.299421Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -159,7 +159,7 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48976682716",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/48980024892",
   "identityBackfill": {
     "lastAttempted": "local"
   }

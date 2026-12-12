@@ -712,7 +712,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | ubar | 5.0.5 | 5.0.6 |
 | xnapper | 1.18.2 | 1.18.4 |
 
-38 app updates could not be published. See [catalog sync status](catalog-sync.json).
+35 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
