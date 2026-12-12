@@ -1,7 +1,7 @@
 {
   "app_name": "Webex",
   "app_key": "webex",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "total_cves": 79,
   "summary": {
     "critical": 8,
