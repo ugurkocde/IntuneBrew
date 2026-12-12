@@ -17,6 +17,10 @@ fi
 echo "Stopping TeXShop if running..."
 pkill -f "TeXShop" 2>/dev/null || true
 
+# Kill application with bundle ID TeXShop if running
+echo "Stopping application with bundle ID TeXShop if running..."
+killall -9 "TeXShop" 2>/dev/null || true
+
 # Remove /Applications/TeXShop.app
 echo "Removing /Applications/TeXShop.app..."
 if [ -d "/Applications/TeXShop.app" ]; then
