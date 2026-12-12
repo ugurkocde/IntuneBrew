@@ -11,5 +11,12 @@
   "sha": "20eb3efbb8a11b53e5992c02074a9880a7ed7a7072a259c975926332fcc18d47",
   "category": "Productivity",
   "publisher": "Egnyte, Inc.",
-  "previous_version": "1.22.1"
+  "previous_version": "1.23.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "20eb3efbb8a11b53e5992c02074a9880a7ed7a7072a259c975926332fcc18d47",
+    "url": "https://egnyte-cdn.egnyte.com/desktopapp/mac/en-us/1.23.1/Egnyte_1.23.1_2425.dmg",
+    "appName": "Egnyte.app",
+    "bundleId": "com.egnyte.DesktopApp"
+  }
 }

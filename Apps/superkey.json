@@ -1,22 +1,15 @@
 {
   "name": "Superkey",
   "description": "Search and click text anywhere on screen",
-  "version": "1.69",
-  "url": "https://superkey.app/downloads/Superkey1.69.dmg",
-  "vendor_url": "https://superkey.app/downloads/Superkey1.69.dmg",
+  "version": "1.70",
+  "url": "https://superkey.app/downloads/Superkey1.70.dmg",
+  "vendor_url": "https://superkey.app/downloads/Superkey1.70.dmg",
   "bundleId": "com.knollsoft.Superkey",
   "homepage": "https://superkey.app/",
   "homebrew_cask": "superkey",
-  "fileName": "Superkey1.69.dmg",
-  "sha": "33c94a8c43b9eeedea8fddfca44b67eb0f5f6ce7893ab5d2a18f9a2ce8d322c1",
+  "fileName": "Superkey1.70.dmg",
+  "sha": "e488ba92fa5fc02e2ac973c64cb0a1e33bf4510f83df7fe93c9fc5676361385c",
   "category": "Utilities",
   "publisher": "Superkey",
-  "previous_version": "1.69",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "33c94a8c43b9eeedea8fddfca44b67eb0f5f6ce7893ab5d2a18f9a2ce8d322c1",
-    "url": "https://superkey.app/downloads/Superkey1.69.dmg",
-    "appName": "Superkey.app",
-    "bundleId": "com.knollsoft.Superkey"
-  }
+  "previous_version": "1.69"
 }

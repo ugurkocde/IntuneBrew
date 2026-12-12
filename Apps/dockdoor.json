@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Unknown",
-  "previous_version": "1.42.5"
+  "previous_version": "1.42.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "dced8f338319ab22e49101b00d44cbac79c33ab96c16abc2414abcf1c0825021",
+    "url": "https://github.com/ejbills/DockDoor/releases/download/1.42.5/DockDoor.dmg",
+    "appName": "DockDoor.app",
+    "bundleId": "com.ethanbills.DockDoor"
+  }
 }

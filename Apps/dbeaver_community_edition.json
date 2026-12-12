@@ -21,5 +21,12 @@
   },
   "category": "Developer Tools",
   "publisher": "DBeaver Ltd.",
-  "previous_version": "26.3.0"
+  "previous_version": "26.3.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda",
+    "url": "https://dbeaver.io/files/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
+    "appName": "DBeaver.app",
+    "bundleId": "org.jkiss.dbeaver.core.product"
+  }
 }

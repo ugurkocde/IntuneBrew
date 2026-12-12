@@ -1,7 +1,7 @@
 {
   "name": "Tuta Mail",
   "description": "Email client",
-  "version": "375.261202.1",
+  "version": "376.261210.1",
   "url": "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg",
   "vendor_url": "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg",
   "bundleId": "de.tutao.tutanota",
@@ -11,12 +11,5 @@
   "category": "Communication",
   "publisher": "Tuta",
   "previous_version": "375.261202.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "af50b3a057ed75446893d5a698e57d9deaae8779082e1309a9c89c3e6545632d",
-    "url": "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg",
-    "appName": "Tuta Mail.app",
-    "bundleId": "de.tutao.tutanota"
-  },
-  "sha": "af50b3a057ed75446893d5a698e57d9deaae8779082e1309a9c89c3e6545632d"
+  "sha": "ef58c42b593fb35b8eb466de6d37bb6024fe88c0a7c91ccca89db5b2629fa307"
 }

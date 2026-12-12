@@ -22,5 +22,12 @@
   },
   "category": "Browsers",
   "publisher": "DuckDuckGo, Inc.",
-  "previous_version": "1.219.0"
+  "previous_version": "1.219.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e11681fa5a97f95afdcd6dcb45bc3e1cef4cd4079593a6205dfc1271bc493041",
+    "url": "https://staticcdn.duckduckgo.com/macos-desktop-browser/duckduckgo-1.219.0.895.dmg",
+    "appName": "DuckDuckGo.app",
+    "bundleId": "com.duckduckgo.macos.browser"
+  }
 }

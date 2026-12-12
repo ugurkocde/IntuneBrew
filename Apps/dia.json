@@ -11,6 +11,6 @@
   "sha": "48feac4d69175e607eb1db83aaff38e9aa8ac6ed838df04793775dc79092d0c8",
   "category": "Browsers",
   "publisher": "Dia Browser",
-  "previous_version": "1.60.1",
+  "previous_version": "1.61.0",
   "homebrew_cask": "thebrowsercompany-dia"
 }

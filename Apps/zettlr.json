@@ -1,22 +1,15 @@
 {
   "name": "Zettlr",
   "description": "Open-source markdown editor",
-  "version": "4.11.0",
-  "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-arm64.dmg",
-  "vendor_url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-arm64.dmg",
+  "version": "4.11.1",
+  "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-arm64.dmg",
+  "vendor_url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-arm64.dmg",
   "bundleId": "com.zettlr.app",
   "homepage": "https://www.zettlr.com/",
   "homebrew_cask": "zettlr",
-  "fileName": "Zettlr-4.11.0-arm64.dmg",
-  "sha": "68e57c3dcb8275b175ac1b67f7d94945c84e0a7c4da6e1ab6b6e8fcd64458793",
+  "fileName": "Zettlr-4.11.1-arm64.dmg",
+  "sha": "279f9f690f676e95a655078f549af779a6e1cf26a5deac0dbd944b9886990b48",
   "category": "Productivity",
   "publisher": "Zettlr Project",
-  "previous_version": "4.11.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "68e57c3dcb8275b175ac1b67f7d94945c84e0a7c4da6e1ab6b6e8fcd64458793",
-    "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-arm64.dmg",
-    "appName": "Zettlr.app",
-    "bundleId": "com.zettlr.app"
-  }
+  "previous_version": "4.11.0"
 }

@@ -1,14 +1,14 @@
 {
   "name": "OnlySwitch",
   "description": "System and utility switches",
-  "version": "3.8.1",
-  "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.8.1/OnlySwitch.dmg",
-  "vendor_url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.8.1/OnlySwitch.dmg",
+  "version": "3.9.0",
+  "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.0/OnlySwitch.dmg",
+  "vendor_url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.9.0/OnlySwitch.dmg",
   "bundleId": "jacklandrin.OnlySwitch",
   "homepage": "https://github.com/jacklandrin/OnlySwitch",
   "homebrew_cask": "only-switch",
   "fileName": "OnlySwitch.dmg",
-  "sha": "f0a6e827d5f18b83f16e4f35d48bf46c99f2684695020f22261f10366ae15d05",
+  "sha": "2c647d3108b8cc6a49bd06375080f1f6659d0814559841aa549642e86fb7cf45",
   "category": "Utilities",
   "publisher": "jacklandrin",
   "previous_version": "3.8.1"

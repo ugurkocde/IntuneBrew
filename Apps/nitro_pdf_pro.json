@@ -1,22 +1,15 @@
 {
   "name": "Nitro PDF Pro",
   "description": "PDF editing software",
-  "version": "26.4",
-  "url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.4.dmg",
-  "vendor_url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.4.dmg",
+  "version": "26.5",
+  "url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.5.dmg",
+  "vendor_url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.5.dmg",
   "bundleId": "com.gonitro.NitroPDFPro",
   "homepage": "https://www.gonitro.com/pdfpen",
   "homebrew_cask": "nitro-pdf-pro",
-  "fileName": "Nitro PDF Pro_26.4.dmg",
-  "sha": "e5872a524a90d49bb520165aa1d54dffcada7a488d96699b94e701542752fe2e",
+  "fileName": "Nitro PDF Pro_26.5.dmg",
+  "sha": "30163c747a5ae1305f3df2bb8ade1750bc19ff5ef6d67d4115ef9b84a059d2fb",
   "category": "Productivity",
   "publisher": "Nitro Software, Ltd.",
-  "previous_version": "26.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "e5872a524a90d49bb520165aa1d54dffcada7a488d96699b94e701542752fe2e",
-    "url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.4.dmg",
-    "appName": "Nitro PDF Pro.app",
-    "bundleId": "com.gonitro.NitroPDFPro"
-  }
+  "previous_version": "26.4"
 }

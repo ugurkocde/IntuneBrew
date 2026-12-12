@@ -9,7 +9,7 @@
   "fileName": "betterzip_6.2.pkg",
   "type": "app",
   "sha": "44d7abb512fd6beade6cecabfa49f4b0cb52e8c915e961c4e42e9acd4353fb3a",
-  "previous_version": "6.1",
+  "previous_version": "6.2",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:23:43Z",
     "qa_result": "Installation successful and verified",

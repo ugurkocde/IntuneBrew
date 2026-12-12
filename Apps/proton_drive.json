@@ -1,22 +1,15 @@
 {
   "name": "Proton Drive",
   "description": "Client for Proton Drive",
-  "version": "3.1.1",
-  "url": "https://proton.me/download/drive/macos/3.1.1/ProtonDrive-3.1.1.dmg",
-  "vendor_url": "https://proton.me/download/drive/macos/3.1.1/ProtonDrive-3.1.1.dmg",
+  "version": "3.2.0",
+  "url": "https://proton.me/download/drive/macos/3.2.0/ProtonDrive-3.2.0.dmg",
+  "vendor_url": "https://proton.me/download/drive/macos/3.2.0/ProtonDrive-3.2.0.dmg",
   "bundleId": "ch.protonmail.drive",
   "homepage": "https://proton.me/drive",
   "homebrew_cask": "proton-drive",
-  "fileName": "ProtonDrive-3.1.1.dmg",
-  "sha": "d8e234fc08d6c39bc7482fe0717c7a611f7e57e013e00930ce80b810681a5005",
+  "fileName": "ProtonDrive-3.2.0.dmg",
+  "sha": "aa8b13c9b4085e90106017b55dd0195073961fc01b2ffe58b308820327a9818c",
   "category": "Productivity",
   "publisher": "Proton AG",
-  "previous_version": "3.1.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d8e234fc08d6c39bc7482fe0717c7a611f7e57e013e00930ce80b810681a5005",
-    "url": "https://proton.me/download/drive/macos/3.1.1/ProtonDrive-3.1.1.dmg",
-    "appName": "Proton Drive.app",
-    "bundleId": "ch.protonmail.drive"
-  }
+  "previous_version": "3.1.1"
 }

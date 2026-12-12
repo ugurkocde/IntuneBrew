@@ -1,22 +1,15 @@
 {
   "name": "OpenWhispr",
   "description": "Privacy-first voice-to-text dictation with AI agents",
-  "version": "1.12.5",
-  "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.5/OpenWhispr-1.12.5-arm64.dmg",
-  "vendor_url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.5/OpenWhispr-1.12.5-arm64.dmg",
+  "version": "1.12.6",
+  "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.6/OpenWhispr-1.12.6-arm64.dmg",
+  "vendor_url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.6/OpenWhispr-1.12.6-arm64.dmg",
   "bundleId": "com.gizmolabs.openwhispr",
   "homepage": "https://github.com/OpenWhispr/openwhispr",
   "homebrew_cask": "openwhispr",
-  "fileName": "OpenWhispr-1.12.5-arm64.dmg",
-  "sha": "98986b631c3092b5fd5d22caa20647616046655c7cbae31daaf6086f9b078ff4",
+  "fileName": "OpenWhispr-1.12.6-arm64.dmg",
+  "sha": "300e9d3fe5e3e7b79b3a1f3f7eae5494c9da133791a43971ee359afd33bceafe",
   "category": "Productivity",
   "publisher": "OpenWhispr",
-  "previous_version": "1.12.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "98986b631c3092b5fd5d22caa20647616046655c7cbae31daaf6086f9b078ff4",
-    "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.5/OpenWhispr-1.12.5-arm64.dmg",
-    "appName": "OpenWhispr.app",
-    "bundleId": "com.gizmolabs.openwhispr"
-  }
+  "previous_version": "1.12.5"
 }

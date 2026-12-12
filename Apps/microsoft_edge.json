@@ -1,23 +1,16 @@
 {
   "name": "Microsoft Edge",
   "description": "Multi-platform web browser",
-  "version": "158.0.4370.61",
-  "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/982946aa-7f5f-4124-a957-c84b783c0f64/MicrosoftEdge-158.0.4370.61.dmg",
-  "vendor_url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/982946aa-7f5f-4124-a957-c84b783c0f64/MicrosoftEdge-158.0.4370.61.dmg",
+  "version": "159.0.4402.55",
+  "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg",
+  "vendor_url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fbca0922-9e63-4dc1-8060-76d4e588a8ff/MicrosoftEdge-159.0.4402.55.dmg",
   "bundleId": "com.microsoft.edgemac",
   "homepage": "https://www.microsoft.com/en-us/edge?form=",
   "homebrew_cask": "microsoft-edge",
-  "fileName": "MicrosoftEdge-158.0.4370.61.dmg",
-  "sha": "d58582c8483184845a9742499ac72fc882a639201471ad56962584be569e3651",
+  "fileName": "MicrosoftEdge-159.0.4402.55.dmg",
+  "sha": "d4ef1b3b42b9fc2a25e9868b32887b09c7fc3c09d6f25b771ce7ea12f342b43a",
   "changelog": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel",
   "category": "Browsers",
   "publisher": "Microsoft Corporation",
-  "previous_version": "158.0.4370.61",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d58582c8483184845a9742499ac72fc882a639201471ad56962584be569e3651",
-    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/982946aa-7f5f-4124-a957-c84b783c0f64/MicrosoftEdge-158.0.4370.61.dmg",
-    "appName": "Microsoft Edge.app",
-    "bundleId": "com.microsoft.edgemac"
-  }
+  "previous_version": "158.0.4370.61"
 }

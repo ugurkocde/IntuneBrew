@@ -21,7 +21,7 @@
   },
   "category": "Design",
   "publisher": "Nektony Ltd.",
-  "previous_version": "1.8.5",
+  "previous_version": "1.8.6",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "57ff47bcc250a554ba5aae41cab3e027945866003472363f4a7401f8ab994657",

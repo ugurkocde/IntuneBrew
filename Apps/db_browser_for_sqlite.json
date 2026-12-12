@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "DB Browser for SQLite",
-  "previous_version": "3.13.1"
+  "previous_version": "3.13.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e",
+    "url": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1.dmg",
+    "appName": "DB Browser for SQLite.app",
+    "bundleId": "net.sourceforge.sqlitebrowser"
+  }
 }

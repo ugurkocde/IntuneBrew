@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Dataflare",
-  "previous_version": "3.2.6"
+  "previous_version": "3.2.6",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "cdff49c8dbef15115cb0e065add739dbb7c842d144554f1a5e68334297cd9443",
+    "url": "https://assets.dataflare.app/release/darwin/aarch64/Dataflare-3.2.6.dmg",
+    "appName": "Dataflare.app",
+    "bundleId": "app.dataflare.desktop"
+  }
 }

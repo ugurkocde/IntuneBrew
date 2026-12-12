@@ -1,22 +1,15 @@
 {
   "name": "BoltAI 2",
   "description": "AI chat client",
-  "version": "3.1.2",
-  "url": "https://updates.boltai.com/dmg/BoltAI-3.1.2.dmg",
-  "vendor_url": "https://updates.boltai.com/dmg/BoltAI-3.1.2.dmg",
+  "version": "3.2.0",
+  "url": "https://updates.boltai.com/dmg/BoltAI-3.2.0.dmg",
+  "vendor_url": "https://updates.boltai.com/dmg/BoltAI-3.2.0.dmg",
   "bundleId": "co.podzim.boltai-mobile",
   "homepage": "https://boltai.com/",
   "homebrew_cask": "boltai",
-  "fileName": "BoltAI-3.1.2.dmg",
-  "sha": "0a079f8b01d417e179b0269b5af0a1f2eeb0768e6615d623dea8b79468b2b22f",
+  "fileName": "BoltAI-3.2.0.dmg",
+  "sha": "dba48c05ad991aa3be0a431d7b1d22f9a08d44001d1f67b8a2b492a24140b6e2",
   "category": "Productivity",
   "publisher": "Bolt AI",
-  "previous_version": "3.1.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0a079f8b01d417e179b0269b5af0a1f2eeb0768e6615d623dea8b79468b2b22f",
-    "url": "https://updates.boltai.com/dmg/BoltAI-3.1.2.dmg",
-    "appName": "BoltAI.app",
-    "bundleId": "co.podzim.boltai-mobile"
-  }
+  "previous_version": "3.1.2"
 }

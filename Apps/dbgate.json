@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "DbGate",
-  "previous_version": "7.3.7"
+  "previous_version": "7.3.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fc12d8507ac7905a57784973615f116d61f9d959941085cde9459eec19679547",
+    "url": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
+    "appName": "DbGate.app",
+    "bundleId": "org.dbgate"
+  }
 }

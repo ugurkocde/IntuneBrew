@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Visual Data Tools",
   "previous_version": "5.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "780e900a245673570e191aa2f84d7ad860c83bb61adfd79de2a6d62826f8ac1f",
+    "url": "https://www.visualdatatools.com/DataGraph/DataGraph.dmg",
+    "appName": "DataGraph.app",
+    "bundleId": "com.visualdatatools.datagraph"
+  },
   "sha": "780e900a245673570e191aa2f84d7ad860c83bb61adfd79de2a6d62826f8ac1f"
 }

@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1"
+  "previous_version": "2026.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7daf495068c745d423df5f55da69ed8b19734d7ea9b6b32e4b4b51b8e785fc53",
+    "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
+    "appName": "DataGrip.app",
+    "bundleId": "com.jetbrains.datagrip"
+  }
 }

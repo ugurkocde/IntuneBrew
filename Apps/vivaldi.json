@@ -9,7 +9,7 @@
   "fileName": "vivaldi_8.3.4191.57.pkg",
   "type": "app",
   "sha": "30e1f6c4510ae980bf944f38f4c0066eb250dcd4fa98374bcdc58cdfd0e04995",
-  "previous_version": "8.3.4191.55",
+  "previous_version": "8.3.4191.57",
   "category": "Browsers",
   "publisher": "Vivaldi Technologies",
   "homebrew_cask": "vivaldi"

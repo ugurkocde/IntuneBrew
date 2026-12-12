@@ -21,7 +21,7 @@
   },
   "category": "Developer Tools",
   "publisher": "Apifox",
-  "previous_version": "2.8.55",
+  "previous_version": "2.8.57",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "59ef2e79d4d60017bbf2be5f6794ff267719f48024ba1651d0868ae704a36a5d",
