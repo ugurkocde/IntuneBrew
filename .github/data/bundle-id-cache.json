@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-12T13:18:41.648Z",
+  "last_full_scan": "2026-12-12T13:45:25.572Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -2708,8 +2708,8 @@
       "name": "Avast Secure Browser"
     },
     "axure_rp": {
-      "last_checked": "2026-01-17T08:37:42.048Z",
-      "bundle_id": "com.axure.AxureRP",
+      "last_checked": "2026-12-12T13:45:25.560Z",
+      "bundle_id": "com.axure.AxureRP11",
       "status": "verified",
       "source": "file",
       "name": "Axure RP"
