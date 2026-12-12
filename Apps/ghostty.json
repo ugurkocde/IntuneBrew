@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Ghostty",
-  "previous_version": "1.4.0"
+  "previous_version": "1.4.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3a02075dbd24318d778426af41dee5507d53ecc4578ede96912ec9ce6d18d3e8",
+    "url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+    "appName": "Ghostty.app",
+    "bundleId": "com.mitchellh.ghostty"
+  }
 }

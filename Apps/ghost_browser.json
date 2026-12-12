@@ -11,5 +11,12 @@
   "sha": "20795a29d22017b475f3696ff5c4dae71ce3329802328f7c9aa8f761bd42030f",
   "category": "Browsers",
   "publisher": "Ghost Browser",
-  "previous_version": "2.4.1.2"
+  "previous_version": "2.4.1.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "20795a29d22017b475f3696ff5c4dae71ce3329802328f7c9aa8f761bd42030f",
+    "url": "https://downloads.ghostbrowser.com/GhostBrowser-2.4.1.2_arm64.dmg",
+    "appName": "Ghost Browser.app",
+    "bundleId": "com.ghostbrowser.gb1"
+  }
 }

@@ -1,16 +1,16 @@
 {
   "name": "Sunsama",
   "description": "Daily planner and calendar",
-  "version": "3.5.22",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e587cd3001be3bfc1d5190d9f40874b7d143d95e89f87c743cca3c1a75bd49f1/sunsama_3.5.22.pkg",
-  "vendor_url": "https://download.todesktop.com/2003096gmmnl0g1/Sunsama%203.5.22%20-%20Build%202612119ztvctyho-arm64-mac.zip",
+  "version": "3.5.24",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e5a8aa27e4629a026e7900f484dc99ee4787a3342d7ab20caac01e74b932af3b/sunsama_3.5.24.pkg",
+  "vendor_url": "https://download.todesktop.com/2003096gmmnl0g1/Sunsama%203.5.24%20-%20Build%20261211q7lihfl6l-arm64-mac.zip",
   "bundleId": "com.sunsama.native-app",
   "homepage": "https://www.sunsama.com/desktop",
-  "fileName": "sunsama_3.5.22.pkg",
+  "fileName": "sunsama_3.5.24.pkg",
   "type": "app",
-  "sha": "e587cd3001be3bfc1d5190d9f40874b7d143d95e89f87c743cca3c1a75bd49f1",
+  "sha": "e5a8aa27e4629a026e7900f484dc99ee4787a3342d7ab20caac01e74b932af3b",
   "category": "Productivity",
   "publisher": "Sunsama, Inc.",
-  "previous_version": "3.5.18",
+  "previous_version": "3.5.22",
   "homebrew_cask": "sunsama"
 }

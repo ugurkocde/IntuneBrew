@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "01532c07fe6ae9a16498f75356f4a56e06cdeefa505232cec768ca0be980f9be",
   "changelog": "https://web.whatsapp.com/desktop/windows/release-notes",
-  "previous_version": "26.49.20",
+  "previous_version": "26.49.22",
   "category": "Communication",
   "publisher": "WhatsApp LLC",
   "homebrew_cask": "whatsapp"

@@ -9,7 +9,7 @@
   "fileName": "nucleo_4.3.0.pkg",
   "type": "app",
   "sha": "2ac188c0c15d647aa6b36eb5708502ced2124ae3522c6dfac6e5976a7e6b4d59",
-  "previous_version": "4.2.1",
+  "previous_version": "4.3.0",
   "category": "Design",
   "publisher": "Nucleo",
   "homebrew_cask": "nucleo"

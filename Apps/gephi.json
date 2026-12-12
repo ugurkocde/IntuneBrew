@@ -21,5 +21,12 @@
   },
   "category": "Design",
   "publisher": "Gephi Consortium",
-  "previous_version": "0.11.4"
+  "previous_version": "0.11.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "77400998065042d3cd25c7d5be6a69bdf0ad6ac7b61216186d342f0ffdc9e598",
+    "url": "https://github.com/gephi/gephi/releases/download/v0.11.4/gephi-0.11.4-macos-aarch64.dmg",
+    "appName": "Gephi.app",
+    "bundleId": "org.gephi"
+  }
 }

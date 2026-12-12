@@ -12,5 +12,12 @@
   "changelog": "https://imazing.com/guides/imazing-release-notes",
   "category": "Utilities",
   "publisher": "DigiDNA SA",
-  "previous_version": "3.7.0"
+  "previous_version": "3.7.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c5cbfca9e77c6b639468210cbaa2382bf1c030f15208f92f6fa8cb0e531642e0",
+    "url": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
+    "appName": "iMazing.app",
+    "bundleId": "com.DigiDNA.iMazing3Mac"
+  }
 }

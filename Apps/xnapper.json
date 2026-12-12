@@ -1,15 +1,15 @@
 {
   "name": "Xnapper",
   "description": "Screenshot tool",
-  "version": "1.18.2",
-  "url": "https://xnapper.com/dmg/Xnapper-1.18.2-73.dmg",
-  "vendor_url": "https://xnapper.com/dmg/Xnapper-1.18.2-73.dmg",
+  "version": "1.18.4",
+  "url": "https://xnapper.com/dmg/Xnapper-1.18.4-76.dmg",
+  "vendor_url": "https://xnapper.com/dmg/Xnapper-1.18.4-76.dmg",
   "bundleId": "com.devuap.beautyshotapp",
   "homepage": "https://xnapper.com/",
   "homebrew_cask": "xnapper",
-  "fileName": "Xnapper-1.18.2-73.dmg",
-  "sha": "7717aa0095d67615b2c92915de9916a9a89191f06bb02410b14d20380ec45437",
+  "fileName": "Xnapper-1.18.4-76.dmg",
+  "sha": "7f814957111728714268cfc0431ef33abcaa946f0b5e07ce0b9871f55fab6a1b",
   "category": "Productivity",
   "publisher": "Xnapper",
-  "previous_version": "1.18.1"
+  "previous_version": "1.18.2"
 }

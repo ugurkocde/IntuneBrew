@@ -1,14 +1,14 @@
 {
   "name": "DaisyDisk",
   "description": "Disk space visualiser",
-  "version": "4.34.2",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/daisydisk_4.34.2.pkg",
+  "version": "4.34.5",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2be5c209d3ce5aa9d5c75a669c49e00efdd29f35b8e497e51ad2cc2d8a86046e/daisydisk_4.34.5.pkg",
   "vendor_url": "https://daisydiskapp.com/download/DaisyDisk.zip",
   "bundleId": "com.daisydiskapp.DaisyDiskStandAlone",
   "homepage": "https://daisydiskapp.com/",
-  "fileName": "daisydisk_4.34.2.pkg",
+  "fileName": "daisydisk_4.34.5.pkg",
   "type": "app",
-  "sha": "fb979de9ee60a6e499f1f50cfac557ee61f60a74b52551823e620ad974663038",
+  "sha": "2be5c209d3ce5aa9d5c75a669c49e00efdd29f35b8e497e51ad2cc2d8a86046e",
   "changelog": "https://daisydiskapp.com/changelog/",
   "previous_version": "4.34.2",
   "qa_info": {
