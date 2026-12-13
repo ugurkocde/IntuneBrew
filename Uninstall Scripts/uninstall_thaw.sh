@@ -49,6 +49,14 @@ elif [ -f "$HOME/Library/Application Scripts/com.stonerl.Thaw.ThawControls" ]; t
     rm -f "$HOME/Library/Application Scripts/com.stonerl.Thaw.ThawControls" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.stonerl.Thaw
+echo "Removing $HOME/Library/Application Support/com.stonerl.Thaw..."
+if [ -d "$HOME/Library/Application Support/com.stonerl.Thaw" ]; then
+    rm -rf "$HOME/Library/Application Support/com.stonerl.Thaw" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.stonerl.Thaw" ]; then
+    rm -f "$HOME/Library/Application Support/com.stonerl.Thaw" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Thaw
 echo "Removing $HOME/Library/Application Support/Thaw..."
 if [ -d "$HOME/Library/Application Support/Thaw" ]; then

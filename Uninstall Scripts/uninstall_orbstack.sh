@@ -41,6 +41,22 @@ if [ -f "/Applications/OrbStack.app/OrbStack.app/Contents/MacOS/bin/orb" ]; then
     rm -f "/Applications/OrbStack.app/OrbStack.app/Contents/MacOS/bin/orb" 2>/dev/null || true
 fi
 
+# Remove $HOME/.docker/buildx/activity/orbstack
+echo "Removing $HOME/.docker/buildx/activity/orbstack..."
+if [ -d "$HOME/.docker/buildx/activity/orbstack" ]; then
+    rm -rf "$HOME/.docker/buildx/activity/orbstack" 2>/dev/null || true
+elif [ -f "$HOME/.docker/buildx/activity/orbstack" ]; then
+    rm -f "$HOME/.docker/buildx/activity/orbstack" 2>/dev/null || true
+fi
+
+# Remove $HOME/.docker/buildx/refs/orbstack/orbstack
+echo "Removing $HOME/.docker/buildx/refs/orbstack/orbstack..."
+if [ -d "$HOME/.docker/buildx/refs/orbstack/orbstack" ]; then
+    rm -rf "$HOME/.docker/buildx/refs/orbstack/orbstack" 2>/dev/null || true
+elif [ -f "$HOME/.docker/buildx/refs/orbstack/orbstack" ]; then
+    rm -f "$HOME/.docker/buildx/refs/orbstack/orbstack" 2>/dev/null || true
+fi
+
 # Remove $HOME/.orbstack
 echo "Removing $HOME/.orbstack..."
 if [ -d "$HOME/.orbstack" ]; then
@@ -55,6 +71,14 @@ if [ -d "$HOME/Library/Application Scripts/*.dev.orbstack" ]; then
     rm -rf "$HOME/Library/Application Scripts/*.dev.orbstack" 2>/dev/null || true
 elif [ -f "$HOME/Library/Application Scripts/*.dev.orbstack" ]; then
     rm -f "$HOME/Library/Application Scripts/*.dev.orbstack" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist
+echo "Removing $HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist..."
+if [ -d "$HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist" ]; then
+    rm -rf "$HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist" ]; then
+    rm -f "$HOME/Library/Application Support/CrashReporter/OrbStack Helper_*.plist" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Caches/dev.kdrag0n.MacVirt
@@ -119,6 +143,14 @@ if [ -d "$HOME/Library/WebKit/dev.kdrag0n.MacVirt" ]; then
     rm -rf "$HOME/Library/WebKit/dev.kdrag0n.MacVirt" 2>/dev/null || true
 elif [ -f "$HOME/Library/WebKit/dev.kdrag0n.MacVirt" ]; then
     rm -f "$HOME/Library/WebKit/dev.kdrag0n.MacVirt" 2>/dev/null || true
+fi
+
+# Remove $HOME/.docker/buildx/refs/orbstack
+echo "Removing $HOME/.docker/buildx/refs/orbstack..."
+if [ -d "$HOME/.docker/buildx/refs/orbstack" ]; then
+    rm -rf "$HOME/.docker/buildx/refs/orbstack" 2>/dev/null || true
+elif [ -f "$HOME/.docker/buildx/refs/orbstack" ]; then
+    rm -f "$HOME/.docker/buildx/refs/orbstack" 2>/dev/null || true
 fi
 
 # Remove $HOME/OrbStack
