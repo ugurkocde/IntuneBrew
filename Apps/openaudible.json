@@ -11,5 +11,12 @@
   "sha": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
   "category": "Media",
   "publisher": "OpenAudible",
-  "previous_version": "5.4.0"
+  "previous_version": "5.4.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
+    "url": "https://github.com/openaudible/openaudible/releases/download/v5.4/OpenAudible_5.4.dmg",
+    "appName": "OpenAudible.app",
+    "bundleId": "org.openaudible.openaudible"
+  }
 }

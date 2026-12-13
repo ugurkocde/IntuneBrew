@@ -11,5 +11,12 @@
   "sha": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
   "category": "Productivity",
   "publisher": "MarkEdit",
-  "previous_version": "1.38.0"
+  "previous_version": "1.38.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
+    "url": "https://github.com/MarkEdit-app/MarkEdit/releases/download/v1.38.0/MarkEdit-1.38.0.dmg",
+    "appName": "MarkEdit.app",
+    "bundleId": "app.cyan.markedit"
+  }
 }

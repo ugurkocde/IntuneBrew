@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1165-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -685,34 +685,21 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-12T13:17:48.299421Z*
+*Last checked: 2026-12-13T00:50:35.049589Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| bettertouchtool | 6.1230 | 6.1232 |
-| chatgpt | 26.1209.22210 | 26.1209.32027 |
-| codex cli | 0.177.1 | 0.177.3 |
-| daisydisk | 4.34.2 | 4.34.5 |
-| displaylink usb graphics software | 17.1 | 18 |
-| github copilot cli | 1.0.124 | 1.0.125 |
-| godot engine | 4.7.2 | 4.8 |
-| google antigravity | 2.39.0 | 2.40.0 |
-| iterm2 | 3.7.9 | 3.7.10 |
-| kiro | 1.7.2 | 1.7.25 |
-| loom | 0.391.0 | 0.392.0 |
-| netron | 9.3.9 | 9.4.0 |
-| nextcloud talk desktop | 2.3.5 | 2.3.6 |
-| notesnook | 3.4.14 | 3.4.15 |
-| purevpn | 9.48.0 | 9.49.0 |
-| sunsama | 3.5.22 | 3.5.24 |
-| tailscale | 1.106.4 | 1.106.5 |
-| thaw | 2.1.0 | 3.0.0 |
-| ubar | 5.0.5 | 5.0.6 |
-| xnapper | 1.18.2 | 1.18.4 |
+| clop | 3.8.6 | 3.8.7 |
+| coconutbattery | 4.4.2 | 4.5.0 |
+| jitsi meet | 2026.10.0 | 2026.12.0 |
+| localsend | 1.19.0 | 1.19.1 |
+| onlyswitch | 3.9.0 | 3.9.1 |
+| unsloth desktop | 0.1.933-beta | 0.1.934-beta |
 
-35 app updates could not be published. See [catalog sync status](catalog-sync.json).
+39 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -938,13 +925,13 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/clipy.png' width='32' height='32'> Clipy | 1.4.2 |
 | <img src='Logos/clocker.png' width='32' height='32'> Clocker | 26.13 |
 | <img src='Logos/clockify.png' width='32' height='32'> Clockify | 2.12.11 |
-| <img src='Logos/clop.png' width='32' height='32'> Clop | 3.8.6 |
+| <img src='Logos/clop.png' width='32' height='32'> Clop | 3.8.7 |
 | <img src='Logos/cloudcompare.png' width='32' height='32'> CloudCompare | 2.13.2 |
 | <img src='Logos/cloudflare_warp.png' width='32' height='32'> Cloudflare WARP | 2026.9.3927.0 |
 | <img src='Logos/cmtrace_open.png' width='32' height='32'> CMTrace Open | 1.6.3 |
 | <img src='Logos/cmux.png' width='32' height='32'> cmux | 0.65.2 |
 | <img src='Logos/cncnet_classic_command__conquer.png' width='32' height='32'> CnCNet: Classic Command & Conquer | 2.1 |
-| <img src='Logos/coconutbattery.png' width='32' height='32'> coconutBattery | 4.4.2 |
+| <img src='Logos/coconutbattery.png' width='32' height='32'> coconutBattery | 4.5.0 |
 | <img src='Logos/codeedit.png' width='32' height='32'> CodeEdit | 0.3.6 |
 | <img src='Logos/coderunner.png' width='32' height='32'> CodeRunner | 4.6 |
 | ❌ Codex CLI | 0.177.3 |
@@ -1225,7 +1212,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/jetbrains_rider.png' width='32' height='32'> JetBrains Rider | 2026.3.1 |
 | <img src='Logos/jetbrains_toolbox.png' width='32' height='32'> JetBrains Toolbox | 3.10.0.90010 |
 | <img src='Logos/jiggler.png' width='32' height='32'> Jiggler | 1.10 |
-| <img src='Logos/jitsi_meet.png' width='32' height='32'> Jitsi Meet | 2026.10.0 |
+| <img src='Logos/jitsi_meet.png' width='32' height='32'> Jitsi Meet | 2026.12.0 |
 | <img src='Logos/joplin.png' width='32' height='32'> Joplin | 3.7.24 |
 | <img src='Logos/jump_desktop.png' width='32' height='32'> Jump Desktop | 10.15.46 |
 | <img src='Logos/jumpcut.png' width='32' height='32'> Jumpcut | 0.84 |
@@ -1275,7 +1262,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/little_snitch.png' width='32' height='32'> Little Snitch | 7.0 |
 | <img src='Logos/lm_studio.png' width='32' height='32'> LM Studio | 0.4.31+1 |
 | <img src='Logos/local.png' width='32' height='32'> Local | 10.2.0 |
-| <img src='Logos/localsend.png' width='32' height='32'> LocalSend | 1.19.0 |
+| <img src='Logos/localsend.png' width='32' height='32'> LocalSend | 1.19.1 |
 | <img src='Logos/locationsimulator.png' width='32' height='32'> LocationSimulator | 0.2.2 |
 | <img src='Logos/logitech_g_hub.png' width='32' height='32'> Logitech G HUB | 2026.8.1032159 |
 | <img src='Logos/logitech_options.png' width='32' height='32'> Logitech Options+ | 3.0.1033034 |
@@ -1454,7 +1441,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/onedrive.png' width='32' height='32'> OneDrive | 26.228.1122.0003 |
 | <img src='Logos/onionshare.png' width='32' height='32'> OnionShare | 2.7.3 |
 | <img src='Logos/onlyoffice.png' width='32' height='32'> ONLYOFFICE | 10.0.0 |
-| <img src='Logos/onlyswitch.png' width='32' height='32'> OnlySwitch | 3.9.0 |
+| <img src='Logos/onlyswitch.png' width='32' height='32'> OnlySwitch | 3.9.1 |
 | <img src='Logos/onyx.png' width='32' height='32'> OnyX | 5.1.3 |
 | <img src='Logos/opal_composer.png' width='32' height='32'> Opal Composer | 2.0.0 |
 | <img src='Logos/openaudible.png' width='32' height='32'> OpenAudible | 5.4.0 |
@@ -1820,7 +1807,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/unity_hub.png' width='32' height='32'> Unity Hub | 4.0.3 |
 | <img src='Logos/unnaturalscrollwheels.png' width='32' height='32'> UnnaturalScrollWheels | 1.4.2 |
 | <img src='Logos/unraid_usb_creator.png' width='32' height='32'> Unraid USB Creator | v2.0.11.1-unraid.1 |
-| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.933-beta |
+| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.934-beta |
 | <img src='Logos/updf.png' width='32' height='32'> UPDF | 3.0.1 |
 | <img src='Logos/upscayl.png' width='32' height='32'> Upscayl | 2.15.0 |
 | <img src='Logos/utm.png' width='32' height='32'> UTM | 5.0.9 |

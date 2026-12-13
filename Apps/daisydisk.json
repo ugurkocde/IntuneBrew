@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "2be5c209d3ce5aa9d5c75a669c49e00efdd29f35b8e497e51ad2cc2d8a86046e",
   "changelog": "https://daisydiskapp.com/changelog/",
-  "previous_version": "4.34.2",
+  "previous_version": "4.34.5",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:24:44Z",
     "qa_result": "Installation successful and verified",

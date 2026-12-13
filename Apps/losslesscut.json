@@ -4,12 +4,19 @@
   "version": "3.70.2",
   "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg",
   "vendor_url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg",
-  "bundleId": "no.mifi.losslesscut",
+  "bundleId": "no.mifi.losslesscut-mac",
   "homepage": "https://github.com/mifi/lossless-cut",
   "homebrew_cask": "losslesscut",
   "fileName": "LosslessCut-mac-arm64.dmg",
   "sha": "3c0e2b3ec25fec66cf0cef343450d9a333e4bba5d64456c34cd18e891a3f5947",
   "category": "Media",
   "publisher": "mifi",
-  "previous_version": "3.70.2"
+  "previous_version": "3.70.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3c0e2b3ec25fec66cf0cef343450d9a333e4bba5d64456c34cd18e891a3f5947",
+    "url": "https://github.com/mifi/lossless-cut/releases/download/v3.70.2/LosslessCut-mac-arm64.dmg",
+    "appName": "LosslessCut.app",
+    "bundleId": "no.mifi.losslesscut-mac"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
   "category": "Security",
   "publisher": "Objective-See",
-  "previous_version": "4.6.0"
+  "previous_version": "4.6.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+    "url": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg",
+    "appName": "LuLu.app",
+    "bundleId": "com.objective-see.lulu.app"
+  }
 }

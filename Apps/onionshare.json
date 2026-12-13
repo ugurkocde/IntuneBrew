@@ -4,12 +4,19 @@
   "version": "2.7.3",
   "url": "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg",
   "vendor_url": "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg",
-  "bundleId": "com.micahflee.onionshare",
+  "bundleId": "OnionShare",
   "homepage": "https://onionshare.org/",
   "homebrew_cask": "onionshare",
   "fileName": "OnionShare-2.7.3.dmg",
   "sha": "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03",
   "category": "Security",
   "publisher": "The OnionShare Project",
-  "previous_version": "2.7.3"
+  "previous_version": "2.7.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03",
+    "url": "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg",
+    "appName": "OnionShare.app",
+    "bundleId": "OnionShare"
+  }
 }

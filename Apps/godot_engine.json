@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "8b7186a902e538dbcecfb584610c53666a6ab77061bdcee3bdb1346f2cef499c",
   "changelog": "https://godotengine.org/changelog/",
-  "previous_version": "4.7.2",
+  "previous_version": "4.8",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:19:14Z",
     "qa_result": "Installation successful and verified",

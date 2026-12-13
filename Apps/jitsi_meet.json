@@ -1,14 +1,14 @@
 {
   "name": "Jitsi Meet",
   "description": "Secure video conferencing app",
-  "version": "2026.10.0",
-  "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.dmg",
-  "vendor_url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.dmg",
+  "version": "2026.12.0",
+  "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg",
+  "vendor_url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg",
   "bundleId": "org.jitsi.jitsi-meet",
   "homepage": "https://github.com/jitsi/jitsi-meet-electron/",
   "homebrew_cask": "jitsi-meet",
   "fileName": "jitsi-meet.dmg",
-  "sha": "6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f",
+  "sha": "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25",
   "category": "Communication",
   "publisher": "8x8, Inc.",
   "previous_version": "2026.10.0"

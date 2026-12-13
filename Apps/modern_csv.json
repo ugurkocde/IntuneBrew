@@ -11,5 +11,12 @@
   "sha": "e278883ef90574b7054ea6c35b210e8ca03fd3648699469f189d5e4307ced58f",
   "category": "Productivity",
   "publisher": "Modern CSV",
-  "previous_version": "3.0.2"
+  "previous_version": "3.0.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e278883ef90574b7054ea6c35b210e8ca03fd3648699469f189d5e4307ced58f",
+    "url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.2.dmg",
+    "appName": "Modern CSV.app",
+    "bundleId": "net.galliumdigital.Modern-CSV"
+  }
 }

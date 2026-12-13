@@ -4,12 +4,19 @@
   "version": "1.7.7",
   "url": "https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/OpenBoard-1.7.7.dmg",
   "vendor_url": "https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/OpenBoard-1.7.7.dmg",
-  "bundleId": "org.openboard.OpenBoard",
+  "bundleId": "org.oe-f.OpenBoard",
   "homepage": "https://openboard.ch/index.en.html",
   "homebrew_cask": "openboard",
   "fileName": "OpenBoard-1.7.7.dmg",
   "sha": "23a0c2eb78a21f7edf36649c6cd99890a819a757d4f5f8b0498e13dac0353a88",
   "category": "Productivity",
   "publisher": "OpenBoard",
-  "previous_version": "1.7.7"
+  "previous_version": "1.7.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "23a0c2eb78a21f7edf36649c6cd99890a819a757d4f5f8b0498e13dac0353a88",
+    "url": "https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/OpenBoard-1.7.7.dmg",
+    "appName": "OpenBoard.app",
+    "bundleId": "org.oe-f.OpenBoard"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "a7e886fb5096521646b1c2f8ba4cee733fa58c17d866e6260eca78d90b58aab8",
   "category": "Design",
   "publisher": "Icons8",
-  "previous_version": "15.0"
+  "previous_version": "15.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a7e886fb5096521646b1c2f8ba4cee733fa58c17d866e6260eca78d90b58aab8",
+    "url": "https://lcdn.icons8.com/setup/Lunacy_15.0.dmg",
+    "appName": "Lunacy.app",
+    "bundleId": "com.icons8.Lunacy"
+  }
 }

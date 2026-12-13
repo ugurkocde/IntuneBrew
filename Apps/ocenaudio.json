@@ -11,5 +11,12 @@
   "category": "Media",
   "publisher": "Ocenaudio",
   "previous_version": "3.22.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "177dd610c48e01e141953a93d56fc3b86a5b394147f181ae84781f5ccf4109f3",
+    "url": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_universal.dmg?",
+    "appName": "ocenaudio.app",
+    "bundleId": "com.ocenaudio"
+  },
   "sha": "177dd610c48e01e141953a93d56fc3b86a5b394147f181ae84781f5ccf4109f3"
 }

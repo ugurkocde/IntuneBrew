@@ -11,5 +11,12 @@
   "sha": "30163c747a5ae1305f3df2bb8ade1750bc19ff5ef6d67d4115ef9b84a059d2fb",
   "category": "Productivity",
   "publisher": "Nitro Software, Ltd.",
-  "previous_version": "26.5"
+  "previous_version": "26.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "30163c747a5ae1305f3df2bb8ade1750bc19ff5ef6d67d4115ef9b84a059d2fb",
+    "url": "https://downloads.gonitro.com/macos/Nitro%20PDF%20Pro_26.5.dmg",
+    "appName": "Nitro PDF Pro.app",
+    "bundleId": "com.gonitro.NitroPDFPro"
+  }
 }

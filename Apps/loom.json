@@ -11,5 +11,12 @@
   "sha": "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16",
   "category": "Productivity",
   "publisher": "Loom, Inc.",
-  "previous_version": "0.391.0"
+  "previous_version": "0.392.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16",
+    "url": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
+    "appName": "Loom.app",
+    "bundleId": "com.loom.desktop"
+  }
 }

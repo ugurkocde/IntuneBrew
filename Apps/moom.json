@@ -11,5 +11,12 @@
   "sha": "c380c5c3b1e27fe4a4211fa33f0ece2e79ec980ac5e0ec39009d4defa62224b9",
   "category": "Utilities",
   "publisher": "Many Tricks",
-  "previous_version": "4.6.1"
+  "previous_version": "4.6.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c380c5c3b1e27fe4a4211fa33f0ece2e79ec980ac5e0ec39009d4defa62224b9",
+    "url": "https://manytricks.com/download/_do_not_hotlink_/moom461.dmg",
+    "appName": "Moom.app",
+    "bundleId": "com.manytricks.Moom"
+  }
 }

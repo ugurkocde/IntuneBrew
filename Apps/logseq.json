@@ -4,12 +4,19 @@
   "version": "2.0.4",
   "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
   "vendor_url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
-  "bundleId": "com.electron.logseq",
+  "bundleId": "com.logseq.logseq",
   "homepage": "https://github.com/logseq/logseq",
   "homebrew_cask": "logseq",
   "fileName": "Logseq-darwin-arm64-2.0.4.dmg",
   "sha": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
   "category": "Productivity",
   "publisher": "Logseq",
-  "previous_version": "2.0.4"
+  "previous_version": "2.0.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+    "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
+    "appName": "Logseq.app",
+    "bundleId": "com.logseq.logseq"
+  }
 }

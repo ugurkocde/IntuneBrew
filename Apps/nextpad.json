@@ -11,5 +11,12 @@
   "sha": "ed20c004934326fa821c8e764198959198504051417e8be1ef22e6d0055e6acf",
   "category": "Developer Tools",
   "publisher": "Nextpad",
-  "previous_version": "1.1.4"
+  "previous_version": "1.1.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ed20c004934326fa821c8e764198959198504051417e8be1ef22e6d0055e6acf",
+    "url": "https://github.com/nextpad-plus-plus/nextpad-plus-plus-macos/releases/download/v1.1.4/Nextpad++v1.1.4.dmg",
+    "appName": "Nextpad++.app",
+    "bundleId": "org.nextpadplusplus.mac"
+  }
 }

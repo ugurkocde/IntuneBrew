@@ -11,5 +11,12 @@
   "sha": "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5",
   "category": "Productivity",
   "publisher": "The Omni Group",
-  "previous_version": "4.10.2"
+  "previous_version": "4.10.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5",
+    "url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
+    "appName": "OmniFocus.app",
+    "bundleId": "com.omnigroup.OmniFocus4"
+  }
 }

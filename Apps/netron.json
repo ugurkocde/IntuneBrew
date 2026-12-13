@@ -11,6 +11,6 @@
   "sha": "54ab35a627f6afab33f7e5e4434d111d409f6d3a971a0cec5bda4d2774c9381d",
   "category": "Developer Tools",
   "publisher": "Lutz Roeder",
-  "previous_version": "9.3.9",
+  "previous_version": "9.4.0",
   "homebrew_cask": "netron"
 }
