@@ -49,6 +49,14 @@ elif [ -f "$HOME/Library/Application Support/Xnapper" ]; then
     rm -f "$HOME/Library/Application Support/Xnapper" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/com.devuap.beautyshotapp
+echo "Removing $HOME/Library/Caches/com.devuap.beautyshotapp..."
+if [ -d "$HOME/Library/Caches/com.devuap.beautyshotapp" ]; then
+    rm -rf "$HOME/Library/Caches/com.devuap.beautyshotapp" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.devuap.beautyshotapp" ]; then
+    rm -f "$HOME/Library/Caches/com.devuap.beautyshotapp" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/Xnapper
 echo "Removing $HOME/Library/Caches/Xnapper..."
 if [ -d "$HOME/Library/Caches/Xnapper" ]; then
@@ -71,6 +79,14 @@ if [ -d "$HOME/Library/Preferences/com.devuap.beautyshotapp.plist" ]; then
     rm -rf "$HOME/Library/Preferences/com.devuap.beautyshotapp.plist" 2>/dev/null || true
 elif [ -f "$HOME/Library/Preferences/com.devuap.beautyshotapp.plist" ]; then
     rm -f "$HOME/Library/Preferences/com.devuap.beautyshotapp.plist" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/WebKit/com.devuap.beautyshotapp
+echo "Removing $HOME/Library/WebKit/com.devuap.beautyshotapp..."
+if [ -d "$HOME/Library/WebKit/com.devuap.beautyshotapp" ]; then
+    rm -rf "$HOME/Library/WebKit/com.devuap.beautyshotapp" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.devuap.beautyshotapp" ]; then
+    rm -f "$HOME/Library/WebKit/com.devuap.beautyshotapp" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

@@ -33,6 +33,14 @@ elif [ -f "$HOME/Library/Application Support/another-redis-desktop-manager" ]; t
     rm -f "$HOME/Library/Application Support/another-redis-desktop-manager" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.qii404.another-redis-desktop-manager.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/me.qii404.another-redis-desktop-manager.plist
 echo "Removing $HOME/Library/Preferences/me.qii404.another-redis-desktop-manager.plist..."
 if [ -d "$HOME/Library/Preferences/me.qii404.another-redis-desktop-manager.plist" ]; then

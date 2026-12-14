@@ -29,20 +29,20 @@ elif [ -f "/Applications/Default Folder X.app" ]; then
     rm -f "/Applications/Default Folder X.app" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension
-echo "Removing $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension..."
-if [ -d "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" ]; then
-    rm -rf "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" ]; then
-    rm -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension
+echo "Removing $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension..."
+if [ -d "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension
-echo "Removing $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension..."
-if [ -d "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" ]; then
-    rm -rf "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" ]; then
-    rm -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension
+echo "Removing $HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension..."
+if [ -d "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/.com.stclairsoft
@@ -53,52 +53,52 @@ elif [ -f "$HOME/Library/Application Support/.com.stclairsoft" ]; then
     rm -f "$HOME/Library/Application Support/.com.stclairsoft" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*
-echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*..."
-if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*" ]; then
-    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*" ]; then
-    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx6.sfl*" 2>/dev/null || true
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.stclairsoft.defaultfolderx*.sfl*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6
-echo "Removing $HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6..."
-if [ -d "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6" ]; then
-    rm -rf "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6" ]; then
-    rm -f "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX6" 2>/dev/null || true
+# Remove $HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*
+echo "Removing $HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*..."
+if [ -d "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*" ]; then
+    rm -f "$HOME/Library/Application Support/com.stclairsoft.DefaultFolderX*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Caches/com.stclairsoft.DefaultFolderX6
-echo "Removing $HOME/Library/Caches/com.stclairsoft.DefaultFolderX6..."
-if [ -d "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX6" ]; then
-    rm -rf "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX6" 2>/dev/null || true
-elif [ -f "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX6" ]; then
-    rm -f "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX6" 2>/dev/null || true
+# Remove $HOME/Library/Caches/com.stclairsoft.DefaultFolderX*
+echo "Removing $HOME/Library/Caches/com.stclairsoft.DefaultFolderX*..."
+if [ -d "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX*" ]; then
+    rm -rf "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX*" ]; then
+    rm -f "$HOME/Library/Caches/com.stclairsoft.DefaultFolderX*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension
-echo "Removing $HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension..."
-if [ -d "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" ]; then
-    rm -rf "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" ]; then
-    rm -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.DrawerButtonExtension" 2>/dev/null || true
+# Remove $HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension
+echo "Removing $HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension..."
+if [ -d "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" ]; then
+    rm -rf "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" ]; then
+    rm -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.DrawerButtonExtension" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension
-echo "Removing $HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension..."
-if [ -d "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" ]; then
-    rm -rf "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" ]; then
-    rm -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX6.MenuButtonExtension" 2>/dev/null || true
+# Remove $HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension
+echo "Removing $HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension..."
+if [ -d "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" ]; then
+    rm -rf "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" ]; then
+    rm -f "$HOME/Library/Containers/com.stclairsoft.DefaultFolderX*.MenuButtonExtension" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist
-echo "Removing $HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist..."
-if [ -d "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist" ]; then
-    rm -f "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX6.plist" 2>/dev/null || true
+# Remove $HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist
+echo "Removing $HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist..."
+if [ -d "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.stclairsoft.DefaultFolderX*.plist" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

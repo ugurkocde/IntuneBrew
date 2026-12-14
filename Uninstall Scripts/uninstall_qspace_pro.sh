@@ -25,12 +25,20 @@ elif [ -f "/Applications/QSpace Pro.app" ]; then
     rm -f "/Applications/QSpace Pro.app" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension
-echo "Removing $HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension..."
-if [ -d "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension" ]; then
-    rm -rf "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension" ]; then
-    rm -f "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.StashShelfShareExtension" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*
+echo "Removing $HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*..."
+if [ -d "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.jinghaoshe.qspace.pro.*" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared
+echo "Removing $HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared..."
+if [ -d "$HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared" ]; then
+    rm -rf "$HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared" ]; then
+    rm -f "$HOME/Library/Application Scripts/group.com.jinghaoshe.qspace.pro.shared" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/com.jinghaoshe.qspace.pro
@@ -49,12 +57,20 @@ elif [ -f "$HOME/Library/Caches/com.jinghaoshe.qspace.pro" ]; then
     rm -f "$HOME/Library/Caches/com.jinghaoshe.qspace.pro" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension
-echo "Removing $HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension..."
-if [ -d "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension" ]; then
-    rm -rf "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension" ]; then
-    rm -f "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.StashShelfShareExtension" 2>/dev/null || true
+# Remove $HOME/Library/Containers/com.jinghaoshe.qspace.pro.*
+echo "Removing $HOME/Library/Containers/com.jinghaoshe.qspace.pro.*..."
+if [ -d "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.*" ]; then
+    rm -rf "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.*" ]; then
+    rm -f "$HOME/Library/Containers/com.jinghaoshe.qspace.pro.*" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared
+echo "Removing $HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared..."
+if [ -d "$HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared" ]; then
+    rm -rf "$HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared" ]; then
+    rm -f "$HOME/Library/Group Containers/group.com.jinghaoshe.qspace.pro.shared" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/com.jinghaoshe.qspace.pro
