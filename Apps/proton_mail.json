@@ -11,5 +11,12 @@
   "sha": "9e6926d6dc6c6caa5404fb4b4e98d94a12ba32b2201b33e938ef46f8bb40bee9",
   "category": "Communication",
   "publisher": "Proton AG",
-  "previous_version": "1.16.1"
+  "previous_version": "1.16.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9e6926d6dc6c6caa5404fb4b4e98d94a12ba32b2201b33e938ef46f8bb40bee9",
+    "url": "https://proton.me/download/mail/macos/1.16.1/ProtonMail-desktop.dmg",
+    "appName": "Proton Mail.app",
+    "bundleId": "ch.protonmail.desktop"
+  }
 }

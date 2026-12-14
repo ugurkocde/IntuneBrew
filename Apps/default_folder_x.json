@@ -1,15 +1,15 @@
 {
   "name": "Default Folder X",
   "description": "Utility to enhance the Open and Save dialogs in applications",
-  "version": "6.3.4",
-  "url": "https://www.stclairsoft.com/download/DefaultFolderX-6.3.4.dmg",
-  "vendor_url": "https://www.stclairsoft.com/download/DefaultFolderX-6.3.4.dmg",
+  "version": "6.3.5",
+  "url": "https://www.stclairsoft.com/download/DefaultFolderX-6.3.5.dmg",
+  "vendor_url": "https://www.stclairsoft.com/download/DefaultFolderX-6.3.5.dmg",
   "bundleId": "com.stclairsoft.DefaultFolderX5",
   "homepage": "https://www.stclairsoft.com/DefaultFolderX/",
   "homebrew_cask": "default-folder-x",
-  "fileName": "DefaultFolderX-6.3.4.dmg",
+  "fileName": "DefaultFolderX-6.3.5.dmg",
   "category": "Utilities",
   "publisher": "St. Clair Software",
   "previous_version": "6.3.4",
-  "sha": "3529e8369015262322615d850d0d1d9a63c15eade2456661c13ffb6e0ceebd0e"
+  "sha": "a086d8824775fae4489b6ef9179e160593232f34d416ea673e05066c1f7fa0c4"
 }

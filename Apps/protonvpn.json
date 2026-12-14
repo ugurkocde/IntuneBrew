@@ -12,5 +12,12 @@
   "changelog": "https://protonvpn.com/blog/macos-app-changelog/",
   "category": "Security",
   "publisher": "Proton AG",
-  "previous_version": "6.5.2"
+  "previous_version": "6.5.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "662ea912764a95f3b100e1c22695a3fc2a2366de10df81762f3c36a5307eefc0",
+    "url": "https://vpn.protondownload.com/download/macos/6.5.2/ProtonVPN_mac_v6.5.2.dmg",
+    "appName": "ProtonVPN.app",
+    "bundleId": "ch.protonvpn.mac"
+  }
 }

@@ -11,7 +11,7 @@
   "sha": "ff0417f20ec823db306accf38e6b2e85fdcb87a9188395335c75c7dc24d0feb0",
   "category": "Utilities",
   "publisher": "jacklandrin",
-  "previous_version": "3.9.0",
+  "previous_version": "3.9.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "ff0417f20ec823db306accf38e6b2e85fdcb87a9188395335c75c7dc24d0feb0",

@@ -11,5 +11,12 @@
   "sha": "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d",
   "category": "Developer Tools",
   "publisher": "Proxyman Team",
-  "previous_version": "26.7.0"
+  "previous_version": "26.7.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d",
+    "url": "https://download.proxyman.com/260700/Proxyman_26.7.0.dmg",
+    "appName": "Proxyman.app",
+    "bundleId": "com.proxyman.NSProxy"
+  }
 }

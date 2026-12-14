@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-13T00:50:35.049589Z",
-  "lastFullSyncAt": "2026-12-13T00:50:35.049589Z",
+  "lastPublishedAt": "2026-12-14T00:56:10.394294Z",
+  "lastFullSyncAt": "2026-12-14T00:56:10.394294Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -106,10 +106,6 @@
       "stage": "collection"
     },
     {
-      "app": "mural",
-      "stage": "collection"
-    },
-    {
       "app": "nvidia_geforce_now",
       "stage": "collection"
     },
@@ -163,8 +159,8 @@
     }
   ],
   "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/49046050638",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/49185489230",
   "identityBackfill": {
-    "lastAttempted": "permute"
+    "lastAttempted": "skim"
   }
 }

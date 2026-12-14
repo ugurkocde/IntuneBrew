@@ -1,7 +1,7 @@
 {
   "name": "MacPilot",
   "description": "Graphical user interface for the command terminal",
-  "version": "18.2",
+  "version": "18.2.1",
   "url": "https://www.koingosw.com/products/macpilot/download/macpilot.dmg",
   "vendor_url": "https://www.koingosw.com/products/macpilot/download/macpilot.dmg",
   "bundleId": "com.koingosw.MacPilot",
@@ -11,12 +11,5 @@
   "category": "Utilities",
   "publisher": "Koingo Software",
   "previous_version": "18.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c58074c256edef7337afe5b2ed7374283c7b3f22b405be104acfbd312040e815",
-    "url": "https://www.koingosw.com/products/macpilot/download/macpilot.dmg",
-    "appName": "MacPilot.app",
-    "bundleId": "com.koingosw.MacPilot"
-  },
-  "sha": "c58074c256edef7337afe5b2ed7374283c7b3f22b405be104acfbd312040e815"
+  "sha": "96843405e3796478c3e781af122c84391f72b85b77514f3b3b8ef131658d59d7"
 }

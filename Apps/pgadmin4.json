@@ -12,5 +12,12 @@
   "changelog": "https://www.pgadmin.org/docs/pgadmin4/9.0/release_notes_9_0.html",
   "category": "Developer Tools",
   "publisher": "The pgAdmin Development Team",
-  "previous_version": "9.20"
+  "previous_version": "9.20",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "746d4a3b216769baf435b83b8bdc7986a22aa61a7c014aceecd8194f07aef1aa",
+    "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
+    "appName": "pgAdmin 4.app",
+    "bundleId": "org.pgadmin.pgadmin4"
+  }
 }

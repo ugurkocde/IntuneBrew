@@ -11,5 +11,12 @@
   "sha": "1095c947741d2894eb23bdaea40fc1b2e326b87125e3bf90a4bf7b5be9ac45d0",
   "category": "Design",
   "publisher": "Formlabs",
-  "previous_version": "3.66.0"
+  "previous_version": "3.66.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1095c947741d2894eb23bdaea40fc1b2e326b87125e3bf90a4bf7b5be9ac45d0",
+    "url": "https://downloads.formlabs.com/PreForm/Release/3.66.0/PreForm_mac_3.66.0_release_releaser_679_169939.dmg",
+    "appName": "PreForm.app",
+    "bundleId": "com.formlabs.PreForm"
+  }
 }

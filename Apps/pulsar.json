@@ -11,5 +11,12 @@
   "sha": "93f42641b58669a1aba5b306a26a6043cf8e3ec12b7813133db511df33e9338c",
   "category": "Developer Tools",
   "publisher": "Pulsar",
-  "previous_version": "1.133.1"
+  "previous_version": "1.133.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "93f42641b58669a1aba5b306a26a6043cf8e3ec12b7813133db511df33e9338c",
+    "url": "https://github.com/pulsar-edit/pulsar/releases/download/v1.133.1/Silicon.Mac.Pulsar-1.133.1-arm64.dmg",
+    "appName": "Pulsar.app",
+    "bundleId": "dev.pulsar-edit.pulsar"
+  }
 }
