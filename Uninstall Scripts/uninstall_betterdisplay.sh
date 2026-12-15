@@ -29,6 +29,22 @@ elif [ -f "/Applications/BetterDisplay.app" ]; then
     rm -f "/Applications/BetterDisplay.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls
+echo "Removing $HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls..."
+if [ -d "$HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" ]; then
+    rm -rf "$HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" ]; then
+    rm -f "$HOME/Library/Application Scripts/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD
+echo "Removing $HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD..."
+if [ -d "$HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD" ]; then
+    rm -rf "$HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD" ]; then
+    rm -f "$HOME/Library/Application Scripts/pro.betterdisplay.BetterDisplay.OSD" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/BetterDisplay
 echo "Removing $HOME/Library/Application Support/BetterDisplay..."
 if [ -d "$HOME/Library/Application Support/BetterDisplay" ]; then
@@ -69,6 +85,22 @@ elif [ -f "$HOME/Library/Caches/SentryCrash/BetterDisplay" ]; then
     rm -f "$HOME/Library/Caches/SentryCrash/BetterDisplay" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD
+echo "Removing $HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD..."
+if [ -d "$HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD" ]; then
+    rm -rf "$HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD" ]; then
+    rm -f "$HOME/Library/Containers/pro.betterdisplay.BetterDisplay.OSD" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls
+echo "Removing $HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls..."
+if [ -d "$HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" ]; then
+    rm -rf "$HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" ]; then
+    rm -f "$HOME/Library/Group Containers/299YSU96J7.pro.betterdisplay.BetterDisplay.controls" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/HTTPStorages/pro.betterdisplay.BetterDisplay
 echo "Removing $HOME/Library/HTTPStorages/pro.betterdisplay.BetterDisplay..."
 if [ -d "$HOME/Library/HTTPStorages/pro.betterdisplay.BetterDisplay" ]; then
@@ -85,12 +117,12 @@ elif [ -f "$HOME/Library/HTTPStorages/pro.betterdisplay.BetterDisplay.binarycook
     rm -f "$HOME/Library/HTTPStorages/pro.betterdisplay.BetterDisplay.binarycookies" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist
-echo "Removing $HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist..."
-if [ -d "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist" ]; then
-    rm -rf "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist" ]; then
-    rm -f "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay.plist" 2>/dev/null || true
+# Remove $HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist
+echo "Removing $HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist..."
+if [ -d "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist" ]; then
+    rm -f "$HOME/Library/Preferences/pro.betterdisplay.BetterDisplay*.plist" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

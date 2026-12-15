@@ -33,12 +33,12 @@ elif [ -f "$HOME/Library/Application Scripts/8T2DC9NRXS.group.com.hachipoo.Docks
     rm -f "$HOME/Library/Application Scripts/8T2DC9NRXS.group.com.hachipoo.Dockside" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*
-echo "Removing $HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*..."
-if [ -d "$HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*" ]; then
-    rm -rf "$HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*" ]; then
-    rm -f "$HOME/Library/Application Scripts/com.hachipoo.Dockside.Dockside*" 2>/dev/null || true
+# Remove $HOME/Library/Application Scripts/com.hachipoo.Dockside.*
+echo "Removing $HOME/Library/Application Scripts/com.hachipoo.Dockside.*..."
+if [ -d "$HOME/Library/Application Scripts/com.hachipoo.Dockside.*" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.hachipoo.Dockside.*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.hachipoo.Dockside.*" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.hachipoo.Dockside.*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Caches/com.hachipoo.Dockside
@@ -49,12 +49,12 @@ elif [ -f "$HOME/Library/Caches/com.hachipoo.Dockside" ]; then
     rm -f "$HOME/Library/Caches/com.hachipoo.Dockside" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/com.hachipoo.Dockside.Dockside*
-echo "Removing $HOME/Library/Containers/com.hachipoo.Dockside.Dockside*..."
-if [ -d "$HOME/Library/Containers/com.hachipoo.Dockside.Dockside*" ]; then
-    rm -rf "$HOME/Library/Containers/com.hachipoo.Dockside.Dockside*" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/com.hachipoo.Dockside.Dockside*" ]; then
-    rm -f "$HOME/Library/Containers/com.hachipoo.Dockside.Dockside*" 2>/dev/null || true
+# Remove $HOME/Library/Containers/com.hachipoo.Dockside.*
+echo "Removing $HOME/Library/Containers/com.hachipoo.Dockside.*..."
+if [ -d "$HOME/Library/Containers/com.hachipoo.Dockside.*" ]; then
+    rm -rf "$HOME/Library/Containers/com.hachipoo.Dockside.*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.hachipoo.Dockside.*" ]; then
+    rm -f "$HOME/Library/Containers/com.hachipoo.Dockside.*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Group Containers/8T2DC9NRXS.group.com.hachipoo.Dockside

@@ -51,6 +51,22 @@ elif [ -f "$HOME/.Box_*" ]; then
     rm -f "$HOME/.Box_*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/com.box.desktop.boxfileprovider
+echo "Removing $HOME/Library/Application Scripts/com.box.desktop.boxfileprovider..."
+if [ -d "$HOME/Library/Application Scripts/com.box.desktop.boxfileprovider" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.box.desktop.boxfileprovider" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.box.desktop.boxfileprovider" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.box.desktop.boxfileprovider" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Scripts/com.box.desktop.findersyncext
+echo "Removing $HOME/Library/Application Scripts/com.box.desktop.findersyncext..."
+if [ -d "$HOME/Library/Application Scripts/com.box.desktop.findersyncext" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.box.desktop.findersyncext" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.box.desktop.findersyncext" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.box.desktop.findersyncext" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Box/Box
 echo "Removing $HOME/Library/Application Support/Box/Box..."
 if [ -d "$HOME/Library/Application Support/Box/Box" ]; then
@@ -65,6 +81,14 @@ if [ -d "$HOME/Library/Application Support/FileProvider/com.box.desktop.boxfilep
     rm -rf "$HOME/Library/Application Support/FileProvider/com.box.desktop.boxfileprovider" 2>/dev/null || true
 elif [ -f "$HOME/Library/Application Support/FileProvider/com.box.desktop.boxfileprovider" ]; then
     rm -f "$HOME/Library/Application Support/FileProvider/com.box.desktop.boxfileprovider" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.box.desktop.boxfileprovider
+echo "Removing $HOME/Library/Containers/com.box.desktop.boxfileprovider..."
+if [ -d "$HOME/Library/Containers/com.box.desktop.boxfileprovider" ]; then
+    rm -rf "$HOME/Library/Containers/com.box.desktop.boxfileprovider" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.box.desktop.boxfileprovider" ]; then
+    rm -f "$HOME/Library/Containers/com.box.desktop.boxfileprovider" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Containers/com.box.desktop.findersyncext
