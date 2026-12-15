@@ -57,14 +57,6 @@ elif [ -f "$HOME/Library/Application Support/Steam" ]; then
     rm -f "$HOME/Library/Application Support/Steam" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist
-echo "Removing $HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist..."
-if [ -d "$HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist" ]; then
-    rm -rf "$HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist" 2>/dev/null || true
-elif [ -f "$HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist" ]; then
-    rm -f "$HOME/Library/LaunchAgents/com.valvesoftware.steamclean.plist" 2>/dev/null || true
-fi
-
 # Remove $HOME/Library/Preferences/com.valvesoftware.steam.helper.plist
 echo "Removing $HOME/Library/Preferences/com.valvesoftware.steam.helper.plist..."
 if [ -d "$HOME/Library/Preferences/com.valvesoftware.steam.helper.plist" ]; then

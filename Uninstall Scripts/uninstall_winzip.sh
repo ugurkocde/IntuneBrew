@@ -17,6 +17,10 @@ fi
 echo "Stopping WinZip if running..."
 pkill -f "WinZip" 2>/dev/null || true
 
+# Kill application with bundle ID com.winzip.WinZip-Mac if running
+echo "Stopping application with bundle ID com.winzip.WinZip-Mac if running..."
+killall -9 "com.winzip.WinZip-Mac" 2>/dev/null || true
+
 # Remove /Applications/WinZip.app
 echo "Removing /Applications/WinZip.app..."
 if [ -d "/Applications/WinZip.app" ]; then
