@@ -11,5 +11,12 @@
   "category": "Communication",
   "publisher": "Sococo, Inc.",
   "previous_version": "6.12.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5f98f143fbbde959f35cb6d5fb3bab7caa5ec1659452fa5e82e5b306355f033a",
+    "url": "https://s.sococo.com/rs/client/mac/sococo-client-mac.dmg",
+    "appName": "Sococo.app",
+    "bundleId": "com.electron.sococo"
+  },
   "sha": "5f98f143fbbde959f35cb6d5fb3bab7caa5ec1659452fa5e82e5b306355f033a"
 }

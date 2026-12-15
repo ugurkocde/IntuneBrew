@@ -11,5 +11,12 @@
   "sha": "66d9cc4f62d4eebf00d1c1162d5e982fe5046f15f6c63f7ee7e3a7ff34a853c8",
   "category": "Developer Tools",
   "publisher": "Syntevo GmbH",
-  "previous_version": "14.6.0"
+  "previous_version": "14.6.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "66d9cc4f62d4eebf00d1c1162d5e982fe5046f15f6c63f7ee7e3a7ff34a853c8",
+    "url": "https://download.syntevo.com/smartsvn/smartsvn-14_6_0-macos-arm64.dmg",
+    "appName": "SmartSVN.app",
+    "bundleId": "com.syntevo.smartsvn"
+  }
 }

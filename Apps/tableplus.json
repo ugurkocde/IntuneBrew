@@ -11,5 +11,12 @@
   "sha": "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf",
   "category": "Developer Tools",
   "publisher": "TablePlus",
-  "previous_version": "27.5.0"
+  "previous_version": "27.5.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf",
+    "url": "https://files.tableplus.com/macos/862/TablePlus.dmg",
+    "appName": "TablePlus.app",
+    "bundleId": "com.tinyapp.TablePlus"
+  }
 }

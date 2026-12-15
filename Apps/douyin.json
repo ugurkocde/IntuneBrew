@@ -1,22 +1,15 @@
 {
   "name": "Douyin",
   "description": "Social software for creating music short videos",
-  "version": "8.8.0",
-  "url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/darwin-universal/douyin-v8.8.0-darwin-universal.dmg",
-  "vendor_url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/darwin-universal/douyin-v8.8.0-darwin-universal.dmg",
+  "version": "8.8.1",
+  "url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/darwin-universal/douyin-v8.8.1-darwin-universal.dmg",
+  "vendor_url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/darwin-universal/douyin-v8.8.1-darwin-universal.dmg",
   "bundleId": "com.bytedance.douyin.desktop",
   "homepage": "https://www.douyin.com/",
   "homebrew_cask": "douyin",
-  "fileName": "douyin-v8.8.0-darwin-universal.dmg",
-  "sha": "f73361a50066704a64f0839b330c208ce1e89dfd8719336cbaf1f47422d6d816",
+  "fileName": "douyin-v8.8.1-darwin-universal.dmg",
+  "sha": "08d553aba402bf667a35a2c712734cb800adafcaf94f846bc036b1b017f4e5f1",
   "category": "Media",
   "publisher": "ByteDance Ltd.",
-  "previous_version": "8.8.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f73361a50066704a64f0839b330c208ce1e89dfd8719336cbaf1f47422d6d816",
-    "url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/darwin-universal/douyin-v8.8.0-darwin-universal.dmg",
-    "appName": "\u6296\u97f3.app",
-    "bundleId": "com.bytedance.douyin.desktop"
-  }
+  "previous_version": "8.8.0"
 }

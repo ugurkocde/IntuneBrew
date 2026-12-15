@@ -1,22 +1,15 @@
 {
   "name": "Session",
   "description": "Onion routing based messenger",
-  "version": "1.18.5",
-  "url": "https://github.com/session-foundation/session-desktop/releases/download/v1.18.5/session-desktop-mac-arm64-1.18.5.dmg",
-  "vendor_url": "https://github.com/session-foundation/session-desktop/releases/download/v1.18.5/session-desktop-mac-arm64-1.18.5.dmg",
+  "version": "1.19.0",
+  "url": "https://github.com/session-foundation/session-desktop/releases/download/v1.19.0/session-desktop-mac-arm64-1.19.0.dmg",
+  "vendor_url": "https://github.com/session-foundation/session-desktop/releases/download/v1.19.0/session-desktop-mac-arm64-1.19.0.dmg",
   "bundleId": "com.loki-project.messenger-desktop",
   "homepage": "https://getsession.org/",
   "homebrew_cask": "session",
-  "fileName": "session-desktop-mac-arm64-1.18.5.dmg",
-  "sha": "2b24557c2b63d61ff446da1061da8481c6816dd24496df0d45ef765374f7bb05",
+  "fileName": "session-desktop-mac-arm64-1.19.0.dmg",
+  "sha": "2fc6a12e15bc1554b34343bab1d04d121d29f42ff27edef8f3be1d8211e17b77",
   "category": "Communication",
   "publisher": "The Session Project",
-  "previous_version": "1.18.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "2b24557c2b63d61ff446da1061da8481c6816dd24496df0d45ef765374f7bb05",
-    "url": "https://github.com/session-foundation/session-desktop/releases/download/v1.18.5/session-desktop-mac-arm64-1.18.5.dmg",
-    "appName": "Session.app",
-    "bundleId": "com.loki-project.messenger-desktop"
-  }
+  "previous_version": "1.18.5"
 }

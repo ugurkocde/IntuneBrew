@@ -12,5 +12,12 @@
   "changelog": "https://support.techsmith.com/hc/en-us/articles/115006443147-Snagit-Mac-Version-History",
   "category": "Productivity",
   "publisher": "TechSmith Corporation",
-  "previous_version": "2027.0.1"
+  "previous_version": "2027.0.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "47eefe352d5e0435eb5cb8e01a00ba273f6beb5dd18617b6452a499b604b98eb",
+    "url": "https://download.techsmith.com/snagitmac/releases/2027.0.1/snagit.dmg",
+    "appName": "Snagit.app",
+    "bundleId": "com.TechSmith.Snagit"
+  }
 }

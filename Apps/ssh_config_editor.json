@@ -11,5 +11,12 @@
   "sha": "f5a6f2b96570842029ace90fd7c1171a7167f9cac4021ce666a71b1c98f0aec8",
   "category": "Developer Tools",
   "publisher": "Hejki",
-  "previous_version": "2.6.13"
+  "previous_version": "2.6.13",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f5a6f2b96570842029ace90fd7c1171a7167f9cac4021ce666a71b1c98f0aec8",
+    "url": "https://hejki.org/download/ssheditor/SSHConfigEditor-114.dmg",
+    "appName": "SSH Config Editor.app",
+    "bundleId": "org.hejki.osx.sshce"
+  }
 }

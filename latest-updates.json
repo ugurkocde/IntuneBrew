@@ -1,103 +1,355 @@
 {
-  "lastChecked": "2026-12-14T00:56:10.394294Z",
+  "lastChecked": "2026-12-15T01:01:32.545765Z",
   "updates": [
     {
-      "appName": "betterdisplay",
-      "previousVersion": "5.3.3",
-      "newVersion": "5.4.1",
-      "changelog": "https://github.com/waydabber/BetterDisplay/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/betterdisplay.png"
+      "appName": "adobe creative cloud",
+      "previousVersion": "6.11.0.478.6",
+      "newVersion": "6.11.1.1.9",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/adobe_creative_cloud.png"
+    },
+    {
+      "appName": "airbuddy",
+      "previousVersion": "3.1",
+      "newVersion": "3.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/airbuddy.png"
+    },
+    {
+      "appName": "amie",
+      "previousVersion": "261210.0.0",
+      "newVersion": "261214.0.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/amie.png"
+    },
+    {
+      "appName": "bettertouchtool",
+      "previousVersion": "6.1232",
+      "newVersion": "6.1235",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bettertouchtool.png"
+    },
+    {
+      "appName": "bitbox",
+      "previousVersion": "4.53.0",
+      "newVersion": "4.53.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bitbox.png"
+    },
+    {
+      "appName": "box drive",
+      "previousVersion": "2.56.271",
+      "newVersion": "2.56.281",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/box_drive.png"
+    },
+    {
+      "appName": "capacities",
+      "previousVersion": "1.74.9",
+      "newVersion": "1.75.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/capacities.png"
     },
     {
       "appName": "chatgpt",
-      "previousVersion": "26.1209.32027",
-      "newVersion": "26.1209.41427",
+      "previousVersion": "26.1209.41427",
+      "newVersion": "26.1212.21740",
       "changelog": "https://help.openai.com/en/articles/9703738-macos-app-release-notes",
       "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/chatgpt.png"
     },
     {
-      "appName": "codex cli",
-      "previousVersion": "0.177.3",
-      "newVersion": "0.177.4",
+      "appName": "clamxav",
+      "previousVersion": "3.11.1",
+      "newVersion": "3.12",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/codex_cli.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/clamxav.png"
     },
     {
-      "appName": "default folder x",
-      "previousVersion": "6.3.4",
-      "newVersion": "6.3.5",
+      "appName": "claude code",
+      "previousVersion": "2.1.332",
+      "newVersion": "2.1.345",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/default_folder_x.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/claude_code.png"
+    },
+    {
+      "appName": "clickup",
+      "previousVersion": "3.5.452",
+      "newVersion": "3.5.484",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/clickup.png"
+    },
+    {
+      "appName": "clop",
+      "previousVersion": "3.8.7",
+      "newVersion": "3.8.8",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/clop.png"
+    },
+    {
+      "appName": "craft",
+      "previousVersion": "3.7.3",
+      "newVersion": "3.7.4",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/craft.png"
+    },
+    {
+      "appName": "discord",
+      "previousVersion": "0.0.427",
+      "newVersion": "0.0.428",
+      "changelog": "https://discord.com/tags/changelog",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/discord.png"
     },
     {
       "appName": "dockside",
-      "previousVersion": "2.9.45",
-      "newVersion": "2.9.46",
+      "previousVersion": "2.9.46",
+      "newVersion": "2.9.47",
       "changelog": null,
       "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dockside.png"
     },
     {
-      "appName": "jitsi meet",
-      "previousVersion": "2026.12.0",
-      "newVersion": "2026.12.1",
+      "appName": "douyin",
+      "previousVersion": "8.8.0",
+      "newVersion": "8.8.1",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/jitsi_meet.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/douyin.png"
     },
     {
-      "appName": "macpilot",
-      "previousVersion": "18.2",
-      "newVersion": "18.2.1",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/macpilot.png"
+      "appName": "duckduckgo",
+      "previousVersion": "1.219.0",
+      "newVersion": "1.220.0",
+      "changelog": "https://github.com/duckduckgo/macos-browser/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/duckduckgo.png"
     },
     {
-      "appName": "outline",
-      "previousVersion": "1.11.0",
-      "newVersion": "1.12.0",
+      "appName": "fellow",
+      "previousVersion": "5.7.34",
+      "newVersion": "5.7.37",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/outline.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fellow.png"
     },
     {
-      "appName": "paseo",
-      "previousVersion": "0.21.1",
-      "newVersion": "0.21.3",
+      "appName": "franz",
+      "previousVersion": "6.12.1",
+      "newVersion": "6.13.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/paseo.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/franz.png"
     },
     {
-      "appName": "recut",
-      "previousVersion": "5.1.5",
-      "newVersion": "5.1.6",
+      "appName": "front",
+      "previousVersion": "3.82.4",
+      "newVersion": "3.84.1",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/recut.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/front.png"
     },
     {
-      "appName": "squash",
-      "previousVersion": "4.0.5",
-      "newVersion": "4.0.6",
+      "appName": "geekbench",
+      "previousVersion": "7.0.0",
+      "newVersion": "7.1.1",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/squash.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/geekbench.png"
     },
     {
-      "appName": "stats",
-      "previousVersion": "3.1.3",
-      "newVersion": "3.1.4",
-      "changelog": "https://github.com/exelban/stats/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/stats.png"
+      "appName": "github copilot cli",
+      "previousVersion": "1.0.125",
+      "newVersion": "1.0.126",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/github_copilot_cli.png"
     },
     {
-      "appName": "teamviewer",
-      "previousVersion": "15.84.7",
-      "newVersion": "15.84.8",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/teamviewer.png"
+      "appName": "grammarly desktop",
+      "previousVersion": "1.217.0",
+      "newVersion": "1.218.0",
+      "changelog": "https://www.grammarly.com/desktop/release-notes",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/grammarly_desktop.png"
     },
     {
-      "appName": "xnapper",
-      "previousVersion": "1.18.4",
-      "newVersion": "1.18.5",
+      "appName": "granola",
+      "previousVersion": "7.934.1",
+      "newVersion": "7.934.2",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/xnapper.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/granola.png"
+    },
+    {
+      "appName": "jetbrains toolbox",
+      "previousVersion": "3.10.0.90010",
+      "newVersion": "3.10.1.90348",
+      "changelog": "https://www.jetbrains.com/toolbox-app/whatsnew/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/jetbrains_toolbox.png"
+    },
+    {
+      "appName": "lunacy",
+      "previousVersion": "15.0",
+      "newVersion": "16.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/lunacy.png"
+    },
+    {
+      "appName": "mattermost",
+      "previousVersion": "6.4.1",
+      "newVersion": "6.4.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mattermost.png"
+    },
+    {
+      "appName": "morgen",
+      "previousVersion": "4.6.0",
+      "newVersion": "4.6.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/morgen.png"
+    },
+    {
+      "appName": "motrix",
+      "previousVersion": "2.5.2",
+      "newVersion": "2.6.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/motrix.png"
+    },
+    {
+      "appName": "openwhispr",
+      "previousVersion": "1.12.6",
+      "newVersion": "1.12.7",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/openwhispr.png"
+    },
+    {
+      "appName": "openwork",
+      "previousVersion": "0.18.79",
+      "newVersion": "0.18.80",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/openwork.png"
+    },
+    {
+      "appName": "pitch",
+      "previousVersion": "2.157.0-stable.4",
+      "newVersion": "2.157.0-stable.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
+    },
+    {
+      "appName": "postman",
+      "previousVersion": "12.40.4",
+      "newVersion": "12.41.0",
+      "changelog": "https://www.postman.com/release-notes/postman-app/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/postman.png"
+    },
+    {
+      "appName": "redis insight",
+      "previousVersion": "3.10.2",
+      "newVersion": "3.12.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/redis_insight.png"
+    },
+    {
+      "appName": "remnote",
+      "previousVersion": "1.30.15",
+      "newVersion": "1.30.18",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/remnote.png"
+    },
+    {
+      "appName": "rewritebar",
+      "previousVersion": "2.39.0",
+      "newVersion": "2.40.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/rewritebar.png"
+    },
+    {
+      "appName": "rocket typist",
+      "previousVersion": "3.5.1",
+      "newVersion": "3.5.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/rocket_typist.png"
+    },
+    {
+      "appName": "rocketchat",
+      "previousVersion": "4.19.5",
+      "newVersion": "4.20.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/rocketchat.png"
+    },
+    {
+      "appName": "sabnzbd",
+      "previousVersion": "5.1.3",
+      "newVersion": "5.2.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/sabnzbd.png"
+    },
+    {
+      "appName": "session",
+      "previousVersion": "1.18.5",
+      "newVersion": "1.19.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/session.png"
+    },
+    {
+      "appName": "shapr3d",
+      "previousVersion": "26.230.0",
+      "newVersion": "26.231.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/shapr3d.png"
+    },
+    {
+      "appName": "shutter encoder",
+      "previousVersion": "20.5",
+      "newVersion": "20.6",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/shutter_encoder.png"
+    },
+    {
+      "appName": "soundsource",
+      "previousVersion": "6.3.0",
+      "newVersion": "6.3.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/soundsource.png"
+    },
+    {
+      "appName": "superhuman",
+      "previousVersion": "1045.0.10",
+      "newVersion": "1045.0.12",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/superhuman.png"
+    },
+    {
+      "appName": "swift shift",
+      "previousVersion": "1.5.0",
+      "newVersion": "1.6.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/swift_shift.png"
+    },
+    {
+      "appName": "syncovery",
+      "previousVersion": "12.12.0",
+      "newVersion": "12.12.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/syncovery.png"
+    },
+    {
+      "appName": "tuple",
+      "previousVersion": "4.0.0",
+      "newVersion": "4.0.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tuple.png"
+    },
+    {
+      "appName": "unifi identity endpoint",
+      "previousVersion": "4.3.1",
+      "newVersion": "4.4.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/unifi_identity_endpoint.png"
+    },
+    {
+      "appName": "whatsapp",
+      "previousVersion": "26.49.22",
+      "newVersion": "27.1.14",
+      "changelog": "https://web.whatsapp.com/desktop/windows/release-notes",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/whatsapp.png"
+    },
+    {
+      "appName": "wifiman desktop",
+      "previousVersion": "1.3.0",
+      "newVersion": "1.3.3",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wifiman_desktop.png"
     }
   ]
 }

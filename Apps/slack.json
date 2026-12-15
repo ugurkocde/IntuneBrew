@@ -12,5 +12,12 @@
   "changelog": "https://slack.com/changelog",
   "category": "Communication",
   "publisher": "Slack Technologies",
-  "previous_version": "4.53.304"
+  "previous_version": "4.53.304",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "70da5cd541b5f7843f496e152c5e18e9f00dbc7a49bd192262e8c39c26710ba3",
+    "url": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg",
+    "appName": "Slack.app",
+    "bundleId": "com.tinyspeck.slackmacgap"
+  }
 }

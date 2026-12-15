@@ -1,22 +1,15 @@
 {
   "name": "Morgen",
   "description": "All-in-one calendars, tasks and scheduler",
-  "version": "4.6.0",
-  "url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.6.0%20-%20Build%202612079c7y46c3m-arm64.dmg",
-  "vendor_url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.6.0%20-%20Build%202612079c7y46c3m-arm64.dmg",
+  "version": "4.6.1",
+  "url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.6.1%20-%20Build%202612131wdrz5hux-arm64.dmg",
+  "vendor_url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.6.1%20-%20Build%202612131wdrz5hux-arm64.dmg",
   "bundleId": "com.todesktop.210203cqcj00tw1",
   "homepage": "https://morgen.so/",
   "homebrew_cask": "morgen",
-  "fileName": "Morgen 4.6.0 - Build 2612079c7y46c3m-arm64.dmg",
-  "sha": "7e8149dbf87d4115bc37f8128c2c6dfe0a489808bcb1ecb134cf534897df5c91",
+  "fileName": "Morgen 4.6.1 - Build 2612131wdrz5hux-arm64.dmg",
+  "sha": "2b0027ff1cf78786553eb16a39dfee73076cd3d810e3b83b2f9e137fc6760779",
   "category": "Productivity",
   "publisher": "Morgen",
-  "previous_version": "4.6.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "7e8149dbf87d4115bc37f8128c2c6dfe0a489808bcb1ecb134cf534897df5c91",
-    "url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.6.0%20-%20Build%202612079c7y46c3m-arm64.dmg",
-    "appName": "Morgen.app",
-    "bundleId": "com.todesktop.210203cqcj00tw1"
-  }
+  "previous_version": "4.6.0"
 }
