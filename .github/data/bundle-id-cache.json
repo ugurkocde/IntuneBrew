@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-15T00:27:12.716Z",
+  "last_full_scan": "2026-12-15T01:02:30.758Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -7222,8 +7222,8 @@
       "name": "Sparkle"
     },
     "spitfire_audio": {
-      "last_checked": "2026-01-17T08:37:42.176Z",
-      "bundle_id": "com.spitfireaudio.Library",
+      "last_checked": "2026-12-15T01:02:30.754Z",
+      "bundle_id": "com.spitfireaudio.spitfireaudio",
       "status": "verified",
       "source": "file",
       "name": "Spitfire Audio"
@@ -7278,8 +7278,8 @@
       "name": "Spyder"
     },
     "sqlectron": {
-      "last_checked": "2026-01-17T08:37:42.177Z",
-      "bundle_id": "org.nicola.sqlectron",
+      "last_checked": "2026-12-15T01:02:30.755Z",
+      "bundle_id": "org.sqlectron.gui",
       "status": "verified",
       "source": "file",
       "name": "Sqlectron"
