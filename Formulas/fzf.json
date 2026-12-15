@@ -1,11 +1,11 @@
 {
   "name": "fzf",
   "description": "Command-line fuzzy finder written in Go",
-  "version": "0.75.0",
+  "version": "0.76.0",
   "homepage": "https://junegunn.github.io/fzf/",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/fzf_0.75.0_arm64.pkg",
-  "fileName": "fzf_0.75.0_arm64.pkg",
-  "sha": "37f9ce1dc6708a14dda61153375d2601f145ae7eb35c30aa022cf8d3dac625f3",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/fzf_0.76.0_arm64.pkg",
+  "fileName": "fzf_0.76.0_arm64.pkg",
+  "sha": "2680fb32d185d02141b99db1ef301526499ebfd8452175d47ae79aeda36f3498",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/fzf"
 }
