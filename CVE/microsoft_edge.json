@@ -1,12 +1,12 @@
 {
   "app_name": "Microsoft Edge",
   "app_key": "microsoft_edge",
-  "last_updated": "2026-12-14",
-  "total_cves": 1069,
+  "last_updated": "2026-12-15",
+  "total_cves": 1070,
   "summary": {
     "critical": 18,
     "high": 654,
-    "medium": 372,
+    "medium": 373,
     "low": 25,
     "kev_count": 18
   },
@@ -14164,6 +14164,27 @@
       "kev_ransomware_use": null,
       "vendor": "microsoft",
       "product": "edge"
+    },
+    {
+      "cve_id": "CVE-2026-122518",
+      "published_date": "2026-11-10",
+      "last_modified_date": "2026-12-14",
+      "description": "Out-of-bounds read in Microsoft Edge (Chromium-based) allows an unauthorized attacker to disclose information over a network.",
+      "base_score": 6.5,
+      "severity": "MEDIUM",
+      "cvss_version": "3.1",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "affected_version_start": null,
+      "affected_version_start_type": null,
+      "affected_version_end": "156.0.4314.42",
+      "affected_version_end_type": "excluding",
+      "fixed_version": "156.0.4314.42",
+      "is_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_ransomware_use": null,
+      "vendor": "microsoft",
+      "product": "edge_chromium"
     },
     {
       "cve_id": "CVE-2026-69446",
