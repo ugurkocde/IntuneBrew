@@ -1,22 +1,15 @@
 {
   "name": "Studio 3T",
   "description": "IDE, client, and GUI for MongoDB",
-  "version": "2026.16.0",
-  "url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.16.0/Studio-3T.dmg",
-  "vendor_url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.16.0/Studio-3T.dmg",
+  "version": "2026.17.0",
+  "url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.17.0/Studio-3T.dmg",
+  "vendor_url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.17.0/Studio-3T.dmg",
   "bundleId": "com.install4j.0526-4458-1435-8154.837",
   "homepage": "https://studio3t.com/",
   "homebrew_cask": "studio-3t",
   "fileName": "Studio-3T.dmg",
-  "sha": "ece65c552c8670451ef59190a4b17b45068e6ede6259f67561efe823d6640c89",
+  "sha": "da03d052b9b978869636389089d1ccc88af2b4a5fe2364173a865a5ebb9a4596",
   "category": "Developer Tools",
   "publisher": "3T Software Labs Ltd.",
-  "previous_version": "2026.16.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "ece65c552c8670451ef59190a4b17b45068e6ede6259f67561efe823d6640c89",
-    "url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.16.0/Studio-3T.dmg",
-    "appName": "Studio 3T.app",
-    "bundleId": "com.install4j.0526-4458-1435-8154.837"
-  }
+  "previous_version": "2026.16.0"
 }

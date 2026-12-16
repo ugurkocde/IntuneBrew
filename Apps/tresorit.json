@@ -11,5 +11,12 @@
   "category": "Productivity",
   "publisher": "Tresorit",
   "previous_version": "3.5.3642.4920",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a029bbc3b07598f01560b45705f86572c8088e840daceb270580c02c09d77038",
+    "url": "https://installer.tresorit.com/Tresorit.dmg",
+    "appName": "Tresorit.app",
+    "bundleId": "com.tresorit.mac"
+  },
   "sha": "a029bbc3b07598f01560b45705f86572c8088e840daceb270580c02c09d77038"
 }

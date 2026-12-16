@@ -1,14 +1,14 @@
 {
   "name": "Docker Desktop",
   "description": "App to build and share containerised applications and microservices",
-  "version": "4.102.0",
-  "url": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
-  "vendor_url": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
+  "version": "4.103.0",
+  "url": "https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg",
+  "vendor_url": "https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg",
   "bundleId": "com.docker.docker",
   "homepage": "https://www.docker.com/products/docker-desktop",
   "homebrew_cask": "docker-desktop",
   "fileName": "Docker.dmg",
-  "sha": "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567",
+  "sha": "2e2c002a2d9c0a673145115f3cdbe07fc2ab2e9166be269eb414f359f9d07f7e",
   "changelog": "https://docs.docker.com/desktop/release-notes/",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:26:41Z",
@@ -22,12 +22,5 @@
   },
   "category": "Developer Tools",
   "publisher": "Docker, Inc.",
-  "previous_version": "4.102.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c9a34fff8702323ded38d525421d4f3e95530413f7ce540f975d1713193f4567",
-    "url": "https://desktop.docker.com/mac/main/arm64/247973/Docker.dmg",
-    "appName": "Docker.app",
-    "bundleId": "com.docker.docker"
-  }
+  "previous_version": "4.102.0"
 }

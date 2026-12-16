@@ -11,5 +11,12 @@
   "sha": "aa8b13c9b4085e90106017b55dd0195073961fc01b2ffe58b308820327a9818c",
   "category": "Productivity",
   "publisher": "Proton AG",
-  "previous_version": "3.2.0"
+  "previous_version": "3.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "aa8b13c9b4085e90106017b55dd0195073961fc01b2ffe58b308820327a9818c",
+    "url": "https://proton.me/download/drive/macos/3.2.0/ProtonDrive-3.2.0.dmg",
+    "appName": "Proton Drive.app",
+    "bundleId": "ch.protonmail.drive"
+  }
 }

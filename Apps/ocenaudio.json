@@ -1,7 +1,7 @@
 {
   "name": "ocenaudio",
   "description": "Audio editor",
-  "version": "3.22.3",
+  "version": "3.22.4",
   "url": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_universal.dmg?",
   "vendor_url": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_universal.dmg?",
   "bundleId": "com.ocenaudio",
@@ -11,12 +11,5 @@
   "category": "Media",
   "publisher": "Ocenaudio",
   "previous_version": "3.22.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "177dd610c48e01e141953a93d56fc3b86a5b394147f181ae84781f5ccf4109f3",
-    "url": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_universal.dmg?",
-    "appName": "ocenaudio.app",
-    "bundleId": "com.ocenaudio"
-  },
-  "sha": "177dd610c48e01e141953a93d56fc3b86a5b394147f181ae84781f5ccf4109f3"
+  "sha": "09acf44e73048ba9b4705bdeeb3dcd8b40aca6ec167ba1f382b4048599254ecf"
 }

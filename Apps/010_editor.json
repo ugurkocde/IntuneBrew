@@ -11,5 +11,12 @@
   "sha": "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a",
   "category": "Developer Tools",
   "publisher": "SweetScape Software",
-  "previous_version": "17.0.3"
+  "previous_version": "17.0.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a",
+    "url": "https://download.sweetscape.com/010EditorMacARM64Installer17.0.3.dmg",
+    "appName": "010 Editor.app",
+    "bundleId": "com.SweetScape.010Editor"
+  }
 }

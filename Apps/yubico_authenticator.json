@@ -1,22 +1,15 @@
 {
   "name": "Yubico Authenticator",
   "description": "Application for generating TOTP and HOTP codes",
-  "version": "7.5.0",
-  "url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg",
-  "vendor_url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg",
+  "version": "7.5.2",
+  "url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.2-macos.dmg",
+  "vendor_url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.2-macos.dmg",
   "bundleId": "com.yubico.yubioath",
   "homepage": "https://developers.yubico.com/yubioath-flutter/",
   "homebrew_cask": "yubico-authenticator",
-  "fileName": "yubico-authenticator-7.5.0-macos.dmg",
-  "sha": "551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b",
+  "fileName": "yubico-authenticator-7.5.2-macos.dmg",
+  "sha": "004f3109c618be8ed667f7006354b3cdaec3772e7970d27abf7bfd7453a8a24e",
   "category": "Security",
   "publisher": "Yubico",
-  "previous_version": "7.5.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b",
-    "url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.0-macos.dmg",
-    "appName": "Yubico Authenticator.app",
-    "bundleId": "com.yubico.yubioath"
-  }
+  "previous_version": "7.5.0"
 }

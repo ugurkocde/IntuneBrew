@@ -1,16 +1,16 @@
 {
   "name": "UniFi Identity Endpoint",
   "description": "License free Wi-Fi, VPN, and Access Application for Organizations",
-  "version": "4.4.0",
-  "url": "https://fw-download.ubnt.com/data/uid-identity-standard-desktop-app/f850-macOS-4.4.0-04ef3838-1fad-5dde-80fc-be3c3cf5dc0e.pkg",
-  "vendor_url": "https://fw-download.ubnt.com/data/uid-identity-standard-desktop-app/f850-macOS-4.4.0-04ef3838-1fad-5dde-80fc-be3c3cf5dc0e.pkg",
+  "version": "4.4.1",
+  "url": "https://fw-download.ubnt.com/data/uid-identity-standard-desktop-app/ff7d-macOS-4.4.1-04407979-c91f-5102-a99d-5697af241213.pkg",
+  "vendor_url": "https://fw-download.ubnt.com/data/uid-identity-standard-desktop-app/ff7d-macOS-4.4.1-04407979-c91f-5102-a99d-5697af241213.pkg",
   "bundleId": "com.ui.uid.standard-desktop",
   "homepage": "https://www.ui.com/identity",
   "homebrew_cask": "unifi-identity-endpoint",
-  "fileName": "f850-macOS-4.4.0-04ef3838-1fad-5dde-80fc-be3c3cf5dc0e.pkg",
-  "sha": "ebdfab90f94540daefc8479c1a018eed417eebf3f1e7baee8cf32254a01fc890",
+  "fileName": "ff7d-macOS-4.4.1-04407979-c91f-5102-a99d-5697af241213.pkg",
+  "sha": "ae20185f70fb88f7a48786808905f41ae20dcf413c15e38dab5c7224da0c6bc8",
   "type": "pkg",
   "category": "Security",
   "publisher": "Ubiquiti Inc.",
-  "previous_version": "4.3.1"
+  "previous_version": "4.4.0"
 }

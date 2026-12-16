@@ -11,5 +11,12 @@
   "sha": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
   "category": "Design",
   "publisher": "Ultimaker B.V.",
-  "previous_version": "5.14.1"
+  "previous_version": "5.14.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
+    "url": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+    "appName": "UltiMaker Cura.app",
+    "bundleId": "nl.ultimaker.cura_UltiMaker_Cura"
+  }
 }

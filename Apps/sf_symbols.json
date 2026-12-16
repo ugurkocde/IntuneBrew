@@ -1,7 +1,7 @@
 {
   "name": "SF Symbols",
   "description": "Tool that provides consistent, highly configurable symbols for apps",
-  "version": "27.2",
+  "version": "27.3",
   "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Symbols-27.dmg",
   "vendor_url": "https://devimages-cdn.apple.com/design/resources/download/SF-Symbols-27.dmg",
   "bundleId": "com.apple.pkg.SFSymbols",
@@ -11,5 +11,5 @@
   "category": "Developer Tools",
   "publisher": "Apple Inc.",
   "previous_version": "27.2",
-  "sha": "bcf900f9efa96f61c3d470fdf7cb6d5a80b49bf645da44919eb9c1835f02046f"
+  "sha": "a126539eda2e8b6e49629711438d9f44a4ed4cd850544ce23ae28d741814ff13"
 }

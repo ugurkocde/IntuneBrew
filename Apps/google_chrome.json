@@ -1,15 +1,15 @@
 {
   "name": "Google Chrome",
   "description": "Web browser",
-  "version": "159.0.8154.59",
+  "version": "159.0.8154.108",
   "url": "https://dl.google.com/dl/chrome/mac/universal/stable/gcem/GoogleChrome.pkg",
   "vendor_url": "https://dl.google.com/dl/chrome/mac/universal/stable/gcem/GoogleChrome.pkg",
   "bundleId": "com.google.Chrome",
   "homepage": "https://www.google.com/chrome/",
-  "fileName": "GoogleChrome-159.0.8154.59.pkg",
+  "fileName": "GoogleChrome-159.0.8154.108.pkg",
   "type": "pkg",
   "changelog": "https://chromereleases.googleblog.com/",
   "category": "Browsers",
   "publisher": "Google LLC",
-  "sha": "4ded54e47e7b3a796b7f24e05d5c2790383e77de83da3aa759a807223439e767"
+  "sha": "50cadd4a1135d313629277ec5e1296b2cb29ea37675b3015345e02bd0f7d8372"
 }

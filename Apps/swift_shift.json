@@ -9,7 +9,7 @@
   "fileName": "swift_shift_1.6.2.pkg",
   "type": "app",
   "sha": "6cfe7301632c240754175e4c0e4f9b2de5cd7a9adbff27e5c07330a0ec02aa18",
-  "previous_version": "1.5.0",
+  "previous_version": "1.6.2",
   "category": "Utilities",
   "publisher": "Swift Shift",
   "homebrew_cask": "swift-shift"

@@ -1,7 +1,7 @@
 {
   "name": "ChatWork",
   "description": "Group chat software",
-  "version": "2.25.9",
+  "version": "2.26.0",
   "url": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
   "vendor_url": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
   "bundleId": "com.electron.chatwork",
@@ -11,12 +11,5 @@
   "category": "Communication",
   "publisher": "ChatWork, Inc.",
   "previous_version": "2.25.9",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4185b29a9cbe493ab0e241a6d0ca7f15860d940745aee1f2b283c30fd9fafd1e",
-    "url": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
-    "appName": "Chatwork.app",
-    "bundleId": "com.electron.chatwork"
-  },
-  "sha": "4185b29a9cbe493ab0e241a6d0ca7f15860d940745aee1f2b283c30fd9fafd1e"
+  "sha": "c4f5f5d5dd24d07fde85e6f697d0e5ce85e5e7511b00b8c6dd839dee4ff16a78"
 }
