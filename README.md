@@ -695,73 +695,9 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| altair graphql client | 8.5.13 | 8.5.15 |
-| alttab | 11.11.0 | 11.12.0 |
-| amadeus pro | 3.0.4 | 3.0.5 |
-| basecamp | 5.2.5 | 5.2.6 |
-| canva | 1.129.0 | 1.130.0 |
-| chatgpt | 26.1212.21740 | 26.1212.32238 |
-| chatwork | 2.25.9 | 2.26.0 |
-| claude | 19.9903.1 | 19.28495.1 |
-| dia | 1.61.0 | 1.62.0 |
-| docker desktop | 4.102.0 | 4.103.0 |
-| dockside | 2.9.47 | 2.9.48 |
-| drawio desktop | 32.8.0 | 32.8.8 |
-| element | 1.12.36 | 1.12.37 |
-| freefilesync | 14.13 | 14.14 |
-| geekbench | 7.1.1 | 7.1.2 |
-| github copilot | 1.7.0 | 1.8.0 |
-| github copilot cli | 1.0.126 | 1.0.127 |
-| google antigravity | 2.40.0 | 2.41.1 |
-| google chrome | 159.0.8154.59 | 159.0.8154.108 |
-| granola | 7.934.2 | 7.934.3 |
-| kdenlive | 26.08.2 | 26.12 |
-| kicad | 10.0.8 | 10.0.9 |
-| kiro | 1.7.25 | 1.7.43 |
-| macpilot | 18.2.1 | 18.2.2 |
-| macwhisper | 16.3 | 16.4 |
-| mailspring | 1.26.2 | 2.0.2 |
-| malwarebytes for mac | 5.31.0.4441 | 5.31.1.4442 |
-| melodics | 5.0.2168 | 5.1.1 |
-| microsoft visual studio code | 1.150.0 | 1.151.0 |
-| milanote | 3.18.156 | 3.18.158 |
-| miro | 0.11.208 | 0.11.213 |
-| mission control plus | 1.31 | 1.32 |
-| mongodb compass | 1.53.4 | 1.54.0 |
-| motrix | 2.6.0 | 2.6.1 |
-| mozilla firefox | 162.0 | 162.0.1 |
-| nextcloud | 35.0.5 | 35.0.6 |
-| nordpass | 7.13.7 | 7.14.7 |
-| notion | 7.46.1 | 7.48.0 |
-| ocenaudio | 3.22.3 | 3.22.4 |
-| openwork | 0.18.80 | 0.18.81 |
-| oracle virtualbox | 7.2.22 | 7.2.24 |
-| orca slicer | 2.5.3 | 2.5.4 |
-| paseo | 0.21.3 | 0.21.5 |
-| paste | 7.1.0 | 7.2.0 |
-| phoenix code | 5.5.11 | 5.5.13 |
-| pitch | 2.157.0-stable.5 | 2.158.0-stable.1 |
-| postman | 12.41.0 | 12.41.1 |
-| qlab | 5.6.5 | 5.6.6 |
-| raycast | 2.16.2.0 | 2.17.1.0 |
-| recut | 5.1.6 | 5.1.7 |
-| remote desktop manager | 2027.1.0.4 | 2027.1.0.6 |
-| rightfont | 2026.2 | 2026.3 |
-| rocket typist | 3.5.2 | 3.5.3 |
-| sf symbols | 27.2 | 27.3 |
-| sonic visualiser | 5.2.2 | 5.2.3 |
-| studio 3t | 2026.16.0 | 2026.17.0 |
-| surge | 6.12.0 | 6.13.0 |
-| tailscale | 1.106.5 | 1.106.6 |
-| thaw | 3.0.0 | 3.0.1 |
-| tower | 18.5 | 18.6 |
-| tuple | 4.0.1 | 4.0.2 |
-| unifi identity endpoint | 4.4.0 | 4.4.1 |
-| unsloth desktop | 0.1.934-beta | 0.1.935-beta |
-| xnviewmp | 1.12.3 | 1.12.4 |
-| yubico authenticator | 7.5.0 | 7.5.2 |
+| miro | 0.11.213 | 0.11.215 |
 
-40 app updates could not be published. See [catalog sync status](catalog-sync.json).
+36 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
