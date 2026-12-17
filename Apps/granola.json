@@ -1,15 +1,15 @@
 {
   "name": "Granola",
   "description": "AI-powered notepad for meetings",
-  "version": "7.934.3",
-  "url": "https://dr2v7l5emb758.cloudfront.net/7.934.3/Granola-7.934.3-mac-universal.dmg",
-  "vendor_url": "https://dr2v7l5emb758.cloudfront.net/7.934.3/Granola-7.934.3-mac-universal.dmg",
+  "version": "7.934.4",
+  "url": "https://dr2v7l5emb758.cloudfront.net/7.934.4/Granola-7.934.4-mac-universal.dmg",
+  "vendor_url": "https://dr2v7l5emb758.cloudfront.net/7.934.4/Granola-7.934.4-mac-universal.dmg",
   "bundleId": "com.granola.app",
   "homepage": "https://www.granola.ai/",
   "homebrew_cask": "granola",
-  "fileName": "Granola-7.934.3-mac-universal.dmg",
-  "sha": "583a65a8fa0254579d99f607d548aa5802cc23d82273f47a6d472b00048b0571",
+  "fileName": "Granola-7.934.4-mac-universal.dmg",
+  "sha": "de9ff31433c4ee94e9cf1d50fb7c08ed2fa4043b8ad8e2e33a6e832f4a6128dd",
   "category": "Productivity",
   "publisher": "Granola AI",
-  "previous_version": "7.934.2"
+  "previous_version": "7.934.3"
 }

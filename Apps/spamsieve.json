@@ -1,22 +1,15 @@
 {
   "name": "SpamSieve",
   "description": "Spam filtering extension for e-mail clients",
-  "version": "3.3.2",
-  "url": "https://c-command.com/downloads/SpamSieve-3.3.2.dmg",
-  "vendor_url": "https://c-command.com/downloads/SpamSieve-3.3.2.dmg",
+  "version": "3.3.3",
+  "url": "https://c-command.com/downloads/SpamSieve-3.3.3.dmg",
+  "vendor_url": "https://c-command.com/downloads/SpamSieve-3.3.3.dmg",
   "bundleId": "com.c-command.SpamSieve",
   "homepage": "https://c-command.com/spamsieve/",
   "homebrew_cask": "spamsieve",
-  "fileName": "SpamSieve-3.3.2.dmg",
-  "sha": "aee0d32e4b5a7c3c8fd955cf9682ab554af03104da557b3bdccea404bf6e51f6",
+  "fileName": "SpamSieve-3.3.3.dmg",
+  "sha": "25fd3dcbea3448ba4bfd2185c474091dc06a94d6942d6affddaa11f1196520ab",
   "category": "Security",
   "publisher": "C-Command Software",
-  "previous_version": "3.3.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "aee0d32e4b5a7c3c8fd955cf9682ab554af03104da557b3bdccea404bf6e51f6",
-    "url": "https://c-command.com/downloads/SpamSieve-3.3.2.dmg",
-    "appName": "SpamSieve.app",
-    "bundleId": "com.c-command.SpamSieve"
-  }
+  "previous_version": "3.3.2"
 }

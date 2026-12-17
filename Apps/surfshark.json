@@ -1,22 +1,15 @@
 {
   "name": "Surfshark",
   "description": "VPN client for secure internet access and private browsing",
-  "version": "4.31.1",
-  "url": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
-  "vendor_url": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
+  "version": "4.32.0",
+  "url": "https://downloads.surfshark.com/macOS/stable/4.32.0/4801/Surfshark.dmg",
+  "vendor_url": "https://downloads.surfshark.com/macOS/stable/4.32.0/4801/Surfshark.dmg",
   "bundleId": "com.surfshark.vpnclient.macos.direct",
   "homepage": "https://surfshark.com/",
   "homebrew_cask": "surfshark",
   "fileName": "Surfshark.dmg",
-  "sha": "2e6fd121e8b791c282fd2ed99fbc328ff68d56bd50f57e02bf03b7eef377a296",
+  "sha": "a7c0a7f559c2e2e1fc15438e9b3c47274edebdf45e931f3223190e13ca0f93b0",
   "category": "Security",
   "publisher": "Surfshark Ltd.",
-  "previous_version": "4.31.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "2e6fd121e8b791c282fd2ed99fbc328ff68d56bd50f57e02bf03b7eef377a296",
-    "url": "https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg",
-    "appName": "Surfshark.app",
-    "bundleId": "com.surfshark.vpnclient.macos.direct"
-  }
+  "previous_version": "4.31.1"
 }

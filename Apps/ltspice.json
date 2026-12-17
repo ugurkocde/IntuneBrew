@@ -1,7 +1,7 @@
 {
   "name": "LTspice",
   "description": "SPICE simulation software, schematic capture and waveform viewer",
-  "version": "26.0.2",
+  "version": "26.2.1",
   "url": "https://ltspice.analog.com/software/LTspice_26.pkg",
   "vendor_url": "https://ltspice.analog.com/software/LTspice_26.pkg",
   "bundleId": "com.analog.LTspice",

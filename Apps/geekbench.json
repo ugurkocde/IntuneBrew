@@ -9,7 +9,7 @@
   "fileName": "geekbench_7.1.2.pkg",
   "type": "app",
   "sha": "b2c6734147c62b4296ca479786cfe5f724162727524356a775e922455d765cfd",
-  "previous_version": "7.1.1",
+  "previous_version": "7.1.2",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:16:13Z",
     "qa_result": "Installation successful and verified",

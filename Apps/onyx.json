@@ -1,7 +1,7 @@
 {
   "name": "OnyX",
   "description": "Verify system files structure, run miscellaneous maintenance and more",
-  "version": "5.1.3",
+  "version": "5.1.4",
   "url": "https://www.titanium-software.fr/download/27/OnyX.dmg",
   "vendor_url": "https://www.titanium-software.fr/download/27/OnyX.dmg",
   "bundleId": "com.titanium.OnyX",
@@ -12,12 +12,5 @@
   "category": "Utilities",
   "publisher": "Titanium Software",
   "previous_version": "5.1.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "aa1c3b5a4fec84c24211d8687cd95ec24a16060b1b1aa527dafc64721392ced8",
-    "url": "https://www.titanium-software.fr/download/27/OnyX.dmg",
-    "appName": "OnyX.app",
-    "bundleId": "com.titanium.OnyX"
-  },
-  "sha": "aa1c3b5a4fec84c24211d8687cd95ec24a16060b1b1aa527dafc64721392ced8"
+  "sha": "5c07ae58576c45efc25c618da9199ffed9fa50758a12aaad58fa90c1b3a98ac4"
 }

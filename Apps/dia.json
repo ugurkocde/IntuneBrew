@@ -1,16 +1,16 @@
 {
   "name": "Dia",
   "description": "Web browser",
-  "version": "1.62.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2b169872410ce5950e21bb406a240726dabfb6688db1c89b8bdeb791e4d5cc4c/dia_1.62.0.pkg",
-  "vendor_url": "https://releases.diabrowser.com/release/Dia-1.62.0-93607.zip",
+  "version": "1.62.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c4e52483d604a9e9e45427d2f74abf267854e4e3ed66c2cd1fd3b3d5b2c9ecd3/dia_1.62.1.pkg",
+  "vendor_url": "https://releases.diabrowser.com/release/Dia-1.62.1-93741.zip",
   "bundleId": "company.thebrowser.dia",
   "homepage": "https://www.diabrowser.com/",
-  "fileName": "dia_1.62.0.pkg",
+  "fileName": "dia_1.62.1.pkg",
   "type": "app",
-  "sha": "2b169872410ce5950e21bb406a240726dabfb6688db1c89b8bdeb791e4d5cc4c",
+  "sha": "c4e52483d604a9e9e45427d2f74abf267854e4e3ed66c2cd1fd3b3d5b2c9ecd3",
   "category": "Browsers",
   "publisher": "Dia Browser",
-  "previous_version": "1.61.0",
+  "previous_version": "1.62.0",
   "homebrew_cask": "thebrowsercompany-dia"
 }

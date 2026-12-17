@@ -11,7 +11,7 @@
   "sha": "264ab0390dbc9ecbab518fe8ffa6b7970904864f78485aca1e83c43dde716d5d",
   "category": "Utilities",
   "publisher": "FreeFileSync",
-  "previous_version": "14.13",
+  "previous_version": "14.14",
   "homebrew_cask": "freefilesync",
   "packageIdentifier": "org.freefilesync.FreeFileSync"
 }

@@ -10,6 +10,13 @@
   "fileName": "ChatWork.dmg",
   "category": "Communication",
   "publisher": "ChatWork, Inc.",
-  "previous_version": "2.25.9",
+  "previous_version": "2.26.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c4f5f5d5dd24d07fde85e6f697d0e5ce85e5e7511b00b8c6dd839dee4ff16a78",
+    "url": "https://desktop-app.chatwork.com/installer/ChatWork.dmg",
+    "appName": "Chatwork.app",
+    "bundleId": "com.electron.chatwork"
+  },
   "sha": "c4f5f5d5dd24d07fde85e6f697d0e5ce85e5e7511b00b8c6dd839dee4ff16a78"
 }

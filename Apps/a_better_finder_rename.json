@@ -1,7 +1,7 @@
 {
   "name": "A Better Finder Rename",
   "description": "Renamer for files, music and photos",
-  "version": "12.36",
+  "version": "12.37",
   "url": "https://www.publicspace.net/download/ABFRX12.dmg",
   "vendor_url": "https://www.publicspace.net/download/ABFRX12.dmg",
   "bundleId": "net.publicspace.abfr12",
@@ -21,12 +21,5 @@
   "category": "Utilities",
   "publisher": "publicspace.net",
   "previous_version": "12.36",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "5bcf670732acceecab4a5b1a03a7a35017a8b7f1de092edb5b455a5837e3bb72",
-    "url": "https://www.publicspace.net/download/ABFRX12.dmg",
-    "appName": "A Better Finder Rename 12.app",
-    "bundleId": "net.publicspace.abfr12"
-  },
-  "sha": "5bcf670732acceecab4a5b1a03a7a35017a8b7f1de092edb5b455a5837e3bb72"
+  "sha": "6abf29d13822babe0fdc48a5545d8dfb0aa4c367fd09f13d65d8a96be0d51dcb"
 }

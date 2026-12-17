@@ -1,14 +1,14 @@
 {
   "name": "Downie",
   "description": "Downloads videos from different websites",
-  "version": "4.13.8",
-  "url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
-  "vendor_url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
+  "version": "4.13.9",
+  "url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5325.dmg",
+  "vendor_url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5325.dmg",
   "bundleId": "com.charliemonroe.Downie-4",
   "homepage": "https://software.charliemonroe.net/downie.php",
   "homebrew_cask": "downie",
-  "fileName": "Downie_4_5321.dmg",
-  "sha": "d8a815d901d49289d903aba0de92fe70a77359fa1b2b1a1beb83579a80f44b5b",
+  "fileName": "Downie_4_5325.dmg",
+  "sha": "845a098238f7d2552bed66ea7c561266a69c41c04c191d24abebb94392004a46",
   "changelog": "https://software.charliemonroe.net/downie/version-history/",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:10:13Z",
@@ -21,12 +21,5 @@
   },
   "category": "Utilities",
   "publisher": "Charlie Monroe",
-  "previous_version": "4.13.8",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d8a815d901d49289d903aba0de92fe70a77359fa1b2b1a1beb83579a80f44b5b",
-    "url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5321.dmg",
-    "appName": "Downie 4.app",
-    "bundleId": "com.charliemonroe.Downie-4"
-  }
+  "previous_version": "4.13.8"
 }

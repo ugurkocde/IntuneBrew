@@ -1,22 +1,15 @@
 {
   "name": "OmniOutliner",
   "description": "Note taking application and information organiser",
-  "version": "6.3.1",
-  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.3.1.dmg",
-  "vendor_url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.3.1.dmg",
+  "version": "6.4.1",
+  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg",
+  "vendor_url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg",
   "bundleId": "com.omnigroup.OmniOutliner6",
   "homepage": "https://www.omnigroup.com/omnioutliner/",
   "homebrew_cask": "omnioutliner",
-  "fileName": "OmniOutliner-6.3.1.dmg",
-  "sha": "f4050904b5769401ce784f6c7866abe2db739d9894ed9d0b5ddd24e2e638e792",
+  "fileName": "OmniOutliner-6.4.1.dmg",
+  "sha": "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8",
   "category": "Productivity",
   "publisher": "The Omni Group",
-  "previous_version": "6.3.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f4050904b5769401ce784f6c7866abe2db739d9894ed9d0b5ddd24e2e638e792",
-    "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.3.1.dmg",
-    "appName": "OmniOutliner.app",
-    "bundleId": "com.omnigroup.OmniOutliner6"
-  }
+  "previous_version": "6.3.1"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-16T17:09:18.217687Z",
-  "lastFullSyncAt": "2026-12-16T01:11:42.816187Z",
+  "lastPublishedAt": "2026-12-17T01:22:26.717398Z",
+  "lastFullSyncAt": "2026-12-17T01:22:26.717398Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -31,10 +31,6 @@
     },
     {
       "app": "capcut",
-      "stage": "collection"
-    },
-    {
-      "app": "cmux",
       "stage": "collection"
     },
     {
@@ -110,11 +106,11 @@
       "stage": "packaging"
     },
     {
-      "app": "pale_moon",
+      "app": "prusaslicer",
       "stage": "collection"
     },
     {
-      "app": "prusaslicer",
+      "app": "qobuz",
       "stage": "collection"
     },
     {
@@ -166,9 +162,9 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1165,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/49851653494",
+  "appCount": 1164,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/49940406279",
   "identityBackfill": {
-    "lastAttempted": "calmly-writer"
+    "lastAttempted": "flexoptix"
   }
 }

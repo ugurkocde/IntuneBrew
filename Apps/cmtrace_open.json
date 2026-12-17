@@ -1,22 +1,15 @@
 {
   "name": "CMTrace Open",
   "description": "Log viewer for ConfigMgr, Intune, and Windows diagnostic logs",
-  "version": "1.6.3",
-  "url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.3/CMTrace.Open_1.6.3_aarch64.dmg",
-  "vendor_url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.3/CMTrace.Open_1.6.3_aarch64.dmg",
+  "version": "1.6.4",
+  "url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.4/CMTrace.Open_1.6.4_aarch64.dmg",
+  "vendor_url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.4/CMTrace.Open_1.6.4_aarch64.dmg",
   "bundleId": "com.cmtrace.open",
   "homepage": "https://cmtraceopen.com/",
   "homebrew_cask": "cmtrace-open",
-  "fileName": "CMTrace.Open_1.6.3_aarch64.dmg",
-  "sha": "f0ff69fdf4565a485ee5043e3e03e4e4a68480d53d2dd8ceb58edce0035e75fb",
+  "fileName": "CMTrace.Open_1.6.4_aarch64.dmg",
+  "sha": "5f7b5c07b3959bc93ae64add792ef5a654862c955853f14aa83f5bdef9d8ff4b",
   "category": "Utilities",
   "publisher": "CMTrace Open",
-  "previous_version": "1.6.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f0ff69fdf4565a485ee5043e3e03e4e4a68480d53d2dd8ceb58edce0035e75fb",
-    "url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.3/CMTrace.Open_1.6.3_aarch64.dmg",
-    "appName": "CMTrace Open.app",
-    "bundleId": "com.cmtrace.open"
-  }
+  "previous_version": "1.6.3"
 }

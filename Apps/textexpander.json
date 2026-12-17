@@ -1,22 +1,15 @@
 {
   "name": "TextExpander",
   "description": "Inserts pre-made snippets of text anywhere",
-  "version": "8.6",
-  "url": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
-  "vendor_url": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
+  "version": "8.7",
+  "url": "https://cdn.textexpander.com/electron-mac/908.7.999/TextExpander_8.7.dmg",
+  "vendor_url": "https://cdn.textexpander.com/electron-mac/908.7.999/TextExpander_8.7.dmg",
   "bundleId": "com.smileonmymac.textexpander",
   "homepage": "https://textexpander.com/",
   "homebrew_cask": "textexpander",
-  "fileName": "TextExpander_8.6.dmg",
-  "sha": "c4bf220e40b48170d272e586514535ba56f77365ec0b59addb78ea4a020c1b1e",
+  "fileName": "TextExpander_8.7.dmg",
+  "sha": "b1bb80c692000b96ccf04a2bd3f6c1bc80052ed1a294ae4f387c375edd4c92d4",
   "category": "Productivity",
   "publisher": "Smile Software, Inc.",
-  "previous_version": "8.6",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c4bf220e40b48170d272e586514535ba56f77365ec0b59addb78ea4a020c1b1e",
-    "url": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
-    "appName": "TextExpander.app",
-    "bundleId": "com.smileonmymac.textexpander"
-  }
+  "previous_version": "8.6"
 }

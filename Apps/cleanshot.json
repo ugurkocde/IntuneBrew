@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Clean Software Ltd.",
-  "previous_version": "5.0.5"
+  "previous_version": "5.0.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad",
+    "url": "https://updates.getcleanshot.com/v3/CleanShot-X-5.0.5.dmg",
+    "appName": "CleanShot X.app",
+    "bundleId": "pl.maketheweb.cleanshotx"
+  }
 }

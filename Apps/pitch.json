@@ -1,15 +1,15 @@
 {
   "name": "Pitch",
   "description": "Collaborative presentation software",
-  "version": "2.158.0-stable.1",
-  "url": "https://desktop-app-builds.pitch.com/Pitch-2.158.0-stable.1-ci8767596.dmg",
-  "vendor_url": "https://desktop-app-builds.pitch.com/Pitch-2.158.0-stable.1-ci8767596.dmg",
+  "version": "2.158.0-stable.2",
+  "url": "https://desktop-app-builds.pitch.com/Pitch-2.158.0-stable.2-ci8772963.dmg",
+  "vendor_url": "https://desktop-app-builds.pitch.com/Pitch-2.158.0-stable.2-ci8772963.dmg",
   "bundleId": "io.pitch.pitch-macos",
   "homepage": "https://pitch.com/",
   "homebrew_cask": "pitch",
-  "fileName": "Pitch-2.158.0-stable.1-ci8767596.dmg",
-  "sha": "089c4e9f02a6e5edd53af988aa82dc3bc51abba2fb8d8961b7bed2ebe8c17fdb",
+  "fileName": "Pitch-2.158.0-stable.2-ci8772963.dmg",
+  "sha": "6f5845579e079150aac57df9f524fa06829c330ea050407a8cc329dc6a544b60",
   "category": "Productivity",
   "publisher": "Pitch Technologies GmbH",
-  "previous_version": "2.157.0-stable.5"
+  "previous_version": "2.158.0-stable.1"
 }

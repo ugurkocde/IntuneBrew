@@ -1,22 +1,15 @@
 {
   "name": "Middle",
   "description": "Add middle click for Trackpad and Magic Mouse",
-  "version": "1.15",
-  "url": "https://middleclick.app/downloads/Middle1.15.dmg",
-  "vendor_url": "https://middleclick.app/downloads/Middle1.15.dmg",
+  "version": "1.16",
+  "url": "https://middleclick.app/downloads/Middle1.16.dmg",
+  "vendor_url": "https://middleclick.app/downloads/Middle1.16.dmg",
   "bundleId": "com.knollsoft.Middle",
   "homepage": "https://middleclick.app/",
   "homebrew_cask": "middle",
-  "fileName": "Middle1.15.dmg",
-  "sha": "b9b924e909fa7ab953c71ba8e2fc197f958bdd23c445839539271348691436f0",
+  "fileName": "Middle1.16.dmg",
+  "sha": "e70bfa5aac3c0f108c99b31456e46304e7f945e7a9f1a4c2c73d3c8694c9d2b5",
   "category": "Utilities",
   "publisher": "Middle",
-  "previous_version": "1.15",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "b9b924e909fa7ab953c71ba8e2fc197f958bdd23c445839539271348691436f0",
-    "url": "https://middleclick.app/downloads/Middle1.15.dmg",
-    "appName": "Middle.app",
-    "bundleId": "com.knollsoft.Middle"
-  }
+  "previous_version": "1.15"
 }

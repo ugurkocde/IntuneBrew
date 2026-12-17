@@ -1,22 +1,15 @@
 {
   "name": "Requestly",
   "description": "Intercept and modify HTTP requests",
-  "version": "26.6.29",
-  "url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.6.29/Requestly-26.6.29-arm64.dmg",
-  "vendor_url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.6.29/Requestly-26.6.29-arm64.dmg",
+  "version": "26.12.16",
+  "url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.12.16/Requestly-26.12.16-arm64.dmg",
+  "vendor_url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.12.16/Requestly-26.12.16-arm64.dmg",
   "bundleId": "io.requestly.beta",
   "homepage": "https://requestly.com/",
   "homebrew_cask": "requestly",
-  "fileName": "Requestly-26.6.29-arm64.dmg",
-  "sha": "e8eebb6db725b079306973f74a453c2b707924d8a44c641b3a531eac83758bfc",
+  "fileName": "Requestly-26.12.16-arm64.dmg",
+  "sha": "f93d1d954717d8433c2c429454a88293fe99fb61961905a2f1e4bc618f539865",
   "category": "Developer Tools",
   "publisher": "Requestly",
-  "previous_version": "26.6.29",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "e8eebb6db725b079306973f74a453c2b707924d8a44c641b3a531eac83758bfc",
-    "url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.6.29/Requestly-26.6.29-arm64.dmg",
-    "appName": "Requestly.app",
-    "bundleId": "io.requestly.beta"
-  }
+  "previous_version": "26.6.29"
 }

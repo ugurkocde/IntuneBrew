@@ -18,5 +18,7 @@
     "url": "https://github.com/macstadium/orka-desktop/releases/download/3.1.0/OrkaDesktop-3.1.0.dmg",
     "appName": "Orka Desktop.app",
     "bundleId": "com.macstadium.OrkaDesktop"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "deprecated in Homebrew: discontinued"
 }

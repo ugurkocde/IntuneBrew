@@ -9,7 +9,7 @@
   "fileName": "basecamp_5.2.6.pkg",
   "type": "app",
   "sha": "154d12241764f399da56313160bb4a75b09d91f6da69a86e69c6535cd909749f",
-  "previous_version": "5.2.5",
+  "previous_version": "5.2.6",
   "qa_info": {
     "qa_timestamp": "2025-05-19T08:02:58Z",
     "qa_result": "Installation successful and verified",

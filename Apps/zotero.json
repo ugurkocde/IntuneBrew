@@ -1,22 +1,15 @@
 {
   "name": "Zotero",
   "description": "Collect, organise, cite, and share research sources",
-  "version": "10.0.10",
-  "url": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg",
-  "vendor_url": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg",
+  "version": "10.0.11",
+  "url": "https://download.zotero.org/client/release/10.0.11/Zotero-10.0.11.dmg",
+  "vendor_url": "https://download.zotero.org/client/release/10.0.11/Zotero-10.0.11.dmg",
   "bundleId": "org.zotero.zotero",
   "homepage": "https://www.zotero.org/",
   "homebrew_cask": "zotero",
-  "fileName": "Zotero-10.0.10.dmg",
-  "sha": "4685cbae88441639ed3f2a8dd598e631f3b4d9ec7cef4458f1a5725b916df4c1",
+  "fileName": "Zotero-10.0.11.dmg",
+  "sha": "55664ccb566a649b0a8f572bd3f6aaee462c2b61c020707c370b8a6aa6181d5f",
   "category": "Productivity",
   "publisher": "Zotero",
-  "previous_version": "10.0.10",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4685cbae88441639ed3f2a8dd598e631f3b4d9ec7cef4458f1a5725b916df4c1",
-    "url": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg",
-    "appName": "Zotero.app",
-    "bundleId": "org.zotero.zotero"
-  }
+  "previous_version": "10.0.10"
 }

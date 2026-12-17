@@ -1,22 +1,15 @@
 {
   "name": "Loom",
   "description": "Screen and video recording software",
-  "version": "0.392.0",
-  "url": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
-  "vendor_url": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
+  "version": "2.0.78",
+  "url": "https://packages.loom.com/mac/Loom-2.0.78.zip",
+  "vendor_url": "https://packages.loom.com/mac/Loom-2.0.78.zip",
   "bundleId": "com.loom.desktop",
   "homepage": "https://www.loom.com/",
   "homebrew_cask": "loom",
-  "fileName": "Loom-0.392.0-arm64.dmg",
-  "sha": "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16",
+  "fileName": "Loom-2.0.78.zip",
+  "sha": "1939dc2fabfbec10584c1d962ee11176d362ecb1686f45aec19a0e9892698257",
   "category": "Productivity",
   "publisher": "Loom, Inc.",
-  "previous_version": "0.392.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f29dd40ff02bae7685209bcb585877ac9c1de9a257f902a24d74577faca93a16",
-    "url": "https://packages.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
-    "appName": "Loom.app",
-    "bundleId": "com.loom.desktop"
-  }
+  "previous_version": "0.392.0"
 }

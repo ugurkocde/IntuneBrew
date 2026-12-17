@@ -738,7 +738,6 @@
     "orca_slicer": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/orca_slicer.json",
     "orion_browser": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/orion_browser.json",
     "orka_cli": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/orka_cli.json",
-    "orka_desktop": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/orka_desktop.json",
     "osquery": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/osquery.json",
     "outline": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/outline.json",
     "outset": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/outset.json",
