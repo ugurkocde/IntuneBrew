@@ -1925,7 +1925,17 @@ def calculate_file_hash(url):
             except Exception as e:
                 print(f"Warning: Could not delete temporary file: {str(e)}")
 
-def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=None, expected_build=None):
+PALE_MOON_CASK = 'pale-moon'
+PALE_MOON_BUNDLE_ID = 'org.mozilla.pale moon'
+PALE_MOON_TEAM_ID = 'Q2CJ6Y7329'
+
+
+def _is_pale_moon_bundle_id(source_cask, bundle_id):
+    return source_cask == PALE_MOON_CASK and bundle_id == PALE_MOON_BUNDLE_ID
+
+
+def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=None,
+                             expected_build=None, source_cask=None):
     """Read exactly one matching real app, never following a symlink out of a DMG."""
     mount = Path(mount_point).resolve()
     candidates = []
@@ -2075,10 +2085,14 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
                 return InspectionRefusal("PLIST_INVALID", True)
             if app_name is not None:
                 identifier = info.get('CFBundleIdentifier')
-                if type(identifier) is not str or not re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', identifier):
+                if (type(identifier) is not str
+                        or not (re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', identifier)
+                                or _is_pale_moon_bundle_id(source_cask, identifier))):
                     return InspectionRefusal('BUNDLE_ID_INVALID', True)
                 matches.append((info, app))
             elif type(info.get("CFBundleIdentifier")) is str and info["CFBundleIdentifier"] == bundle_id:
+                if bundle_id == PALE_MOON_BUNDLE_ID:
+                    return InspectionRefusal('BUNDLE_ID_INVALID', True)
                 matches.append((info, app))
         if len(matches) > 1:
             return InspectionRefusal("AMBIGUOUS", True)
@@ -2097,9 +2111,15 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
             return InspectionRefusal("SHORT_MALFORMED", True)
         if "CFBundleVersion" in info and not valid(build):
             return InspectionRefusal("BUILD_MALFORMED", True)
+        # Keep exact root-app selection and require the pinned Developer ID
+        # signature before returning the Pale Moon exception.
+        pale_moon_exception = app_name is not None and _is_pale_moon_bundle_id(
+            source_cask, info['CFBundleIdentifier'])
+        if pale_moon_exception:
+            bundle_id, team_id = PALE_MOON_BUNDLE_ID, PALE_MOON_TEAM_ID
         if team_id is not None:
             if (type(team_id) is not str or not re.fullmatch(r'[A-Z0-9]{10}', team_id)
-                    or not re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', bundle_id)):
+                    or not (pale_moon_exception or re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', bundle_id))):
                 return InspectionRefusal('SIGNATURE_IDENTITY_INVALID', True)
             requirement = ('anchor apple generic and '
                 'certificate 1[field.1.2.840.113635.100.6.2.6] exists and '
@@ -2116,7 +2136,7 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
 
 def inspect_dmg_artifact(url, bundle_id, declared_sha256=None, *, team_id=None,
                          _cleanup_deadline=None, app_name=None, expected_build=None,
-                         _download_charge=None, _stream_dmg=None):
+                         _download_charge=None, _stream_dmg=None, source_cask=None):
     """Hash the one downloaded file before mounting; return bounded evidence only."""
     if app_name is not None and team_id is not None:
         return InspectionRefusal('SIGNATURE_IDENTITY_INVALID', True)
@@ -2165,11 +2185,16 @@ def inspect_dmg_artifact(url, bundle_id, declared_sha256=None, *, team_id=None,
         if declared_sha256 is None or team_id is not None:
             expected_build = None
         metadata = _mounted_bundle_metadata(mount_point, bundle_id, team_id,
-                                            app_name=app_name, expected_build=expected_build)
+                                            app_name=app_name, expected_build=expected_build,
+                                            source_cask=source_cask)
         if isinstance(metadata, InspectionRefusal):
             return InspectionRefusal(metadata.code, metadata.integrity, digest)
         if app_name is not None:
             bundle_id, short, build = metadata
+            if _is_pale_moon_bundle_id(source_cask, bundle_id):
+                return SignedBundleObservation(digest, bundle_id, build if short is None else short,
+                                               build, inspector=INSPECTOR_VERSION,
+                                               team_id=PALE_MOON_TEAM_ID, build_only=short is None)
         else:
             short, build = metadata
         if team_id is not None:
@@ -2526,7 +2551,7 @@ def discover_missing_bundle_id(app_info, prior, raw_cask, cask):
     try:
         with _stable_budget(WARP_DOWNLOAD_DEADLINE):
             observation = inspect_dmg_artifact(source_url, None, declared, app_name=app_name,
-                expected_build=raw_cask.get('version'),
+                expected_build=raw_cask.get('version'), source_cask=cask,
                 _cleanup_deadline=lambda: signal.setitimer(signal.ITIMER_REAL, 0))
     except CatalogVersionHold as error:
         raise CatalogVersionHold('BUNDLE_ID_' + error.code) from None
@@ -2608,6 +2633,7 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
             with _stable_budget(min(WARP_DOWNLOAD_DEADLINE, remaining)):
                 observation = inspect_dmg_artifact(app_info['url'], None, declared,
                     app_name=app_name, expected_build=cask_version, _download_charge=identity_budget.charge,
+                    source_cask=cask,
                     _cleanup_deadline=lambda: signal.setitimer(signal.ITIMER_REAL, 0))
         except CatalogVersionHold as error:
             if error.code not in {'STABLE_DEADLINE_EXCEEDED', 'STABLE_DEADLINE_UNAVAILABLE'}:
@@ -2619,18 +2645,24 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
                 raise CatalogVersionHold('BUNDLE_ID_' + observation.code)
             _identity_record(cask, 'DEFERRED', observation.code)
             return None
-    if (not isinstance(observation, BundleObservation)
-            or observation.inspector != INSPECTOR_VERSION
+    if not isinstance(observation, BundleObservation):
+        raise CatalogVersionHold('BUNDLE_ID_OBSERVATION_INVALID')
+    signed_pale_moon = (_is_pale_moon_bundle_id(cask, observation.bundle_id)
+                        and isinstance(observation, SignedBundleObservation)
+                        and observation.team_id == PALE_MOON_TEAM_ID)
+    if (observation.inspector != INSPECTOR_VERSION
             or type(observation.artifact_sha256) is not str
             or type(observation.bundle_id) is not str
             or not re.fullmatch(r'[0-9a-f]{64}', observation.artifact_sha256)
-            or not re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', observation.bundle_id)
+            or not (signed_pale_moon or re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', observation.bundle_id))
             or (declared is not None and declared != observation.artifact_sha256)):
         raise CatalogVersionHold('BUNDLE_ID_OBSERVATION_INVALID')
     app_info['bundleId'] = observation.bundle_id
     app_info['bundleIdEvidence'] = dict(inspector=IDENTITY_INSPECTOR_VERSION,
         artifactSha256=observation.artifact_sha256, url=app_info['url'],
         appName=app_name, bundleId=observation.bundle_id)
+    if signed_pale_moon:
+        app_info['bundleIdEvidence']['teamId'] = observation.team_id
     if observation.build_only:
         app_info['bundleIdEvidence']['buildOnlyVersion'] = observation.short_version
     _identity_record(cask, 'CORRECTED' if prior.get('bundleId') != observation.bundle_id
@@ -2687,6 +2719,13 @@ def reconcile_vendor_dmg(app_info, prior, raw_cask, cask, *, observation=None):
         return
     if supplied and (not isinstance(observation, BundleObservation) or cask in VENDOR_STABLE_SOURCES):
         raise CatalogVersionHold('BUNDLE_ID_OBSERVATION_INVALID')
+    # Cached cask/catalog text cannot authorize reusing this ID on fresh bytes.
+    if (app_info.get('bundleId') == PALE_MOON_BUNDLE_ID
+            and not (_is_pale_moon_bundle_id(cask, app_info['bundleId'])
+                     and isinstance(observation, SignedBundleObservation)
+                     and observation.bundle_id == PALE_MOON_BUNDLE_ID
+                     and observation.team_id == PALE_MOON_TEAM_ID)):
+        raise CatalogVersionHold('BUNDLE_ID_SIGNATURE_REQUIRED')
     if not supplied and _recover_vendor_stable(app_info, prior, raw_cask, cask):
         return
     if (not isinstance(raw_cask, dict) or not isinstance(raw_cask.get("version"), str)

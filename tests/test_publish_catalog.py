@@ -56,6 +56,14 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(json.loads(Path('Apps/broken.json').read_text())['version'], '1')
                 self.assertEqual(state['failedApps'], [{'app':'broken', 'stage':'bundle ID validation'}])
                 self.assertIn('broken', json.loads(Path('supported_apps.json').read_text()))
+    def test_publish_preserves_pale_moon_bundle_id_with_space(self):
+        identifier = 'org.mozilla.pale moon'
+        self.write('pale_moon', '35.2.0', homebrew_cask='pale-moon', bundleId=identifier)
+        state, _ = publisher.publish()
+        self.assertEqual(state['failedApps'], [])
+        self.assertEqual(json.loads(Path('Apps/pale_moon.json').read_text())['bundleId'], identifier)
+        self.assertTrue(json.loads(Path('supported_apps.json').read_text())['pale_moon']
+                        .endswith('/Apps/pale_moon.json'))
     def test_new_app_missing_bundle_id_is_omitted(self):
         Path('Apps/new.json').write_text(json.dumps(dict(name='New', version='1')))
         state, _ = publisher.publish()
