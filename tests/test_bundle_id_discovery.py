@@ -30,11 +30,13 @@ def fixture(token='future-one', name='Future One', checksum=DIGEST):
             'artifacts': [{'app': [name + '.app'], 'target': '/Applications/' + name + '.app'}]}
 
 
-def app_bundle(root, name='Fixture.app', bundle='org.example.fixture', short='1.2.3'):
+def app_bundle(root, name='Fixture.app', bundle='org.example.fixture', short='1.2.3',
+               *, plist_format=plistlib.FMT_XML):
     contents = Path(root) / name / 'Contents'
     contents.mkdir(parents=True)
     (contents / 'Info.plist').write_bytes(plistlib.dumps(
-        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': '7'}))
+        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': '7'},
+        fmt=plist_format))
     return contents
 
 
@@ -339,12 +341,24 @@ class DiscoveryReaderTests(unittest.TestCase):
                 else:
                     self.assertEqual(obs, c.InspectionRefusal('SIGNATURE_UNVERIFIED', True, digest))
 
+    def test_mounted_lookup_by_id_refuses_pale_moon_identifier(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(c.subprocess, 'run') as command:
+            app_bundle(directory, 'Pale Moon.app', PALE_MOON_ID)
+            result = c._mounted_bundle_metadata(directory, PALE_MOON_ID)
+            self.assertEqual(result, c.InspectionRefusal('BUNDLE_ID_INVALID', True))
+            command.assert_not_called()
+
     def test_discovery_keeps_pale_moon_exception_scoped_to_exact_cask_and_text(self):
         cases = [('other-cask', PALE_MOON_ID, False),
                  ('pale-moon', 'org.example.bad id', False),
                  ('pale-moon', PALE_MOON_ID + ' ', False),
                  ('pale-moon', 'org.mozilla.Pale moon', False),
                  ('pale-moon', 'org.mozilla.pale\u00a0moon', False),
+                 ('pale-moon', 'org.mozilla.pale\tmoon', False),
+                 ('pale-moon', 'org.mozilla.pale\nmoon', False),
+                 ('pale-moon', 'org.mozilla.pale moon\x00', False),
+                 ('pale-moon', 'org.mozilla.pale\x7fmoon', False),
                  ('pale-moon', 'org.palemoon.PaleMoon', True),
                  ('other-cask', 'org.example.AZ_19-foo', True),
                  ('other-cask', 'A' * 200, True),
@@ -354,7 +368,9 @@ class DiscoveryReaderTests(unittest.TestCase):
                     tempfile.TemporaryDirectory() as directory, \
                     patch.object(c.subprocess, 'run') as command:
                 # The same app filename cannot grant the exception to another cask.
-                app_bundle(directory, 'Pale Moon.app', identifier)
+                # XML plists cannot encode NUL characters.
+                plist_format = plistlib.FMT_BINARY if '\x00' in identifier else plistlib.FMT_XML
+                app_bundle(directory, 'Pale Moon.app', identifier, plist_format=plist_format)
                 result = c._mounted_bundle_metadata(directory, None, app_name='Pale Moon.app',
                                                     source_cask=cask)
                 if valid:
