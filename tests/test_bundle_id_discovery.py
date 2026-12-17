@@ -19,6 +19,8 @@ from test_collect_app_info import (CountingSession, cask_response,
                                   collect_app_info as c, run_collector)
 
 DIGEST = 'a' * 64
+PALE_MOON_ID = 'org.mozilla.pale moon'
+PALE_MOON_TEAM = 'Q2CJ6Y7329'
 
 
 def fixture(token='future-one', name='Future One', checksum=DIGEST):
@@ -28,11 +30,13 @@ def fixture(token='future-one', name='Future One', checksum=DIGEST):
             'artifacts': [{'app': [name + '.app'], 'target': '/Applications/' + name + '.app'}]}
 
 
-def app_bundle(root, name='Fixture.app', bundle='org.example.fixture', short='1.2.3'):
+def app_bundle(root, name='Fixture.app', bundle='org.example.fixture', short='1.2.3',
+               *, plist_format=plistlib.FMT_XML):
     contents = Path(root) / name / 'Contents'
     contents.mkdir(parents=True)
     (contents / 'Info.plist').write_bytes(plistlib.dumps(
-        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': '7'}))
+        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': '7'},
+        fmt=plist_format))
     return contents
 
 
@@ -131,6 +135,45 @@ class DiscoveryCollectorTests(unittest.TestCase):
                 self.assertEqual(calls[0].kwargs['app_name'], 'Future One.app')
                 self.assertEqual(c.version_evidence[-1]['observedBundleId'], 'org.example.known')
                 self.assertTrue(c.version_evidence[-1]['versionVerified'])
+
+    def test_pale_moon_signed_observation_updates_stale_catalog(self):
+        data = fixture('pale-moon', 'Pale Moon')
+        prior = {'name': 'Pale Moon', 'homebrew_cask': 'pale-moon', 'version': '1.2.2',
+                 'bundleId': 'org.palemoon.PaleMoon', 'url': 'https://example.test/old.dmg',
+                 'sha': 'b' * 64}
+        obs = c.SignedBundleObservation(DIGEST, PALE_MOON_ID, '1.2.3', '7',
+                                        inspector=c.INSPECTOR_VERSION, team_id=PALE_MOON_TEAM)
+        raw, _, failures, calls, hashes = self.collect(data, obs, prior)
+        result = json.loads(raw)
+        self.assertEqual((result['bundleId'], result['version'], result['sha']),
+                         (PALE_MOON_ID, '1.2.3', DIGEST))
+        self.assertEqual(result['bundleIdEvidence']['teamId'], PALE_MOON_TEAM)
+        self.assertEqual((failures, len(calls), hashes), ([], 1, 0))
+        self.assertEqual(calls[0].kwargs['source_cask'], 'pale-moon')
+
+    def test_pale_moon_catalog_refuses_wrong_or_missing_team_evidence(self):
+        data = fixture('pale-moon', 'Pale Moon')
+        for obs in [c.BundleObservation(DIGEST, PALE_MOON_ID, '1.2.3', '7'),
+                    c.SignedBundleObservation(DIGEST, PALE_MOON_ID, '1.2.3', '7',
+                                              inspector=c.INSPECTOR_VERSION, team_id='WRONGTEAM1')]:
+            with self.subTest(observation=obs):
+                raw, _, failures, _, _ = self.collect(data, obs)
+                self.assertIsNone(raw)
+                self.assertEqual(failures[0]['reason'], 'BUNDLE_ID_OBSERVATION_INVALID')
+
+    def test_pale_moon_cached_identifier_requires_fresh_signature_evidence(self):
+        data = fixture('pale-moon', 'Pale Moon')
+        prior = {'name': 'Pale Moon', 'homebrew_cask': 'pale-moon', 'version': '1.2.3',
+                 'bundleId': PALE_MOON_ID, 'url': data['url'], 'sha': DIGEST,
+                 'bundleIdEvidence': {'inspector': c.IDENTITY_INSPECTOR_VERSION,
+                                      'artifactSha256': DIGEST, 'url': data['url'],
+                                      'appName': 'Pale Moon.app', 'bundleId': PALE_MOON_ID,
+                                      'teamId': PALE_MOON_TEAM}}
+        raw, before, failures, calls, hashes = self.collect(
+            data, c.InspectionRefusal('DOWNLOAD_FAILED', False), prior)
+        self.assertEqual(raw, before)
+        self.assertEqual(failures[0]['reason'], 'BUNDLE_ID_SIGNATURE_REQUIRED')
+        self.assertEqual((len(calls), hashes), (1, 0))
 
     def test_ineligible_casks_do_not_inspect(self):
         original = fixture()
@@ -263,6 +306,78 @@ class DiscoveryReaderTests(unittest.TestCase):
                                             team_id='ABCDEFGHIJ', app_name='Fixture.app')
         self.assertEqual(refusal.code, 'SIGNATURE_IDENTITY_INVALID')
         download.assert_not_called()
+
+    def test_pale_moon_exact_identifier_requires_pinned_developer_id(self):
+        payload = b'fixture disk image'
+        digest = hashlib.sha256(payload).hexdigest()
+
+        def download(url, agent, target, **kwargs):
+            return target.write(payload)
+
+        for actual_team in [PALE_MOON_TEAM, 'WRONGTEAM1', None]:
+            with self.subTest(team=actual_team):
+                def run(args, **kwargs):
+                    if args[:2] == ['hdiutil', 'attach']:
+                        app_bundle(args[args.index('-mountpoint') + 1], 'Pale Moon.app', PALE_MOON_ID)
+                        return SimpleNamespace(returncode=0)
+                    self.assertEqual(args[:4], ['/usr/bin/codesign', '--verify', '--deep', '--strict'])
+                    self.assertEqual(args[4], '-R=anchor apple generic and '
+                                     'certificate 1[field.1.2.840.113635.100.6.2.6] exists and '
+                                     'certificate leaf[field.1.2.840.113635.100.6.1.13] exists and '
+                                     'certificate leaf[subject.OU] = "Q2CJ6Y7329" and '
+                                     'identifier "org.mozilla.pale moon"')
+                    self.assertEqual(Path(args[5]).name, 'Pale Moon.app')
+                    return SimpleNamespace(returncode=int(actual_team != PALE_MOON_TEAM))
+
+                with patch.object(c, '_stream_to_temp_file', side_effect=download), \
+                        patch.object(c.subprocess, 'run', side_effect=run) as command:
+                    obs = c.inspect_dmg_artifact('https://example.test/pale-moon.dmg', None, digest,
+                                                 app_name='Pale Moon.app', source_cask='pale-moon')
+                self.assertEqual(command.call_count, 2)
+                if actual_team == PALE_MOON_TEAM:
+                    self.assertIsInstance(obs, c.SignedBundleObservation)
+                    self.assertEqual((obs.bundle_id, obs.team_id, obs.artifact_sha256),
+                                     (PALE_MOON_ID, PALE_MOON_TEAM, digest))
+                else:
+                    self.assertEqual(obs, c.InspectionRefusal('SIGNATURE_UNVERIFIED', True, digest))
+
+    def test_mounted_lookup_by_id_refuses_pale_moon_identifier(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(c.subprocess, 'run') as command:
+            app_bundle(directory, 'Pale Moon.app', PALE_MOON_ID)
+            result = c._mounted_bundle_metadata(directory, PALE_MOON_ID)
+            self.assertEqual(result, c.InspectionRefusal('BUNDLE_ID_INVALID', True))
+            command.assert_not_called()
+
+    def test_discovery_keeps_pale_moon_exception_scoped_to_exact_cask_and_text(self):
+        cases = [('other-cask', PALE_MOON_ID, False),
+                 ('pale-moon', 'org.example.bad id', False),
+                 ('pale-moon', PALE_MOON_ID + ' ', False),
+                 ('pale-moon', 'org.mozilla.Pale moon', False),
+                 ('pale-moon', 'org.mozilla.pale\u00a0moon', False),
+                 ('pale-moon', 'org.mozilla.pale\tmoon', False),
+                 ('pale-moon', 'org.mozilla.pale\nmoon', False),
+                 ('pale-moon', 'org.mozilla.pale moon\x00', False),
+                 ('pale-moon', 'org.mozilla.pale\x7fmoon', False),
+                 ('pale-moon', 'org.palemoon.PaleMoon', True),
+                 ('other-cask', 'org.example.AZ_19-foo', True),
+                 ('other-cask', 'A' * 200, True),
+                 ('other-cask', 'A' * 201, False)]
+        for cask, identifier, valid in cases:
+            with self.subTest(cask=cask, identifier=identifier), \
+                    tempfile.TemporaryDirectory() as directory, \
+                    patch.object(c.subprocess, 'run') as command:
+                # The same app filename cannot grant the exception to another cask.
+                # XML plists cannot encode NUL characters.
+                plist_format = plistlib.FMT_BINARY if '\x00' in identifier else plistlib.FMT_XML
+                app_bundle(directory, 'Pale Moon.app', identifier, plist_format=plist_format)
+                result = c._mounted_bundle_metadata(directory, None, app_name='Pale Moon.app',
+                                                    source_cask=cask)
+                if valid:
+                    self.assertEqual(result, (identifier, '1.2.3', '7'))
+                else:
+                    self.assertEqual(result, c.InspectionRefusal('BUNDLE_ID_INVALID', True))
+                command.assert_not_called()
 
     def test_discovery_does_not_search_containers(self):
         with tempfile.TemporaryDirectory() as directory:
