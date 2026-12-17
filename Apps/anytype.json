@@ -1,22 +1,15 @@
 {
   "name": "Anytype",
   "description": "Local-first and end-to-end encrypted notes app",
-  "version": "0.57.7",
-  "url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
-  "vendor_url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
+  "version": "0.58.0",
+  "url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.58.0-mac-arm64.dmg",
+  "vendor_url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.58.0-mac-arm64.dmg",
   "bundleId": "com.anytype.anytype",
   "homepage": "https://anytype.io/",
   "homebrew_cask": "anytype",
-  "fileName": "Anytype-0.57.7-mac-arm64.dmg",
-  "sha": "9441a156afe2ca6a5e12ddbc8f4098605a6e5c90ca7ce0dfcb373e53d1fd4c10",
+  "fileName": "Anytype-0.58.0-mac-arm64.dmg",
+  "sha": "11f3fd841eff37b850262eb03407ee6c4f07abb88588e2547cb1852dafd668b0",
   "category": "Productivity",
   "publisher": "Anytype",
-  "previous_version": "0.57.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9441a156afe2ca6a5e12ddbc8f4098605a6e5c90ca7ce0dfcb373e53d1fd4c10",
-    "url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-0.57.7-mac-arm64.dmg",
-    "appName": "Anytype.app",
-    "bundleId": "com.anytype.anytype"
-  }
+  "previous_version": "0.57.7"
 }

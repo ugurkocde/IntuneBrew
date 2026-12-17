@@ -12,6 +12,6 @@
   "sha": "13507db88cbdc764b723088d45dfa91ed99ebe32a5c1ad0bdbef65b38e39e6b9",
   "category": "Developer Tools",
   "publisher": "GitHub, Inc.",
-  "previous_version": "1.0.127",
+  "previous_version": "1.0.128",
   "packageIdentifier": "com.intunebrew.github_copilot_cli"
 }

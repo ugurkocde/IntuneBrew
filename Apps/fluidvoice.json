@@ -11,5 +11,12 @@
   "sha": "4abc0e150f6b6f80279bac6c1a64fa523ebc0e3bcbb1c692621a4b6b5853da19",
   "category": "Productivity",
   "publisher": "Altic",
-  "previous_version": "1.6.14"
+  "previous_version": "1.6.15",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4abc0e150f6b6f80279bac6c1a64fa523ebc0e3bcbb1c692621a4b6b5853da19",
+    "url": "https://github.com/altic-dev/FluidVoice/releases/download/v1.6.15/Fluid-oss-1.6.15.dmg",
+    "appName": "FluidVoice.app",
+    "bundleId": "com.FluidApp.app"
+  }
 }

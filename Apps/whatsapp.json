@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "ff56b8cac2d8ffd1f4bc5cf72e7300523c263502b9d3a8fb69dd5025b75649b0",
   "changelog": "https://web.whatsapp.com/desktop/windows/release-notes",
-  "previous_version": "27.1.14",
+  "previous_version": "27.1.19",
   "category": "Communication",
   "publisher": "WhatsApp LLC",
   "homebrew_cask": "whatsapp"

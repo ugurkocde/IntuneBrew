@@ -11,6 +11,6 @@
   "sha": "3ea6b4159d925bd588ec4ffdd6def87f7355ebc62aa88603000f61141832524a",
   "category": "Utilities",
   "publisher": "iOSPIRIT",
-  "previous_version": "2.8",
+  "previous_version": "2.8.1",
   "homebrew_cask": "remote-buddy"
 }

@@ -1,14 +1,14 @@
 {
   "name": "BatFi",
   "description": "App for managing battery charging",
-  "version": "4.2.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/batfi_4.2.0.pkg",
+  "version": "4.2.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/792d63eda0823c31d864ccb13f9bc4c3f4dac0fe46ecee629b71f03b0048779d/batfi_4.2.1.pkg",
   "vendor_url": "https://files.micropixels.software/batfi/BatFi-latest.zip",
   "bundleId": "software.micropixels.BatFi",
   "homepage": "https://micropixels.software/batfi",
-  "fileName": "batfi_4.2.0.pkg",
+  "fileName": "batfi_4.2.1.pkg",
   "type": "app",
-  "sha": "665da99212b85bbbb0c8273ee08b94f176448c3346298ea2bdc394ad7ae9e21b",
+  "sha": "792d63eda0823c31d864ccb13f9bc4c3f4dac0fe46ecee629b71f03b0048779d",
   "previous_version": "4.2.0",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:21:39Z",

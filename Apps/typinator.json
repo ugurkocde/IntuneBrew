@@ -1,22 +1,15 @@
 {
   "name": "Typinator",
   "description": "Tool to automate the insertion of frequently used text and graphics",
-  "version": "10.3",
-  "url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_103.dmg",
-  "vendor_url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_103.dmg",
+  "version": "10.4",
+  "url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_104.dmg",
+  "vendor_url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_104.dmg",
   "bundleId": "com.macility.typinator2",
   "homepage": "https://www.ergonis.com/products/typinator/",
   "homebrew_cask": "typinator",
-  "fileName": "Typinator_103.dmg",
-  "sha": "7251fcfa50a9922f6d36c159400d3608e724a31e9bbb37660ceff1f0da353b3d",
+  "fileName": "Typinator_104.dmg",
+  "sha": "fce7ac7fbf4f1b5ca2186cab03378e405fee545e4bb102087dfc703324f060c9",
   "category": "Productivity",
   "publisher": "Ergonis Software",
-  "previous_version": "10.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "7251fcfa50a9922f6d36c159400d3608e724a31e9bbb37660ceff1f0da353b3d",
-    "url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_103.dmg",
-    "appName": "Typinator.app",
-    "bundleId": "com.macility.typinator2"
-  }
+  "previous_version": "10.3"
 }

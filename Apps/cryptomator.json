@@ -1,14 +1,14 @@
 {
   "name": "Cryptomator",
   "description": "Multi-platform client-side cloud file encryption tool",
-  "version": "1.19.7",
-  "url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg",
-  "vendor_url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg",
+  "version": "1.20.0",
+  "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg",
+  "vendor_url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg",
   "bundleId": "org.cryptomator",
   "homepage": "https://cryptomator.org/",
   "homebrew_cask": "cryptomator",
-  "fileName": "Cryptomator-1.19.7-arm64.dmg",
-  "sha": "c4818d38cb3f9919bfe276c812714596cc50da4d01a82ac2f22bf2e64b441677",
+  "fileName": "Cryptomator-1.20.0-arm64.dmg",
+  "sha": "64a264f4b3f313f793170e655bcc28309664eff1005ba81f6baeac1fb113ed4b",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:27:25Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Security",
   "publisher": "The Cryptomator Project",
-  "previous_version": "1.19.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c4818d38cb3f9919bfe276c812714596cc50da4d01a82ac2f22bf2e64b441677",
-    "url": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg",
-    "appName": "Cryptomator.app",
-    "bundleId": "org.cryptomator"
-  }
+  "previous_version": "1.19.7"
 }

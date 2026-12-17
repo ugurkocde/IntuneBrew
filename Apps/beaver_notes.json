@@ -1,22 +1,15 @@
 {
   "name": "Beaver Notes",
   "description": "Privacy-focused note-taking app",
-  "version": "5.0.1",
-  "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.1/Beaver.Notes_5.0.1_universal.dmg",
-  "vendor_url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.1/Beaver.Notes_5.0.1_universal.dmg",
+  "version": "5.0.2",
+  "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.2/Beaver.Notes_5.0.2_universal.dmg",
+  "vendor_url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.2/Beaver.Notes_5.0.2_universal.dmg",
   "bundleId": "com.beavernotes.beaver-notes",
   "homepage": "https://beavernotes.com/",
   "homebrew_cask": "beaver-notes",
-  "fileName": "Beaver.Notes_5.0.1_universal.dmg",
-  "sha": "689eabc198121d61fe0b4f4d35d7ea77e9f67ad198242fec5ea750e153bb8e27",
+  "fileName": "Beaver.Notes_5.0.2_universal.dmg",
+  "sha": "ab755c927d5a54efb547bdb80ecb247c42b900a6d6d2f70117f0268e007d0f68",
   "category": "Productivity",
   "publisher": "Beaver Software, Inc.",
-  "previous_version": "5.0.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "689eabc198121d61fe0b4f4d35d7ea77e9f67ad198242fec5ea750e153bb8e27",
-    "url": "https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v5.0.1/Beaver.Notes_5.0.1_universal.dmg",
-    "appName": "Beaver Notes.app",
-    "bundleId": "com.beavernotes.beaver-notes"
-  }
+  "previous_version": "5.0.1"
 }

@@ -2,14 +2,14 @@
   "name": "DingTalk",
   "description": "Teamwork app by Alibaba Group",
   "version": "9.0.18",
-  "url": "https://dtapp-pub.dingtalk.com/dingtalk-desktop/mac_dmg/Release/DingTalk_v9.0.18-Installer_61061623_universal.dmg",
-  "vendor_url": "https://dtapp-pub.dingtalk.com/dingtalk-desktop/mac_dmg/Release/DingTalk_v9.0.18-Installer_61061623_universal.dmg",
+  "url": "https://dtapp-pub.dingtalk.com/dingtalk-desktop/mac_dmg/Release/DingTalk_v9.0.18-Installer_61232200_universal.dmg",
+  "vendor_url": "https://dtapp-pub.dingtalk.com/dingtalk-desktop/mac_dmg/Release/DingTalk_v9.0.18-Installer_61232200_universal.dmg",
   "bundleId": "com.alibaba.DingTalkMac",
   "homepage": "https://www.dingtalk.com/",
   "homebrew_cask": "dingtalk",
-  "fileName": "DingTalk_v9.0.18-Installer_61061623_universal.dmg",
-  "sha": "9274ba45d23e4bb44367bc749beca7e2dafe1670c24270e32deaa95be334f6e9",
+  "fileName": "DingTalk_v9.0.18-Installer_61232200_universal.dmg",
+  "sha": "bc4e965ee8491ffb1680e20a324e8831b73cf7cd632c5ce1f2984e2a0c1b9766",
   "category": "Communication",
   "publisher": "Alibaba Group",
-  "previous_version": "9.0.15"
+  "previous_version": "9.0.18"
 }

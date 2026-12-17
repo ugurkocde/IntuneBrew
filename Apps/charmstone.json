@@ -11,7 +11,7 @@
   "sha": "e2f35d667c936a0f0c43551dd8a062d14b8bb0c857a256bd3d8ef8cc883fc231",
   "category": "Productivity",
   "publisher": "Charmstone",
-  "previous_version": "1.45",
+  "previous_version": "1.46",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "e2f35d667c936a0f0c43551dd8a062d14b8bb0c857a256bd3d8ef8cc883fc231",

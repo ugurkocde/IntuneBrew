@@ -11,5 +11,12 @@
   "sha": "26c52333c3deb2fa143450548541fbc70e9cb6c93a915e97f0d32424754caa2e",
   "category": "Communication",
   "publisher": "Savoir-faire Linux",
-  "previous_version": "2.43"
+  "previous_version": "2.43",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "26c52333c3deb2fa143450548541fbc70e9cb6c93a915e97f0d32424754caa2e",
+    "url": "https://dl.jami.net/mac_osx/jami2026121610.dmg",
+    "appName": "Jami.app",
+    "bundleId": "cx.ring"
+  }
 }

@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "85e6b7ee0020b0e94fcd5032052e4d1d5bfc9b7c405b5a063f658c5620460c12",
   "changelog": "https://learn.microsoft.com/en-us/azure/vs-azure-tools-storage-explorer-relnotes",
-  "previous_version": "1.47.1",
+  "previous_version": "1.48.0",
   "category": "Developer Tools",
   "publisher": "Microsoft Corporation",
   "homebrew_cask": "microsoft-azure-storage-explorer"

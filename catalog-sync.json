@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-17T01:22:26.717398Z",
-  "lastFullSyncAt": "2026-12-17T01:22:26.717398Z",
+  "lastPublishedAt": "2026-12-17T23:53:42.193752Z",
+  "lastFullSyncAt": "2026-12-17T23:53:42.193752Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -34,6 +34,10 @@
       "stage": "collection"
     },
     {
+      "app": "cmux",
+      "stage": "collection"
+    },
+    {
       "app": "customshortcuts",
       "stage": "packaging"
     },
@@ -59,6 +63,10 @@
     },
     {
       "app": "floorp_browser",
+      "stage": "collection"
+    },
+    {
+      "app": "funter",
       "stage": "collection"
     },
     {
@@ -114,6 +122,10 @@
       "stage": "collection"
     },
     {
+      "app": "raspberry_pi_imager",
+      "stage": "collection"
+    },
+    {
       "app": "reaper",
       "stage": "collection"
     },
@@ -163,8 +175,8 @@
     }
   ],
   "appCount": 1164,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/49940406279",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50181641656",
   "identityBackfill": {
-    "lastAttempted": "flexoptix"
+    "lastAttempted": "lm-studio"
   }
 }

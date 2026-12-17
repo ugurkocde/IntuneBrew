@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Geany",
-  "previous_version": "2.1"
+  "previous_version": "2.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80",
+    "url": "https://download.geany.org/geany-2.1_osx_arm64.dmg",
+    "appName": "Geany.app",
+    "bundleId": "org.geany.geany"
+  }
 }

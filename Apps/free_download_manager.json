@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Free Download Manager",
   "previous_version": "6.36.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fdfd221db0abb2fec3f455e4ba2744be1357d859cd0f0a1510e8e7c47e9fdf3f",
+    "url": "https://files2.freedownloadmanager.org/6/latest/fdm.dmg",
+    "appName": "Free Download Manager.app",
+    "bundleId": "org.freedownloadmanager.fdm6"
+  },
   "sha": "fdfd221db0abb2fec3f455e4ba2744be1357d859cd0f0a1510e8e7c47e9fdf3f"
 }

@@ -1,14 +1,14 @@
 {
   "name": "DbGate",
   "description": "Database manager for MySQL, PostgreSQL, SQL Server, MongoDB, SQLite and others",
-  "version": "7.3.7",
-  "url": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
-  "vendor_url": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
+  "version": "7.4.0",
+  "url": "https://github.com/dbgate/dbgate/releases/download/v7.4.0/dbgate-7.4.0-mac_universal.dmg",
+  "vendor_url": "https://github.com/dbgate/dbgate/releases/download/v7.4.0/dbgate-7.4.0-mac_universal.dmg",
   "bundleId": "org.dbgate",
   "homepage": "https://dbgate.org/",
   "homebrew_cask": "dbgate",
-  "fileName": "dbgate-7.3.7-mac_universal.dmg",
-  "sha": "fc12d8507ac7905a57784973615f116d61f9d959941085cde9459eec19679547",
+  "fileName": "dbgate-7.4.0-mac_universal.dmg",
+  "sha": "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d",
   "changelog": "https://github.com/dbgate/dbgate/releases",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:25:57Z",
@@ -22,12 +22,5 @@
   },
   "category": "Developer Tools",
   "publisher": "DbGate",
-  "previous_version": "7.3.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "fc12d8507ac7905a57784973615f116d61f9d959941085cde9459eec19679547",
-    "url": "https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-7.3.7-mac_universal.dmg",
-    "appName": "DbGate.app",
-    "bundleId": "org.dbgate"
-  }
+  "previous_version": "7.3.7"
 }

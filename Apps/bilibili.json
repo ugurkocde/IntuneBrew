@@ -1,7 +1,7 @@
 {
   "name": "Bilibili",
   "description": "Official bilibili video streaming and sharing platform",
-  "version": "1.21.1",
+  "version": "1.21.2",
   "url": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
   "vendor_url": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
   "bundleId": "com.bilibili.bilibiliPC",
@@ -11,12 +11,5 @@
   "category": "Media",
   "publisher": "bilibili",
   "previous_version": "1.21.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "b49a37c6cdda98c7ddfc4f9453cb6c36cc142f30d0915b56dba93178c7b326e1",
-    "url": "https://dl.hdslb.com/mobile/fixed/pc_electron_mac/bili_mac.dmg",
-    "appName": "\u54d4\u54e9\u54d4\u54e9.app",
-    "bundleId": "com.bilibili.bilibiliPC"
-  },
-  "sha": "b49a37c6cdda98c7ddfc4f9453cb6c36cc142f30d0915b56dba93178c7b326e1"
+  "sha": "319f5824a9b3e8183e9b593d42928a3a5c5d9b3553f09daec7d7015b9931a219"
 }

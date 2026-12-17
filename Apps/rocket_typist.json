@@ -1,7 +1,7 @@
 {
   "name": "Rocket Typist",
   "description": "Text expander for common phrases",
-  "version": "3.5.3",
+  "version": "3.5.4",
   "url": "https://witt-software.com/downloads/rockettypist/Rocket%20Typist.dmg",
   "vendor_url": "https://witt-software.com/downloads/rockettypist/Rocket%20Typist.dmg",
   "bundleId": "com.witt-software.Rocket-Typist-2",
@@ -11,5 +11,5 @@
   "category": "Productivity",
   "publisher": "Witt Software",
   "previous_version": "3.5.3",
-  "sha": "9e30f5d8219329db615dfc6341516c6c0e931ecc2f1fcf4cff2c747097d6f997"
+  "sha": "0e39499d60c9e11377393c031c5dfe4b6bc94a097d3e3351e0c73c1b46c69837"
 }

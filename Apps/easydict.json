@@ -1,14 +1,14 @@
 {
   "name": "Easydict",
   "description": "Dictionary and translator app",
-  "version": "2.29.0",
-  "url": "https://github.com/tisfeng/Easydict/releases/download/2.29.0/Easydict.dmg",
-  "vendor_url": "https://github.com/tisfeng/Easydict/releases/download/2.29.0/Easydict.dmg",
+  "version": "2.30.0",
+  "url": "https://github.com/tisfeng/Easydict/releases/download/2.30.0/Easydict.dmg",
+  "vendor_url": "https://github.com/tisfeng/Easydict/releases/download/2.30.0/Easydict.dmg",
   "bundleId": "com.izual.Easydict",
   "homepage": "https://github.com/tisfeng/Easydict/",
   "homebrew_cask": "easydict",
   "fileName": "Easydict.dmg",
-  "sha": "f6c05ad537c6260a7785c45c44c18637bcdb4d1ecb972bb097071f847cf1b690",
+  "sha": "05ad6460b9439e0059ece752584509627c31d6fa7125c5aff271e0b1b3ab8ce8",
   "qa_info": {
     "qa_timestamp": "2025-05-12T14:24:05Z",
     "qa_result": "Installation successful and verified",
@@ -21,5 +21,5 @@
   },
   "category": "Productivity",
   "publisher": "tisfeng",
-  "previous_version": "2.28.1"
+  "previous_version": "2.29.0"
 }

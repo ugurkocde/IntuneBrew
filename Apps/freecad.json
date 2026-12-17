@@ -22,5 +22,12 @@
   },
   "category": "Design",
   "publisher": "FreeCAD",
-  "previous_version": "26.3.0"
+  "previous_version": "26.3.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ae6e50eac61e826b7beb48502f612f7ab7b28c0306a79f4e6c9625f047dfbb42",
+    "url": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-macOS15-arm64.dmg",
+    "appName": "FreeCAD.app",
+    "bundleId": "org.freecad.FreeCAD"
+  }
 }

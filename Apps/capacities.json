@@ -1,22 +1,15 @@
 {
   "name": "Capacities",
   "description": "App to write and organise your ideas",
-  "version": "1.75.1",
-  "url": "https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.1-arm64.dmg",
-  "vendor_url": "https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.1-arm64.dmg",
+  "version": "1.75.2",
+  "url": "https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2-arm64.dmg",
+  "vendor_url": "https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.2-arm64.dmg",
   "bundleId": "io.capacities.app",
   "homepage": "https://capacities.io/",
   "homebrew_cask": "capacities",
-  "fileName": "Capacities-1.75.1-arm64.dmg",
-  "sha": "6e1c8b85cc9450700f4da2f22d913646b1c6d3b09677aa7a4b69e64b97a3efed",
+  "fileName": "Capacities-1.75.2-arm64.dmg",
+  "sha": "0ccf442b2c3d0c02d6abae286060d2b647fde61993cab10ec4fd832164f2f3b0",
   "category": "Productivity",
   "publisher": "Capacities",
-  "previous_version": "1.75.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "6e1c8b85cc9450700f4da2f22d913646b1c6d3b09677aa7a4b69e64b97a3efed",
-    "url": "https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.75.1-arm64.dmg",
-    "appName": "Capacities.app",
-    "bundleId": "io.capacities.app"
-  }
+  "previous_version": "1.75.1"
 }

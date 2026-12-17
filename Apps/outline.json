@@ -11,5 +11,12 @@
   "sha": "0a708b61b0e67f4b03b25246164c2f7256b954f2885d7cf8946bd4f670fb0203",
   "category": "Productivity",
   "publisher": "Outline",
-  "previous_version": "1.12.0"
+  "previous_version": "1.12.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0a708b61b0e67f4b03b25246164c2f7256b954f2885d7cf8946bd4f670fb0203",
+    "url": "https://download.todesktop.com/2211128hgkdcltv/Outline%201.12.0%20-%20Build%20261213gmgcwdm1p-arm64.dmg",
+    "appName": "Outline.app",
+    "bundleId": "com.generaloutline.outline"
+  }
 }

@@ -9,7 +9,7 @@
   "fileName": "taskbar_1.8.1.pkg",
   "type": "app",
   "sha": "8ca2c74714abad9d11ccf2095c70bb5dcf148f1f985f439a1a29dc8ebd5214d5",
-  "previous_version": "1.6.3",
+  "previous_version": "1.8.1",
   "category": "Utilities",
   "publisher": "Lawand",
   "homebrew_cask": "taskbar"
