@@ -17,6 +17,10 @@ fi
 echo "Stopping Loom if running..."
 pkill -f "Loom" 2>/dev/null || true
 
+# Kill application with bundle ID com.loom.desktop.native if running
+echo "Stopping application with bundle ID com.loom.desktop.native if running..."
+killall -9 "com.loom.desktop.native" 2>/dev/null || true
+
 # Remove /Applications/Loom.app
 echo "Removing /Applications/Loom.app..."
 if [ -d "/Applications/Loom.app" ]; then
@@ -33,6 +37,14 @@ elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.
     rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.loom.desktop.sfl*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.loom.desktop.native
+echo "Removing $HOME/Library/Application Support/com.loom.desktop.native..."
+if [ -d "$HOME/Library/Application Support/com.loom.desktop.native" ]; then
+    rm -rf "$HOME/Library/Application Support/com.loom.desktop.native" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.loom.desktop.native" ]; then
+    rm -f "$HOME/Library/Application Support/com.loom.desktop.native" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Loom
 echo "Removing $HOME/Library/Application Support/Loom..."
 if [ -d "$HOME/Library/Application Support/Loom" ]; then
@@ -41,12 +53,44 @@ elif [ -f "$HOME/Library/Application Support/Loom" ]; then
     rm -f "$HOME/Library/Application Support/Loom" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/com.loom.desktop.native
+echo "Removing $HOME/Library/Caches/com.loom.desktop.native..."
+if [ -d "$HOME/Library/Caches/com.loom.desktop.native" ]; then
+    rm -rf "$HOME/Library/Caches/com.loom.desktop.native" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/com.loom.desktop.native" ]; then
+    rm -f "$HOME/Library/Caches/com.loom.desktop.native" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.loom.desktop.native
+echo "Removing $HOME/Library/HTTPStorages/com.loom.desktop.native..."
+if [ -d "$HOME/Library/HTTPStorages/com.loom.desktop.native" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.loom.desktop.native" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.loom.desktop.native" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.loom.desktop.native" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies
+echo "Removing $HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies..."
+if [ -d "$HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.loom.desktop.native.binarycookies" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Logs/Loom
 echo "Removing $HOME/Library/Logs/Loom..."
 if [ -d "$HOME/Library/Logs/Loom" ]; then
     rm -rf "$HOME/Library/Logs/Loom" 2>/dev/null || true
 elif [ -f "$HOME/Library/Logs/Loom" ]; then
     rm -f "$HOME/Library/Logs/Loom" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Preferences/com.loom.desktop.native.plist
+echo "Removing $HOME/Library/Preferences/com.loom.desktop.native.plist..."
+if [ -d "$HOME/Library/Preferences/com.loom.desktop.native.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.loom.desktop.native.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.loom.desktop.native.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.loom.desktop.native.plist" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.loom.desktop.plist
@@ -63,6 +107,14 @@ if [ -d "$HOME/Library/Saved Application State/com.loom.desktop.savedState" ]; t
     rm -rf "$HOME/Library/Saved Application State/com.loom.desktop.savedState" 2>/dev/null || true
 elif [ -f "$HOME/Library/Saved Application State/com.loom.desktop.savedState" ]; then
     rm -f "$HOME/Library/Saved Application State/com.loom.desktop.savedState" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/WebKit/com.loom.desktop.native
+echo "Removing $HOME/Library/WebKit/com.loom.desktop.native..."
+if [ -d "$HOME/Library/WebKit/com.loom.desktop.native" ]; then
+    rm -rf "$HOME/Library/WebKit/com.loom.desktop.native" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.loom.desktop.native" ]; then
+    rm -f "$HOME/Library/WebKit/com.loom.desktop.native" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"
