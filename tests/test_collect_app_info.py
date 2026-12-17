@@ -777,6 +777,9 @@ class GoogleChromePackageTests(unittest.TestCase):
         self.tools = Mock(side_effect=self.run_package_tool)
         self.signer = "Developer ID Installer: Google LLC (EQHXZ8M8AV)"
         self.signature_status = 0
+        self.signature_status_line = (
+            "   Status: signed by a developer certificate issued by Apple for distribution\n"
+        )
         self.assessment_status = 0
         self.assessment_source = "Notarized Developer ID"
         self.bundle_id = "com.google.Chrome"
@@ -789,7 +792,7 @@ class GoogleChromePackageTests(unittest.TestCase):
         if args[:2] == ["/usr/sbin/pkgutil", "--check-signature"]:
             signature = (
                 "Package: GoogleChrome.pkg\n"
-                "   Status: signed by a developer certificate issued by Apple for distribution\n"
+                f"{self.signature_status_line}"
                 "   Notarization: trusted by the Apple notary service\n"
                 "   Certificate Chain:\n"
                 f"    1. {self.signer}\n"
@@ -876,6 +879,15 @@ class GoogleChromePackageTests(unittest.TestCase):
         self.signature_status = 1
         self.assert_collection_failure()
         self.tools.assert_called_once()
+
+    def test_installer_without_distribution_signature_status_keeps_existing_entry(self):
+        for status_line in ("", "   Status: signed by a certificate trusted by Mac OS X\n"):
+            with self.subTest(status_line=status_line):
+                self.response = download_response(self.payload)
+                self.signature_status_line = status_line
+                self.tools.reset_mock()
+                self.assert_collection_failure()
+                self.tools.assert_called_once()
 
     def test_installer_not_assessed_as_notarized_keeps_existing_entry(self):
         for status in (0, 1):
