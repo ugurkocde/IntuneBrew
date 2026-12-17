@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -749,6 +750,197 @@ def download_response(body=b"", status_code=200, headers=None):
         response.raise_for_status.return_value = None
     response.iter_content.return_value = iter([body] if body else [])
     return response
+
+
+class GoogleChromePackageTests(unittest.TestCase):
+    source = "https://formulae.brew.sh/api/cask/google-chrome.json"
+    vendor = "https://dl.google.com/dl/chrome/mac/universal/stable/gcem/GoogleChrome.pkg"
+    payload = b"xar! enterprise installer bytes"
+    previous_version = "159.0.8154.108"
+    package_version = "159.0.8154.113"
+    failure = [{"file": "google_chrome.json", "stage": "direct_vendor_pkg"}]
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.work_dir = Path(directory.name)
+        self.catalog = self.work_dir / "Apps" / "google_chrome.json"
+        self.catalog.parent.mkdir()
+        self.previous = json.dumps({
+            "name": "Google Chrome", "version": self.previous_version, "url": self.vendor,
+            "sha": "a" * 64, "bundleId": "com.google.Chrome", "type": "pkg",
+        })
+        self.catalog.write_text(self.previous)
+        self.session = CountingSession({self.source: cask_response({"version": self.previous_version})})
+        self.response = download_response(self.payload)
+        self.download = Mock(side_effect=lambda *args: contextlib.nullcontext(self.response))
+        self.tools = Mock(side_effect=self.run_package_tool)
+        self.signer = "Developer ID Installer: Google LLC (EQHXZ8M8AV)"
+        self.signature_status = 0
+        self.assessment_status = 0
+        self.assessment_source = "Notarized Developer ID"
+        self.bundle_id = "com.google.Chrome"
+        self.distribution_version = None
+        self.expand_status = 0
+
+    def run_package_tool(self, args, **kwargs):
+        package = Path(args[args.index("--expand") + 1] if "--expand" in args else args[-1])
+        self.assertEqual(package.read_bytes(), self.payload)
+        if args[:2] == ["/usr/sbin/pkgutil", "--check-signature"]:
+            signature = (
+                "Package: GoogleChrome.pkg\n"
+                "   Status: signed by a developer certificate issued by Apple for distribution\n"
+                "   Notarization: trusted by the Apple notary service\n"
+                "   Certificate Chain:\n"
+                f"    1. {self.signer}\n"
+            )
+            return subprocess.CompletedProcess(args, self.signature_status, stdout=signature, stderr="")
+        if args[:4] == ["/usr/sbin/spctl", "--assess", "--type", "install"]:
+            return subprocess.CompletedProcess(
+                args, self.assessment_status, stdout="",
+                stderr=f"{package}: accepted\nsource={self.assessment_source}\n",
+            )
+        self.assertEqual(args[:2], ["/usr/sbin/pkgutil", "--expand"])
+        self.assertTrue(kwargs["check"])
+        if self.expand_status:
+            raise subprocess.CalledProcessError(self.expand_status, args)
+        expanded = Path(args[-1])
+        component = expanded / "Chrome.pkg"
+        component.mkdir(parents=True)
+        distribution = "<installer-gui-script/>"
+        if self.distribution_version is not None:
+            distribution = (
+                '<installer-gui-script><bundle id="com.google.Chrome" '
+                f'CFBundleShortVersionString="{self.distribution_version}"/></installer-gui-script>'
+            )
+        (expanded / "Distribution").write_text(distribution)
+        (component / "PackageInfo").write_text(
+            f'<pkg-info><bundle-version><bundle id="{self.bundle_id}" '
+            f'CFBundleShortVersionString="{self.package_version}"/></bundle-version></pkg-info>'
+        )
+        return subprocess.CompletedProcess(args, 0)
+
+    def collect(self, *, publish=False):
+        with run_collector(self.work_dir, [], session=self.session) as output, \
+                patch.object(collect_app_info, "custom_scrapers", [collect_app_info.collect_google_chrome]), \
+                patch.object(collect_app_info, "_https_discovery_response", self.download), \
+                patch.object(collect_app_info.subprocess, "run", self.tools):
+            collect_app_info.main()
+            self.hash_check = collect_app_info.calculate_file_hash
+            self.supported = collect_app_info.update_readme_apps.call_args.args[0]
+            if publish:
+                import publish_catalog
+
+                with patch.object(publish_catalog, "original", return_value=self.previous.encode()), \
+                        patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+                    publish_catalog.publish()
+        self.assertEqual(list(self.catalog.parent.iterdir()), [self.catalog])
+        return output.getvalue()
+
+    def assert_collection_failure(self):
+        self.collect()
+        self.assertEqual(self.catalog.read_bytes(), self.previous.encode())
+        self.assertEqual(collect_app_info.collection_failures, self.failure)
+        self.hash_check.assert_not_called()
+
+    def test_enterprise_package_version_and_hash_win_over_homebrew_cask(self):
+        output = self.collect()
+        entry = json.loads(self.catalog.read_text())
+        self.assertEqual(entry["version"], "159.0.8154.113")
+        self.assertEqual(entry["fileName"], "GoogleChrome-159.0.8154.113.pkg")
+        self.assertEqual(entry["sha"], hashlib.sha256(self.payload).hexdigest())
+        self.assertEqual(entry["url"], self.vendor)
+        self.assertEqual(entry["vendor_url"], self.vendor)
+        self.assertEqual(entry["bundleId"], "com.google.Chrome")
+        self.assertEqual(entry["type"], "pkg")
+        self.assertIn("159.0.8154.113 differs from Homebrew 159.0.8154.108", output)
+        self.assertEqual(collect_app_info.collection_failures, [])
+        self.assertEqual(self.session.requested, [self.source])
+        self.download.assert_called_once_with(self.vendor, collect_app_info.DOWNLOAD_USER_AGENTS[0])
+
+    def test_enterprise_package_uses_absolute_macos_tool_paths(self):
+        self.collect()
+        self.assertEqual(
+            [call.args[0][:2] for call in self.tools.call_args_list],
+            [["/usr/sbin/pkgutil", "--check-signature"], ["/usr/sbin/spctl", "--assess"],
+             ["/usr/sbin/pkgutil", "--expand"]],
+        )
+
+    def test_wrong_installer_team_keeps_existing_entry(self):
+        self.signer = "Developer ID Installer: Google LLC (0123456789)"
+        self.assert_collection_failure()
+        self.tools.assert_called_once()
+
+    def test_unsigned_installer_keeps_existing_entry(self):
+        self.signer = ""
+        self.signature_status = 1
+        self.assert_collection_failure()
+        self.tools.assert_called_once()
+
+    def test_installer_not_assessed_as_notarized_keeps_existing_entry(self):
+        for status in (0, 1):
+            with self.subTest(assessment_status=status):
+                self.response = download_response(self.payload)
+                self.assessment_status = status
+                self.assessment_source = "Developer ID"
+                self.tools.reset_mock()
+                self.assert_collection_failure()
+                self.assertEqual(self.tools.call_count, 2)
+
+    def test_wrong_bundle_id_keeps_existing_entry(self):
+        self.bundle_id = "com.google.Chrome.beta"
+        self.assert_collection_failure()
+
+    def test_conflicting_bundle_versions_keep_existing_entry(self):
+        self.distribution_version = self.previous_version
+        self.assert_collection_failure()
+
+    def test_malformed_bundle_version_keeps_existing_entry(self):
+        self.package_version = "159.0.8154"
+        self.assert_collection_failure()
+
+    def test_package_expansion_failure_keeps_existing_entry(self):
+        self.expand_status = 1
+        self.assert_collection_failure()
+
+    def test_download_failure_keeps_existing_entry(self):
+        self.response = download_response(status_code=503)
+        self.assert_collection_failure()
+        self.tools.assert_not_called()
+
+    def test_chrome_has_no_cask_writer_and_remains_supported(self):
+        for sources in (collect_app_info.homebrew_cask_urls, collect_app_info.app_urls,
+                        collect_app_info.pkg_urls, collect_app_info.pkg_in_dmg_urls,
+                        collect_app_info.pkg_in_pkg_urls):
+            self.assertNotIn(self.source, sources)
+        self.assertIn(collect_app_info.collect_google_chrome, collect_app_info.custom_scrapers)
+        self.assertNotIn(".github/scripts/scrapers/google_chrome.sh", collect_app_info.custom_scrapers)
+        self.collect(publish=True)
+        self.assertEqual(self.supported, ["Google Chrome"])
+        supported = json.loads((self.work_dir / "supported_apps.json").read_text())
+        self.assertEqual(supported, {
+            "google_chrome": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/google_chrome.json"
+        })
+
+    def test_successful_package_collection_skips_missing_hash_pass(self):
+        self.collect()
+        self.hash_check.assert_not_called()
+        self.assertEqual(json.loads(self.catalog.read_text())["sha"], hashlib.sha256(self.payload).hexdigest())
+        self.download.assert_called_once()
+
+    def test_failed_collection_leaves_legacy_entry_without_hash_untouched(self):
+        entry = json.loads(self.previous)
+        del entry["sha"]
+        self.previous = json.dumps(entry)
+        self.catalog.write_text(self.previous)
+        self.response = download_response(status_code=503)
+        self.assert_collection_failure()
+
+    def test_unavailable_homebrew_cross_check_still_publishes_package(self):
+        self.session.responses[self.source] = cask_response(status_code=404)
+        self.assertIn("Homebrew version cross-check unavailable", self.collect())
+        self.assertEqual(json.loads(self.catalog.read_text())["version"], self.package_version)
+        self.assertEqual(collect_app_info.collection_failures, [])
 
 
 class CalculateFileHashTests(unittest.TestCase):
