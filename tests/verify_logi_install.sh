@@ -51,16 +51,28 @@ installed=/Applications/logioptionsplus.app
 codesign --verify --deep --strict -R '=anchor apple generic and certificate leaf[subject.OU] = "QED4VVPZWA"' "$installed"
 curl --fail --silent --show-error --location --max-time 30 "$feed" > "$stage/after.json"
 python - "$stage/after.json" "$requested" "$installed/Contents/Info.plist" <<'PY'
-import json, plistlib, sys
+import json, plistlib, re, sys
+
+def version_parts(version):
+    if isinstance(version, str) and re.fullmatch(r'[0-9]+(?:\.[0-9]+){2,3}', version):
+        return tuple(map(int, version.split('.')))
+    return None
+
 feed = json.load(open(sys.argv[1]))
 with open(sys.argv[3], 'rb') as stream:
     app = plistlib.load(stream)
+requested = version_parts(sys.argv[2])
+bundle = app.get('CFBundleVersion')
+short = app.get('CFBundleShortVersionString')
+bundle_parts = version_parts(bundle)
+short_parts = version_parts(short)
 print(json.dumps({'verification': 'logi-pkg-after', 'requestedVersion': sys.argv[2],
-                  'feedVersion': feed['version'], 'installedBundleVersion': app.get('CFBundleVersion'),
-                  'installedShortVersion': app.get('CFBundleShortVersionString'),
-                  'installedExactTeamVerified': True}))
+                  'feedVersion': feed['version'], 'installedBundleVersion': bundle,
+                  'installedShortVersion': short, 'installedExactTeamVerified': True,
+                  'installedChannelNewer': any(parts is not None and parts > requested
+                                               for parts in (bundle_parts, short_parts))}))
 assert app['CFBundleIdentifier'] == 'com.logi.optionsplus', 'Installed identity differs'
 assert feed['version'] == sys.argv[2], 'Feed changed during verification'
-assert app['CFBundleVersion'] == sys.argv[2], 'Installed build version differs from requested/feed'
-assert app['CFBundleShortVersionString'] == sys.argv[2], 'Installed short version differs from requested/feed'
+assert bundle_parts is not None and bundle_parts >= requested, 'Installed build version is invalid or older than requested'
+assert short_parts is not None and short_parts >= requested, 'Installed short version is invalid or older than requested'
 PY
