@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-17T01:23:21.461Z",
+  "last_full_scan": "2026-12-17T23:54:47.997Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -3299,11 +3299,10 @@
       "name": "Garmin Express"
     },
     "gdevelop": {
-      "last_checked": "2026-01-16T13:27:45.057Z",
-      "bundle_id": "com.gdevelop",
-      "previous_bundle_id": "com.gdevelop-app.ide",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-17T23:54:47.984Z",
+      "bundle_id": "com.gdevelop-app.ide",
+      "status": "verified",
+      "source": "file",
       "name": "GDevelop"
     },
     "gitfox": {
