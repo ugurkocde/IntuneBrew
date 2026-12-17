@@ -26,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.error
 import urllib.request
 from urllib.parse import urlparse, unquote, parse_qs, urlencode, urljoin
+import xml.etree.ElementTree as ET
 from request_sources import source_token, FORMULA_RECIPES, FORMULA_NAMES, FORMULA_PUBLISHERS, CASK_NAMES
 from version_relation import (BundleObservation, InspectionRefusal, PriorEntry, ReconcileInput,
                               CATALOG_CONSUMER_CAPABILITIES, plan, reconcile,
@@ -1248,7 +1249,6 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/prusaslicer.json",
     "https://formulae.brew.sh/api/cask/openwork.json",
     "https://formulae.brew.sh/api/cask/openwebstart.json",
-    "https://formulae.brew.sh/api/cask/google-chrome.json",
     "https://formulae.brew.sh/api/cask/paseo.json",
     "https://formulae.brew.sh/api/cask/langdock.json",
     "https://formulae.brew.sh/api/cask/phoenix-code.json",
@@ -1745,14 +1745,125 @@ def collect_direct_vendor_dmg(spec, apps_folder="Apps", *, inspect=None, fetch_m
     return app_data
 
 
-# Custom scraper scripts and signed direct-vendor DMG collectors to run
+GOOGLE_CHROME_PKG_URL = "https://dl.google.com/dl/chrome/mac/universal/stable/gcem/GoogleChrome.pkg"
+# The cask health scanner matches literal cask URLs as catalog dependencies.
+GOOGLE_CHROME_CASK_URL = urljoin("https://formulae.brew.sh/api/cask/", "google-chrome.json")
+GOOGLE_CHROME_BUNDLE_ID = "com.google.Chrome"
+GOOGLE_CHROME_INSTALLER_SIGNER = "Developer ID Installer: Google LLC (EQHXZ8M8AV)"
+GOOGLE_CHROME_VERSION_PATTERN = r"[0-9]{1,10}(?:\.[0-9]{1,10}){3}"
+
+
+def _verify_google_chrome_package(package):
+    verification_options = dict(
+        capture_output=True, text=True, timeout=120, env={**os.environ, "LC_ALL": "C"}
+    )
+    signature = subprocess.run(
+        ["/usr/sbin/pkgutil", "--check-signature", str(package)], **verification_options
+    )
+    status = "Status: signed by a developer certificate issued by Apple for distribution"
+    lines = [line.strip() for line in signature.stdout.splitlines()]
+    if signature.returncode != 0 or status not in lines or "Certificate Chain:" not in lines:
+        raise ValueError("unexpected enterprise package signature")
+    chain = lines[lines.index("Certificate Chain:") + 1:]
+    leaf = next((line for line in chain if line.startswith("1. ")), None)
+    if leaf != f"1. {GOOGLE_CHROME_INSTALLER_SIGNER}":
+        raise ValueError("unexpected enterprise package signature")
+
+    assessment = subprocess.run(
+        ["/usr/sbin/spctl", "--assess", "--type", "install", "--verbose=2", str(package)],
+        **verification_options,
+    )
+    sources = (assessment.stdout + "\n" + assessment.stderr).splitlines()
+    if assessment.returncode != 0 or "source=Notarized Developer ID" not in sources:
+        raise ValueError("enterprise package was not accepted as notarized")
+
+
+def _google_chrome_package_version(expanded):
+    metadata = list(expanded.rglob("PackageInfo"))
+    distribution = expanded / "Distribution"
+    if distribution.is_file():
+        metadata.append(distribution)
+    versions = {
+        bundle.attrib["CFBundleShortVersionString"]
+        for path in metadata
+        for bundle in ET.parse(path).iter("bundle")
+        if bundle.get("id") == GOOGLE_CHROME_BUNDLE_ID and "CFBundleShortVersionString" in bundle.attrib
+    }
+    if len(versions) != 1:
+        raise ValueError("enterprise package must declare one Chrome bundle version")
+    version = versions.pop()
+    if not re.fullmatch(GOOGLE_CHROME_VERSION_PATTERN, version):
+        raise ValueError("invalid Chrome bundle version in enterprise package")
+    return version
+
+
+def collect_google_chrome(apps_folder="Apps"):
+    """Collect Chrome's version and SHA-256 from the same signed enterprise package."""
+    catalog = Path(apps_folder) / "google_chrome.json"
+    with tempfile.TemporaryDirectory(prefix=".google_chrome-", dir=catalog.parent) as directory:
+        stage = Path(directory)
+        package = stage / "GoogleChrome.pkg"
+        with package.open("w+b") as target:
+            try:
+                size = _stream_to_temp_file(
+                    GOOGLE_CHROME_PKG_URL, DOWNLOAD_USER_AGENTS[0], target, https_only=True
+                )
+            except (requests.RequestException, _OversizedDownload):
+                raise ValueError("enterprise package download failed") from None
+            if size is None:
+                raise ValueError("enterprise package download failed")
+            target.seek(0)
+            digest = hashlib.sha256()
+            for chunk in iter(lambda: target.read(1024 * 1024), b""):
+                digest.update(chunk)
+
+        _verify_google_chrome_package(package)
+        expanded = stage / "expanded"
+        subprocess.run(
+            ["/usr/sbin/pkgutil", "--expand", str(package), str(expanded)],
+            check=True, capture_output=True, timeout=300,
+        )
+        version = _google_chrome_package_version(expanded)
+
+        try:
+            cask = fetch_cask_data(GOOGLE_CHROME_CASK_URL)
+        except (requests.RequestException, CaskUnavailableError, ValueError):
+            cask = None
+        cask_version = cask.get("version") if isinstance(cask, dict) else None
+        if not isinstance(cask_version, str) or not re.fullmatch(GOOGLE_CHROME_VERSION_PATTERN, cask_version):
+            print("Google Chrome Homebrew version cross-check unavailable")
+        elif cask_version != version:
+            print(f"Google Chrome enterprise package version {version} differs from Homebrew {cask_version}")
+
+        app_data = {
+            "name": "Google Chrome",
+            "description": "Web browser",
+            "version": version,
+            "url": GOOGLE_CHROME_PKG_URL,
+            "vendor_url": GOOGLE_CHROME_PKG_URL,
+            "bundleId": GOOGLE_CHROME_BUNDLE_ID,
+            "homepage": "https://www.google.com/chrome/",
+            "fileName": f"GoogleChrome-{version}.pkg",
+            "type": "pkg",
+            "changelog": "https://chromereleases.googleblog.com/",
+            "category": "Browsers",
+            "publisher": "Google LLC",
+            "sha": digest.hexdigest(),
+        }
+        pending = stage / catalog.name
+        pending.write_text(json.dumps(app_data, indent=2) + "\n", encoding="utf-8")
+        pending.replace(catalog)
+    return app_data
+
+
+# Custom scraper scripts and signed direct-vendor collectors to run
 custom_scrapers = [
     ".github/scripts/scrapers/fontagent.sh",
     ".github/scripts/scrapers/aircall_workspace.sh",
     ".github/scripts/scrapers/remotehelp.sh",
     ".github/scripts/scrapers/starface.sh",
     # Chrome uses the enterprise PKG so Keystone is registered and self-updates work (Issue #203)
-    ".github/scripts/scrapers/google_chrome.sh",
+    collect_google_chrome,
     # Wazuh is not in Homebrew; version is tracked from GitHub releases (Issue #97)
     ".github/scripts/scrapers/wazuh_agent.sh",
     *DIRECT_VENDOR_DMG_APPS,
@@ -3940,8 +4051,17 @@ def main():
             collection_failures.append({"cask": get_cask_token(url), "stage": "collection"})
             print(f"Error processing PKG in DMG app {url}: {str(e)}")
 
-    # Run custom scrapers and direct-vendor DMG collectors and update apps_info accordingly
+    # Run custom scrapers and direct-vendor collectors.
     for scraper in custom_scrapers:
+        if scraper is collect_google_chrome:
+            try:
+                app_data = collect_google_chrome(apps_folder=apps_folder)
+                supported_apps.append(app_data["name"])
+                print(f"Saved Google Chrome enterprise package ({app_data['version']})")
+            except Exception as e:
+                collection_failures.append({"file": "google_chrome.json", "stage": "direct_vendor_pkg"})
+                print(f"Error collecting Google Chrome enterprise package: {e}")
+            continue
         if isinstance(scraper, DirectVendorDmgApp):
             try:
                 app_data = collect_direct_vendor_dmg(scraper, apps_folder=apps_folder)
@@ -3967,7 +4087,7 @@ def main():
     # After custom scrapers run, calculate hashes for direct downloads
     print("\n📊 Checking custom scraper outputs for missing hashes...")
     for scraper in custom_scrapers:
-        if isinstance(scraper, DirectVendorDmgApp):
+        if not isinstance(scraper, str):
             continue
         json_file = os.path.join(apps_folder, os.path.basename(scraper).replace('.sh', '.json'))
         if os.path.exists(json_file):
