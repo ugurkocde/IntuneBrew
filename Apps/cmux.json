@@ -11,5 +11,7 @@
   "sha": "d7ba754b78b89b7cfbb52f4b98cfe8308f72e9f80b9c1df9f99692bae8de016d",
   "category": "Developer Tools",
   "publisher": "cmux",
-  "previous_version": "0.65.2"
+  "previous_version": "0.65.2",
+  "deprecated": true,
+  "deprecation_reason": "held: published release 2.0.0 was withdrawn by the vendor (download returns 404) and the current Homebrew release cannot be verified against it"
 }
