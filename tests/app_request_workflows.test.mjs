@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 const read = file => readFileSync(new URL(`../.github/workflows/${file}`, import.meta.url), 'utf8');
@@ -44,4 +45,15 @@ test('GitHub script blocks in the request workflows remain valid JavaScript', ()
       assert.doesNotThrow(() => new AsyncFunction('github', 'context', 'core', 'require', script));
     }
   }
+});
+
+test('all nine vendor downloads still invoke download_vendor.sh', () => {
+  const calls = [...build.matchAll(/^ +if (?:! )?bash "\$WORKSPACE_DIR\/\.github\/scripts\/download_vendor\.sh" "\$url" "[^"\n]+"; then$/gm)];
+  assert.equal(calls.length, 9);
+});
+
+test('the packaging workflow is byte-identical to base commit 812081d6', () => {
+  const bytes = readFileSync(new URL('../.github/workflows/build-app-packages.yml', import.meta.url));
+  const blob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+  assert.equal(blob, '9088bee2d2898d5392608fca6370654a684c9d4a');
 });

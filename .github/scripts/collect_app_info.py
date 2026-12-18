@@ -3336,6 +3336,25 @@ def font_only_payload(raw_cask):
     return {'source_url': url, 'archive_sha256': checksum, 'files': files}
 
 
+def repackaged_vendor_sha256(data, vendor_url):
+    checksum = data.get("sha256")
+    if (vendor_url != data.get("url") or not isinstance(checksum, str)
+            or not re.fullmatch(r"[a-fA-F0-9]{64}", checksum)):
+        return None
+
+    # Collection uses Homebrew's top-level (default arm64) URL. If Homebrew
+    # supplies an arm64 macOS override with a different source or digest,
+    # leave the checksum unset without changing which artifact we package.
+    checksum = checksum.lower()
+    for platform, variation in (data.get("variations") or {}).items():
+        if platform == "arm64" or (platform.startswith("arm64_") and platform != "arm64_linux"):
+            declared = variation.get("sha256", checksum)
+            if (variation.get("url", vendor_url) != vendor_url
+                    or not isinstance(declared, str) or declared.lower() != checksum):
+                return None
+    return checksum
+
+
 def get_homebrew_app_info(json_url, needs_packaging=False, is_pkg_in_dmg=False, is_pkg_in_pkg=False, is_pkg=False):
     cask_token = get_cask_token(json_url)
     if json_url in cask_cache:
@@ -3429,6 +3448,11 @@ def get_homebrew_app_info(json_url, needs_packaging=False, is_pkg_in_dmg=False, 
     if (not needs_packaging and not is_pkg_in_dmg and not is_pkg_in_pkg
             and isinstance(checksum, str) and re.fullmatch(r"[a-fA-F0-9]{64}", checksum)):
         app_info["sha"] = checksum.lower()
+
+    if (needs_packaging or is_pkg_in_dmg or is_pkg_in_pkg) and not is_formula and cask_token != "cursor":
+        vendor_checksum = repackaged_vendor_sha256(data, vendor_url)
+        if vendor_checksum is not None:
+            app_info["vendor_sha256"] = vendor_checksum
 
     if needs_packaging:
         app_info["type"] = "app"
@@ -3941,6 +3965,9 @@ def main():
                     existing_data.pop("bundleIdEvidence", None)
                     existing_data["type"] = "app"
                     existing_data["vendor_url"] = app_info["vendor_url"]
+                    existing_data.pop("vendor_sha256", None)
+                    if "vendor_sha256" in app_info:
+                        existing_data["vendor_sha256"] = app_info["vendor_sha256"]
                     if 'font_payload' in app_info:
                         existing_data['font_payload'] = app_info['font_payload']
                         existing_data['bundleId'] = app_info['bundleId']
@@ -4012,7 +4039,8 @@ def main():
                                 and existing_data[key] == 'com.intunebrew.' + sanitize_filename(display_name)):
                             continue  # A font receipt is not a vendor app bundle ID.
                         if key not in ["version", "url", "sha", "previous_version", "deprecated", "deprecation_reason",
-                                       "type", "homebrew_cask", "vendor_url", "font_payload", "bundleIdEvidence"]:
+                                       "type", "homebrew_cask", "vendor_url", "vendor_sha256",
+                                       "font_payload", "bundleIdEvidence"]:
                             app_info[key] = existing_data[key]
                     
                     # Update version, url, sha and previous_version
@@ -4118,7 +4146,8 @@ def main():
                                 and existing_data[key] == 'com.intunebrew.' + sanitize_filename(display_name)):
                             continue
                         if key not in ["version", "url", "previous_version", "deprecated", "deprecation_reason",
-                                       "type", "homebrew_cask", "vendor_url", "font_payload", "bundleIdEvidence"]:
+                                       "type", "homebrew_cask", "vendor_url", "vendor_sha256",
+                                       "font_payload", "bundleIdEvidence"]:
                             app_info[key] = existing_data[key]
                     
                     # Update version, url and previous_version
@@ -4196,7 +4225,8 @@ def main():
                                 and existing_data[key] == 'com.intunebrew.' + sanitize_filename(display_name)):
                             continue
                         if key not in ["version", "url", "sha", "previous_version", "deprecated", "deprecation_reason",
-                                       "type", "homebrew_cask", "vendor_url", "font_payload", "bundleIdEvidence"]:
+                                       "type", "homebrew_cask", "vendor_url", "vendor_sha256",
+                                       "font_payload", "bundleIdEvidence"]:
                             app_info[key] = existing_data[key]
                     
                     # Update version, url, sha and previous_version
@@ -4267,7 +4297,8 @@ def main():
                                 and existing_data[key] == 'com.intunebrew.' + sanitize_filename(display_name)):
                             continue
                         if key not in ["version", "url", "previous_version", "deprecated", "deprecation_reason",
-                                       "type", "homebrew_cask", "vendor_url", "font_payload", "bundleIdEvidence"]:
+                                       "type", "homebrew_cask", "vendor_url", "vendor_sha256",
+                                       "font_payload", "bundleIdEvidence"]:
                             app_info[key] = existing_data[key]
                     
                     # Update version, url and previous_version
