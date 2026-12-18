@@ -11,5 +11,12 @@
   "sha": "f93d1d954717d8433c2c429454a88293fe99fb61961905a2f1e4bc618f539865",
   "category": "Developer Tools",
   "publisher": "Requestly",
-  "previous_version": "26.12.16"
+  "previous_version": "26.12.16",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f93d1d954717d8433c2c429454a88293fe99fb61961905a2f1e4bc618f539865",
+    "url": "https://github.com/requestly/requestly-desktop-app/releases/download/v26.12.16/Requestly-26.12.16-arm64.dmg",
+    "appName": "Requestly.app",
+    "bundleId": "io.requestly.beta"
+  }
 }

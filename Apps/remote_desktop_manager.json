@@ -12,5 +12,12 @@
   "changelog": "https://devolutions.net/remote-desktop-manager/release-notes/",
   "category": "Productivity",
   "publisher": "Devolutions inc.",
-  "previous_version": "2027.1.0.6"
+  "previous_version": "2027.1.0.6",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ab71d047f88941f424469b812e2c5a77b59011819c066d3a42ab89fd0de89231",
+    "url": "https://cdn.devolutions.net/download/Mac/Devolutions.RemoteDesktopManager.Mac.2027.1.0.6.dmg",
+    "appName": "Remote Desktop Manager.app",
+    "bundleId": "com.devolutions.remotedesktopmanager"
+  }
 }

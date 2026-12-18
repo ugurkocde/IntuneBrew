@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-18T00:26:34.241465Z",
-  "lastFullSyncAt": "2026-12-18T00:26:34.241465Z",
+  "lastPublishedAt": "2026-12-18T00:46:53.397096Z",
+  "lastFullSyncAt": "2026-12-18T00:46:53.397096Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -102,15 +102,7 @@
       "stage": "collection"
     },
     {
-      "app": "mural",
-      "stage": "collection"
-    },
-    {
       "app": "nvidia_geforce_now",
-      "stage": "collection"
-    },
-    {
-      "app": "openshot_video_editor",
       "stage": "collection"
     },
     {
@@ -179,8 +171,8 @@
     }
   ],
   "appCount": 1164,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50186146220",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50191579937",
   "identityBackfill": {
-    "lastAttempted": "qobuz"
+    "lastAttempted": "trezor-suite"
   }
 }

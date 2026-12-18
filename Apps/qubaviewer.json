@@ -4,12 +4,19 @@
   "version": "2.1.0",
   "url": "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-macos-arm64.dmg",
   "vendor_url": "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-macos-arm64.dmg",
-  "bundleId": "org.quba-viewer.quba.2",
+  "bundleId": "org.quba.viewer.manager",
   "homepage": "https://quba-viewer.org/",
   "homebrew_cask": "quba",
   "fileName": "Quba-2.1.0-macos-arm64.dmg",
   "sha": "d6a8e95eac923e69c77e5e137d20b34370a13a853f039193d11c8762b43f0dba",
   "category": "Productivity",
   "publisher": "Quba",
-  "previous_version": "2.1.0"
+  "previous_version": "2.1.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d6a8e95eac923e69c77e5e137d20b34370a13a853f039193d11c8762b43f0dba",
+    "url": "https://github.com/ZUGFeRD/quba-viewer/releases/download/v2.1.0/Quba-2.1.0-macos-arm64.dmg",
+    "appName": "Quba.app",
+    "bundleId": "org.quba.viewer.manager"
+  }
 }

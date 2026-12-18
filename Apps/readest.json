@@ -11,5 +11,12 @@
   "sha": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
   "category": "Media",
   "publisher": "Readest",
-  "previous_version": "0.12.26"
+  "previous_version": "0.12.26",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
+    "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
+    "appName": "Readest.app",
+    "bundleId": "com.bilingify.readest"
+  }
 }

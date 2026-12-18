@@ -11,5 +11,12 @@
   "sha": "3cdd90a0373d1b9ca2adb9af7105f7084dc045f9e41122f1f95cca1d91208cd6",
   "category": "Productivity",
   "publisher": "Raindrop.io",
-  "previous_version": "5.8.7"
+  "previous_version": "5.8.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "3cdd90a0373d1b9ca2adb9af7105f7084dc045f9e41122f1f95cca1d91208cd6",
+    "url": "https://github.com/raindropio/desktop/releases/download/v5.8.7/Raindrop-arm64.dmg",
+    "appName": "Raindrop.io.app",
+    "bundleId": "io.raindrop.macapp"
+  }
 }

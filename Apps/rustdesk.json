@@ -11,5 +11,12 @@
   "sha": "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a",
   "category": "Utilities",
   "publisher": "RustDesk",
-  "previous_version": "1.5.5"
+  "previous_version": "1.5.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a",
+    "url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg",
+    "appName": "RustDesk.app",
+    "bundleId": "com.carriez.rustdesk"
+  }
 }

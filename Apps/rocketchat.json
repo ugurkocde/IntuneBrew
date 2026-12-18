@@ -11,5 +11,12 @@
   "sha": "6490789c850525c6051b351b0257dee044dab0aa04399e2ddbb17c55eaf34b28",
   "category": "Communication",
   "publisher": "Rocket.Chat Technologies Ltd.",
-  "previous_version": "4.20.0"
+  "previous_version": "4.20.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6490789c850525c6051b351b0257dee044dab0aa04399e2ddbb17c55eaf34b28",
+    "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-mac.dmg",
+    "appName": "Rocket.Chat.app",
+    "bundleId": "chat.rocket"
+  }
 }

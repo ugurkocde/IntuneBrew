@@ -11,5 +11,12 @@
   "sha": "a8ea2d9d612cda1917bb7c68f358f1422f58024a2c6a8880f1828da53414c720",
   "category": "Media",
   "publisher": "Recut, Inc.",
-  "previous_version": "5.1.7"
+  "previous_version": "5.1.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a8ea2d9d612cda1917bb7c68f358f1422f58024a2c6a8880f1828da53414c720",
+    "url": "https://updates.getrecut.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzQ1LCJwdXIiOiJibG9iX2lkIn19--ec3deb1b953653f02185e2029aa5935a576da0ed/Recut_5.1.7_universal.dmg",
+    "appName": "Recut.app",
+    "bundleId": "co.tinywins.recut"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "4800f84fbbdc78de3371e6dda65126703906dc592c5aaaa8d54ddb88a0bc7ef6",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1"
+  "previous_version": "2026.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4800f84fbbdc78de3371e6dda65126703906dc592c5aaaa8d54ddb88a0bc7ef6",
+    "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.dmg",
+    "appName": "RubyMine.app",
+    "bundleId": "com.jetbrains.rubymine"
+  }
 }

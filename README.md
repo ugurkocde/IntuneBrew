@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1164-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -692,9 +692,10 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-18T00:26:34.241465Z*
+*Last checked: 2026-12-18T00:46:53.397096Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
@@ -760,7 +761,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | wavebox | 159.3.49.2 | 159.3.54.2 |
 | webstorm | 2026.3.1 | 2026.3.2 |
 
-43 app updates could not be published. See [catalog sync status](catalog-sync.json).
+41 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
