@@ -11,5 +11,12 @@
   "sha": "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567",
   "category": "Design",
   "publisher": "LightBurn Software",
-  "previous_version": "2.2.02"
+  "previous_version": "2.2.02",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567",
+    "url": "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v2.2.02/LightBurn.V2.2.02.dmg",
+    "appName": "LightBurn.app",
+    "bundleId": "com.LightBurnSoftware.LightBurn"
+  }
 }

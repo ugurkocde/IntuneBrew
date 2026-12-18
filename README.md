@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1160-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -696,15 +696,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-18T08:59:26.534418Z*
+*Last checked: 2026-12-18T10:24:57.647602Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
 | garmin express | 8.0.0.0 | 8.0.1.0 |
 
-42 app updates could not be published. See [catalog sync status](catalog-sync.json).
+44 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -972,7 +973,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/datagrip.png' width='32' height='32'> DataGrip | 2026.3.2 |
 | <img src='Logos/db_browser_for_sqlite.png' width='32' height='32'> DB Browser for SQLite | 3.13.1 |
 | <img src='Logos/dbeaver_community_edition.png' width='32' height='32'> DBeaver Community Edition | 26.3.0 |
-| <img src='Logos/dbgate.png' width='32' height='32'> DbGate | 7.4.0 |
 | <img src='Logos/ddpm.png' width='32' height='32'> DDPM | 2.3.0.2005 |
 | <img src='Logos/deckset.png' width='32' height='32'> Deckset | 2.1.1 |
 | <img src='Logos/deepgit.png' width='32' height='32'> DeepGit | 26.1.003 |

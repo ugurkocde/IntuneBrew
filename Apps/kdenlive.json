@@ -11,5 +11,12 @@
   "sha": "cce81689424ecc5a8b70ba442d4c8bdb7e7842724f3675dd4b7ec690fa860b65",
   "category": "Media",
   "publisher": "Kdenlive Team",
-  "previous_version": "26.12"
+  "previous_version": "26.12",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "cce81689424ecc5a8b70ba442d4c8bdb7e7842724f3675dd4b7ec690fa860b65",
+    "url": "https://cdn.download.kde.org/stable/kdenlive/26.12/macOS/kdenlive-26.12.0-arm64.dmg",
+    "appName": "kdenlive.app",
+    "bundleId": "org.kde.Kdenlive"
+  }
 }

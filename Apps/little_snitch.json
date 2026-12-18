@@ -12,5 +12,12 @@
   "changelog": "https://www.obdev.at/products/littlesnitch/releasenotes.html",
   "category": "Security",
   "publisher": "Objective Development Software GmbH",
-  "previous_version": "7.0"
+  "previous_version": "7.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "dc71a9f8f8e1c2d1b5ab52c043a4d7b163f1c042381eae5676886e1c37ce5fcd",
+    "url": "https://www.obdev.at/downloads/littlesnitch/LittleSnitch-7.0.dmg",
+    "appName": "Little Snitch.app",
+    "bundleId": "at.obdev.littlesnitch"
+  }
 }

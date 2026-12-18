@@ -11,5 +11,12 @@
   "sha": "fcf3f7b3403de65d758659a38b622f1cfbe692b9fb998eaf44a3b79eb2346633",
   "category": "Utilities",
   "publisher": "LaunchOS",
-  "previous_version": "2.5.1"
+  "previous_version": "2.5.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fcf3f7b3403de65d758659a38b622f1cfbe692b9fb998eaf44a3b79eb2346633",
+    "url": "https://static.remixdesign.app/launchos/LaunchOS-2.5.1-546.dmg",
+    "appName": "LaunchOS.app",
+    "bundleId": "app.remixdesign.LaunchOS"
+  }
 }

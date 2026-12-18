@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Stick Software",
   "previous_version": "1.10",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "086e098bdc2178cff9d429ebd526c61f2c7c234f35126bc751f9012ebfa09a62",
+    "url": "https://downloads.sticksoftware.com/Jiggler.dmg",
+    "appName": "Jiggler.app",
+    "bundleId": "com.stick.app.jiggler"
+  },
   "sha": "086e098bdc2178cff9d429ebd526c61f2c7c234f35126bc751f9012ebfa09a62"
 }

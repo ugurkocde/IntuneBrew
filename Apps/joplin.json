@@ -12,5 +12,12 @@
   "changelog": "https://github.com/laurent22/joplin/releases",
   "category": "Productivity",
   "publisher": "Joplin Team",
-  "previous_version": "3.7.24"
+  "previous_version": "3.7.24",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e",
+    "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
+    "appName": "Joplin.app",
+    "bundleId": "net.cozic.joplin-desktop"
+  }
 }

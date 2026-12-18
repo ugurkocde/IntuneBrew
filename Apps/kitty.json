@@ -12,5 +12,12 @@
   "changelog": "https://github.com/kovidgoyal/kitty/releases",
   "category": "Developer Tools",
   "publisher": "Kovid Goyal",
-  "previous_version": "0.51.1"
+  "previous_version": "0.51.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e",
+    "url": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg",
+    "appName": "kitty.app",
+    "bundleId": "net.kovidgoyal.kitty"
+  }
 }

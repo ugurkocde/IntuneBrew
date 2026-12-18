@@ -11,5 +11,12 @@
   "sha": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a",
   "category": "Communication",
   "publisher": "8x8, Inc.",
-  "previous_version": "2026.12.1"
+  "previous_version": "2026.12.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a",
+    "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.dmg",
+    "appName": "Jitsi Meet.app",
+    "bundleId": "org.jitsi.jitsi-meet"
+  }
 }

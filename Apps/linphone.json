@@ -11,5 +11,12 @@
   "sha": "71c66dc98d1fb6b66d995bc70e3bb3946ac2aaa46717a0ead2c3f1ea7866cc1b",
   "category": "Communication",
   "publisher": "Belledonne Communications",
-  "previous_version": "6.2.5"
+  "previous_version": "6.2.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "71c66dc98d1fb6b66d995bc70e3bb3946ac2aaa46717a0ead2c3f1ea7866cc1b",
+    "url": "https://download.linphone.org/releases/macosx/app/Linphone-6.2.5-mac.dmg",
+    "appName": "Linphone.app",
+    "bundleId": "com.belledonnecommunications.linphone"
+  }
 }

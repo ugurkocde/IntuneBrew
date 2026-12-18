@@ -11,5 +11,12 @@
   "sha": "a7074c8338e977bc4bd08c5196845e143f0fbf2c507723602d5016439607ed5d",
   "category": "Developer Tools",
   "publisher": "Mirantis, Inc.",
-  "previous_version": "2026.11.261430-latest"
+  "previous_version": "2026.11.261430-latest",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a7074c8338e977bc4bd08c5196845e143f0fbf2c507723602d5016439607ed5d",
+    "url": "https://api.k8slens.dev/binaries/Lens-2026.11.261430-latest-arm64.dmg",
+    "appName": "Lens.app",
+    "bundleId": "com.electron.kontena-lens"
+  }
 }
