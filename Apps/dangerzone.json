@@ -4,7 +4,7 @@
   "version": "0.11.2",
   "url": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg",
   "vendor_url": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg",
-  "bundleId": "media.firstlook.dangerzone",
+  "bundleId": "press.freedom.dangerzone",
   "homepage": "https://dangerzone.rocks/",
   "homebrew_cask": "dangerzone",
   "fileName": "Dangerzone-0.11.2-arm64.dmg",
@@ -22,5 +22,12 @@
   },
   "category": "Security",
   "publisher": "Dangerzone",
-  "previous_version": "0.11.2"
+  "previous_version": "0.11.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "acc8336c119f6437040979af6ac4efafc6dd9592c138c7cdb84e317d2df69f1a",
+    "url": "https://github.com/freedomofpress/dangerzone/releases/download/v0.11.2/Dangerzone-0.11.2-arm64.dmg",
+    "appName": "Dangerzone.app",
+    "bundleId": "press.freedom.dangerzone"
+  }
 }

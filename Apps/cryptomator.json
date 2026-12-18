@@ -21,5 +21,12 @@
   },
   "category": "Security",
   "publisher": "The Cryptomator Project",
-  "previous_version": "1.20.0"
+  "previous_version": "1.20.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "64a264f4b3f313f793170e655bcc28309664eff1005ba81f6baeac1fb113ed4b",
+    "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg",
+    "appName": "Cryptomator.app",
+    "bundleId": "org.cryptomator"
+  }
 }

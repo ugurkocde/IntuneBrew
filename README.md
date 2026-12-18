@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1161-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -695,58 +695,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-18T08:03:05.611093Z*
+*Last checked: 2026-12-18T08:59:26.534418Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| activitywatch | 0.14.3 | 0.14.4 |
-| alcove | 1.7.10 | 1.7.11 |
-| aws client vpn | 6.3.3 | 6.4.0 |
-| beeper | 4.3.418 | 4.3.446 |
-| bettertouchtool | 6.1235 | 6.1239 |
-| bitwarden | 2026.11.1 | 2026.11.2 |
-| clion | 2026.3.1 | 2026.3.2 |
-| codex cli | 0.178.0 | 0.179.0 |
-| datagrip | 2026.3.1 | 2026.3.2 |
-| dia | 1.62.1 | 1.62.2 |
-| dockview | 2.6.7 | 2.6.8 |
-| figma | 126.12.8 | 126.13.7 |
-| funter | 7.1.4 | 7.1.5 |
-| gifox | 2.10.0 | 2.11.0 |
-| goland | 2026.3.1 | 2026.3.2 |
-| google antigravity | 2.41.1 | 2.41.3 |
-| hidden bar | 1.13.4 | 1.14.0 |
-| intellij idea ultimate | 2026.3.1 | 2026.3.2 |
-| jetbrains phpstorm | 2026.3.1 | 2026.3.2 |
-| jetbrains rider | 2026.3.1 | 2026.3.2 |
-| kiro | 1.7.43 | 1.7.54 |
-| lifesize | 3.0.20 | 3.0.21 |
-| loom | 2.0.78 | 2.0.85 |
-| melodics | 5.1.1 | 5.1.24 |
-| memory cleaner | 5.5.5 | 5.5.6 |
-| microsoft auto update | 4.86.26110224 | 4.87.26121439 |
-| microsoft edge | 159.0.4402.55 | 159.0.4402.70 |
-| microsoft excel | 16.115.26112915 | 16.118.26121439 |
-| microsoft office | 16.115.26112915 | 16.118.26121439 |
-| microsoft office businesspro | 16.115.26112915 | 16.118.26121439 |
-| microsoft onenote | 16.115.26112915 | 16.118.26121439 |
-| microsoft outlook | 16.115.26110837 | 16.118.26121439 |
-| microsoft powerpoint | 16.115.26112915 | 16.118.26121439 |
-| microsoft word | 16.115.26112915 | 16.118.26121439 |
-| nektony app cleaner  uninstaller | 10.0.4 | 10.0.5 |
-| nektony maccleaner pro | 4.0.6 | 4.0.7 |
-| okta verify | 9.75.2 | 9.76.1 |
-| opencode | 2.6.1 | 2.6.3 |
-| pycharm | 2026.3.1 | 2026.3.2 |
-| rubymine | 2026.3.1 | 2026.3.2 |
-| rustrover | 2026.3.2 | 2026.3.3 |
-| signal | 8.39.0 | 8.39.1 |
-| squash | 4.0.7 | 4.0.8 |
-| warp | 0.2026.12.09.08.19.01 | 0.2026.12.16.08.18.00 |
+| garmin express | 8.0.0.0 | 8.0.1.0 |
 
-41 app updates could not be published. See [catalog sync status](catalog-sync.json).
+42 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1153,7 +1111,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/fsnotes.png' width='32' height='32'> FSNotes | 7.6.4 |
 | <img src='Logos/funter.png' width='32' height='32'> Funter | 7.1.5 |
 | <img src='Logos/fuset.png' width='32' height='32'> FUSE-T | 1.2.9 |
-| <img src='Logos/garmin_express.png' width='32' height='32'> Garmin Express | 8.0.0.0 |
+| <img src='Logos/garmin_express.png' width='32' height='32'> Garmin Express | 8.0.1.0 |
 | <img src='Logos/gather_town.png' width='32' height='32'> Gather Town | 1.44.2 |
 | <img src='Logos/gdevelop.png' width='32' height='32'> GDevelop | 5.6.289 |
 | <img src='Logos/geany.png' width='32' height='32'> Geany | 2.1 |
@@ -1894,7 +1852,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/whatsapp.png' width='32' height='32'> WhatsApp | 27.1.19 |
 | <img src='Logos/whatsize.png' width='32' height='32'> WhatSize | 8.2.9 |
 | <img src='Logos/whimsical.png' width='32' height='32'> Whimsical | 2026.15.3 |
-| <img src='Logos/whispering.png' width='32' height='32'> Whispering | 7.11.0 |
 | <img src='Logos/wifiman_desktop.png' width='32' height='32'> WiFiman Desktop | 1.3.3 |
 | <img src='Logos/winbox.png' width='32' height='32'> WinBox | 4.5.102000 |
 | <img src='Logos/windowkeys.png' width='32' height='32'> WindowKeys | 3.0.1 |

@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Docker, Inc.",
-  "previous_version": "4.103.0"
+  "previous_version": "4.103.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2e2c002a2d9c0a673145115f3cdbe07fc2ab2e9166be269eb414f359f9d07f7e",
+    "url": "https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg",
+    "appName": "Docker.app",
+    "bundleId": "com.docker.docker"
+  }
 }
