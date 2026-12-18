@@ -302,6 +302,7 @@ class IdentityStreamingAndProgressTests(unittest.TestCase):
                         patch.object(c.shutil, 'which', return_value='/usr/bin/hdiutil'), \
                         patch.object(c, '_stable_budget', return_value=contextlib.nullcontext()), \
                         patch.object(c, 'inspect_dmg_artifact', side_effect=observe) as inspect:
+                    c.calculate_file_hash.return_value = SHA
                     c.main()
                 self.assertEqual([call.args[0] for call in inspect.call_args_list], [data['url'] for data in expected])
                 self.assertEqual(c.identity_budget.artifacts, 40 - len(expected))
@@ -358,10 +359,11 @@ class PinnedCaskChecksumHoldTests(unittest.TestCase):
                 with discovery.run_collector(directory, [url], session=session), \
                         patch.object(c, "observe_bundle_identity", return_value=None) as observe, \
                         patch.object(c, "reconcile_vendor_dmg") as reconcile:
+                    c.calculate_file_hash.return_value = checksum.lower()
                     c.main()
                     self.assertEqual(session.requested, [url])
-                    c.calculate_file_hash.assert_not_called()
                     if held:
+                        c.calculate_file_hash.assert_not_called()
                         observe.assert_not_called()
                         reconcile.assert_not_called()
                         self.assertEqual(path.read_bytes(), before)
@@ -371,6 +373,8 @@ class PinnedCaskChecksumHoldTests(unittest.TestCase):
                     else:
                         observe.assert_called_once()
                         reconcile.assert_called_once()
+                        c.calculate_file_hash.assert_called_once()
+                        self.assertEqual(c.calculate_file_hash.call_args.args, (data["url"],))
                         self.assertEqual(c.collection_failures, [])
                         result = json.loads(path.read_bytes())
                         self.assertEqual(result["version"], data["version"])

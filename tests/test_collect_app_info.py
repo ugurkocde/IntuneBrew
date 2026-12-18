@@ -287,6 +287,7 @@ class OpenVpnPkgMigrationTests(unittest.TestCase):
             path.write_text(json.dumps(existing))
             with run_collector(directory, [], session=session):
                 with patch.object(collect_app_info, "pkg_urls", [self.source]):
+                    collect_app_info.calculate_file_hash.return_value = self.checksum
                     collect_app_info.main()
             result = json.loads(path.read_text())
         self.assertEqual(session.requested, [self.source])

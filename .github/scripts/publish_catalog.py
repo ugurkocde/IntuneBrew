@@ -45,6 +45,36 @@ def valid_package(data):
             and bool(re.fullmatch(r"[a-fA-F0-9]{64}", data.get("sha", ""))))
 
 
+def checksum_progress(previous, progress, direct_checksums, full):
+    """Keep the sweep cursor and the last successful verification of current casks."""
+    previous = previous if isinstance(previous, dict) else {}
+    progress = progress if isinstance(progress, dict) else {}
+    old_verified = previous.get("verified")
+    verified = ({token: record for token, record in old_verified.items()
+                 if isinstance(record, dict) and isinstance(record.get("sha"), str)
+                 and direct_checksums.get(token) == record["sha"]}
+                if isinstance(old_verified, dict) else {})
+    for row in progress.get("results", []):
+        token = row.get("token")
+        sha = row.get("sha")
+        if (row.get("result") == "VERIFIED" and isinstance(sha, str)
+                and re.fullmatch(r"[a-f0-9]{64}", sha)
+                and direct_checksums.get(token) == sha and isinstance(row.get("date"), str)):
+            verified[token] = {"sha": sha, "date": row["date"]}
+
+    record = {"verified": dict(sorted(verified.items()))}
+    for source in (progress if full else {}, previous):
+        cursor = source.get("lastSwept")
+        if isinstance(cursor, str) and re.fullmatch(r"[a-z0-9][a-z0-9+_.@-]{0,199}", cursor):
+            record["lastSwept"] = cursor
+            break
+    for key in ("verifiedCount", "deferredCount"):
+        count = (progress if full else {}).get(key, previous.get(key))
+        if type(count) is int and count >= 0:
+            record[key] = count
+    return record
+
+
 def publish(scope="all"):
     report = load(Path("collection-report.json"), {"failures": [], "collisions": []})
     previous = load(Path("catalog-sync.json"), {})
@@ -68,6 +98,7 @@ def publish(scope="all"):
         restore(Path("Apps") / name)
 
     apps = {}
+    direct_checksums = {}
     updates = []
     excluded = []
     for path in sorted(Path("Apps").glob("*.json")):
@@ -86,6 +117,8 @@ def publish(scope="all"):
             excluded.append(path.stem)
             continue
         apps[path.stem] = f"https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/{path.name}"
+        if data.get("homebrew_cask") and data.get("type") not in REPACKAGED:
+            direct_checksums[data["homebrew_cask"]] = data.get("sha")
         if path.stem == 'azure_cli' and fulfilled_recipe(data) and data.get('packaging_recipe') == 'azure-cli-universal-v1':
             alias = Path('Formulas/azure-cli.json')
             alias.parent.mkdir(exist_ok=True)
@@ -127,6 +160,9 @@ def publish(scope="all"):
         cursor = progress.get("lastAttempted") if isinstance(progress, dict) else None
     if isinstance(cursor, str) and re.fullmatch(r"[a-z0-9][a-z0-9+_.@-]{0,199}", cursor):
         state["identityBackfill"] = {"lastAttempted": cursor}
+    if "checksumVerification" in report or "checksumVerification" in previous:
+        state["checksumVerification"] = checksum_progress(
+            previous.get("checksumVerification"), report.get("checksumVerification"), direct_checksums, full)
     Path("supported_apps.json").write_text(json.dumps(apps, indent=4) + "\n")
     Path("catalog-sync.json").write_text(json.dumps(state, indent=2) + "\n")
     # Preserve the last change list on a quiet scan, but record a genuine check.
