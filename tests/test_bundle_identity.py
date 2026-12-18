@@ -323,14 +323,21 @@ class IdentityStreamingAndProgressTests(unittest.TestCase):
 
 
 class PinnedCaskChecksumHoldTests(unittest.TestCase):
-    pinned_sha = "52b79ad24f14907fad55673761935ba90ce70c6d3248f804a7d302b62bfef828"
+    whispering_sha = "52b79ad24f14907fad55673761935ba90ce70c6d3248f804a7d302b62bfef828"
+    dbgate_sha = "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d"
 
     def test_only_the_pinned_token_and_declared_checksum_are_held(self):
         for token, checksum, held in [
-            ("whispering", self.pinned_sha, True),
-            ("whispering", self.pinned_sha.upper(), True),
+            ("whispering", self.whispering_sha, True),
+            ("whispering", self.whispering_sha.upper(), True),
             ("whispering", SHA, False),
-            ("other-cask", self.pinned_sha, False),
+            ("other-cask", self.whispering_sha, False),
+            ("dbgate", self.dbgate_sha, True),
+            ("dbgate", self.dbgate_sha.upper(), True),
+            ("dbgate", SHA, False),
+            ("other-cask", self.dbgate_sha, False),
+            ("whispering", self.dbgate_sha, False),
+            ("dbgate", self.whispering_sha, False),
         ]:
             with self.subTest(token=token, checksum=checksum), tempfile.TemporaryDirectory() as directory:
                 data = discovery.fixture(token, token, checksum)
@@ -342,7 +349,7 @@ class PinnedCaskChecksumHoldTests(unittest.TestCase):
                     "name": token,
                     "homebrew_cask": token,
                     "version": "1.2.2",
-                    "sha": self.pinned_sha,
+                    "sha": self.dbgate_sha if token == "dbgate" else self.whispering_sha,
                     "deprecated": True,
                     "deprecation_reason": "held for checksum mismatch",
                 }).encode()
