@@ -24,13 +24,5 @@
     ],
     "recorded_at": "2026-12-18T11:39:38.939577+00:00",
     "needs_review": false
-  },
-  {
-    "issue": 511,
-    "casks": [
-      "qoder"
-    ],
-    "recorded_at": "2026-12-18T11:40:02.817472+00:00",
-    "needs_review": false
   }
 ]
