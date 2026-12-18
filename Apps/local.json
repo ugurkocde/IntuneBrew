@@ -11,5 +11,12 @@
   "sha": "845d161115b5d52b9c25fc9c7f0ff0518cf3bb05dd805b9639421283cfb5fb5d",
   "category": "Developer Tools",
   "publisher": "Flywheel, Inc.",
-  "previous_version": "10.2.0"
+  "previous_version": "10.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "845d161115b5d52b9c25fc9c7f0ff0518cf3bb05dd805b9639421283cfb5fb5d",
+    "url": "https://cdn.localwp.com/releases-stable/10.2.0+7022/local-10.2.0-mac-arm64.dmg",
+    "appName": "Local.app",
+    "bundleId": "com.getflywheel.lightning.local"
+  }
 }

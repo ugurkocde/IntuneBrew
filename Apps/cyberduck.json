@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "5dbd2d38412a1f6cca7eb90544210d4f6063dd4556e4c0ecabdcf362fcf9da1f",
   "changelog": "https://cyberduck.io/changelog/",
-  "previous_version": "9.6.0",
+  "previous_version": "9.7.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:24:25Z",
     "qa_result": "Installation successful and verified",

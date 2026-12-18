@@ -12,5 +12,12 @@
   "changelog": "https://www.mongodb.com/docs/compass/current/release-notes/",
   "category": "Developer Tools",
   "publisher": "MongoDB, Inc.",
-  "previous_version": "1.54.1"
+  "previous_version": "1.54.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "adb27d0c46810c670e634a6c8547cdbe89486b95dbda75d53a7bf00db8ce8c9b",
+    "url": "https://downloads.mongodb.com/compass/mongodb-compass-1.54.1-darwin-arm64.dmg",
+    "appName": "MongoDB Compass.app",
+    "bundleId": "com.mongodb.compass"
+  }
 }

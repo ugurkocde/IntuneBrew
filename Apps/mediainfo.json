@@ -11,5 +11,12 @@
   "sha": "261fe4ede58830364f0b06c45256a11002e4c5265bea892682f87002c263a92f",
   "category": "Utilities",
   "publisher": "MediaArea.net",
-  "previous_version": "26.10"
+  "previous_version": "26.12",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "261fe4ede58830364f0b06c45256a11002e4c5265bea892682f87002c263a92f",
+    "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Mac.dmg",
+    "appName": "MediaInfo.app",
+    "bundleId": "net.mediaarea.mediainfo.mac-old"
+  }
 }

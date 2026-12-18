@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-17T23:53:42.193752Z",
-  "lastFullSyncAt": "2026-12-17T23:53:42.193752Z",
+  "lastPublishedAt": "2026-12-18T00:26:34.241465Z",
+  "lastFullSyncAt": "2026-12-18T00:26:34.241465Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -66,10 +66,6 @@
       "stage": "collection"
     },
     {
-      "app": "funter",
-      "stage": "collection"
-    },
-    {
       "app": "goodsync",
       "stage": "collection"
     },
@@ -106,7 +102,15 @@
       "stage": "collection"
     },
     {
+      "app": "mural",
+      "stage": "collection"
+    },
+    {
       "app": "nvidia_geforce_now",
+      "stage": "collection"
+    },
+    {
+      "app": "openshot_video_editor",
       "stage": "collection"
     },
     {
@@ -175,8 +179,8 @@
     }
   ],
   "appCount": 1164,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50181641656",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50186146220",
   "identityBackfill": {
-    "lastAttempted": "lm-studio"
+    "lastAttempted": "qobuz"
   }
 }

@@ -11,5 +11,12 @@
   "sha": "6bd5547dff9c9bdaeb7199a20120a389385c8a1a5c877ef48fc6f1baedee2913",
   "category": "Productivity",
   "publisher": "OpenWhispr",
-  "previous_version": "1.12.7"
+  "previous_version": "1.12.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6bd5547dff9c9bdaeb7199a20120a389385c8a1a5c877ef48fc6f1baedee2913",
+    "url": "https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.7/OpenWhispr-1.12.7-arm64.dmg",
+    "appName": "OpenWhispr.app",
+    "bundleId": "com.gizmolabs.openwhispr"
+  }
 }

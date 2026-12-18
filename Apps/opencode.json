@@ -11,5 +11,12 @@
   "sha": "a960a66005d58086c3fdb155de280fea45f355160e9ecdb0a0142c1662ec0090",
   "category": "Developer Tools",
   "publisher": "OpenCode",
-  "previous_version": "2.5.1"
+  "previous_version": "2.6.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a960a66005d58086c3fdb155de280fea45f355160e9ecdb0a0142c1662ec0090",
+    "url": "https://opencode.ai/files/bin/2.6.1/opencode-desktop-mac-arm64.dmg",
+    "appName": "OpenCode.app",
+    "bundleId": "ai.opencode.desktop"
+  }
 }

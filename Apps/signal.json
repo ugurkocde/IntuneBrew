@@ -9,7 +9,7 @@
   "fileName": "signal_8.39.0.pkg",
   "type": "app",
   "sha": "f33d4574fe7ea4a573671252f4008525fa8957937353d14a560b641ff175496d",
-  "previous_version": "8.38.0",
+  "previous_version": "8.39.0",
   "category": "Communication",
   "publisher": "Signal Foundation",
   "homebrew_cask": "signal"

@@ -12,5 +12,12 @@
   "category": "Utilities",
   "publisher": "Titanium Software",
   "previous_version": "5.1.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5c07ae58576c45efc25c618da9199ffed9fa50758a12aaad58fa90c1b3a98ac4",
+    "url": "https://www.titanium-software.fr/download/27/OnyX.dmg",
+    "appName": "OnyX.app",
+    "bundleId": "com.titanium.OnyX"
+  },
   "sha": "5c07ae58576c45efc25c618da9199ffed9fa50758a12aaad58fa90c1b3a98ac4"
 }

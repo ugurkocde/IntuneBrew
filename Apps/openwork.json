@@ -11,5 +11,12 @@
   "sha": "80966586d433f6f5c65f025b10ddf28b545fd8363e48ecdcf6605f6db91c4f19",
   "category": "Developer Tools",
   "publisher": "OpenWork Labs",
-  "previous_version": "0.18.81"
+  "previous_version": "0.18.81",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "80966586d433f6f5c65f025b10ddf28b545fd8363e48ecdcf6605f6db91c4f19",
+    "url": "https://github.com/different-ai/openwork/releases/download/v0.18.81/openwork-mac-arm64-0.18.81.dmg",
+    "appName": "OpenWork.app",
+    "bundleId": "com.differentai.openwork"
+  }
 }

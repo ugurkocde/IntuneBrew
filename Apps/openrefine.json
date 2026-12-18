@@ -11,5 +11,12 @@
   "sha": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
   "category": "Developer Tools",
   "publisher": "OpenRefine",
-  "previous_version": "3.10.1"
+  "previous_version": "3.10.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
+    "url": "https://github.com/OpenRefine/OpenRefine/releases/download/3.10.1/openrefine-mac-3.10.1.dmg",
+    "appName": "OpenRefine.app",
+    "bundleId": "com.google.refine.Refine"
+  }
 }

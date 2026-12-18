@@ -11,5 +11,12 @@
   "sha": "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8",
   "category": "Productivity",
   "publisher": "The Omni Group",
-  "previous_version": "6.4.1"
+  "previous_version": "6.4.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8",
+    "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg",
+    "appName": "OmniOutliner.app",
+    "bundleId": "com.omnigroup.OmniOutliner6"
+  }
 }

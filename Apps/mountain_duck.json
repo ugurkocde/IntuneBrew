@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "b9e392bb2fe0b4254ab034c091170e033dbfeefbaabca29ba735e53a09999c4e",
   "changelog": "https://mountainduck.io/changelog/",
-  "previous_version": "5.4.0",
+  "previous_version": "5.5.0",
   "category": "Utilities",
   "publisher": "iterate GmbH",
   "homebrew_cask": "mountain-duck"

@@ -9,7 +9,7 @@
   "fileName": "busycal_2026.4.9.pkg",
   "type": "app",
   "sha": "201a6be3776d9ebecf710d7ea5294ac16bd10f3ca2e18bc89b2abac8cd39715f",
-  "previous_version": "2026.4.8",
+  "previous_version": "2026.4.9",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:45:22Z",
     "qa_result": "Installation successful and verified",

@@ -12,5 +12,12 @@
   "changelog": "https://www.notion.so/desktop-release-notes",
   "category": "Productivity",
   "publisher": "Notion Labs, Inc.",
-  "previous_version": "7.48.0"
+  "previous_version": "7.48.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d9138909b74e7c40666f714e0d7cd79e11129e77260c1246ae40b4314d871c8b",
+    "url": "https://desktop-release.notion-static.com/Notion-7.48.0-arm64.dmg",
+    "appName": "Notion.app",
+    "bundleId": "notion.id"
+  }
 }

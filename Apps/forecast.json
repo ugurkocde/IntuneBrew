@@ -9,7 +9,7 @@
   "fileName": "forecast_0.9.7.pkg",
   "type": "app",
   "sha": "7d9a71413bc45dcf5b2db278d010d69ff63438ac6a430201db78bb66f736eb63",
-  "previous_version": "0.9.6",
+  "previous_version": "0.9.7",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:11:25Z",
     "qa_result": "Installation successful and verified",

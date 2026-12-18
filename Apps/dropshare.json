@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "7d5007261bbef7fcc996169a89c136feba0a79f08f10dfcd0b161288efec417a",
   "changelog": "https://dropshare.app/changelog/",
-  "previous_version": "6.17",
+  "previous_version": "6.18",
   "qa_info": {
     "qa_timestamp": "2025-05-12T14:23:44Z",
     "qa_result": "Installation successful and verified",
