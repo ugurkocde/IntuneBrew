@@ -10,5 +10,7 @@
   "sha": "c8776beba7150d31ade8f50f86305d6eaaa5c600dfe165780cd6ff2c29b3b63d",
   "previous_version": "45.6.1.32593",
   "category": "Communication",
-  "publisher": "Cisco Systems, Inc."
+  "publisher": "Cisco Systems, Inc.",
+  "deprecated": true,
+  "deprecation_reason": "superseded by the Webex entry (Apps/webex.json), which tracks the same vendor download; this legacy entry is no longer updated"
 }
