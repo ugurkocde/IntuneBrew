@@ -1,22 +1,15 @@
 {
   "name": "Memory Cleaner",
   "description": "Free up RAM manually and automatically",
-  "version": "5.5.5",
-  "url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=280",
-  "vendor_url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=280",
+  "version": "5.5.6",
+  "url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=285",
+  "vendor_url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=285",
   "bundleId": "com.nektony.Memory-Cleaner-SIII",
   "homepage": "https://nektony.com/memory-cleaner",
   "homebrew_cask": "memory-cleaner",
   "fileName": "memory-cleaner.dmg",
-  "sha": "315abffee4aed44c6d901052dab1c823360d68f396e2a348929a1f8ea96db968",
+  "sha": "90fc441d11083bb3160ac22f7e6fb82627b11f8a1243b0bbdf04a07365100b69",
   "category": "Utilities",
   "publisher": "Nektony Ltd.",
-  "previous_version": "5.5.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "315abffee4aed44c6d901052dab1c823360d68f396e2a348929a1f8ea96db968",
-    "url": "https://download.nektony.com/download/memory-cleaner/dmg/memory-cleaner.dmg?build=280",
-    "appName": "Memory Cleaner 5.app",
-    "bundleId": "com.nektony.Memory-Cleaner-SIII"
-  }
+  "previous_version": "5.5.5"
 }

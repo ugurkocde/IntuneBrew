@@ -1,14 +1,14 @@
 {
   "name": "Goland",
   "description": "Go (golang) IDE",
-  "version": "2026.3.1",
-  "url": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
-  "vendor_url": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
+  "version": "2026.3.2",
+  "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg",
+  "vendor_url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg",
   "bundleId": "com.jetbrains.goland",
   "homepage": "https://www.jetbrains.com/go/",
   "homebrew_cask": "goland",
-  "fileName": "goland-2026.3.1-aarch64.dmg",
-  "sha": "352fcc04f48ff02c555135eaab302c0c933a68a9fb7c8b5c050a29505db50262",
+  "fileName": "goland-2026.3.2-aarch64.dmg",
+  "sha": "940c0a160cab3a9b8be21c1c69bb487b67949d704c168e3306307811d451d633",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:19:58Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "352fcc04f48ff02c555135eaab302c0c933a68a9fb7c8b5c050a29505db50262",
-    "url": "https://download.jetbrains.com/go/goland-2026.3.1-aarch64.dmg",
-    "appName": "GoLand.app",
-    "bundleId": "com.jetbrains.goland"
-  }
+  "previous_version": "2026.3.1"
 }

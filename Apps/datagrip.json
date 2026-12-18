@@ -1,14 +1,14 @@
 {
   "name": "DataGrip",
   "description": "Databases and SQL IDE",
-  "version": "2026.3.1",
-  "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
-  "vendor_url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
+  "version": "2026.3.2",
+  "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.dmg",
+  "vendor_url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.dmg",
   "bundleId": "com.jetbrains.datagrip",
   "homepage": "https://www.jetbrains.com/datagrip/",
   "homebrew_cask": "datagrip",
-  "fileName": "datagrip-2026.3.1-aarch64.dmg",
-  "sha": "7daf495068c745d423df5f55da69ed8b19734d7ea9b6b32e4b4b51b8e785fc53",
+  "fileName": "datagrip-2026.3.2-aarch64.dmg",
+  "sha": "9bda617e1162f734b9f5ecc5c60ea89014dcf9d261844f8c3a76ee6678320d02",
   "changelog": "https://www.jetbrains.com/datagrip/whatsnew/",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:25:00Z",
@@ -22,12 +22,5 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "7daf495068c745d423df5f55da69ed8b19734d7ea9b6b32e4b4b51b8e785fc53",
-    "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.dmg",
-    "appName": "DataGrip.app",
-    "bundleId": "com.jetbrains.datagrip"
-  }
+  "previous_version": "2026.3.1"
 }

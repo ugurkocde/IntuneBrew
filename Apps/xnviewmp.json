@@ -11,5 +11,12 @@
   "sha": "f6ff22d0fe4eddd613a80ad2b3edb0e85d90cc735d37f1d911bd139fe0b196d6",
   "category": "Media",
   "publisher": "XnSoft",
-  "previous_version": "1.12.4"
+  "previous_version": "1.12.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f6ff22d0fe4eddd613a80ad2b3edb0e85d90cc735d37f1d911bd139fe0b196d6",
+    "url": "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.4-mac.dmg",
+    "appName": "XnViewMP.app",
+    "bundleId": "com.xnview.XnView"
+  }
 }

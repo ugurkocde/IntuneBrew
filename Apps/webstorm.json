@@ -12,5 +12,12 @@
   "changelog": "https://www.jetbrains.com/webstorm/whatsnew/",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2"
+  "previous_version": "2026.3.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "93a2fc5762bbcdac839e83ef9bd5fd7d7a21d3ee203dccea6576509c6bbdbcb2",
+    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.2-aarch64.dmg",
+    "appName": "WebStorm.app",
+    "bundleId": "com.jetbrains.WebStorm"
+  }
 }

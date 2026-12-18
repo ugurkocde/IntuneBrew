@@ -11,5 +11,12 @@
   "sha": "004f3109c618be8ed667f7006354b3cdaec3772e7970d27abf7bfd7453a8a24e",
   "category": "Security",
   "publisher": "Yubico",
-  "previous_version": "7.5.2"
+  "previous_version": "7.5.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "004f3109c618be8ed667f7006354b3cdaec3772e7970d27abf7bfd7453a8a24e",
+    "url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.2-macos.dmg",
+    "appName": "Yubico Authenticator.app",
+    "bundleId": "com.yubico.yubioath"
+  }
 }

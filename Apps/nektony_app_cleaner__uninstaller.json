@@ -1,22 +1,15 @@
 {
   "name": "Nektony App Cleaner & Uninstaller",
   "description": "Uninstaller and cleaning assistant",
-  "version": "10.0.4",
-  "url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2442",
-  "vendor_url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2442",
+  "version": "10.0.5",
+  "url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2460",
+  "vendor_url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2460",
   "bundleId": "com.nektony.App-Cleaner-SIII",
   "homepage": "https://nektony.com/mac-app-cleaner",
   "homebrew_cask": "app-cleaner",
   "fileName": "app-cleaner-uninstaller.dmg",
-  "sha": "aa7184e4b25bc02402da816a7deace2b76aa6c19e1501dee798b3ce2482df4e7",
+  "sha": "947880856b59c09485bcad4451d7ee5b431b0e5bc0a92712921971a5788492ca",
   "category": "Utilities",
   "publisher": "Nektony Ltd.",
-  "previous_version": "10.0.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "aa7184e4b25bc02402da816a7deace2b76aa6c19e1501dee798b3ce2482df4e7",
-    "url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2442",
-    "appName": "App Cleaner 10.app",
-    "bundleId": "com.nektony.App-Cleaner-SIII"
-  }
+  "previous_version": "10.0.4"
 }

@@ -1,7 +1,7 @@
 {
   "name": "Alcove",
   "description": "Utility to add Dynamic Island like features to notch area",
-  "version": "1.7.10",
+  "version": "1.7.11",
   "url": "https://download.tryalcove.com/Alcove.dmg",
   "vendor_url": "https://download.tryalcove.com/Alcove.dmg",
   "bundleId": "com.henrikruscon.Alcove",

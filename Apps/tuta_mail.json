@@ -11,5 +11,12 @@
   "category": "Communication",
   "publisher": "Tuta",
   "previous_version": "377.261215.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b3313cf4f6e775aaa4974ce8158fb1aaa6006216ca8a3db4376a7c2fd67f2433",
+    "url": "https://app.tuta.com/desktop/tutanota-desktop-mac.dmg",
+    "appName": "Tuta Mail.app",
+    "bundleId": "de.tutao.tutanota"
+  },
   "sha": "b3313cf4f6e775aaa4974ce8158fb1aaa6006216ca8a3db4376a7c2fd67f2433"
 }

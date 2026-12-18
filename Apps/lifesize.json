@@ -1,16 +1,16 @@
 {
   "name": "lifesize",
   "description": "Cloud contact and video conferencing",
-  "version": "3.0.20",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/lifesize_3.0.20.pkg",
-  "vendor_url": "https://download.lifesizecloud.com/Lifesize-3.0.20-mac.zip",
+  "version": "3.0.21",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/145f4a1fc0b2ea765c9f64350d59aeca5a810633c8924fdbd0f11f0ebd02c78c/lifesize_3.0.21.pkg",
+  "vendor_url": "https://download.lifesizecloud.com/Lifesize-3.0.21-mac.zip",
   "bundleId": "com.lifesize.cloud",
   "homepage": "https://www.lifesize.com/",
-  "fileName": "lifesize_3.0.20.pkg",
+  "fileName": "lifesize_3.0.21.pkg",
   "type": "app",
   "category": "Communication",
   "publisher": "Lifesize, Inc.",
   "previous_version": "3.0.20",
-  "sha": "72e5ce2b76406c7a60b159865392f2d1604774125f4a7c9ce4d64c2b172e00a6",
+  "sha": "145f4a1fc0b2ea765c9f64350d59aeca5a810633c8924fdbd0f11f0ebd02c78c",
   "homebrew_cask": "lifesize"
 }

@@ -11,5 +11,12 @@
   "sha": "fce7ac7fbf4f1b5ca2186cab03378e405fee545e4bb102087dfc703324f060c9",
   "category": "Productivity",
   "publisher": "Ergonis Software",
-  "previous_version": "10.4"
+  "previous_version": "10.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fce7ac7fbf4f1b5ca2186cab03378e405fee545e4bb102087dfc703324f060c9",
+    "url": "https://storage.ergonis.com/apps/production/typinator/archive/Typinator_104.dmg",
+    "appName": "Typinator.app",
+    "bundleId": "com.macility.typinator2"
+  }
 }
