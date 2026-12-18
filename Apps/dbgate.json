@@ -22,5 +22,7 @@
   },
   "category": "Developer Tools",
   "publisher": "DbGate",
-  "previous_version": "7.4.0"
+  "previous_version": "7.4.0",
+  "deprecated": true,
+  "deprecation_reason": "held: the declared checksum from the Homebrew cask does not match the file served at the download URL, so uploads would fail checksum verification"
 }

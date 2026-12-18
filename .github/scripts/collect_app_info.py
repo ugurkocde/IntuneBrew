@@ -2384,9 +2384,10 @@ class CatalogVersionHold(RuntimeError):
         super().__init__("DMG release held: " + code)
 
 
-# Hold Whispering while Homebrew declares a checksum that the served DMG fails.
+# Hold these casks while Homebrew declares checksums that do not match the served DMGs.
 PINNED_CASK_CHECKSUM_MISMATCHES = frozenset({
     ("whispering", "52b79ad24f14907fad55673761935ba90ce70c6d3248f804a7d302b62bfef828"),
+    ("dbgate", "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d"),
 })
 
 
