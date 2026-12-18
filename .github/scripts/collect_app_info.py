@@ -514,6 +514,7 @@ app_urls = [
     "https://formulae.brew.sh/api/cask/font-hack-nerd-font.json",
     "https://formulae.brew.sh/api/cask/glean.json",
     "https://formulae.brew.sh/api/cask/shichizip.json",
+    "https://formulae.brew.sh/api/cask/qoder.json",
 ]
 
 # DMG
