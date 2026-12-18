@@ -12,5 +12,6 @@
   "category": "Browsers",
   "publisher": "Dia Browser",
   "previous_version": "1.62.2",
-  "homebrew_cask": "thebrowsercompany-dia"
+  "homebrew_cask": "thebrowsercompany-dia",
+  "vendor_sha256": "5571f287963588eb3d67099422c11de9dbb9e187276061ba07bbf86720c9c2ed"
 }

@@ -12,5 +12,6 @@
   "category": "Security",
   "publisher": "Objective-See",
   "previous_version": "2.5.2",
-  "homebrew_cask": "blockblock"
+  "homebrew_cask": "blockblock",
+  "vendor_sha256": "7e5a332a4da6a22e8b494418c3cac241d24b43176c8bfc4bb2ef8bdc640bd4c7"
 }

@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "The Mailspring Team",
   "previous_version": "2.0.2",
-  "homebrew_cask": "mailspring"
+  "homebrew_cask": "mailspring",
+  "vendor_sha256": "a3be125e6ee16fc11d2d6438ee5c8a5f05e1f214d6782a5b9db908a56258aa02"
 }

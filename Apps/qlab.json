@@ -12,5 +12,6 @@
   "previous_version": "5.6.6",
   "category": "Media",
   "publisher": "Figure 53, LLC",
-  "homebrew_cask": "qlab"
+  "homebrew_cask": "qlab",
+  "vendor_sha256": "9fd6bf4696b840755fe12a7e6da93820fc451f5a5eaf2e1f6c03a93cc77b4f03"
 }

@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "MacPacker",
   "previous_version": "1.4.0",
-  "homebrew_cask": "macpacker"
+  "homebrew_cask": "macpacker",
+  "vendor_sha256": "3427070585a3aa1d63d42a06f6b4be2da134c30a30c974d379c7cabc039c7014"
 }

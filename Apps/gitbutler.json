@@ -12,5 +12,6 @@
   "sha": "829c6be2604b49861f9053ab536ef21b2a1ef933dc0388ae738a1ec37c0e969a",
   "category": "Developer Tools",
   "publisher": "GitButler",
-  "homebrew_cask": "gitbutler"
+  "homebrew_cask": "gitbutler",
+  "vendor_sha256": "783a91ef5da43e28fab6b672bf9e65d0d49e9671489daaac9646c5429d9122f4"
 }

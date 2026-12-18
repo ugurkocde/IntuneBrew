@@ -12,5 +12,6 @@
   "previous_version": "1.58",
   "category": "Utilities",
   "publisher": "Adam Maxwell",
-  "homebrew_cask": "tex-live-utility"
+  "homebrew_cask": "tex-live-utility",
+  "vendor_sha256": "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35"
 }

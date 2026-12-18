@@ -12,5 +12,6 @@
   "previous_version": "0.8.2",
   "category": "Security",
   "publisher": "MacPass Project",
-  "homebrew_cask": "macpass"
+  "homebrew_cask": "macpass",
+  "vendor_sha256": "1e130f5322329ee75ed39c921ed4ea366101cd4bfb5c495d15735db90b961a73"
 }

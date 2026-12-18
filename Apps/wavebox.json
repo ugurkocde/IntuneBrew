@@ -1,16 +1,17 @@
 {
   "name": "Wavebox",
   "description": "Web browser",
-  "version": "159.3.54.2",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/cc83d48f1d8398cb05566394354a952a71a3fa1dcfaa4af9dc7082a7f4a205c7/wavebox_159.3.54.2.pkg",
-  "vendor_url": "https://download.wavebox.app/stable/macarm64/Wavebox_159.3.54.2.zip",
+  "version": "159.3.55.2",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/888e979fc0076fcd8f2553a8f882752071aa0ea8ca31ea056aa8f386ec62214c/wavebox_159.3.55.2.pkg",
+  "vendor_url": "https://download.wavebox.app/stable/macarm64/Wavebox_159.3.55.2.zip",
   "bundleId": "com.bookry.wavebox",
   "homepage": "https://wavebox.io/",
-  "fileName": "wavebox_159.3.54.2.pkg",
+  "fileName": "wavebox_159.3.55.2.pkg",
   "type": "app",
-  "sha": "cc83d48f1d8398cb05566394354a952a71a3fa1dcfaa4af9dc7082a7f4a205c7",
+  "sha": "888e979fc0076fcd8f2553a8f882752071aa0ea8ca31ea056aa8f386ec62214c",
   "category": "Browsers",
   "publisher": "Wavebox Ltd",
   "previous_version": "159.3.54.2",
-  "homebrew_cask": "wavebox"
+  "homebrew_cask": "wavebox",
+  "vendor_sha256": "218d9436d2cff7077186015f76d83f0e87449a58f125b1de6eac906d308e2367"
 }

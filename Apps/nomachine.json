@@ -8,6 +8,7 @@
   "homepage": "https://www.nomachine.com/",
   "homebrew_cask": "nomachine",
   "fileName": "nomachine_9.8.2.pkg",
+  "vendor_sha256": "08d67260ec02f4bd68b2c4c8868187ebe94d0da7109d55dbdcb68bd92cd978f6",
   "type": "pkg_in_dmg",
   "changelog": "https://www.nomachine.com/changelog",
   "sha": "d3b42edabcf2c1dfab32458b11fb555df0cc90c5a359c8aa8aa2b7403606351f",

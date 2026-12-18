@@ -12,5 +12,6 @@
   "previous_version": "3.3.0",
   "category": "Utilities",
   "publisher": "Ganeshr Vel",
-  "homebrew_cask": "openmtp"
+  "homebrew_cask": "openmtp",
+  "vendor_sha256": "71c8ea9a7efa0a39bf443e56f79a88c2b2068d90d614761dc27584816d1f64ee"
 }

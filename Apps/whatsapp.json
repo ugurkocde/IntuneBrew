@@ -13,5 +13,6 @@
   "previous_version": "27.1.19",
   "category": "Communication",
   "publisher": "WhatsApp LLC",
-  "homebrew_cask": "whatsapp"
+  "homebrew_cask": "whatsapp",
+  "vendor_sha256": "d2d84d471009d766f9328c9bea77af9822a93240f74c9d721afc400a088c1f25"
 }

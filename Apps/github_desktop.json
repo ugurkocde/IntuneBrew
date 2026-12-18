@@ -22,5 +22,6 @@
   },
   "category": "Developer Tools",
   "publisher": "GitHub, Inc.",
-  "homebrew_cask": "github"
+  "homebrew_cask": "github",
+  "vendor_sha256": "4c1540be04b815376fafdb5680c2d3a6085b8ef469ee8050510b200db2a080ce"
 }

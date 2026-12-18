@@ -8,6 +8,7 @@
   "homepage": "https://orkadocs.macstadium.com/docs",
   "homebrew_cask": "orka",
   "fileName": "orka_cli_4.0.1.pkg",
+  "vendor_sha256": "1bc042d4cc2378467e02cda275b53bf9f2fe96f6a358d203d751251f66c44409",
   "type": "pkg_in_pkg",
   "sha": "31cfcdf76cea0cf9e9f8cb198d3443fc7e19f7cdd062b41a027f0e081a7c528a",
   "category": "Developer Tools",

@@ -9,5 +9,7 @@
   "homebrew_cask": "qoder",
   "fileName": "qoder_0.6.9.pkg",
   "type": "app",
-  "sha": "a5ab47d241868fab7c7b6c5606bcea168096059c5a499e23fcf4abfffebf13b0"
+  "sha": "a5ab47d241868fab7c7b6c5606bcea168096059c5a499e23fcf4abfffebf13b0",
+  "previous_version": "0.6.9",
+  "vendor_sha256": "3d2a074e643397f47d5525c9ae5cd953d156e2af96548083a6d8c28adfa18517"
 }

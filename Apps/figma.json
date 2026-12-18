@@ -23,5 +23,6 @@
   },
   "category": "Design",
   "publisher": "Figma, Inc.",
-  "homebrew_cask": "figma"
+  "homebrew_cask": "figma",
+  "vendor_sha256": "1a79d5ba9ee81b4a5c0be6c0df990804f6b73a93e338b9eb305d55b357fb4f44"
 }

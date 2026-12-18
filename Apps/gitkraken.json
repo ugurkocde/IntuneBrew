@@ -22,5 +22,6 @@
   },
   "category": "Developer Tools",
   "publisher": "Axosoft, Inc.",
-  "homebrew_cask": "gitkraken"
+  "homebrew_cask": "gitkraken",
+  "vendor_sha256": "b8e4f1b2d438e483d8850619afb7d7cc65a89e9bc6ffd29ea50bbbd81513a413"
 }

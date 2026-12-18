@@ -12,5 +12,6 @@
   "previous_version": "0.20.53",
   "category": "Design",
   "publisher": "Spline",
-  "homebrew_cask": "spline"
+  "homebrew_cask": "spline",
+  "vendor_sha256": "938edfc0731e1d2dc1eb14ca167ed7df9cd7fad1c1f6e90d3acfcf1ab6773be9"
 }

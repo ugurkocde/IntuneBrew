@@ -23,5 +23,6 @@
   },
   "category": "Developer Tools",
   "publisher": "Unknown",
-  "homebrew_cask": "coderunner"
+  "homebrew_cask": "coderunner",
+  "vendor_sha256": "2a4ff87a8811dc6d67979495d1d2a7380a5f7cd477ce2856ad594629e2ae5be4"
 }

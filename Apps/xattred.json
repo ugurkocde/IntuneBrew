@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Sandstrip",
   "previous_version": "1.7",
-  "homebrew_cask": "xattred"
+  "homebrew_cask": "xattred",
+  "vendor_sha256": "74ef7894a18bd6ea828a300fb8b3ca583826ce99e3b54939ec87a3d56a5ba803"
 }

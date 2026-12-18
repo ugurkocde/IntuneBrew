@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "ESR Labs",
   "previous_version": "4.3.0",
-  "homebrew_cask": "chipmunk"
+  "homebrew_cask": "chipmunk",
+  "vendor_sha256": "b3323285d314574365e3803f1c22791c4e60c6ca911965bebe3ce13619d6a123"
 }

@@ -12,5 +12,6 @@
   "previous_version": "3.1.0",
   "category": "Utilities",
   "publisher": "Mac Mouse Fix",
-  "homebrew_cask": "mac-mouse-fix"
+  "homebrew_cask": "mac-mouse-fix",
+  "vendor_sha256": "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f"
 }

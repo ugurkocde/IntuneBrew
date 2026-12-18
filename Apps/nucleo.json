@@ -12,5 +12,6 @@
   "previous_version": "4.3.0",
   "category": "Design",
   "publisher": "Nucleo",
-  "homebrew_cask": "nucleo"
+  "homebrew_cask": "nucleo",
+  "vendor_sha256": "f3e86c3f6eab869ada609e76d392e360e89916605f06c1f231036d0c1bc2c1f9"
 }

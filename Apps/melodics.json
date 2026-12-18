@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "Melodics",
   "previous_version": "5.1.24",
-  "homebrew_cask": "melodics"
+  "homebrew_cask": "melodics",
+  "vendor_sha256": "eea4adc737b9fddd9e9e7475a1f4f44804a0b682c443e8a04a40316bb0e4525f"
 }

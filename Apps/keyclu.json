@@ -12,5 +12,6 @@
   "previous_version": "0.33",
   "category": "Utilities",
   "publisher": "Sergii Tatarenkov",
-  "homebrew_cask": "keyclu"
+  "homebrew_cask": "keyclu",
+  "vendor_sha256": "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244"
 }

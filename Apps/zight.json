@@ -12,5 +12,6 @@
   "category": "Communication",
   "publisher": "Zight, Inc.",
   "previous_version": "8.8.0",
-  "homebrew_cask": "zight"
+  "homebrew_cask": "zight",
+  "vendor_sha256": "50c8ec830d573b3a0f20d35f583c564d419e00d39cd2d2044d37cfcbd7e1493a"
 }

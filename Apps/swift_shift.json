@@ -12,5 +12,6 @@
   "previous_version": "1.6.2",
   "category": "Utilities",
   "publisher": "Swift Shift",
-  "homebrew_cask": "swift-shift"
+  "homebrew_cask": "swift-shift",
+  "vendor_sha256": "b4e0216d4276e39e79a877639f668bdf48d3d4e6b5cd89fe67ffec52297ee2c5"
 }

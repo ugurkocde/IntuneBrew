@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "stonerl",
   "previous_version": "3.0.1",
-  "homebrew_cask": "thaw"
+  "homebrew_cask": "thaw",
+  "vendor_sha256": "618110c1cce4508544d2599a4e16c89e273804ea912ecb2a5321f069459fcc7b"
 }

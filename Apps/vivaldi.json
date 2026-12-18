@@ -12,5 +12,6 @@
   "previous_version": "8.3.4191.59",
   "category": "Browsers",
   "publisher": "Vivaldi Technologies",
-  "homebrew_cask": "vivaldi"
+  "homebrew_cask": "vivaldi",
+  "vendor_sha256": "52466885a45f3665cb7cff66d896a5d0490d5dae73faf62452e8d88f3c390e21"
 }

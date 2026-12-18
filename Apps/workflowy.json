@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "WorkFlowy, Inc.",
   "previous_version": "4.3.2612110552",
-  "homebrew_cask": "workflowy"
+  "homebrew_cask": "workflowy",
+  "vendor_sha256": "ea63c895a1bccf026a9e937d1eda9bc34097893663c57679c4865ead1818fe21"
 }

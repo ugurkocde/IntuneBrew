@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Serif (Europe) Ltd",
   "previous_version": "3.3.4",
-  "homebrew_cask": "affinity"
+  "homebrew_cask": "affinity",
+  "vendor_sha256": "651b21c9de61fdd9403f0ce766fd03ea964a66d7bde96d3d5f0743857ec20f4c"
 }

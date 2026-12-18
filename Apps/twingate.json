@@ -8,6 +8,7 @@
   "homepage": "https://twingate.com/",
   "homebrew_cask": "twingate",
   "fileName": "twingate_2026.279.29231.pkg",
+  "vendor_sha256": "ba97a0208ac7277a0de630b58960bf7b321e044b574f576c0c84d8d9831108d4",
   "type": "pkg_in_pkg",
   "sha": "fb5a335549f9f3d99b87c5b6e8bf8aba2f58d17e380aca7aae2384f6a2f75c39",
   "category": "Security",

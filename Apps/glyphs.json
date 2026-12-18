@@ -12,5 +12,6 @@
   "sha": "df154bf73500556d628be65e12f9c3fa3286356f41c86d94efdbaf92a72780ee",
   "category": "Design",
   "publisher": "Glyphs App",
-  "homebrew_cask": "glyphs"
+  "homebrew_cask": "glyphs",
+  "vendor_sha256": "c01072b533dc0ab173c298edf030f7fdf673c244fe25d74c31223ed5fd14e4c3"
 }

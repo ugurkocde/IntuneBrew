@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "sbarex",
   "previous_version": "1.5.7",
-  "homebrew_cask": "qlmarkdown"
+  "homebrew_cask": "qlmarkdown",
+  "vendor_sha256": "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4"
 }

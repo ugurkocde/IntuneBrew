@@ -8,6 +8,7 @@
   "homepage": "https://www.appgate.com/support/software-defined-perimeter-support",
   "homebrew_cask": "appgate-sdp-client",
   "fileName": "appgate_sdp_client_for_macos_7.0.0.pkg",
+  "vendor_sha256": "a632d0393a54bedd65d286c4f37ee304f7bc88ebd0cd7f2e80bb6a023a7c4b84",
   "type": "pkg_in_dmg",
   "sha": "db960ab8a048e3566f80e41aae6e221a8c292232b51ef7e7e384d9048f4be963",
   "category": "Security",

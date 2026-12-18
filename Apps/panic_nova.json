@@ -12,5 +12,6 @@
   "previous_version": "14.1",
   "category": "Developer Tools",
   "publisher": "Panic Inc.",
-  "homebrew_cask": "nova"
+  "homebrew_cask": "nova",
+  "vendor_sha256": "80d090495a4b43b78e8558ddc161fd30adafdac287b7a8cafdd9c7fd9cc9940f"
 }

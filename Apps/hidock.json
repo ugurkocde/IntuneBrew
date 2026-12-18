@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "HiDock",
   "previous_version": "1.4",
-  "homebrew_cask": "hidock"
+  "homebrew_cask": "hidock",
+  "vendor_sha256": "29e95a7eb061236658ccccbc86c1ba0ee872bf5e627c0fff0a37ca29b056f60e"
 }

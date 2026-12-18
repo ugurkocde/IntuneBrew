@@ -13,5 +13,6 @@
   "publisher": "FreeFileSync",
   "previous_version": "14.14",
   "homebrew_cask": "freefilesync",
-  "packageIdentifier": "org.freefilesync.FreeFileSync"
+  "packageIdentifier": "org.freefilesync.FreeFileSync",
+  "vendor_sha256": "8e080ed9b8572a36a454c4110ace1e7d8f70c1a4cf083038f27559637430574b"
 }

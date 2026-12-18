@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "TimeScribe",
   "previous_version": "1.18.0",
-  "homebrew_cask": "timescribe"
+  "homebrew_cask": "timescribe",
+  "vendor_sha256": "64aebe49706ffab3e66fe2a320bb705a945ef88e6afe042d42c233a5a2adeacd"
 }

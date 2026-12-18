@@ -13,5 +13,6 @@
   "previous_version": "37.0.3",
   "sha": "44a9dc7a5a295475dd0f7d369a222bddf61b43ef3a7af7cc98b218edf8ba22cf",
   "homebrew_cask": "android-platform-tools",
-  "packageIdentifier": "com.google.android.platform-tools"
+  "packageIdentifier": "com.google.android.platform-tools",
+  "vendor_sha256": "df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6"
 }

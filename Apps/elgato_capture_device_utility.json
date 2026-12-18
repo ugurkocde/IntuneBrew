@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "Elgato",
-  "homebrew_cask": "elgato-capture-device-utility"
+  "homebrew_cask": "elgato-capture-device-utility",
+  "vendor_sha256": "4a7885e0cbb85ba94847c43a5b59cc62b7b129c2607626c7233344570f35e154"
 }

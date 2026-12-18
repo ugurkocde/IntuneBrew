@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "DEVONtechnologies",
   "previous_version": "7.0",
-  "homebrew_cask": "photostickies"
+  "homebrew_cask": "photostickies",
+  "vendor_sha256": "0974611dd58c7f4d944a247bec81aab3ca7165ec8c2081f361b0f65ab256a253"
 }

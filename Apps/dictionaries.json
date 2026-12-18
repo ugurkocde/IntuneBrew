@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Dictionaries.io",
   "previous_version": "3.1",
-  "homebrew_cask": "dictionaries"
+  "homebrew_cask": "dictionaries",
+  "vendor_sha256": "194a5eb8347f8c19f427c9d3212a75fae7d81db4eb238ffea34b60e3f9a0d57b"
 }

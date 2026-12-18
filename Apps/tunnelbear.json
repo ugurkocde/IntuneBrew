@@ -12,5 +12,6 @@
   "sha": "9a8554663be8e446b96a63be1b69c4cfdeb20d6d24cb32842eb5b826c01bfcb2",
   "category": "Security",
   "publisher": "TunnelBear, Inc.",
-  "homebrew_cask": "tunnelbear"
+  "homebrew_cask": "tunnelbear",
+  "vendor_sha256": "85f89b6200c7eca8dcf71ddec1ef51e5d383e367bfc44bbd58844f19263d57bb"
 }

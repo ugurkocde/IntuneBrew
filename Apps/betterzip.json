@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "MacItBetter",
-  "homebrew_cask": "betterzip"
+  "homebrew_cask": "betterzip",
+  "vendor_sha256": "aae324b9ea73f77cca714ae1411dde0b54cf5be844161b6f9b1f44b8949c3fad"
 }

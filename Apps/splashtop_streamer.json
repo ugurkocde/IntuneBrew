@@ -8,6 +8,7 @@
   "homepage": "https://www.splashtop.com/downloads",
   "homebrew_cask": "splashtop-streamer",
   "fileName": "splashtop_streamer_3.8.6.6.pkg",
+  "vendor_sha256": "ae597db9da15fb7494660b2779ddf53dfa2e73862f49dcf544464fe35d37e37b",
   "type": "pkg_in_dmg",
   "sha": "36c1389c72e1eb38394235d5c8e696490b21572e0605f4ba79171714194e2ae2",
   "category": "Utilities",

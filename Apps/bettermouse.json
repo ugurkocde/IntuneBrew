@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "BetterMouse",
-  "homebrew_cask": "bettermouse"
+  "homebrew_cask": "bettermouse",
+  "vendor_sha256": "25fbb46bc0954fadcd44ab22af3d78dd8fd4c54d17001b3e9b181a60b8519650"
 }

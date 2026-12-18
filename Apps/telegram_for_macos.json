@@ -13,5 +13,6 @@
   "previous_version": "13.5.0",
   "category": "Communication",
   "publisher": "Telegram Messenger LLP",
-  "homebrew_cask": "telegram"
+  "homebrew_cask": "telegram",
+  "vendor_sha256": "22d3f1f6af7a04841829d4dc6ee3b05731d20d7d6d2bb412c9e58c4ba650e75a"
 }

@@ -12,5 +12,6 @@
   "sha": "b00eb22bc2de9fa1abdadff8bc1df8d3ecaa256f0e2c59f3a92fa74b8da72a59",
   "category": "Productivity",
   "publisher": "Amie",
-  "homebrew_cask": "amie"
+  "homebrew_cask": "amie",
+  "vendor_sha256": "d474e2692e2dd901f341921e37375b1fbd01e197c952b38a5a97cfeb5f0e8735"
 }

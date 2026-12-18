@@ -22,5 +22,6 @@
   },
   "category": "Productivity",
   "publisher": "Asana, Inc.",
-  "homebrew_cask": "asana"
+  "homebrew_cask": "asana",
+  "vendor_sha256": "c8262d12911ac16a0baaa7bfe80436bb2af30a183ce6648e6565bbc9a05fb2f5"
 }

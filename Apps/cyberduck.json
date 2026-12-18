@@ -23,5 +23,6 @@
   },
   "category": "Utilities",
   "publisher": "iterate GmbH",
-  "homebrew_cask": "cyberduck"
+  "homebrew_cask": "cyberduck",
+  "vendor_sha256": "d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d"
 }

@@ -13,5 +13,6 @@
   "category": "Productivity",
   "publisher": "OpenAI",
   "previous_version": "26.1215.22330",
-  "type": "app"
+  "type": "app",
+  "vendor_sha256": "70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc"
 }

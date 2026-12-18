@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "onebadidea",
   "previous_version": "1.5",
-  "homebrew_cask": "swift-quit"
+  "homebrew_cask": "swift-quit",
+  "vendor_sha256": "a4e467cb13a14dcff3ca4047179ba3b16119f458cd6ae2467810f3f5b9c74efb"
 }

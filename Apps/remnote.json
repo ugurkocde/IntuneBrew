@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "RemNote",
   "previous_version": "1.30.18",
-  "homebrew_cask": "remnote"
+  "homebrew_cask": "remnote",
+  "vendor_sha256": "ffae4a3ca85ffbe82826ba4fdc4412a397d478b67747ad1b5e3cd4d551f32ac9"
 }

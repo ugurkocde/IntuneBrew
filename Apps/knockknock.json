@@ -12,5 +12,6 @@
   "sha": "c3d284bf1af63bcb5c198758f1b9f52ab93d0bd1ae69997b94b66c2eb998b34f",
   "category": "Security",
   "publisher": "Objective-See LLC",
-  "homebrew_cask": "knockknock"
+  "homebrew_cask": "knockknock",
+  "vendor_sha256": "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e"
 }

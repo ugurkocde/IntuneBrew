@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "GitFox",
   "previous_version": "5.4.4",
-  "homebrew_cask": "gitfox"
+  "homebrew_cask": "gitfox",
+  "vendor_sha256": "c432e4da688e24913a202ab819fbce23944e9f3ce14a38f4fa575de5dfc31d74"
 }

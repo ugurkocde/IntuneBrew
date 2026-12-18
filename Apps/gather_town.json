@@ -22,5 +22,6 @@
   },
   "category": "Communication",
   "publisher": "Gather Town, Inc.",
-  "homebrew_cask": "gather"
+  "homebrew_cask": "gather",
+  "vendor_sha256": "b6418847fe6f7daeded513af704c53dc0f067d52662fac87843f0982b288c3b3"
 }

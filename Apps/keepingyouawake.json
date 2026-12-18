@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "KeepingYouAwake",
   "previous_version": "1.6.8",
-  "homebrew_cask": "keepingyouawake"
+  "homebrew_cask": "keepingyouawake",
+  "vendor_sha256": "8001a149b4490c008fdac19898bce9902d516c4aa6412a7eb0f9a37443b15c6b"
 }

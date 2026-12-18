@@ -22,5 +22,6 @@
   },
   "category": "Media",
   "publisher": "Overcast, LLC",
-  "homebrew_cask": "forecast"
+  "homebrew_cask": "forecast",
+  "vendor_sha256": "c95d34eb8e43580470fb2962ad2bbabf76aa93a7655ea175501368de5a4cd45d"
 }

@@ -12,5 +12,6 @@
   "previous_version": "0.7.8.2",
   "category": "Productivity",
   "publisher": "ProNotes",
-  "homebrew_cask": "pronotes"
+  "homebrew_cask": "pronotes",
+  "vendor_sha256": "c4f8ff1beae55203453e3c674cfb161828f91223a10d23e3891916646331de59"
 }

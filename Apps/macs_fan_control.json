@@ -12,5 +12,6 @@
   "previous_version": "1.5.23",
   "category": "Utilities",
   "publisher": "CrystalIDEA srl",
-  "homebrew_cask": "macs-fan-control"
+  "homebrew_cask": "macs-fan-control",
+  "vendor_sha256": "b8ae0349408cfb1036861467dcfa2897b2357d7b69ae7558b725101ac0b87f8c"
 }

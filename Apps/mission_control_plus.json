@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Fadel",
   "previous_version": "1.32",
-  "homebrew_cask": "mission-control-plus"
+  "homebrew_cask": "mission-control-plus",
+  "vendor_sha256": "9202c83f547943f07041afb7b599cc16b6e3536fdc16eb9b205b48f2ed755554"
 }

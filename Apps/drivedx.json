@@ -23,5 +23,6 @@
   },
   "category": "Utilities",
   "publisher": "Binary Fruit",
-  "homebrew_cask": "drivedx"
+  "homebrew_cask": "drivedx",
+  "vendor_sha256": "2011868774efd3a96405058985bb3fb8df2d6f06aead3f06d5dfde8fb80c745a"
 }

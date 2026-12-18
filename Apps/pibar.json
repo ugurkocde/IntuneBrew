@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "amiantos",
   "previous_version": "1.2.1",
-  "homebrew_cask": "pibar"
+  "homebrew_cask": "pibar",
+  "vendor_sha256": "a36a898bc4f933c700e9d42d4a589b4253b504d460bbbd63929b492f44f5c6f3"
 }

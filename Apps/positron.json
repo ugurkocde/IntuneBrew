@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "Posit, PBC",
   "previous_version": "2026.12.0-353",
-  "homebrew_cask": "positron"
+  "homebrew_cask": "positron",
+  "vendor_sha256": "d94568d8e7cb2d62df56866d2bab3ecd517b802c779ec37fd551700ed87c8ab7"
 }

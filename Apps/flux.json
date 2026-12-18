@@ -23,5 +23,6 @@
   },
   "category": "Utilities",
   "publisher": "f.lux Software LLC",
-  "homebrew_cask": "flux-app"
+  "homebrew_cask": "flux-app",
+  "vendor_sha256": "1398470a1940f84a79b243f7caed18c3049464eb044c982f012d4ab2ee007f66"
 }

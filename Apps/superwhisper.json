@@ -12,5 +12,6 @@
   "previous_version": "3.9.0",
   "category": "Productivity",
   "publisher": "Superwhisper",
-  "homebrew_cask": "superwhisper"
+  "homebrew_cask": "superwhisper",
+  "vendor_sha256": "182fba51235d78810e297b8ce2e1b0cea0b5869994391767b3a9474250ab4fc9"
 }

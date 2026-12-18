@@ -13,5 +13,6 @@
   "sha": "e7f85ff8a15e4e409180d8e0d5b03433ecbf5bd138b06255bb9a2a8cfeea7ebf",
   "category": "Developer Tools",
   "publisher": "OpenAI",
-  "previous_version": "0.179.0"
+  "previous_version": "0.179.0",
+  "vendor_sha256": "f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333"
 }

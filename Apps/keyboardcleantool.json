@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Folivora",
   "previous_version": "9.0",
-  "homebrew_cask": "keyboardcleantool"
+  "homebrew_cask": "keyboardcleantool",
+  "vendor_sha256": "c56cd9fb628f115c810bd8ce96e3917f660fd86587305a91728b1344817546cc"
 }

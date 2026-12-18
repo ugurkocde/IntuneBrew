@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Eltima Software",
   "previous_version": "8.11.604",
-  "homebrew_cask": "syncmate"
+  "homebrew_cask": "syncmate",
+  "vendor_sha256": "4ac24541b8c87cef6001b0c9c7063408d2c00b2299f9d112af8fa911772e8e14"
 }

@@ -22,5 +22,6 @@
   },
   "category": "Communication",
   "publisher": "Beeper",
-  "homebrew_cask": "beeper"
+  "homebrew_cask": "beeper",
+  "vendor_sha256": "a9ffbe9e38eeb29280ddafe802a9e418a783445142968c9e48baac9c60f02d43"
 }

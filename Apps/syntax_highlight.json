@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "sbarex",
   "previous_version": "2.1.32",
-  "homebrew_cask": "syntax-highlight"
+  "homebrew_cask": "syntax-highlight",
+  "vendor_sha256": "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47"
 }

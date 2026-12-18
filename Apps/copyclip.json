@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "FIPLAB Ltd",
-  "homebrew_cask": "copyclip"
+  "homebrew_cask": "copyclip",
+  "vendor_sha256": "213ca52fe8251d412bd18737da00a4fec9b3502a1eb58759b6053692dcfe466f"
 }

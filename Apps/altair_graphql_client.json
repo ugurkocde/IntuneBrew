@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "Altair Labs",
   "previous_version": "8.5.15",
-  "homebrew_cask": "altair-graphql-client"
+  "homebrew_cask": "altair-graphql-client",
+  "vendor_sha256": "36d1cd353d42377cb02fbc20da02b23815320f8db3a93760a22cd5a7036f2c91"
 }

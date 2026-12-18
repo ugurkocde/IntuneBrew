@@ -22,5 +22,6 @@
   },
   "category": "Developer Tools",
   "publisher": "Atlassian Pty Ltd",
-  "homebrew_cask": "sourcetree"
+  "homebrew_cask": "sourcetree",
+  "vendor_sha256": "2d369e0266cae6ddc436e6af07d6bc56cbbadbe05153e2529a2046d29d0ba2f4"
 }

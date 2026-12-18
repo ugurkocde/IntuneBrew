@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "Araelium",
   "previous_version": "3.3.3",
-  "homebrew_cask": "screenflick"
+  "homebrew_cask": "screenflick",
+  "vendor_sha256": "564768ebfd4db626c460824f4ccaac39de8f136afc715afc0c5e731b07acde46"
 }

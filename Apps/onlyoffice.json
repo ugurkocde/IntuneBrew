@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "ONLYOFFICE",
   "previous_version": "10.0.0",
-  "homebrew_cask": "onlyoffice"
+  "homebrew_cask": "onlyoffice",
+  "vendor_sha256": "9095cc8c46f1206237d690c7e146fada0d72dbf7f40c035cd5fd218b680c2deb"
 }

@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "Screen Studio",
   "previous_version": "4.2.1-5132",
-  "homebrew_cask": "screen-studio"
+  "homebrew_cask": "screen-studio",
+  "vendor_sha256": "252a050e41a858fe1dab9a2d5f12832cb2489822bb4a5757dd6a1e19a429dfe2"
 }

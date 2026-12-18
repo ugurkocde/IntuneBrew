@@ -1,12 +1,82 @@
 {
-  "lastChecked": "2026-12-18T12:06:17.018818Z",
+  "lastChecked": "2026-12-18T14:29:11.570922Z",
   "updates": [
     {
-      "appName": "garmin express",
-      "previousVersion": "8.0.0.0",
-      "newVersion": "8.0.1.0",
+      "appName": "badgeify",
+      "previousVersion": "1.15.0",
+      "newVersion": "1.15.1",
+      "changelog": "https://badgeify.app/changelog",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/badgeify.png"
+    },
+    {
+      "appName": "lens",
+      "previousVersion": "2026.11.261430-latest",
+      "newVersion": "2026.12.180832-latest",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/garmin_express.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/lens.png"
+    },
+    {
+      "appName": "macpilot",
+      "previousVersion": "18.2.5",
+      "newVersion": "18.2.6",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/macpilot.png"
+    },
+    {
+      "appName": "ollama",
+      "previousVersion": "0.40.23",
+      "newVersion": "0.40.24",
+      "changelog": "https://github.com/ollama/ollama/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ollama.png"
+    },
+    {
+      "appName": "omnissa horizon client",
+      "previousVersion": "2609-8.20.0-42259346108",
+      "newVersion": "2609-8.20.1-49466562639",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/omnissa_horizon_client.png"
+    },
+    {
+      "appName": "pitch",
+      "previousVersion": "2.158.0-stable.3",
+      "newVersion": "2.158.0-stable.4",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
+    },
+    {
+      "appName": "plexamp",
+      "previousVersion": "4.75.0",
+      "newVersion": "4.75.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/plexamp.png"
+    },
+    {
+      "appName": "session",
+      "previousVersion": "1.19.1",
+      "newVersion": "1.19.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/session.png"
+    },
+    {
+      "appName": "setapp",
+      "previousVersion": "4.0.4",
+      "newVersion": "4.0.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/setapp.png"
+    },
+    {
+      "appName": "sunsama",
+      "previousVersion": "3.5.26",
+      "newVersion": "3.5.27",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/sunsama.png"
+    },
+    {
+      "appName": "wavebox",
+      "previousVersion": "159.3.54.2",
+      "newVersion": "159.3.55.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wavebox.png"
     }
   ]
 }

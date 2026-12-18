@@ -12,5 +12,6 @@
   "previous_version": "3.02",
   "category": "Security",
   "publisher": "The Eclectic Light Company",
-  "homebrew_cask": "silentknight"
+  "homebrew_cask": "silentknight",
+  "vendor_sha256": "41be69cccdcedb325edbe825b86bdea24b1bcfbbcde8bea9e57e7a82326ea157"
 }

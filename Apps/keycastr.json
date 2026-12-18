@@ -12,5 +12,6 @@
   "previous_version": "0.11.1",
   "category": "Utilities",
   "publisher": "KeyCastr",
-  "homebrew_cask": "keycastr"
+  "homebrew_cask": "keycastr",
+  "vendor_sha256": "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c"
 }

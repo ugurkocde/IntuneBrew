@@ -12,5 +12,6 @@
   "sha": "a4152a8b0a14ee09dc17a979bdc6b23980551ea02615af75d7a949fed6e12b08",
   "category": "Productivity",
   "publisher": "Paste",
-  "homebrew_cask": "paste"
+  "homebrew_cask": "paste",
+  "vendor_sha256": "b9edb8b29d51a14aac5c5bd67814cb5087b4c9c167f3994c329d8f69ab37a00d"
 }

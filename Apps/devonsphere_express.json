@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "DEVONtechnologies",
   "previous_version": "1.9.10",
-  "homebrew_cask": "devonsphere-express"
+  "homebrew_cask": "devonsphere-express",
+  "vendor_sha256": "9e3da18965f7543d5c07a29a54666725d2a7cda82591ada68eee9221816a53cf"
 }

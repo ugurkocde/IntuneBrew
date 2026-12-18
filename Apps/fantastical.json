@@ -23,5 +23,6 @@
   },
   "category": "Productivity",
   "publisher": "Flexibits",
-  "homebrew_cask": "fantastical"
+  "homebrew_cask": "fantastical",
+  "vendor_sha256": "8826b3c2e4cf5b4e8822a84f14605a3a477c40fa091bb60c4110ec8819f02855"
 }

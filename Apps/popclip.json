@@ -12,5 +12,6 @@
   "sha": "d69fbd57ecf8ba8bad28925ba5a39f844819f8aada47e5f4e9558739fd22d110",
   "category": "Utilities",
   "publisher": "PilotMoon Software",
-  "homebrew_cask": "popclip"
+  "homebrew_cask": "popclip",
+  "vendor_sha256": "dd8e039dd1048a81048ecaa4eafeae1b4ae08b9546ae4912c93b078da9629eaf"
 }

@@ -11,5 +11,12 @@
   "sha": "d2e866ac3ea53edf9b53a97994157ece6a9fb2def2b684f99ed7f7233f4f9497",
   "category": "Productivity",
   "publisher": "Timing AB",
-  "previous_version": "2026.8.1"
+  "previous_version": "2026.8.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d2e866ac3ea53edf9b53a97994157ece6a9fb2def2b684f99ed7f7233f4f9497",
+    "url": "https://updates.timingapp.com/download/Timing-2026.8.1.dmg",
+    "appName": "Timing.app",
+    "bundleId": "info.eurocomp.Timing2"
+  }
 }

@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Wins",
   "previous_version": "4.0",
-  "homebrew_cask": "wins"
+  "homebrew_cask": "wins",
+  "vendor_sha256": "2f51b23ce65b9c0858dce5160a83b68f24580a6857649eccf067daebe3f77bd6"
 }

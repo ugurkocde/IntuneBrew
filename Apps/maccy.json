@@ -13,5 +13,6 @@
   "previous_version": "2.8.0",
   "category": "Utilities",
   "publisher": "Maccy",
-  "homebrew_cask": "maccy"
+  "homebrew_cask": "maccy",
+  "vendor_sha256": "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0"
 }

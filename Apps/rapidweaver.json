@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Realmac Software Ltd.",
   "previous_version": "9.6.8",
-  "homebrew_cask": "rapidweaver"
+  "homebrew_cask": "rapidweaver",
+  "vendor_sha256": "3f36c8bded3b4afd42307c3e2c393c9a49df3beea763984d3718373eeaadcbd6"
 }

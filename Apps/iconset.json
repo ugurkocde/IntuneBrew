@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Iconset",
   "previous_version": "2.5.3",
-  "homebrew_cask": "iconset"
+  "homebrew_cask": "iconset",
+  "vendor_sha256": "b5859c85bb1b911fc14b7e063a4ab582a40b8b036c18f7f3e5a95c1ea0bc2fb5"
 }

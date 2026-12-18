@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Vellum",
   "previous_version": "4.2.3",
-  "homebrew_cask": "vellum"
+  "homebrew_cask": "vellum",
+  "vendor_sha256": "f9c51c111f4933ff08fed8e72480753ae81a66eeec36d3c6f23a3fcb0ea3b85d"
 }

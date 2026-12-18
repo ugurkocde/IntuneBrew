@@ -8,6 +8,7 @@
   "homepage": "https://www.philips-hue.com/en-us/explore-hue/propositions/entertainment/sync-with-pc",
   "homebrew_cask": "philips-hue-sync",
   "fileName": "philips_hue_sync_1.13.1.83.pkg",
+  "vendor_sha256": "520d2a6895ae0fee73718a9a6a1be356afe346daa1ae90783750bff3cb12d354",
   "type": "pkg_in_pkg",
   "sha": "227ca7aecb287cfdd7575e60857b89b7c018e2f842a589597ec433c51f81243d",
   "category": "Utilities",

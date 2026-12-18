@@ -12,5 +12,6 @@
   "previous_version": "3.0.0",
   "category": "Productivity",
   "publisher": "Homerow",
-  "homebrew_cask": "homerow"
+  "homebrew_cask": "homerow",
+  "vendor_sha256": "3590a02640fb22bdd0425df9967375fb135b0bd6aecb0b6c687e5a584acb3276"
 }

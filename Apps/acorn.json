@@ -22,5 +22,6 @@
   },
   "category": "Design",
   "publisher": "Flying Meat",
-  "homebrew_cask": "acorn"
+  "homebrew_cask": "acorn",
+  "vendor_sha256": "d5d366ea61f67398a49c2303a07e7c0bd87e0790820f6521896e72ba87bd6952"
 }

@@ -23,5 +23,6 @@
   },
   "category": "Developer Tools",
   "publisher": "DevToys-app",
-  "homebrew_cask": "devtoys"
+  "homebrew_cask": "devtoys",
+  "vendor_sha256": "49d1910e24cecd1709086e47fcf0ece09080f1b93056a3bd2c874de0a0b77a82"
 }

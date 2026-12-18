@@ -12,5 +12,6 @@
   "category": "Security",
   "publisher": "iphion GmbH",
   "previous_version": "26.9",
-  "homebrew_cask": "vpn-tracker-365"
+  "homebrew_cask": "vpn-tracker-365",
+  "vendor_sha256": "dcb2b0e6b347e3ede033cd0bf1cfc4d77f57bcb5c579af1760844ed40600d330"
 }

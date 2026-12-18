@@ -12,5 +12,6 @@
   "previous_version": "16.4",
   "category": "Productivity",
   "publisher": "Goodsnooze",
-  "homebrew_cask": "macwhisper"
+  "homebrew_cask": "macwhisper",
+  "vendor_sha256": "da0f7c54922b15c15dcf8a57e8eac3be2fa2d814a0669f2e6ed7c964eba5b3e8"
 }

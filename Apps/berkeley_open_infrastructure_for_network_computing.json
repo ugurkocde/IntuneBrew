@@ -12,5 +12,6 @@
   "sha": "f850bdfe17582f459fc3a5be902660f76927c2748e132186fed6b5551faf909c",
   "category": "Utilities",
   "publisher": "University of California, Berkeley",
-  "homebrew_cask": "boinc"
+  "homebrew_cask": "boinc",
+  "vendor_sha256": "0b98428629eebc83bd73404cfe8cfaafe8e35681acb184792ac825854def1bb5"
 }

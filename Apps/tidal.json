@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "TIDAL Ltd.",
   "previous_version": "2.49.0",
-  "homebrew_cask": "tidal"
+  "homebrew_cask": "tidal",
+  "vendor_sha256": "87034ab2494ff420ae5694bf3f41e2221ed29867d378d25bd26a3f028eccf088"
 }

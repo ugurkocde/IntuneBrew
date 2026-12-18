@@ -12,5 +12,6 @@
   "sha": "de3803cc6dfd73fc37909ffa6ae8f455ed52c2e50a000ca1b28eeef2afe1c2eb",
   "category": "Utilities",
   "publisher": "Amazon Web Services, Inc.",
-  "homebrew_cask": "amazon-workspaces"
+  "homebrew_cask": "amazon-workspaces",
+  "vendor_sha256": "a3071432652e50be3b210403f331dbfd33df160f4415f471ae50eba4049e0fcd"
 }

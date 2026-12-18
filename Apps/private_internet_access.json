@@ -12,5 +12,6 @@
   "category": "Security",
   "publisher": "Private Internet Access",
   "previous_version": "3.8-08539",
-  "homebrew_cask": "private-internet-access"
+  "homebrew_cask": "private-internet-access",
+  "vendor_sha256": "824b5a469a7e42a634e98f140e6d31d567d564c8edaa78ebb6b05f0de311008e"
 }

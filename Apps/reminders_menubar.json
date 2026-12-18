@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "DamascenoRafael",
   "previous_version": "2.2.0",
-  "homebrew_cask": "reminders-menubar"
+  "homebrew_cask": "reminders-menubar",
+  "vendor_sha256": "2187c4bac005359fcca53f599ce45bb6ef20b62196ada4cf5fdf62aee203c907"
 }

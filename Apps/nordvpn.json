@@ -8,6 +8,7 @@
   "homepage": "https://nordvpn.com/",
   "homebrew_cask": "nordvpn",
   "fileName": "nordvpn_10.17.1.pkg",
+  "vendor_sha256": "7d865d64ba1dea8e78f1f4eb385447fde178d2ccdf83c6be03f6e455df7afe27",
   "type": "pkg_in_pkg",
   "sha": "45efc5fad713376aff12560912930b05298ecdd4576bc851bac25d209320404b",
   "category": "Security",

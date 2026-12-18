@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "FreeMacSoft",
-  "homebrew_cask": "appcleaner"
+  "homebrew_cask": "appcleaner",
+  "vendor_sha256": "3d7fa6146fb57da955dca408587fc658ac14aeb86eda7907763ae66397c9e65e"
 }

@@ -12,5 +12,6 @@
   "previous_version": "3.3.1",
   "category": "Utilities",
   "publisher": "artginzburg",
-  "homebrew_cask": "middleclick"
+  "homebrew_cask": "middleclick",
+  "vendor_sha256": "475e5e62aa1bf23702f3655ac1b9e92fe79cd3481b2ff37c912df7b79e3d5923"
 }

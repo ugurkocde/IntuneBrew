@@ -12,5 +12,6 @@
   "previous_version": "1.8.1",
   "category": "Utilities",
   "publisher": "Lawand",
-  "homebrew_cask": "taskbar"
+  "homebrew_cask": "taskbar",
+  "vendor_sha256": "4968abe267ab2b5da02ce3087141e9da6811d998d18c5699ebdf49068f2336ff"
 }

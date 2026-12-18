@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "AltTab",
-  "homebrew_cask": "alt-tab"
+  "homebrew_cask": "alt-tab",
+  "vendor_sha256": "9df3000ad4e423267c3207f7cee51f4d09b13626d11231ae9578dcb609def26e"
 }

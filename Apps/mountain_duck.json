@@ -13,5 +13,6 @@
   "previous_version": "5.5.0",
   "category": "Utilities",
   "publisher": "iterate GmbH",
-  "homebrew_cask": "mountain-duck"
+  "homebrew_cask": "mountain-duck",
+  "vendor_sha256": "7855068114346eb62a0ee35dd86838b0261ffe15c8554b0be165663a2d1e4e59"
 }

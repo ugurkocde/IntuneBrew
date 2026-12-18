@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "NightBirdsEvolve",
   "previous_version": "2.7",
-  "homebrew_cask": "meta"
+  "homebrew_cask": "meta",
+  "vendor_sha256": "e62e63bae026decf7d6dbf68b820bf0f1ecf17989572158af742de807577874e"
 }

@@ -12,5 +12,6 @@
   "category": "Security",
   "publisher": "Eclectic Light Company",
   "previous_version": "1.15",
-  "homebrew_cask": "taccy"
+  "homebrew_cask": "taccy",
+  "vendor_sha256": "d5f1f00ff105007c8a64f277aa230a0caf1ea89a19e742d972f329d067afd7c3"
 }

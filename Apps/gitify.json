@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "gitify-app",
   "previous_version": "8.3.0",
-  "homebrew_cask": "gitify"
+  "homebrew_cask": "gitify",
+  "vendor_sha256": "e6d6dd6cdbf09050a414e108658b067cdf42dfacaad774d9625599fb03e8aead"
 }

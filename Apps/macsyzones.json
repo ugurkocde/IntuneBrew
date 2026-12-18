@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "MacsyZones",
   "previous_version": "3.1.1",
-  "homebrew_cask": "macsyzones"
+  "homebrew_cask": "macsyzones",
+  "vendor_sha256": "6db860035ba72aaa7ea5eab0e37350687f3a69a243b4c87829168edb30281665"
 }

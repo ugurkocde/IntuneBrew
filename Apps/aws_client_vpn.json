@@ -8,6 +8,7 @@
   "homepage": "https://aws.amazon.com/vpn/",
   "homebrew_cask": "aws-vpn-client",
   "fileName": "aws_client_vpn_6.4.0.pkg",
+  "vendor_sha256": "7e840e7a40dc26482f40724251421477f1d12c4345f1db3de9afed4d27c55b43",
   "type": "pkg_in_pkg",
   "qa_info": {
     "qa_timestamp": "2025-05-19T08:02:37Z",

@@ -22,5 +22,6 @@
   },
   "category": "Media",
   "publisher": "FlowVision",
-  "homebrew_cask": "flowvision"
+  "homebrew_cask": "flowvision",
+  "vendor_sha256": "be9d3f34592ee279ccb59d8b25c637ed1665c7c59699a197c3bc93bb8cd981b9"
 }

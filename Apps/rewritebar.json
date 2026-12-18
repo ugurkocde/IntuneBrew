@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "RewriteBar",
   "previous_version": "2.40.0",
-  "homebrew_cask": "rewritebar"
+  "homebrew_cask": "rewritebar",
+  "vendor_sha256": "ef8729307fe430824b2db9378769d41f7d3c8e2081a8f6d10dad0a0ed67cee2d"
 }

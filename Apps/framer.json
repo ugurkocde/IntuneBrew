@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Framer B.V.",
   "previous_version": "2026.48.1",
-  "homebrew_cask": "framer"
+  "homebrew_cask": "framer",
+  "vendor_sha256": "1f7e0c09bc3073837cbb03a0a0b5808e9267572cf607134c4d48f805263b3b87"
 }

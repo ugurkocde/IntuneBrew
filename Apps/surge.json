@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "NSSurge",
   "previous_version": "6.13.0",
-  "homebrew_cask": "surge"
+  "homebrew_cask": "surge",
+  "vendor_sha256": "71256fc3d4355fafe95a73e3431d5275e6d91207e6d6467bf20abec2b54c2333"
 }

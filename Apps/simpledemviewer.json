@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Jizoh",
   "previous_version": "8.7.1",
-  "homebrew_cask": "simpledemviewer"
+  "homebrew_cask": "simpledemviewer",
+  "vendor_sha256": "81b0ee7217dda4dfbb29566eaaa37a3b5b5f6aa35e2d3ceb3b43a6ebae0543d8"
 }

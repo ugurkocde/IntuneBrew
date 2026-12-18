@@ -12,5 +12,6 @@
   "sha": "5966ecdbdea753b88390d423177ac94b48643b3d7c6ec0b1a3a967881a93a53a",
   "category": "Utilities",
   "publisher": "Bombich Software",
-  "homebrew_cask": "carbon-copy-cloner"
+  "homebrew_cask": "carbon-copy-cloner",
+  "vendor_sha256": "5faef598fb9166c70b3990287b5f7ee962f90868b53dcfe61c63079ef329303c"
 }

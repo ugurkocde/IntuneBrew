@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "bdash-app",
   "previous_version": "1.36.0",
-  "homebrew_cask": "bdash"
+  "homebrew_cask": "bdash",
+  "vendor_sha256": "e93e926dcbef09c50df8a99eb3b19b739ab003b8f6586836641e7ce6cd1a6f80"
 }

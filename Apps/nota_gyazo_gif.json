@@ -8,6 +8,7 @@
   "homepage": "https://gyazo.com/",
   "homebrew_cask": "gyazo",
   "fileName": "nota_gyazo_gif_11.4.0.pkg",
+  "vendor_sha256": "dd5d66f47ce51d8ed572d26aa38eb3263283507679d5b3a12ed93af56fc4ff47",
   "type": "pkg_in_pkg",
   "changelog": "https://support.gyazo.com/hc/en-us/articles/204411615-Release-Notes",
   "sha": "0b24afb8ee9047e90bb673c6f5c171edcc00ac1dcb19cefbd25a82934c54e844",

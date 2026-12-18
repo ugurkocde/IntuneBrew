@@ -12,5 +12,6 @@
   "previous_version": "1.3.10",
   "category": "Communication",
   "publisher": "Basecamp, LLC",
-  "homebrew_cask": "hey-desktop"
+  "homebrew_cask": "hey-desktop",
+  "vendor_sha256": "63aab4bd632d837697e29b2a0d4278a1b73a02c8710867b22db4b788a276e754"
 }

@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "Scooter Software, Inc.",
-  "homebrew_cask": "beyond-compare"
+  "homebrew_cask": "beyond-compare",
+  "vendor_sha256": "231c673a77907cb2f480327d1ddc686b32433e0061b077ccc78d9c8ac8813d28"
 }

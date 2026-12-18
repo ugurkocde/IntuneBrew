@@ -8,6 +8,7 @@
   "homepage": "https://help.okta.com/asa/en-us/Content/Topics/Adv_Server_Access/docs/sft-osx.htm",
   "homebrew_cask": "okta-advanced-server-access",
   "fileName": "okta_advanced_server_access_1.118.1.pkg",
+  "vendor_sha256": "46d87a1442d31f9d104d2b2e4c23e3b2f36a5ad4aa18e02c1a6f39b00cfaefec",
   "type": "pkg_in_pkg",
   "sha": "747c391513275588da35a71da61d44ba4ce3ba2a493d186d1c5d1975883be095",
   "category": "Security",

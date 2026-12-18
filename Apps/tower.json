@@ -12,5 +12,6 @@
   "sha": "cf12e4d2567365ee03ef1c603f00f349470c81e666b16dcf4bce254f97d4127e",
   "category": "Developer Tools",
   "publisher": "Absolutist Ltd.",
-  "homebrew_cask": "tower"
+  "homebrew_cask": "tower",
+  "vendor_sha256": "569c5760cac0d5436ead425bac6e01c5a9222b459808025b5c193ad7a9426ff8"
 }

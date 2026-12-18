@@ -12,5 +12,6 @@
   "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "The SQLPro Team",
-  "homebrew_cask": "sqlpro-for-mssql"
+  "homebrew_cask": "sqlpro-for-mssql",
+  "vendor_sha256": "9bdbb393df79f398358804e85d34c7b22f30ab53391d18e7361c4dbae197fffd"
 }

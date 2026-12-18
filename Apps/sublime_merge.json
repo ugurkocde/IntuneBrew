@@ -12,5 +12,6 @@
   "previous_version": "2136",
   "category": "Developer Tools",
   "publisher": "Sublime HQ Pty Ltd",
-  "homebrew_cask": "sublime-merge"
+  "homebrew_cask": "sublime-merge",
+  "vendor_sha256": "8b08e8a15a15f680002839afc76624e1a9895515b48b8cc41867e4c292648110"
 }

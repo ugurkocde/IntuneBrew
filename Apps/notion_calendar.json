@@ -13,5 +13,6 @@
   "previous_version": "1.144.0",
   "category": "Productivity",
   "publisher": "Notion Labs, Inc.",
-  "homebrew_cask": "notion-calendar"
+  "homebrew_cask": "notion-calendar",
+  "vendor_sha256": "de46c810ed1a20e479052f65b43aac40c19c0e51236be2ebf7aed9cf7c50c7bb"
 }

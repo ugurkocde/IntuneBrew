@@ -12,5 +12,6 @@
   "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "Hankin Software",
-  "homebrew_cask": "sqlpro-for-postgres"
+  "homebrew_cask": "sqlpro-for-postgres",
+  "vendor_sha256": "9e830bb01ff165cb8d87ebe4fe91a6ebf7a29626bf87de823fa2358d017f85b5"
 }

@@ -13,5 +13,6 @@
   "previous_version": "3.7.10",
   "category": "Developer Tools",
   "publisher": "The iTerm2 Project",
-  "homebrew_cask": "iterm2"
+  "homebrew_cask": "iterm2",
+  "vendor_sha256": "c8ae3e6712316bc23f94504bcbef99ee05c77b67badc695a4a5870d9539bbe08"
 }

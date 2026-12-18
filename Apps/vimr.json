@@ -12,5 +12,6 @@
   "previous_version": "0.69.0",
   "category": "Developer Tools",
   "publisher": "qvacua",
-  "homebrew_cask": "vimr"
+  "homebrew_cask": "vimr",
+  "vendor_sha256": "60e8ef390e746db0575429f67f85d7228122c81750d43b2c4555b113e8b14fa0"
 }

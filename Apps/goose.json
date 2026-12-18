@@ -12,5 +12,6 @@
   "previous_version": "1.64.0",
   "category": "Developer Tools",
   "publisher": "Block, Inc.",
-  "homebrew_cask": "block-goose"
+  "homebrew_cask": "block-goose",
+  "vendor_sha256": "91823d6765a960ed44bff4638eba241877c1ef75ef6edcb13fea10cb40e6c8f4"
 }

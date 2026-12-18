@@ -13,5 +13,6 @@
   "previous_version": "0.41.1",
   "sha": "d6315dc7e01f1adce434b145dd833b35663d83dc34d2d7269ed9514cf7e270c7",
   "homebrew_cask": "sentinel",
-  "packageIdentifier": "com.getsentinel.sentinel"
+  "packageIdentifier": "com.getsentinel.sentinel",
+  "vendor_sha256": "52bc7058e460d39abbb36b53f02bf5c75a847dc6f861294c962b57c95f8a47af"
 }

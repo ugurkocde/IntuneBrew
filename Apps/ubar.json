@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Brawo Software",
   "previous_version": "5.0.6",
-  "homebrew_cask": "ubar"
+  "homebrew_cask": "ubar",
+  "vendor_sha256": "05ac77e19ad48cd11b7d4d88f1222113a053a80a84b21b309d6588e70d249d82"
 }

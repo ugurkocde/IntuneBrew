@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-18T12:36:24.482327Z",
-  "lastFullSyncAt": "2026-12-18T12:06:17.018818Z",
+  "lastPublishedAt": "2026-12-18T14:29:11.570922Z",
+  "lastFullSyncAt": "2026-12-18T14:29:11.570922Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -76,6 +76,10 @@
     {
       "app": "google_ads_editor",
       "stage": "collection"
+    },
+    {
+      "app": "grok_build",
+      "stage": "bundle ID validation"
     },
     {
       "app": "hopper_disassembler",
@@ -175,13 +179,34 @@
     }
   ],
   "appCount": 1161,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50287704365",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50312043366",
   "identityBackfill": {
-    "lastAttempted": "camtasia"
+    "lastAttempted": "companion"
   },
   "checksumVerification": {
-    "verified": {},
-    "verifiedCount": 1,
+    "verified": {
+      "badgeify": {
+        "sha": "f79750921488ba09ab689670c1730f8ef757ebe6f3ad60fe50e581698f1b470f",
+        "date": "2026-12-18T14:15:00.961004Z"
+      },
+      "lens": {
+        "sha": "153e9cb74bb2d4b9850292b793945ad714d9cb9d711e518c7cc6b07c6d10a6d9",
+        "date": "2026-12-18T14:17:16.004476Z"
+      },
+      "pitch": {
+        "sha": "3609b2855d7515b3be80ad95fcd42b47652990e4d5842a7c517d12aaa0544b9d",
+        "date": "2026-12-18T14:17:51.182509Z"
+      },
+      "plexamp": {
+        "sha": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
+        "date": "2026-12-18T14:17:51.567638Z"
+      },
+      "session": {
+        "sha": "6becea2d52ab3da12b564af02bada48d25d69af8c2ec35c6ec69599d03fece1c",
+        "date": "2026-12-18T14:18:07.180042Z"
+      }
+    },
+    "verifiedCount": 7,
     "deferredCount": 0
   }
 }

@@ -12,5 +12,6 @@
   "sha": "a8baf2786f080a8ff3786384e7b0ab27a325b1b43e0d6e1699ffd9e58864057d",
   "category": "Developer Tools",
   "publisher": "Black Pixel",
-  "homebrew_cask": "kaleidoscope"
+  "homebrew_cask": "kaleidoscope",
+  "vendor_sha256": "6e300f182b6d33ecdc382af85deadf54951eb542ed4a35557eac4250a42ed7f4"
 }

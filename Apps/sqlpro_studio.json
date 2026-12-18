@@ -12,5 +12,6 @@
   "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "Hankin Software",
-  "homebrew_cask": "sqlpro-studio"
+  "homebrew_cask": "sqlpro-studio",
+  "vendor_sha256": "e2cb2ba1632ac60d9befb6046026ba28c21c11ae806dbdc3b27654c851d74bec"
 }

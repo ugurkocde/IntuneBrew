@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "Eugeny",
   "previous_version": "1.0.238",
-  "homebrew_cask": "tabby"
+  "homebrew_cask": "tabby",
+  "vendor_sha256": "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c"
 }

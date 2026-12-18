@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Lemkesoft GmbH",
   "previous_version": "12.5.4",
-  "homebrew_cask": "graphicconverter"
+  "homebrew_cask": "graphicconverter",
+  "vendor_sha256": "594ae6c5ea30b425796991f91e09b38183c7b6dcbf5ece97168dfe70df1dd2d1"
 }

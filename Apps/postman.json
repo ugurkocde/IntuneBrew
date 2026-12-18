@@ -13,5 +13,6 @@
   "previous_version": "12.41.3",
   "category": "Developer Tools",
   "publisher": "Postman, Inc.",
-  "homebrew_cask": "postman"
+  "homebrew_cask": "postman",
+  "vendor_sha256": "ee8761435fbe1015d227eb373b537fed0ccadede667e6622a8df7eb48f08e23a"
 }

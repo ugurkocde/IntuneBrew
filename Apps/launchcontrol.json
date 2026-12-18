@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "Soma Zone",
   "previous_version": "2.13.1",
-  "homebrew_cask": "launchcontrol"
+  "homebrew_cask": "launchcontrol",
+  "vendor_sha256": "7724c06006e9d284217244d63c6ca451e33ab31b8b3e24453d8041978b32ae61"
 }

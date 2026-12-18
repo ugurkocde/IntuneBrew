@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "Primate Labs, Inc.",
-  "homebrew_cask": "geekbench"
+  "homebrew_cask": "geekbench",
+  "vendor_sha256": "7d667fad2c30cf762daa93d933f34881f6f171e77f40a8deb14ba9c5a692d52f"
 }

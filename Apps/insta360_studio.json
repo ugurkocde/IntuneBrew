@@ -8,6 +8,7 @@
   "homepage": "https://www.insta360.com/",
   "homebrew_cask": "insta360-studio",
   "fileName": "insta360_studio_6.0.8.pkg",
+  "vendor_sha256": "cb7545c6380701adfcb815173ce35e25444d8e8504ba0071bbfca1b287fd9f10",
   "type": "pkg_in_pkg",
   "sha": "18d877c78fef05cf67231ef870fd3f02ca8eb9bb9acd9305fe885c479e3245b2",
   "category": "Media",

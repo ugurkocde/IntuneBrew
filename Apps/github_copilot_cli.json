@@ -13,5 +13,6 @@
   "category": "Developer Tools",
   "publisher": "GitHub, Inc.",
   "previous_version": "1.0.128",
-  "packageIdentifier": "com.intunebrew.github_copilot_cli"
+  "packageIdentifier": "com.intunebrew.github_copilot_cli",
+  "vendor_sha256": "0f3b25a8bb122d748a3ed09338be6aac849530ab58484966e80c72e33c7504e6"
 }

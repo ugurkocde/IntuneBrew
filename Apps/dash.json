@@ -12,5 +12,6 @@
   "previous_version": "8.2.0",
   "sha": "6a99240de1337b7a3e6c76fc991d56f4c73dcd863fee58d670c4832473b11e04",
   "category": "Developer Tools",
-  "publisher": "Kapeli"
+  "publisher": "Kapeli",
+  "vendor_sha256": "cbf3043980c21de346bbcb5d3e5a50956330525a175aaba76b11c49196f933db"
 }

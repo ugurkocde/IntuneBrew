@@ -22,5 +22,6 @@
   },
   "category": "Productivity",
   "publisher": "Godspeed",
-  "homebrew_cask": "godspeed"
+  "homebrew_cask": "godspeed",
+  "vendor_sha256": "5ac11480162b3b0d313e197ee06806f5d6c6379e397778fb5726327eb89fe149"
 }

@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "ianyh",
   "previous_version": "0.25.1",
-  "homebrew_cask": "amethyst"
+  "homebrew_cask": "amethyst",
+  "vendor_sha256": "ab1a290a40bb4d31bf589f74246683660789a2c988110aadc6d7e2c24a7f7835"
 }

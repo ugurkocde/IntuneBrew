@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "BZG Apps",
   "previous_version": "5.1.4",
-  "homebrew_cask": "coherence-x"
+  "homebrew_cask": "coherence-x",
+  "vendor_sha256": "25321db4c6925dac527211e8a176118adf32840a351d3870b553492bad6a4a99"
 }

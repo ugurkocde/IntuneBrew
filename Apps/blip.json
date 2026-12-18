@@ -22,5 +22,6 @@
   },
   "category": "Utilities",
   "publisher": "Blip",
-  "homebrew_cask": "blip"
+  "homebrew_cask": "blip",
+  "vendor_sha256": "da9ea995a621f0aeec38c99e388eeb87f4177e335ed4c014d5ab49dbf987a6d3"
 }

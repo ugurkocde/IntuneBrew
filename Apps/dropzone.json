@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Aptonic",
   "previous_version": "4.80.77",
-  "homebrew_cask": "dropzone"
+  "homebrew_cask": "dropzone",
+  "vendor_sha256": "6f090cc401b3ceb2d2cbb27e89b5f0d287c29f9f264ed3d87ff065c31c9d85aa"
 }

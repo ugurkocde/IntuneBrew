@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Rambox Technologies GmbH",
   "previous_version": "3.2.0",
-  "homebrew_cask": "rambox"
+  "homebrew_cask": "rambox",
+  "vendor_sha256": "3ff54ac108b98aa8ff18988a245e00545076e410b075573664086723c36ac578"
 }

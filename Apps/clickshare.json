@@ -12,5 +12,6 @@
   "category": "Communication",
   "publisher": "Barco NV",
   "previous_version": "4.52.0",
-  "homebrew_cask": "clickshare"
+  "homebrew_cask": "clickshare",
+  "vendor_sha256": "be0db58f1f4ae2b0d982690aaffe40bf20447404fcd54d072f68e67f9df965d3"
 }

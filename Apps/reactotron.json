@@ -12,5 +12,6 @@
   "previous_version": "3.11.0",
   "category": "Developer Tools",
   "publisher": "Infinite Red",
-  "homebrew_cask": "reactotron"
+  "homebrew_cask": "reactotron",
+  "vendor_sha256": "9d0cd7ddf65de5587160dd7a9e4b862265b7275df548423d20e12dcce1cef1ae"
 }

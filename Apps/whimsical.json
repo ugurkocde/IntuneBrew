@@ -12,5 +12,6 @@
   "category": "Design",
   "publisher": "Whimsical, Inc.",
   "previous_version": "2026.15.3",
-  "homebrew_cask": "whimsical"
+  "homebrew_cask": "whimsical",
+  "vendor_sha256": "af11ab192d253cdd824e2005ef892542623596c3082449f912fd214aa0c0cb03"
 }

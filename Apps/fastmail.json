@@ -12,5 +12,6 @@
   "category": "Communication",
   "publisher": "Fastmail Pty Ltd",
   "previous_version": "1.9.0",
-  "homebrew_cask": "fastmail"
+  "homebrew_cask": "fastmail",
+  "vendor_sha256": "31ce46bc63e1ec66acab990b9974169452a9f72b5594ee117d1cf720ba6fe4f2"
 }

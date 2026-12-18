@@ -12,5 +12,6 @@
   "previous_version": "8.39.1",
   "category": "Communication",
   "publisher": "Signal Foundation",
-  "homebrew_cask": "signal"
+  "homebrew_cask": "signal",
+  "vendor_sha256": "bcefa27501e285ed3c0a177889ad6c65b31f7bf38dc1bebeae96b6611b9625ca"
 }

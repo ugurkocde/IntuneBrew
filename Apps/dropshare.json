@@ -23,5 +23,6 @@
   },
   "category": "Utilities",
   "publisher": "Dropshare",
-  "homebrew_cask": "dropshare"
+  "homebrew_cask": "dropshare",
+  "vendor_sha256": "3394e2760c2a9ee5a7d1435623041915454c74cdf1f6a947c1d3c2156c366d9b"
 }

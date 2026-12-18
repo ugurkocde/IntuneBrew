@@ -8,6 +8,7 @@
   "homepage": "https://nordlayer.com/",
   "homebrew_cask": "nordlayer",
   "fileName": "nordlayer_3.14.1.pkg",
+  "vendor_sha256": "b298086e8540cdf1ce7db1a104f7872bf141a694944d0333af8049efa74a979b",
   "type": "pkg_in_pkg",
   "sha": "7b7f6b1a77ffbe6c6df619b143293c3e9bad6908291de23723dc0acdccb833e7",
   "category": "Security",

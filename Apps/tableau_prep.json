@@ -8,6 +8,7 @@
   "homepage": "https://www.tableau.com/products/prep",
   "homebrew_cask": "tableau-prep",
   "fileName": "tableau_prep_2026.3.2.pkg",
+  "vendor_sha256": "0502cc83c37568ec0993ce643aed90721396077acc5e00bbd9263814e01a848c",
   "type": "pkg_in_dmg",
   "sha": "af6b8cbed230f23f51981d786a11c5f87096fde73c6242feee3aec9d7f28d7e9",
   "category": "Productivity",

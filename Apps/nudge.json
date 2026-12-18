@@ -8,6 +8,7 @@
   "homepage": "https://github.com/macadmins/nudge",
   "homebrew_cask": "nudge",
   "fileName": "nudge_2.1.4.81863.pkg",
+  "vendor_sha256": "361ef3210b109100dbe4993be0acf7d54090645bb877c02f3b1cf105df3e1c2c",
   "type": "pkg_in_pkg",
   "sha": "32470d33cd0bc8a000f46f59f304754d6e2e215c48c672d277f1208b6904db92",
   "category": "Utilities",

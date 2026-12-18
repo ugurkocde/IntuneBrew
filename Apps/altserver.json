@@ -12,5 +12,6 @@
   "sha": "fbea84e4e5bb59729daa7add37d21f1835158e199fc480353da008efb2c88c65",
   "category": "Utilities",
   "publisher": "Riley Testut",
-  "homebrew_cask": "altserver"
+  "homebrew_cask": "altserver",
+  "vendor_sha256": "eafecbb73073a0178c5069b5a59e193a2891b311b08e50acbd3358792dd87927"
 }

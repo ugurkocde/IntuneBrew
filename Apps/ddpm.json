@@ -12,5 +12,6 @@
   "sha": "b25798aa7fc6d47e0793aa839b67ba31f87e38a53cc259f909962e7b981518a2",
   "category": "Utilities",
   "publisher": "Dell Technologies",
-  "previous_version": "2.3.0.2005"
+  "previous_version": "2.3.0.2005",
+  "vendor_sha256": "11c14dd235ba6ab4a20dd52dc6ed4ac2b9576b53e28fdd716d4a0f372bbd5dc0"
 }

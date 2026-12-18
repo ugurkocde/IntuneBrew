@@ -12,5 +12,6 @@
   "previous_version": "5.11.7",
   "category": "Utilities",
   "publisher": "Panic, Inc.",
-  "homebrew_cask": "transmit"
+  "homebrew_cask": "transmit",
+  "vendor_sha256": "af7b01ff0346e428426fbd91ea6c3830c4e10243258e39e9fe52fd8eeb5d9dda"
 }

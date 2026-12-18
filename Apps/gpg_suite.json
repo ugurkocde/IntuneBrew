@@ -8,6 +8,7 @@
   "homepage": "https://gpgtools.org/",
   "homebrew_cask": "gpg-suite",
   "fileName": "gpg_suite_2023.3.pkg",
+  "vendor_sha256": "57468a4adc55d954ead4fe1f88b07eac1b70ada40fcbc810765fd521ef21eef1",
   "type": "pkg_in_dmg",
   "sha": "ab1ea62077b62033c4d73c1940f619f890df68ddc4cebea3032b6e841ddc2fea",
   "category": "Security",

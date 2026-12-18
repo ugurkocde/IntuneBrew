@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Elgato",
   "previous_version": "1.9.2",
-  "homebrew_cask": "elgato-control-center"
+  "homebrew_cask": "elgato-control-center",
+  "vendor_sha256": "77d332b5c04ced0843b05c2981a6988b25b22d047ed0e8ce52614c5c8479cd23"
 }

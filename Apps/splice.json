@@ -12,5 +12,6 @@
   "previous_version": "5.5.1",
   "category": "Media",
   "publisher": "Splice, Inc.",
-  "homebrew_cask": "splice"
+  "homebrew_cask": "splice",
+  "vendor_sha256": "a691d24224d15e8fbc0c55cad59b6d38295a777af7279b50be968d58e599f8e7"
 }

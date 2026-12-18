@@ -12,5 +12,6 @@
   "category": "Media",
   "publisher": "Plex, Inc.",
   "previous_version": "1.43.6.11212",
-  "homebrew_cask": "plex-media-server"
+  "homebrew_cask": "plex-media-server",
+  "vendor_sha256": "696a0ef5c971ac3212e178aa69a3bac6d9e1a038327afcc04a9c87654656f0d4"
 }

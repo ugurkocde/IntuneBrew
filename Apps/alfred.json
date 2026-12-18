@@ -23,5 +23,6 @@
   },
   "category": "Productivity",
   "publisher": "Running with Crayons Ltd.",
-  "homebrew_cask": "alfred"
+  "homebrew_cask": "alfred",
+  "vendor_sha256": "30f5beb34481b57368efcd5b21a2efb3946d7cfbedf7a03fa4ce5361b100de07"
 }

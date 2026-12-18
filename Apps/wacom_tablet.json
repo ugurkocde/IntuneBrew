@@ -8,6 +8,7 @@
   "homepage": "https://www.wacom.com/en-us/support/product-support/drivers",
   "homebrew_cask": "wacom-tablet",
   "fileName": "wacom_tablet_6.4.15-2.pkg",
+  "vendor_sha256": "84af01a189e7416b01c2f37c51e3f47ae16de60b6211bfc6cdd190d2567c90c0",
   "type": "pkg_in_dmg",
   "sha": "d507ec51699e01641800cd91dccbc0d0bb1157a4cc45b7d20f487f3f4000e95c",
   "category": "Utilities",

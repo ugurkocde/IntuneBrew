@@ -13,5 +13,6 @@
   "previous_version": "12.3.1",
   "category": "Developer Tools",
   "publisher": "mitmproxy",
-  "homebrew_cask": "mitmproxy"
+  "homebrew_cask": "mitmproxy",
+  "vendor_sha256": "9b7f7a8e3fd1b1544089c937c579ef1f0f503f0ea598c25bda9eab077c735b93"
 }

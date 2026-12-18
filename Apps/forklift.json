@@ -12,5 +12,6 @@
   "sha": "872b8cb258885478a55bb30ca59d17ca20ac112756af57a148f5a630a85191cc",
   "category": "Utilities",
   "publisher": "BinaryNights",
-  "homebrew_cask": "forklift"
+  "homebrew_cask": "forklift",
+  "vendor_sha256": "d0abe18a613be855b2f991f4e985bdf706bdf6b7ed34d89e873b2e954c8d144d"
 }

@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Mactracker",
   "previous_version": "8.4",
-  "homebrew_cask": "mactracker"
+  "homebrew_cask": "mactracker",
+  "vendor_sha256": "989615d7f1cb7eebc46d0a5457bf2b3afca0d0c34faedb6433ad3c12ed4e0c1b"
 }

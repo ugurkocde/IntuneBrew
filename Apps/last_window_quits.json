@@ -12,5 +12,6 @@
   "previous_version": "1.1.6",
   "category": "Utilities",
   "publisher": "Law &",
-  "homebrew_cask": "last-window-quits"
+  "homebrew_cask": "last-window-quits",
+  "vendor_sha256": "56aaf1efcc3b3a9f10c6cf2ca7fdaccf4ae30deabe049b4f2012fc7293d06127"
 }

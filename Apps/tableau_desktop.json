@@ -8,6 +8,7 @@
   "homepage": "https://www.tableau.com/products/desktop",
   "homebrew_cask": "tableau",
   "fileName": "tableau_desktop_2026.3.2.pkg",
+  "vendor_sha256": "843b6952786cd6cb95134e596f6a40cd63c3db532ccac142ca000a80e1b9dbb9",
   "type": "pkg_in_dmg",
   "sha": "a59a46e299275546886e1597328ad6033d15b952d101b9ffc0f942f605f3d7d7",
   "changelog": "https://www.tableau.com/support/releases/desktop",

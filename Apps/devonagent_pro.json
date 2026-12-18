@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "DEVONtechnologies",
   "previous_version": "3.12",
-  "homebrew_cask": "devonagent"
+  "homebrew_cask": "devonagent",
+  "vendor_sha256": "17a05a737fb02a2f6f7f2241dca30c6a8b5a5f67e1231626fafd352728534f18"
 }

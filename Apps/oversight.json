@@ -12,5 +12,6 @@
   "previous_version": "2.4.0",
   "category": "Security",
   "publisher": "Objective-See",
-  "homebrew_cask": "oversight"
+  "homebrew_cask": "oversight",
+  "vendor_sha256": "2352214830d0c6c827b8e010d8dea59351dcba15019683a6e4686119174b99b9"
 }

@@ -22,5 +22,6 @@
   },
   "category": "Productivity",
   "publisher": "BusyMac",
-  "homebrew_cask": "busycal"
+  "homebrew_cask": "busycal",
+  "vendor_sha256": "500678af1624d18f5f6e964f8aa2098b64cb08c4612bf9920e91135eca5ec70d"
 }

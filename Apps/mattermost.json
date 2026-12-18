@@ -12,5 +12,6 @@
   "previous_version": "6.4.3",
   "category": "Communication",
   "publisher": "Mattermost, Inc.",
-  "homebrew_cask": "mattermost"
+  "homebrew_cask": "mattermost",
+  "vendor_sha256": "1b105e576438a5c04bc12579ef02e9ca56942be9cd67d2c95377f98eae26f4d3"
 }

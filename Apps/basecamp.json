@@ -22,5 +22,6 @@
   },
   "category": "Productivity",
   "publisher": "Basecamp, LLC",
-  "homebrew_cask": "basecamp"
+  "homebrew_cask": "basecamp",
+  "vendor_sha256": "12c8bf3e6b5bac85bdeb11ff6e4a6927d6d2989cd23f13e7605014a6695e502a"
 }

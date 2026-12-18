@@ -12,5 +12,6 @@
   "category": "Developer Tools",
   "publisher": "Cacher",
   "previous_version": "2.47.9",
-  "homebrew_cask": "cacher"
+  "homebrew_cask": "cacher",
+  "vendor_sha256": "03e5268ab948e68135dbea2d25c7f2504992322fd8cf5ba1c12b08d8187b364a"
 }

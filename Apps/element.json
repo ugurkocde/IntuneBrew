@@ -12,5 +12,6 @@
   "sha": "03234ac7abc3d4fc6a9bab26b581968b2f93526d2bf0e891f85e1d0ab004a106",
   "category": "Communication",
   "publisher": "Element",
-  "homebrew_cask": "element"
+  "homebrew_cask": "element",
+  "vendor_sha256": "0a5eb632a5fdc92d41f0f8d0e635bddc8ad6eebacba941f0de6257a6bc064c87"
 }

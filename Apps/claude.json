@@ -23,5 +23,6 @@
   },
   "category": "Productivity",
   "publisher": "Anthropic, Inc.",
-  "homebrew_cask": "claude"
+  "homebrew_cask": "claude",
+  "vendor_sha256": "28ee00ba2a242701284fff21d22f100a1d3f464a3398310d058bd3ba7d784507"
 }

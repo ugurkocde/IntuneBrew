@@ -8,6 +8,7 @@
   "homepage": "https://tailscale.com/",
   "homebrew_cask": "tailscale-app",
   "fileName": "tailscale_1.106.7.pkg",
+  "vendor_sha256": "f780fb344d96867fea5ba880237c632748454b100d13ac0fe8785d7fedb6859d",
   "type": "pkg_in_pkg",
   "sha": "9f6d37dfa2210f7a7e2c1836b92ccf41a6b55a7d90aab83f4d2cbd5d00fe77d6",
   "changelog": "https://tailscale.com/changelog",

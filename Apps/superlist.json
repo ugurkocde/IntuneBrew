@@ -12,5 +12,6 @@
   "previous_version": "1.60.0",
   "category": "Productivity",
   "publisher": "Superlist",
-  "homebrew_cask": "superlist"
+  "homebrew_cask": "superlist",
+  "vendor_sha256": "d8fc9302eaae7b65fc1bb8fc4a9f4dcb0baad94b979f45c2267ab82936003fc2"
 }

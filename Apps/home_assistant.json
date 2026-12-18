@@ -12,5 +12,6 @@
   "previous_version": "2026.12.0",
   "category": "Utilities",
   "publisher": "Nabu Casa, Inc.",
-  "homebrew_cask": "home-assistant"
+  "homebrew_cask": "home-assistant",
+  "vendor_sha256": "64aa2762e2092e339f153c0d3dc4bedbee11cc76e382d2140fd5599891b503fb"
 }

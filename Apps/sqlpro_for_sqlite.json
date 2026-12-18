@@ -12,5 +12,6 @@
   "previous_version": "2026.337",
   "category": "Developer Tools",
   "publisher": "Hankin Software",
-  "homebrew_cask": "sqlpro-for-sqlite"
+  "homebrew_cask": "sqlpro-for-sqlite",
+  "vendor_sha256": "fbcbca3e4809fd80fc8f5a0ec27f88ec698cc28cd22b6e075ecf246effc9819a"
 }

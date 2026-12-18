@@ -13,5 +13,6 @@
   "previous_version": "3.6.0",
   "category": "Productivity",
   "publisher": "Jumpshare, Inc.",
-  "homebrew_cask": "jumpshare"
+  "homebrew_cask": "jumpshare",
+  "vendor_sha256": "c2805646d9e09f536b19f29401b301a91a84d704bf471e4b37d67c82805a8e87"
 }

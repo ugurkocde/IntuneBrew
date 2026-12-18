@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Droplr",
   "previous_version": "5.9.19",
-  "homebrew_cask": "droplr"
+  "homebrew_cask": "droplr",
+  "vendor_sha256": "d2d0741f7caad6bae1d9db9a97f09d21fc2086c3d1155c3427542842b8ab9402"
 }

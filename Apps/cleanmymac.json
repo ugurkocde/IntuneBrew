@@ -23,5 +23,6 @@
   },
   "category": "Utilities",
   "publisher": "MacPaw",
-  "homebrew_cask": "cleanmymac"
+  "homebrew_cask": "cleanmymac",
+  "vendor_sha256": "8b2af96794c34418c43ebb5a03cbe1e79ff2d078a027301ef0dd527b8c48c59f"
 }

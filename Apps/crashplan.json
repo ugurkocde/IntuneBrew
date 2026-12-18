@@ -8,6 +8,7 @@
   "homepage": "https://www.crashplan.com/",
   "homebrew_cask": "crashplan",
   "fileName": "crashplan_12.2.0.pkg",
+  "vendor_sha256": "ad77376b25121b26e70d0a0b1628cdb7b885956c8ea19036acac65ad4b3f7506",
   "type": "pkg_in_dmg",
   "sha": "99fc0f6a4084b8b319b3bb910576e991f8dfad11f12b24b8496357618764a8e9",
   "category": "Utilities",

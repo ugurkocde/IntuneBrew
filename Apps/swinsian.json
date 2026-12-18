@@ -12,5 +12,6 @@
   "sha": "b6c881f34094ea0dbeeaa91a4e6ed9bbdaa88afe95336ccee97cb40fd265f508",
   "category": "Media",
   "publisher": "Swinsian",
-  "homebrew_cask": "swinsian"
+  "homebrew_cask": "swinsian",
+  "vendor_sha256": "833ff479f7d9c65382b42508f65393aa0219b198622c41a50c4d600246d68706"
 }

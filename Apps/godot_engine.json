@@ -23,5 +23,6 @@
   },
   "category": "Developer Tools",
   "publisher": "Godot Engine",
-  "homebrew_cask": "godot"
+  "homebrew_cask": "godot",
+  "vendor_sha256": "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a"
 }

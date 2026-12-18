@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Red Sweater Software",
   "previous_version": "3.3.9",
-  "homebrew_cask": "fastscripts"
+  "homebrew_cask": "fastscripts",
+  "vendor_sha256": "9f92dbe3d899982a2a34f155ed2ecd94de1b0803a8057c6503600427996a5534"
 }

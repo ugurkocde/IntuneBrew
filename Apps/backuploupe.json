@@ -12,5 +12,6 @@
   "sha": "06e18d460339ca87dcfee60b2a9cfd18155b57922bde7b1416d58a982fe7f438",
   "category": "Utilities",
   "publisher": "Soma Zone",
-  "homebrew_cask": "backuploupe"
+  "homebrew_cask": "backuploupe",
+  "vendor_sha256": "c416e74e65bf6557fd17f86767c5ca51e2a54248064905097039a36664537de2"
 }

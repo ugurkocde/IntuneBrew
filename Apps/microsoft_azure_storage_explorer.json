@@ -13,5 +13,6 @@
   "previous_version": "1.48.0",
   "category": "Developer Tools",
   "publisher": "Microsoft Corporation",
-  "homebrew_cask": "microsoft-azure-storage-explorer"
+  "homebrew_cask": "microsoft-azure-storage-explorer",
+  "vendor_sha256": "9a1c2c729e6ac43546d9dc2381de01736a4fe6adae17cb2e8480f59db82ce794"
 }

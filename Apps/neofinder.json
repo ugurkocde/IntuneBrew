@@ -12,5 +12,6 @@
   "previous_version": "9.3.1",
   "category": "Media",
   "publisher": "Dirk Krause",
-  "homebrew_cask": "neofinder"
+  "homebrew_cask": "neofinder",
+  "vendor_sha256": "375ef64fb0ed84930f7961fc2a5200e2aa06e0294c15e70d4b60513e804b006f"
 }

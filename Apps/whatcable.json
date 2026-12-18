@@ -12,5 +12,6 @@
   "sha": "e273c813a7bfa243deb3a678c5d6f59728502214d371bf2d1ae5c9e7d0681b90",
   "category": "Developer Tools",
   "publisher": "Darryl Morley",
-  "previous_version": "1.5.1"
+  "previous_version": "1.5.1",
+  "vendor_sha256": "7a018941f6588da240bb34a98cce4f2ec98a16c9521d57c142c816a09fd5d418"
 }

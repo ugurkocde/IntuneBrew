@@ -12,5 +12,6 @@
   "category": "Utilities",
   "publisher": "Low Tech Guys",
   "previous_version": "1.3",
-  "homebrew_cask": "music-decoy"
+  "homebrew_cask": "music-decoy",
+  "vendor_sha256": "14132d0a14057e3288f8c4446829e15daa512c17e8e85d5d4e396c3722ef128f"
 }

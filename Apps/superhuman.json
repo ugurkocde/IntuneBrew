@@ -12,5 +12,6 @@
   "category": "Productivity",
   "publisher": "Superhuman, Inc.",
   "previous_version": "1045.0.13",
-  "homebrew_cask": "superhuman"
+  "homebrew_cask": "superhuman",
+  "vendor_sha256": "d1146d20e5ae2ef77155fedfac151474cdc476b323b21b8a1a7519ec085a615b"
 }
