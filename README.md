@@ -706,7 +706,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 |---|---|---|
 | garmin express | 8.0.0.0 | 8.0.1.0 |
 
-42 app updates could not be published. See [catalog sync status](catalog-sync.json).
+40 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

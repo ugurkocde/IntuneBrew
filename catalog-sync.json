@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-18T12:06:17.018818Z",
+  "lastPublishedAt": "2026-12-18T12:20:36.220801Z",
   "lastFullSyncAt": "2026-12-18T12:06:17.018818Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -175,7 +175,7 @@
     }
   ],
   "appCount": 1160,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50286987534",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50287643812",
   "identityBackfill": {
     "lastAttempted": "camtasia"
   },
