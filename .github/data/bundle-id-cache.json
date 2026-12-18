@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-18T08:38:59.612Z",
+  "last_full_scan": "2026-12-18T09:00:36.104Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -1051,8 +1051,8 @@
       "name": "DaisyDisk"
     },
     "dangerzone": {
-      "last_checked": "2026-01-17T08:37:42.071Z",
-      "bundle_id": "media.firstlook.dangerzone",
+      "last_checked": "2026-12-18T09:00:36.093Z",
+      "bundle_id": "press.freedom.dangerzone",
       "status": "verified",
       "source": "file",
       "name": "Dangerzone"
@@ -3013,8 +3013,8 @@
       "name": "CustomShortcuts"
     },
     "darkmodebuddy": {
-      "last_checked": "2026-01-17T08:37:42.072Z",
-      "bundle_id": "com.nicola.DarkModeBuddy",
+      "last_checked": "2026-12-18T09:00:36.093Z",
+      "bundle_id": "codes.rambo.DarkModeBuddy",
       "status": "verified",
       "source": "file",
       "name": "DarkModeBuddy"
