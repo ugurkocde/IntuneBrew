@@ -4,12 +4,20 @@
   "version": "35.1.0",
   "url": "https://rm-us.palemoon.org/release/palemoon-35.1.0.arm64.dmg",
   "vendor_url": "https://rm-us.palemoon.org/release/palemoon-35.1.0.arm64.dmg",
-  "bundleId": "org.palemoon.PaleMoon",
+  "bundleId": "org.mozilla.pale moon",
   "homepage": "https://www.palemoon.org/",
   "homebrew_cask": "pale-moon",
   "fileName": "palemoon-35.1.0.arm64.dmg",
   "sha": "f658034aee97fe1a6e8fe7578a90f746b5dd97a060c567054028d17ca3db5922",
   "category": "Browsers",
   "publisher": "Moonchild Productions",
-  "previous_version": "35.1.0"
+  "previous_version": "35.1.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f658034aee97fe1a6e8fe7578a90f746b5dd97a060c567054028d17ca3db5922",
+    "url": "https://rm-us.palemoon.org/release/palemoon-35.1.0.arm64.dmg",
+    "appName": "Pale Moon.app",
+    "bundleId": "org.mozilla.pale moon",
+    "teamId": "Q2CJ6Y7329"
+  }
 }

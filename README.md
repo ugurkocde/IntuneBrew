@@ -761,7 +761,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | wavebox | 159.3.49.2 | 159.3.54.2 |
 | webstorm | 2026.3.1 | 2026.3.2 |
 
-41 app updates could not be published. See [catalog sync status](catalog-sync.json).
+38 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

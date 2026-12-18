@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-18T00:46:53.397096Z",
+  "lastPublishedAt": "2026-12-18T01:11:26.657883Z",
   "lastFullSyncAt": "2026-12-18T00:46:53.397096Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -171,7 +171,7 @@
     }
   ],
   "appCount": 1164,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50191579937",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50196712312",
   "identityBackfill": {
     "lastAttempted": "trezor-suite"
   }
