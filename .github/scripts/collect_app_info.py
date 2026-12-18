@@ -2737,7 +2737,10 @@ def observe_bundle_identity(app_info, prior, raw_cask, cask):
                 raise CatalogVersionHold('BUNDLE_ID_IDENTITY_BUDGET_EXHAUSTED')
             _identity_record(cask, 'DEFERRED', 'IDENTITY_DEFERRED')
             return None
-        identity_last_attempted = cask
+        # A required fresh signature uses the budget without advancing the rotation.
+        if not (prior.get('homebrew_cask') == cask
+                and _is_pale_moon_bundle_id(cask, prior.get('bundleId'))):
+            identity_last_attempted = cask
         try:
             remaining = max(0.001, identity_budget.deadline - time.monotonic())
             with _stable_budget(min(WARP_DOWNLOAD_DEADLINE, remaining)):
@@ -3644,7 +3647,7 @@ def requested_identity_tokens():
 
 
 def identity_scan_order(urls, apps_folder):
-    """Prioritise metadata conflicts, then rotate past the last real attempt.
+    """Order manual requests and required signatures ahead of the backfill rotation.
 
     A failed vendor must not permanently consume the first backfill slots.
     Signals choose order only; only an inspected exact app proves identity.
@@ -3686,10 +3689,17 @@ def identity_scan_order(urls, apps_folder):
         if index is not None:
             ordered = ordered[index + 1:] + ordered[:index + 1]
     requested = requested_identity_tokens()
-    # Partition after rotation so a retained full-run cursor cannot push a
-    # manually requested app behind forty unrelated backfill inspections.
-    return ([url for url in ordered if get_cask_token(url) in requested]
-            + [url for url in ordered if get_cask_token(url) not in requested])
+
+    def priority(url):
+        token = get_cask_token(url)
+        if token in requested:
+            return 0
+        if _is_pale_moon_bundle_id(token, prior_ids.get(token)):
+            return 1
+        return 2
+
+    # Stable sorting preserves the rotated order within each group.
+    return sorted(ordered, key=priority)
 
 
 def main():
