@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-18T10:24:57.647602Z",
-  "lastFullSyncAt": "2026-12-18T10:24:57.647602Z",
+  "lastPublishedAt": "2026-12-18T12:06:17.018818Z",
+  "lastFullSyncAt": "2026-12-18T12:06:17.018818Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -86,15 +86,7 @@
       "stage": "collection"
     },
     {
-      "app": "keepassxc",
-      "stage": "collection"
-    },
-    {
       "app": "keeper_password_manager",
-      "stage": "collection"
-    },
-    {
-      "app": "kobo",
       "stage": "collection"
     },
     {
@@ -183,8 +175,13 @@
     }
   ],
   "appCount": 1160,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50269352858",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50286987534",
   "identityBackfill": {
-    "lastAttempted": "postico"
+    "lastAttempted": "camtasia"
+  },
+  "checksumVerification": {
+    "verified": {},
+    "verifiedCount": 1,
+    "deferredCount": 0
   }
 }

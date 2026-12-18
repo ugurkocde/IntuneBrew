@@ -11,5 +11,12 @@
   "sha": "8c024cd408c37b6d2921547165e92c734c961dc4938599383791e3b8d6497319",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2"
+  "previous_version": "2026.3.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8c024cd408c37b6d2921547165e92c734c961dc4938599383791e3b8d6497319",
+    "url": "https://download.jetbrains.com/python/pycharm-professional-2026.3.2-aarch64.dmg",
+    "appName": "PyCharm.app",
+    "bundleId": "com.jetbrains.pycharm"
+  }
 }
