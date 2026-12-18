@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1160-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1161-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -706,7 +706,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 |---|---|---|
 | garmin express | 8.0.0.0 | 8.0.1.0 |
 
-40 app updates could not be published. See [catalog sync status](catalog-sync.json).
+39 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
