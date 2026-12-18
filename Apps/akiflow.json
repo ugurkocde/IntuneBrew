@@ -11,5 +11,12 @@
   "sha": "4d2dcf4dc950d4997612b4528768fc7282ce23e7a8d3fbeb04b2317e17ac3867",
   "category": "Productivity",
   "publisher": "Akiflow",
-  "previous_version": "2.88.5"
+  "previous_version": "2.88.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4d2dcf4dc950d4997612b4528768fc7282ce23e7a8d3fbeb04b2317e17ac3867",
+    "url": "https://download.akiflow.com/builds/Akiflow-2.88.5-9bf86f0a-universal.dmg",
+    "appName": "Akiflow.app",
+    "bundleId": "com.akiflow.akiflow"
+  }
 }

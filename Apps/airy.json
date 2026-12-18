@@ -22,5 +22,12 @@
   "category": "Media",
   "publisher": "Unknown",
   "previous_version": "3.29.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0fe4730fa9c2ebf7744e12e1ad5ccef554ace9d7542b8a59bf98228522e1287b",
+    "url": "https://cdn.airy-youtube-downloader.com/products/airy/mac/download/airy.dmg",
+    "appName": "Airy.app",
+    "bundleId": "com.eltima.Airy"
+  },
   "sha": "0fe4730fa9c2ebf7744e12e1ad5ccef554ace9d7542b8a59bf98228522e1287b"
 }

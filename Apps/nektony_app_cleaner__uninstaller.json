@@ -11,5 +11,12 @@
   "sha": "947880856b59c09485bcad4451d7ee5b431b0e5bc0a92712921971a5788492ca",
   "category": "Utilities",
   "publisher": "Nektony Ltd.",
-  "previous_version": "10.0.4"
+  "previous_version": "10.0.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "947880856b59c09485bcad4451d7ee5b431b0e5bc0a92712921971a5788492ca",
+    "url": "https://download.nektony.com/download/app-cleaner-uninstaller/app-cleaner-uninstaller.dmg?build=2460",
+    "appName": "App Cleaner 10.app",
+    "bundleId": "com.nektony.App-Cleaner-SIII"
+  }
 }

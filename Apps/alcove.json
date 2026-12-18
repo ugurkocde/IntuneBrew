@@ -20,6 +20,13 @@
   },
   "category": "Utilities",
   "publisher": "Try Alcove",
-  "previous_version": "1.7.10",
+  "previous_version": "1.7.11",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e63e3fe053bf449e5d6d3b532eaa5d88a1a304a66e2a61959439bf22e36457f7",
+    "url": "https://download.tryalcove.com/Alcove.dmg",
+    "appName": "Alcove.app",
+    "bundleId": "com.henrikruscon.Alcove"
+  },
   "sha": "e63e3fe053bf449e5d6d3b532eaa5d88a1a304a66e2a61959439bf22e36457f7"
 }

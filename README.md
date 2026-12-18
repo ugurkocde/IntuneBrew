@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1162-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -694,9 +694,10 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-18T07:05:40.740908Z*
+*Last checked: 2026-12-18T08:03:05.611093Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
@@ -745,7 +746,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | squash | 4.0.7 | 4.0.8 |
 | warp | 0.2026.12.09.08.19.01 | 0.2026.12.16.08.18.00 |
 
-42 app updates could not be published. See [catalog sync status](catalog-sync.json).
+41 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

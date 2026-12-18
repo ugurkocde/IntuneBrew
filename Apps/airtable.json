@@ -22,5 +22,12 @@
   },
   "category": "Productivity",
   "publisher": "Airtable, Inc.",
-  "previous_version": "1.7.4"
+  "previous_version": "1.7.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5539e9c0dd095ee535a5f5df955854e3ef781ce5c5335aef51108a1fbcfd6271",
+    "url": "https://static.airtable.com/download/macos/Airtable-1.7.4.dmg",
+    "appName": "Airtable.app",
+    "bundleId": "com.FormaGrid.Airtable"
+  }
 }
