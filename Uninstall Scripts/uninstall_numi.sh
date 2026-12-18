@@ -91,12 +91,28 @@ elif [ -f "$HOME/Library/Caches/io.fabric.sdk.mac.data/com.dmitrynikolaev.numi" 
     rm -f "$HOME/Library/Caches/io.fabric.sdk.mac.data/com.dmitrynikolaev.numi" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/Numi
+echo "Removing $HOME/Library/Caches/Numi..."
+if [ -d "$HOME/Library/Caches/Numi" ]; then
+    rm -rf "$HOME/Library/Caches/Numi" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/Numi" ]; then
+    rm -f "$HOME/Library/Caches/Numi" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension
 echo "Removing $HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension..."
 if [ -d "$HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension" ]; then
     rm -rf "$HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension" 2>/dev/null || true
 elif [ -f "$HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension" ]; then
     rm -f "$HOME/Library/Containers/com.dmitrynikolaev.numi.NumiExtension" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*
+echo "Removing $HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*..."
+if [ -d "$HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.dmitrynikolaev.numi*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.dmitrynikolaev.numi.plist

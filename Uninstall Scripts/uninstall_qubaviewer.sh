@@ -49,6 +49,14 @@ elif [ -f "$HOME/Library/Preferences/org.quba-viewer.viewer.plist" ]; then
     rm -f "$HOME/Library/Preferences/org.quba-viewer.viewer.plist" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/org.quba.viewer.manager.plist
+echo "Removing $HOME/Library/Preferences/org.quba.viewer.manager.plist..."
+if [ -d "$HOME/Library/Preferences/org.quba.viewer.manager.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/org.quba.viewer.manager.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/org.quba.viewer.manager.plist" ]; then
+    rm -f "$HOME/Library/Preferences/org.quba.viewer.manager.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Saved Application State/org.quba-viewer.viewer.savedState
 echo "Removing $HOME/Library/Saved Application State/org.quba-viewer.viewer.savedState..."
 if [ -d "$HOME/Library/Saved Application State/org.quba-viewer.viewer.savedState" ]; then
