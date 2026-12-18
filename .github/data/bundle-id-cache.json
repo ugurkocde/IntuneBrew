@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-18T10:26:24.663Z",
+  "last_full_scan": "2026-12-18T12:07:18.364Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -6269,8 +6269,8 @@
       "name": "qBittorrent"
     },
     "qgis": {
-      "last_checked": "2026-01-17T08:37:42.159Z",
-      "bundle_id": "org.qgis.qgis",
+      "last_checked": "2026-12-18T12:07:18.359Z",
+      "bundle_id": "org.qgis.qgis3",
       "status": "verified",
       "source": "file",
       "name": "QGIS"
