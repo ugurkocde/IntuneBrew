@@ -1,11 +1,11 @@
 {
   "name": "kubernetes-cli",
   "description": "Kubernetes command-line interface",
-  "version": "1.37.4",
+  "version": "1.38.0",
   "homepage": "https://kubernetes.io/docs/reference/kubectl/",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/kubernetes-cli_1.37.4_arm64.pkg",
-  "fileName": "kubernetes-cli_1.37.4_arm64.pkg",
-  "sha": "eccfa2f95d2f31ae44d1f33cfaf581d8c3699b6c3f0c11459e391f4f2d04e2de",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/kubernetes-cli_1.38.0_arm64.pkg",
+  "fileName": "kubernetes-cli_1.38.0_arm64.pkg",
+  "sha": "46f7eccd8c871a464d12c3bd0a750e66a4213041927b57d04a21fdea3c4ecbcc",
   "bundledDependencies": [],
   "binaryPath": "/usr/local/bin/kubernetes-cli"
 }
