@@ -233,6 +233,80 @@ class IdentityStreamingAndProgressTests(unittest.TestCase):
             finally:
                 os.chdir(previous)
 
+    def test_only_exact_catalog_identity_prioritizes_pale_moon_after_rotation(self):
+        import contextlib
+        import os
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory() as root, contextlib.chdir(root), patch.dict(c.cask_cache, {}, clear=True):
+            Path('Apps').mkdir()
+            urls = {token: f'https://example.test/{token}.json'
+                    for token in ('a', 'b', 'pale-moon', 'pale-moon-other', 'z')}
+            Path('catalog-sync.json').write_text(json.dumps({'identityBackfill': {'lastAttempted': 'pale-moon'}}))
+            Path('Apps/other.json').write_text(json.dumps(dict(
+                name='Pale Moon', homebrew_cask='pale-moon-other', bundleId=discovery.PALE_MOON_ID)))
+            pale_moon = Path('Apps/pale_moon.json')
+            prior = dict(name='Pale Moon', homebrew_cask='pale-moon', bundleId='org.palemoon.PaleMoon')
+            pale_moon.write_text(json.dumps(prior))
+            with patch.dict(os.environ, {'GITHUB_EVENT_NAME': 'schedule'}):
+                baseline = c.identity_scan_order(urls.values(), 'Apps')
+                self.assertEqual(baseline, [urls[token] for token in ('pale-moon-other', 'z', 'a', 'b', 'pale-moon')])
+            pale_moon.write_text(json.dumps({**prior, 'bundleId': discovery.PALE_MOON_ID}))
+            for event in ('schedule', 'push'):
+                with self.subTest(event=event), patch.dict(os.environ, {'GITHUB_EVENT_NAME': event}):
+                    self.assertEqual(c.identity_scan_order(urls.values(), 'Apps'), baseline[-1:] + baseline[:-1])
+
+            with patch.dict(os.environ, {'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_EVENT_PATH': 'event.json'}):
+                for requested in ('b z', 'b z pale-moon'):
+                    with self.subTest(requested=requested):
+                        Path('event.json').write_text(json.dumps({'inputs': {'casks': requested}}))
+                        self.assertEqual(c.identity_scan_order(urls.values(), 'Apps'),
+                                         [urls[token] for token in ('z', 'b', 'pale-moon', 'pale-moon-other', 'a')])
+
+    def test_pale_moon_uses_one_backfill_slot_without_advancing_cursor(self):
+        import contextlib
+        import os
+        from pathlib import Path
+        import tempfile
+        from test_collect_app_info import CountingSession, cask_response, run_collector
+
+        regular = [discovery.fixture(f'regular-{i:02}', f'Regular {i:02}') for i in range(41)]
+        pale_moon = discovery.fixture('pale-moon', 'Pale Moon')
+        casks = regular + [pale_moon]
+        urls = [f"https://formulae.brew.sh/api/cask/{data['token']}.json" for data in casks]
+        session = CountingSession(dict(zip(urls, map(cask_response, casks))))
+        with tempfile.TemporaryDirectory() as root, contextlib.chdir(root):
+            Path('Apps').mkdir()
+            for data in casks:
+                bundle_id = discovery.PALE_MOON_ID if data is pale_moon else 'org.example.old'
+                prior = dict(name=data['name'][0], homebrew_cask=data['token'], version=data['version'],
+                             bundleId=bundle_id, url=data['url'], sha=SHA)
+                Path('Apps', c.sanitize_filename(prior['name']) + '.json').write_text(json.dumps(prior))
+            Path('catalog-sync.json').write_text(json.dumps(
+                {'identityBackfill': {'lastAttempted': 'regular-01'}}))
+
+            def observe(url, *args, **kwargs):
+                if url == pale_moon['url']:
+                    return c.SignedBundleObservation(SHA, discovery.PALE_MOON_ID, '1.2.3', '7',
+                                                     inspector=c.INSPECTOR_VERSION, team_id=discovery.PALE_MOON_TEAM)
+                return c.BundleObservation(SHA, 'org.example.old', '1.2.3', '7')
+
+            for candidates, expected, cursor in (
+                    (urls, [pale_moon] + regular[2:], 'regular-40'),
+                    (urls[-1:], [pale_moon], None)):
+                with patch.dict(os.environ, {'GITHUB_EVENT_NAME': 'schedule',
+                                             'CATALOG_COLLECTION_REPORT': 'collection-report.json'}), \
+                        run_collector(root, candidates, session=session), \
+                        patch.object(c.shutil, 'which', return_value='/usr/bin/hdiutil'), \
+                        patch.object(c, '_stable_budget', return_value=contextlib.nullcontext()), \
+                        patch.object(c, 'inspect_dmg_artifact', side_effect=observe) as inspect:
+                    c.main()
+                self.assertEqual([call.args[0] for call in inspect.call_args_list], [data['url'] for data in expected])
+                self.assertEqual(c.identity_budget.artifacts, 40 - len(expected))
+                report = json.loads(Path('collection-report.json').read_text())
+                self.assertEqual(report['identityBackfill']['lastAttempted'], cursor)
+                self.assertEqual(report['failures'], [])
+
     def test_inspector_stops_agent_cascade_when_the_shared_byte_budget_is_exhausted(self):
         budget = c.IdentityBudget(byte_limit=5)
         def partial(*args, **kwargs):
