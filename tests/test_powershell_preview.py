@@ -40,6 +40,7 @@ class PreviewCatalogTests(unittest.TestCase):
             stable.write_bytes(before)
             with run_collector(directory, [], session=session):
                 with patch.object(collector, 'pkg_urls', [URL]):
+                    collector.calculate_file_hash.return_value = PAYLOAD["sha256"]
                     collector.main()
             preview = json.loads((folder / 'powershell_preview.json').read_text())
             self.assertEqual(stable.read_bytes(), before)

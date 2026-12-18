@@ -86,6 +86,7 @@ class FontCaskTests(unittest.TestCase):
             with mock.patch.object(c, 'app_urls', []), mock.patch.object(c, 'homebrew_cask_urls', [url]), \
                  mock.patch.object(c, 'find_bundle_id', return_value='org.example.actual'), \
                  mock.patch.object(c, 'discover_missing_bundle_id', return_value=None), \
+                 mock.patch.object(c, 'calculate_file_hash', return_value=raw['sha256']), \
                  mock.patch.object(c, 'reconcile_vendor_dmg'), mock.patch.dict(c.cask_cache, {url: raw}):
                 c.main()
             moved = json.loads(entry.read_text())

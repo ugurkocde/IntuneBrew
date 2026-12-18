@@ -1,5 +1,6 @@
 import json
 import contextlib
+from bisect import bisect_right
 import fcntl
 import io
 import math
@@ -17,7 +18,7 @@ import re
 import fileinput
 from pathlib import Path
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 from dataclasses import dataclass
 import hashlib
 import tempfile
@@ -2000,17 +2001,20 @@ def _stream_to_temp_file(url, user_agent, temp_file, *, https_only=False, charge
         return bytes_written
 
 
-def calculate_file_hash(url):
+def calculate_file_hash(url, *, charge=None):
     """Download a file and calculate its SHA256 hash."""
     print(f"📥 Downloading file from {url} to calculate hash...")
 
     # Create a temporary file
+    limits = {"charge": charge} if charge is not None else {}
     with tempfile.NamedTemporaryFile(delete=False) as temp_file:
         try:
             for user_agent in DOWNLOAD_USER_AGENTS:
                 try:
-                    if _stream_to_temp_file(url, user_agent, temp_file) is None:
+                    if _stream_to_temp_file(url, user_agent, temp_file, **limits) is None:
                         continue
+                except _ChecksumBudgetExceeded:
+                    raise
                 except _OversizedDownload as e:
                     print(str(e))
                     return None
@@ -2903,6 +2907,7 @@ def reconcile_vendor_dmg(app_info, prior, raw_cask, cask, *, observation=None):
         app_info["version"] = decision.version
     if decision.sha is not None:
         app_info["sha"] = decision.sha
+    return observation
 
 
 def find_bundle_id(json_string):
@@ -3709,9 +3714,153 @@ def identity_scan_order(urls, apps_folder):
     return sorted(ordered, key=priority)
 
 
+CHECKSUM_SWEEP_DIVISOR = 14
+CHECKSUM_VERIFICATION_MAX_BYTES = 30_000_000_000
+CHECKSUM_VERIFICATION_MAX_SECONDS = 25 * 60
+
+
+class _ChecksumBudgetExceeded(Exception):
+    pass
+
+
+class ChecksumVerification:
+    """Track served checksums and bound the extra download and hashing work."""
+
+    def __init__(self):
+        self.bytes_used = 0
+        self.seconds_used = 0.0
+        self.last_swept = None
+        self.results = []
+        self.pending = {}
+        self.scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+
+    def charge(self, size):
+        self.bytes_used += size
+        if self.bytes_used > CHECKSUM_VERIFICATION_MAX_BYTES:
+            raise _ChecksumBudgetExceeded
+
+    def download_hash(self, url):
+        remaining = CHECKSUM_VERIFICATION_MAX_SECONDS - self.seconds_used
+        if self.bytes_used >= CHECKSUM_VERIFICATION_MAX_BYTES or remaining <= 0:
+            raise _ChecksumBudgetExceeded
+        start = time.monotonic()
+        try:
+            with _stable_budget(remaining):
+                return calculate_file_hash(url, charge=self.charge)
+        except CatalogVersionHold as error:
+            if error.code == "STABLE_DEADLINE_EXCEEDED":
+                raise _ChecksumBudgetExceeded from None
+            raise
+        finally:
+            self.seconds_used += time.monotonic() - start
+
+    def record(self, token, result, sha=None):
+        date = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        self.results.append({"token": token, "sha": sha, "date": date, "result": result})
+
+    def verify(self, token, app_info, observed_sha):
+        try:
+            served_sha = observed_sha or self.download_hash(app_info["url"])
+        except _ChecksumBudgetExceeded:
+            self.record(token, "SERVED_CHECKSUM_DEFERRED")
+            raise CatalogVersionHold("SERVED_CHECKSUM_DEFERRED") from None
+        except Exception:
+            served_sha = None
+
+        if not served_sha:
+            reason = "SERVED_CHECKSUM_UNAVAILABLE"
+        elif served_sha != app_info["sha"]:
+            reason = "SERVED_CHECKSUM_MISMATCH"
+        else:
+            self.record(token, "VERIFIED", served_sha)
+            return
+        self.record(token, reason, served_sha)
+        raise CatalogVersionHold(reason)
+
+    def verify_or_stage(self, file_path, app_info, prior, declared_sha, observed_sha):
+        """Return whether this direct entry must wait for the nightly sweep."""
+        if (not app_info.get("homebrew_cask") or not isinstance(declared_sha, str)
+                or not re.fullmatch(r"[a-fA-F0-9]{64}", declared_sha)
+                or app_info.get("sha") != declared_sha.lower()):
+            return False
+        token = app_info["homebrew_cask"]
+        if (prior is None
+                or prior.get("type") in {"app", "pkg_in_dmg", "pkg_in_pkg"}
+                or any(prior.get(key) != app_info[key] for key in ("sha", "version", "url"))):
+            self.verify(token, app_info, observed_sha)
+        elif self.scheduled:
+            self.pending[token] = (file_path, app_info, observed_sha)
+            return True
+        return False
+
+    def finish_sweep(self, apps_info):
+        if not self.pending:
+            return
+
+        try:
+            cursor = json.loads(Path("catalog-sync.json").read_text())["checksumVerification"]["lastSwept"]
+        except (OSError, ValueError, KeyError, TypeError):
+            cursor = None
+        ordered = sorted(self.pending)
+        start = bisect_right(ordered, cursor) if isinstance(cursor, str) else 0
+        rotated = ordered[start:] + ordered[:start]
+        held = set()
+        deferred = False
+        for token in rotated[:math.ceil(len(ordered) / CHECKSUM_SWEEP_DIVISOR)]:
+            if deferred:
+                self.record(token, "SERVED_CHECKSUM_DEFERRED")
+                held.add(token)
+                continue
+            _, app_info, observed_sha = self.pending[token]
+            try:
+                self.verify(token, app_info, observed_sha)
+            except CatalogVersionHold as error:
+                held.add(token)
+                if error.code == "SERVED_CHECKSUM_DEFERRED":
+                    deferred = True
+                    continue
+                collection_failures.append({"cask": token, "stage": "collection", "reason": error.code})
+                print(f"Error processing {token}: {error}")
+            # A completed failure still advances the cursor so an unavailable
+            # vendor cannot stall rotation for the rest of the catalog.
+            self.last_swept = token
+
+        for token, (file_path, app_info, _) in self.pending.items():
+            if token in held:
+                continue
+            try:
+                with open(file_path, "w") as f:
+                    json.dump(app_info, f, indent=2)
+                apps_info.append(app_info)
+                print(f"Saved app information for {app_info['name']} to {file_path}")
+            except Exception as error:
+                collection_failures.append({"cask": token, "stage": "collection"})
+                print(f"Error processing {token}: {error}")
+
+    def report(self):
+        return {
+            "lastSwept": self.last_swept,
+            "results": self.results,
+            "verifiedCount": sum(row["result"] == "VERIFIED" for row in self.results),
+            "deferredCount": sum(row["result"] == "SERVED_CHECKSUM_DEFERRED" for row in self.results),
+            "bytesUsed": self.bytes_used,
+            "secondsUsed": round(self.seconds_used, 3),
+        }
+
+
+def _source_checksum_evidence(app_info, raw_cask):
+    """The Warp and Eclipse URL rewrites already hash their selected artifact."""
+    token = app_info.get("homebrew_cask", "")
+    if (raw_cask and app_info["url"] != raw_cask.get("url")
+            and (token == "warp" or token.startswith("eclipse-"))):
+        return app_info.get("sha")
+    return None
+
+
 def main():
     global identity_budget, identity_last_attempted
     identity_budget = IdentityBudget()
+    checksum_verification = ChecksumVerification()
     identity_last_attempted = None
     identity_evidence.clear()
     filename_collisions.clear()
@@ -3879,11 +4028,16 @@ def main():
                         app_info["sha"] = new_sha
                     app_info["previous_version"] = previous_version
 
+            source_url = app_info["url"]
+            observed_sha = _source_checksum_evidence(app_info, raw_cask)
             discovery = observe_bundle_identity(app_info, existing_data, raw_cask, cask_token)
             if discovery is None:
-                reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token)
+                observation = reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token)
             else:
-                reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token, observation=discovery)
+                observation = reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token,
+                                                   observation=discovery)
+            if isinstance(observation, (BundleObservation, InspectionRefusal)):
+                observed_sha = observation.artifact_sha256 or observed_sha
 
             # The inspector supplies the digest of the mounted bytes. Legacy
             # paths still hash mutable/no_check artifacts fresh, as before.
@@ -3905,6 +4059,11 @@ def main():
                 token = get_cask_token(url)
                 identity_evidence[:] = [row for row in identity_evidence if row['cask'] != token]
                 _identity_record(token, 'DEFERRED', 'CATALOG_HASH_CHANGED_AFTER_REUSE')
+
+            # Signed vendor recovery can change the URL and replace Homebrew's pin.
+            if app_info["url"] == source_url and checksum_verification.verify_or_stage(
+                    file_path, app_info, existing_data, declared_sha, observed_sha):
+                continue
 
             with open(file_path, "w") as f:
                 json.dump(app_info, f, indent=2)
@@ -3930,6 +4089,10 @@ def main():
             app_info = get_homebrew_app_info(url, is_pkg_in_pkg=True)
             display_name = app_info['name']
             supported_apps.append(display_name)
+            # The later direct PKG list owns shared casks. Preserve its
+            # published baseline for comparison and for a possible hold.
+            if url in pkg_urls:
+                continue
             file_name = f"{sanitize_filename(display_name)}.json"
             file_path = os.path.join(apps_folder, file_name)
 
@@ -3994,8 +4157,13 @@ def main():
             if not claim_app_file(file_path, app_info.get("homebrew_cask")):
                 continue
 
-            # Use Homebrew's verified checksum when available. Mutable/no_check
-            # downloads must be hashed again, even if version and URL are equal.
+            raw_cask = cask_cache.get(url)
+            declared_sha = raw_cask.get("sha256") if raw_cask is not None else None
+            if (isinstance(declared_sha, str)
+                    and (get_cask_token(url), declared_sha.lower()) in PINNED_CASK_CHECKSUM_MISMATCHES):
+                raise CatalogVersionHold("CASK_CHECKSUM_PINNED_MISMATCH")
+
+            # Mutable/no_check downloads still need a hash on every run.
             needs_hash = "sha" not in app_info
 
             if needs_hash:
@@ -4008,6 +4176,7 @@ def main():
                     raise RuntimeError(f"Could not verify download hash for {display_name}")
 
             # For existing files, preserve existing data and update necessary fields
+            existing_data = None
             if os.path.exists(file_path):
                 with open(file_path, "r") as f:
                     existing_data = json.load(f)
@@ -4045,6 +4214,11 @@ def main():
                         app_info["fileName"] = get_filename_from_url(new_url, app_name=display_name, version=new_version, default_ext=".pkg")
                     app_info["previous_version"] = previous_version
 
+            if not needs_hash and checksum_verification.verify_or_stage(
+                    file_path, app_info, existing_data, declared_sha,
+                    _source_checksum_evidence(app_info, raw_cask)):
+                continue
+
             with open(file_path, "w") as f:
                 json.dump(app_info, f, indent=2)
 
@@ -4053,8 +4227,13 @@ def main():
         except CaskUnavailableError as e:
             mark_app_deprecated(apps_folder, e.display_name, e.reason, e.cask_token)
         except Exception as e:
-            collection_failures.append({"cask": get_cask_token(url), "stage": "collection"})
+            failure = {"cask": get_cask_token(url), "stage": "collection"}
+            if isinstance(e, CatalogVersionHold):
+                failure["reason"] = e.code
+            collection_failures.append(failure)
             print(f"Error processing direct PKG app {url}: {str(e)}")
+
+    checksum_verification.finish_sweep(apps_info)
 
     # Process pkg_in_dmg apps
     for url in pkg_in_dmg_urls:
@@ -4188,6 +4367,7 @@ def main():
             "versionEvidence": version_evidence,
             "identityEvidence": identity_evidence,
             "identityBackfill": {"lastAttempted": identity_last_attempted},
+            "checksumVerification": checksum_verification.report(),
             "identityCounts": {status: sum(row["status"] == status for row in identity_evidence)
                                for status in ("VERIFIED_MATCH", "CORRECTED", "REFUSED", "DEFERRED", "UNVERIFIED")},
         }, indent=2) + "\n")

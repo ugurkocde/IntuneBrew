@@ -1,0 +1,291 @@
+"""Exercise the direct-cask checksum gate with synthetic installers."""
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from test_bundle_id_discovery import fixture
+from test_collect_app_info import CountingSession, cask_response, download_response, run_collector
+from test_collect_app_info import collect_app_info as c
+
+import publish_catalog
+
+
+PAYLOAD = b"synthetic installer"
+SHA = hashlib.sha256(PAYLOAD).hexdigest()
+OTHER_SHA = "b" * 64
+REAL_HASH = c.calculate_file_hash
+
+
+class ServedChecksumTests(unittest.TestCase):
+    def setUp(self):
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        self.root = stack.enter_context(tempfile.TemporaryDirectory())
+        stack.enter_context(contextlib.chdir(self.root))
+        stack.enter_context(patch.dict(os.environ, {"CATALOG_COLLECTION_REPORT": "collection-report.json",
+                                                    "GITHUB_STEP_SUMMARY": ""}))
+        Path("Apps").mkdir()
+
+    @staticmethod
+    def cask(token):
+        data = fixture(token, token, SHA)
+        data["artifacts"].append({"quit": "org.example." + token})
+        return data
+
+    def write_prior(self, data, **changes):
+        path = Path("Apps", c.sanitize_filename(data["name"][0]) + ".json")
+        prior = dict(name=data["name"][0], version=data["version"], url=data["url"],
+                     sha=data["sha256"], homebrew_cask=data["token"],
+                     bundleId="org.example." + data["token"])
+        prior.update(changes)
+        path.write_text(json.dumps(prior) + "\n")
+        return path
+
+    @contextlib.contextmanager
+    def collector(self, casks, *, event="push", pkgs=(), app=(), pkg_in_dmg=(), pkg_in_pkg=()):
+        lists = [[f"https://formulae.brew.sh/api/cask/{data['token']}.json" for data in group]
+                 for group in (casks, pkgs, app, pkg_in_dmg, pkg_in_pkg)]
+        session = CountingSession({
+            url: cask_response(data)
+            for urls, group in zip(lists, (casks, pkgs, app, pkg_in_dmg, pkg_in_pkg))
+            for url, data in zip(urls, group)
+        })
+        with run_collector(self.root, lists[0], session=session, app_urls=lists[2]), \
+                patch.dict(os.environ, {"GITHUB_EVENT_NAME": event}), \
+                patch.object(c, "requested_identity_tokens", return_value=set()), \
+                patch.object(c.shutil, "which", return_value=None), \
+                patch.object(c, "pkg_urls", lists[1]), \
+                patch.object(c, "pkg_in_dmg_urls", lists[3]), \
+                patch.object(c, "pkg_in_pkg_urls", lists[4]):
+            c.calculate_file_hash.return_value = SHA
+            yield c.calculate_file_hash
+
+    def report(self):
+        return json.loads(Path("collection-report.json").read_text())
+
+    def test_new_and_changed_entries_match_or_keep_original_bytes(self):
+        for kind in ("dmg", "pkg"):
+            data = self.cask("direct")
+            data["url"] = "https://example.test/installer." + kind
+            sources = {"casks": [data]} if kind == "dmg" else {"casks": [], "pkgs": [data]}
+            path = Path("Apps/direct.json")
+            for changes in (None, {"sha": OTHER_SHA}, {"version": "0.9"}, {"url": "https://example.test/old"}):
+                for match in (True, False):
+                    with self.subTest(kind=kind, changes=changes, match=match):
+                        path.unlink(missing_ok=True)
+                        before = self.write_prior(data, **changes).read_bytes() if changes else None
+
+                        def served(url, *, charge):
+                            self.assertEqual(path.read_bytes() if path.exists() else None, before)
+                            charge(12)
+                            return SHA if match else OTHER_SHA
+
+                        with self.collector(**sources) as download:
+                            download.side_effect = served
+                            c.main()
+                            download.assert_called_once()
+                        report = self.report()
+                        self.assertEqual(report["checksumVerification"]["bytesUsed"], 12)
+                        if match:
+                            entry = json.loads(path.read_text())
+                            self.assertEqual([entry[k] for k in ("sha", "version", "url")],
+                                             [SHA, data["version"], data["url"]])
+                            self.assertEqual(report["failures"], [])
+                            self.assertEqual(report["checksumVerification"]["verifiedCount"], 1)
+                        else:
+                            self.assertEqual(path.read_bytes() if path.exists() else None, before)
+                            self.assertEqual(report["failures"][0]["reason"], "SERVED_CHECKSUM_MISMATCH")
+
+    def test_unchanged_entry_has_no_extra_download_on_push_or_dispatch(self):
+        data = self.cask("unchanged")
+        self.write_prior(data)
+        for event in ("push", "workflow_dispatch"):
+            with self.subTest(event=event), self.collector([data], event=event) as download:
+                c.main()
+                download.assert_not_called()
+            self.assertEqual(self.report()["checksumVerification"]["results"], [])
+
+    def test_reconciled_version_format_skips_checksum_download_on_push(self):
+        data = self.cask("formatted-version")
+        data["version"] = "1.0,42"
+        path = self.write_prior(data, version="1.0 (42)")
+
+        with self.collector([data], event="push") as download, \
+                patch.object(c.shutil, "which", return_value="/usr/bin/hdiutil"):
+            c.main()
+            download.assert_not_called()
+
+        self.assertEqual(json.loads(path.read_text())["version"], "1.0 (42)")
+        report = self.report()
+        self.assertEqual(report["failures"], [])
+        self.assertEqual(report["checksumVerification"]["results"], [])
+
+    def test_publish_drops_verification_for_a_changed_checksum(self):
+        current = self.cask("current")
+        changed = self.cask("changed")
+        self.write_prior(current)
+        self.write_prior(changed, sha=OTHER_SHA)
+        previous_record = {"sha": SHA, "date": "2026-01-01T00:00:00Z"}
+        Path("catalog-sync.json").write_text(json.dumps({"checksumVerification": {
+            "verified": {current["token"]: previous_record, changed["token"]: previous_record}
+        }}))
+
+        state, _ = publish_catalog.publish()
+
+        self.assertEqual(state["checksumVerification"]["verified"], {current["token"]: previous_record})
+
+    def test_nightly_wraps_persists_and_resumes_across_dmg_and_pkg_lists(self):
+        casks = [self.cask(f"item-{i:02}") for i in range(15)]
+        for data in casks:
+            self.write_prior(data)
+        Path("catalog-sync.json").write_text(json.dumps({"checksumVerification": {
+            "lastSwept": "item-13", "verified": {"removed": {"sha": SHA, "date": "2026-01-01T00:00:00Z"}}
+        }}))
+        for expected in ([14, 0], [1, 2]):
+            with self.collector(casks[::2][::-1], pkgs=casks[1::2], event="schedule") as download:
+                c.main()
+                self.assertEqual([call.args[0] for call in download.call_args_list],
+                                 [casks[i]["url"] for i in expected])
+            report = self.report()["checksumVerification"]
+            self.assertEqual([row["token"] for row in report["results"]],
+                             [casks[i]["token"] for i in expected])
+            state, _ = publish_catalog.publish()
+            progress = state["checksumVerification"]
+            self.assertEqual(progress["lastSwept"], casks[expected[-1]]["token"])
+            self.assertEqual(progress["verifiedCount"], 2)
+            self.assertNotIn("removed", progress["verified"])
+            for row in report["results"]:
+                self.assertTrue(row["date"].endswith("Z"))
+                self.assertEqual(progress["verified"][row["token"]], {"sha": SHA, "date": row["date"]})
+
+        Path("collection-report.json").unlink()
+        state, _ = publish_catalog.publish()
+        self.assertEqual(state["checksumVerification"], progress)
+        self.assertEqual(len(progress["verified"]), 4)
+
+    def test_nightly_mismatch_and_unavailable_download_keep_original_bytes(self):
+        casks = [self.cask(f"item-{i:02}") for i in range(15)]
+        paths = [self.write_prior(data) for data in casks]
+        before = [path.read_bytes() for path in paths[:2]]
+        with self.collector(casks, event="schedule") as download:
+            download.side_effect = [OTHER_SHA, OSError("fixture")]
+            c.main()
+            self.assertEqual(download.call_count, 2)
+        report = self.report()
+        self.assertEqual([row["reason"] for row in report["failures"]],
+                         ["SERVED_CHECKSUM_MISMATCH", "SERVED_CHECKSUM_UNAVAILABLE"])
+        self.assertEqual(report["checksumVerification"]["lastSwept"], "item-01")
+        self.assertEqual([path.read_bytes() for path in paths[:2]], before)
+
+    def test_budget_prioritizes_required_checks_and_leaves_sweep_cursor_at_last_completion(self):
+        unchanged = [self.cask(f"item-{i:02}") for i in range(15)]
+        for data in unchanged:
+            self.write_prior(data)
+        new, changed = self.cask("first-new"), self.cask("second-changed")
+        changed_path = self.write_prior(changed, version="1.0")
+        before = changed_path.read_bytes()
+        sweep_path = Path("Apps/item01.json")
+        sweep_before = sweep_path.read_bytes()
+
+        def hash_installer(url, *, charge):
+            charge(4)
+            return SHA
+
+        with self.collector(unchanged, pkgs=[new, changed], event="schedule") as download, \
+                patch.object(c, "CHECKSUM_VERIFICATION_MAX_BYTES", 5):
+            download.side_effect = hash_installer
+            c.main()
+            self.assertEqual([call.args[0] for call in download.call_args_list], [new["url"], changed["url"]])
+        report = self.report()
+        self.assertEqual(changed_path.read_bytes(), before)
+        self.assertEqual(sweep_path.read_bytes(), sweep_before)
+        self.assertEqual(report["failures"][0]["reason"], "SERVED_CHECKSUM_DEFERRED")
+        progress = report["checksumVerification"]
+        self.assertEqual((progress["verifiedCount"], progress["deferredCount"], progress["lastSwept"]),
+                         (1, 3, None))
+
+        with self.collector(unchanged, event="schedule") as download, \
+                patch.object(c, "CHECKSUM_VERIFICATION_MAX_BYTES", 5):
+            download.side_effect = hash_installer
+            c.main()
+        progress = self.report()["checksumVerification"]
+        self.assertEqual((progress["verifiedCount"], progress["deferredCount"], progress["lastSwept"]),
+                         (1, 1, "item-00"))
+        self.assertEqual(sweep_path.read_bytes(), sweep_before)
+
+    def test_identity_inspection_digest_is_reused(self):
+        data = fixture("discover", "Discover", SHA)
+        observation = c.BundleObservation(SHA, "org.example.discover", data["version"], "7")
+        with self.collector([data]) as download, \
+                patch.object(c.shutil, "which", return_value="/usr/bin/hdiutil"), \
+                patch.object(c, "inspect_dmg_artifact", return_value=observation) as inspect:
+            c.main()
+            inspect.assert_called_once()
+            download.assert_not_called()
+        self.assertEqual(json.loads(Path("Apps/discover.json").read_text())["sha"], SHA)
+        self.assertEqual(self.report()["checksumVerification"]["verifiedCount"], 1)
+
+    def test_repackaged_entries_skip_homebrew_checksum_verification(self):
+        for kind in ("app", "pkg_in_dmg", "pkg_in_pkg"):
+            data = self.cask(kind)
+            self.write_prior(data, type=kind, sha=OTHER_SHA, version="0.9")
+            with self.subTest(kind=kind), self.collector([], **{kind: [data]}) as download:
+                c.main()
+                download.assert_not_called()
+            entry = json.loads(Path(f"Apps/{kind}.json").read_text())
+            self.assertEqual((entry["type"], entry["sha"]), (kind, OTHER_SHA))
+            self.assertEqual(self.report()["checksumVerification"]["results"], [])
+
+    def test_direct_pkg_also_listed_for_repackaging_is_held_before_either_write(self):
+        data = self.cask("shared")
+        path = self.write_prior(data, type="pkg", version="1.0")
+        before = path.read_bytes()
+        with self.collector([], pkgs=[data], pkg_in_pkg=[data]) as download:
+            download.return_value = OTHER_SHA
+            c.main()
+            download.assert_called_once()
+        self.assertEqual(self.report()["failures"][0]["reason"], "SERVED_CHECKSUM_MISMATCH")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_pinned_pairs_are_held_before_checksum_download(self):
+        for token, sha in sorted(c.PINNED_CASK_CHECKSUM_MISMATCHES):
+            data = self.cask(token)
+            data["sha256"] = sha
+            prior = self.write_prior(data, sha=OTHER_SHA)
+            before = prior.read_bytes()
+            with self.subTest(token=token), self.collector([data], event="schedule") as download:
+                c.main()
+                download.assert_not_called()
+            self.assertEqual(prior.read_bytes(), before)
+            self.assertEqual(self.report()["failures"][0]["reason"], "CASK_CHECKSUM_PINNED_MISMATCH")
+
+    def test_streaming_budget_charges_received_bytes_and_aborts_agent_retries(self):
+        data = self.cask("installer")
+        data["url"] = "https://example.test/installer.pkg"
+        reply = download_response(PAYLOAD)
+        with self.collector([], pkgs=[data]), patch.object(c, "calculate_file_hash", REAL_HASH), \
+                patch.object(c.requests, "get", return_value=reply) as get, \
+                patch.object(c, "CHECKSUM_VERIFICATION_MAX_BYTES", 5):
+            c.main()
+            get.assert_called_once()
+            reply.close.assert_called_once()
+        report = self.report()
+        self.assertEqual(report["failures"][0]["reason"], "SERVED_CHECKSUM_DEFERRED")
+        self.assertEqual(report["checksumVerification"]["bytesUsed"], len(PAYLOAD))
+        self.assertFalse(Path("Apps/installer.json").exists())
+
+    def test_alarm_expires_blocking_download_and_restores_the_timer(self):
+        data = self.cask("slow")
+        with self.collector([], pkgs=[data]) as download, \
+                patch.object(c, "CHECKSUM_VERIFICATION_MAX_SECONDS", 0.02):
+            download.side_effect = lambda *args, **kwargs: c.time.sleep(60)
+            c.main()
+        self.assertEqual(c.signal.getitimer(c.signal.ITIMER_REAL), (0.0, 0.0))
+        report = self.report()
+        self.assertEqual(report["failures"][0]["reason"], "SERVED_CHECKSUM_DEFERRED")
+        self.assertGreater(report["checksumVerification"]["secondsUsed"], 0)
