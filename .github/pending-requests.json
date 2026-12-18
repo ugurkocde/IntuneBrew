@@ -16,5 +16,13 @@
     "recorded_at": "2026-11-16T15:16:24.616821+00:00",
     "needs_review": false,
     "review_notified_at": "2026-11-20T01:12:39.375990+00:00"
+  },
+  {
+    "issue": 510,
+    "casks": [
+      "grok-build"
+    ],
+    "recorded_at": "2026-12-18T11:39:38.939577+00:00",
+    "needs_review": false
   }
 ]
