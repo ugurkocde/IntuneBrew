@@ -2384,6 +2384,12 @@ class CatalogVersionHold(RuntimeError):
         super().__init__("DMG release held: " + code)
 
 
+# Hold Whispering while Homebrew declares a checksum that the served DMG fails.
+PINNED_CASK_CHECKSUM_MISMATCHES = frozenset({
+    ("whispering", "52b79ad24f14907fad55673761935ba90ce70c6d3248f804a7d302b62bfef828"),
+})
+
+
 VENDOR_CHECKSUM_DEADLINE = 15
 
 
@@ -3817,10 +3823,17 @@ def main():
     for url in identity_scan_order(homebrew_cask_urls, apps_folder):
         try:
             app_info = get_homebrew_app_info(url)
+            cask_token = get_cask_token(url)
+            raw_cask = cask_cache.get(url)
+            declared_sha = raw_cask.get("sha256") if raw_cask is not None else None
+            if (isinstance(declared_sha, str)
+                    and (cask_token, declared_sha.lower()) in PINNED_CASK_CHECKSUM_MISMATCHES):
+                raise CatalogVersionHold("CASK_CHECKSUM_PINNED_MISMATCH")
+
             display_name = app_info['name']
             supported_apps.append(display_name)
             # Keep Spotify's rollback baseline and output key together across display-name changes.
-            file_name = "spotify.json" if get_cask_token(url) == "spotify" else f"{sanitize_filename(display_name)}.json"
+            file_name = "spotify.json" if cask_token == "spotify" else f"{sanitize_filename(display_name)}.json"
             file_path = os.path.join(apps_folder, file_name)
 
             if not claim_app_file(file_path, app_info.get("homebrew_cask")):
@@ -3865,11 +3878,11 @@ def main():
                         app_info["sha"] = new_sha
                     app_info["previous_version"] = previous_version
 
-            discovery = observe_bundle_identity(app_info, existing_data, cask_cache.get(url), get_cask_token(url))
+            discovery = observe_bundle_identity(app_info, existing_data, raw_cask, cask_token)
             if discovery is None:
-                reconcile_vendor_dmg(app_info, existing_data, cask_cache.get(url), get_cask_token(url))
+                reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token)
             else:
-                reconcile_vendor_dmg(app_info, existing_data, cask_cache.get(url), get_cask_token(url), observation=discovery)
+                reconcile_vendor_dmg(app_info, existing_data, raw_cask, cask_token, observation=discovery)
 
             # The inspector supplies the digest of the mounted bytes. Legacy
             # paths still hash mutable/no_check artifacts fresh, as before.

@@ -1,6 +1,8 @@
 """Known bundle identities require exact artifact-bound evidence, not old metadata."""
 import copy
 import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 import test_bundle_id_discovery as discovery
@@ -318,6 +320,56 @@ class IdentityStreamingAndProgressTests(unittest.TestCase):
         self.assertFalse(observation.integrity)
         self.assertEqual(stream.call_count, 2)
         mount.assert_not_called()
+
+
+class PinnedCaskChecksumHoldTests(unittest.TestCase):
+    pinned_sha = "52b79ad24f14907fad55673761935ba90ce70c6d3248f804a7d302b62bfef828"
+
+    def test_only_the_pinned_token_and_declared_checksum_are_held(self):
+        for token, checksum, held in [
+            ("whispering", self.pinned_sha, True),
+            ("whispering", self.pinned_sha.upper(), True),
+            ("whispering", SHA, False),
+            ("other-cask", self.pinned_sha, False),
+        ]:
+            with self.subTest(token=token, checksum=checksum), tempfile.TemporaryDirectory() as directory:
+                data = discovery.fixture(token, token, checksum)
+                url = f"https://formulae.brew.sh/api/cask/{token}.json"
+                session = discovery.CountingSession({url: discovery.cask_response(data)})
+                path = Path(directory) / "Apps" / f"{c.sanitize_filename(token)}.json"
+                path.parent.mkdir()
+                before = json.dumps({
+                    "name": token,
+                    "homebrew_cask": token,
+                    "version": "1.2.2",
+                    "sha": self.pinned_sha,
+                    "deprecated": True,
+                    "deprecation_reason": "held for checksum mismatch",
+                }).encode()
+                path.write_bytes(before)
+
+                with discovery.run_collector(directory, [url], session=session), \
+                        patch.object(c, "observe_bundle_identity", return_value=None) as observe, \
+                        patch.object(c, "reconcile_vendor_dmg") as reconcile:
+                    c.main()
+                    self.assertEqual(session.requested, [url])
+                    c.calculate_file_hash.assert_not_called()
+                    if held:
+                        observe.assert_not_called()
+                        reconcile.assert_not_called()
+                        self.assertEqual(path.read_bytes(), before)
+                        self.assertEqual(c.collection_failures, [{
+                            "cask": token, "stage": "collection", "reason": "CASK_CHECKSUM_PINNED_MISMATCH",
+                        }])
+                    else:
+                        observe.assert_called_once()
+                        reconcile.assert_called_once()
+                        self.assertEqual(c.collection_failures, [])
+                        result = json.loads(path.read_bytes())
+                        self.assertEqual(result["version"], data["version"])
+                        self.assertEqual(result["sha"], checksum)
+                        self.assertNotIn("deprecated", result)
+                        self.assertNotIn("deprecation_reason", result)
 
 
 class UnchangedArtifactVersionHoldTests(unittest.TestCase):
