@@ -606,6 +606,54 @@ class PrefetchTests(unittest.TestCase):
         collect_app_info.cask_cache[url] = dict(TAILSCALE_PAYLOAD, sha256="a" * 64)
         self.assertNotIn("sha", collect_app_info.get_homebrew_app_info(url, needs_packaging=True))
 
+    def test_repackaged_vendor_checksum_tracks_the_current_source(self):
+        url = "https://formulae.brew.sh/api/cask/tailscale.json"
+        for type_, list_name in (
+            ("app", "app_urls"),
+            ("pkg_in_dmg", "pkg_in_dmg_urls"),
+            ("pkg_in_pkg", "pkg_in_pkg_urls"),
+        ):
+            for source, expected in (
+                ({"sha256": "A" * 64}, "a" * 64),
+                ({"sha256": "no_check"}, None),
+                ({
+                    "sha256": "A" * 64,
+                    "variations": {"arm64_sonoma": {
+                        "url": "https://example.test/tailscale-arm64.dmg",
+                        "sha256": "b" * 64,
+                    }},
+                }, None),
+            ):
+                with self.subTest(type=type_, source=source), tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "Apps" / "tailscale.json"
+                    path.parent.mkdir()
+                    path.write_text(json.dumps({
+                        "version": "old", "type": type_, "sha": "c" * 64,
+                        "vendor_url": "https://example.test/old.dmg", "vendor_sha256": "d" * 64,
+                    }))
+                    payload = dict(TAILSCALE_PAYLOAD, **source)
+                    session = CountingSession({url: cask_response(payload)})
+                    with run_collector(directory, [], session=session):
+                        with patch.object(collect_app_info, list_name, [url]):
+                            collect_app_info.main()
+                    entry = json.loads(path.read_text())
+                    self.assertEqual(entry["type"], type_)
+                    self.assertEqual(entry["vendor_url"], payload["url"])
+                    self.assertEqual(entry["sha"], "c" * 64)
+                    if expected is None:
+                        self.assertNotIn("vendor_sha256", entry)
+                    else:
+                        self.assertEqual(entry["vendor_sha256"], expected)
+
+    def test_repackaged_rewritten_url_has_no_vendor_checksum(self):
+        url = "https://formulae.brew.sh/api/cask/tailscale.json"
+        collect_app_info.cask_cache[url] = dict(TAILSCALE_PAYLOAD, sha256="a" * 64)
+        selected_url = "https://example.test/tailscale-arm64.dmg"
+        with patch.object(collect_app_info, "get_published_download_url", return_value=selected_url):
+            entry = collect_app_info.get_homebrew_app_info(url, needs_packaging=True)
+        self.assertEqual(entry["vendor_url"], selected_url)
+        self.assertNotIn("vendor_sha256", entry)
+
     def test_no_check_requires_download_hash(self):
         url = "https://formulae.brew.sh/api/cask/tailscale.json"
         collect_app_info.cask_cache[url] = dict(TAILSCALE_PAYLOAD, sha256="no_check")
