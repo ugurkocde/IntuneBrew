@@ -25,12 +25,12 @@ elif [ -f "$HOME/Documents/My Tableau Prep Repository" ]; then
     rm -f "$HOME/Documents/My Tableau Prep Repository" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Application Support/Tableau Prep Builder 2026.3.2
-echo "Removing $HOME/Library/Application Support/Tableau Prep Builder 2026.3.2..."
-if [ -d "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.2" ]; then
-    rm -rf "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.2" 2>/dev/null || true
-elif [ -f "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.2" ]; then
-    rm -f "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.2" 2>/dev/null || true
+# Remove $HOME/Library/Application Support/Tableau Prep Builder 2026.3.3
+echo "Removing $HOME/Library/Application Support/Tableau Prep Builder 2026.3.3..."
+if [ -d "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.3" ]; then
+    rm -rf "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.3" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.3" ]; then
+    rm -f "$HOME/Library/Application Support/Tableau Prep Builder 2026.3.3" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Caches/com.tableau.caching
