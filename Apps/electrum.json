@@ -1,21 +1,21 @@
 {
   "name": "Electrum",
   "description": "Bitcoin thin client",
-  "version": "4.8.4",
-  "url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
-  "vendor_url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
+  "version": "4.9.0",
+  "url": "https://download.electrum.org/4.9.0/electrum-4.9.0-arm64.dmg",
+  "vendor_url": "https://download.electrum.org/4.9.0/electrum-4.9.0-arm64.dmg",
   "bundleId": "Electrum",
   "homepage": "https://electrum.org/",
   "homebrew_cask": "electrum",
-  "fileName": "electrum-4.8.4.dmg",
-  "sha": "f0cd2d62961fb7e528fe05b7899ce1836118453ca17cf3c5205e91c936820832",
+  "fileName": "electrum-4.9.0-arm64.dmg",
+  "sha": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",
   "category": "Security",
   "publisher": "Electrum Technologies GmbH",
   "previous_version": "4.8.4",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "f0cd2d62961fb7e528fe05b7899ce1836118453ca17cf3c5205e91c936820832",
-    "url": "https://download.electrum.org/4.8.4/electrum-4.8.4.dmg",
+    "artifactSha256": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",
+    "url": "https://download.electrum.org/4.9.0/electrum-4.9.0-arm64.dmg",
     "appName": "Electrum.app",
     "bundleId": "Electrum"
   }

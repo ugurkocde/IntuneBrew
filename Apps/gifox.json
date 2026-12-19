@@ -22,5 +22,12 @@
   },
   "category": "Media",
   "publisher": "Gifox",
-  "previous_version": "2.11.0"
+  "previous_version": "2.11.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1b7cbb7516f8fe0871f640eba450a5b8b69f6be6375d175d762f2adf4109c2da",
+    "url": "https://d1fqctmfkpkkcg.cloudfront.net/gifox/021100.00.dmg",
+    "appName": "Gifox.app",
+    "bundleId": "com.gifox.gifox2"
+  }
 }

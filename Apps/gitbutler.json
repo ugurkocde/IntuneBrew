@@ -1,17 +1,17 @@
 {
   "name": "GitButler",
   "description": "Git client for simultaneous branches on top of your existing workflow",
-  "version": "0.23.5",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/gitbutler_0.23.5.pkg",
-  "vendor_url": "https://releases.gitbutler.com/releases/release/0.23.5-3373/macos/aarch64/GitButler.app.tar.gz",
+  "version": "0.23.6",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5d7727afbaca36878305b5df8d2ae5ca4e4d798c4d3467493acec00fa0513468/gitbutler_0.23.6.pkg",
+  "vendor_url": "https://releases.gitbutler.com/releases/release/0.23.6-3406/macos/aarch64/GitButler.app.tar.gz",
   "bundleId": "com.gitbutler.app",
   "homepage": "https://gitbutler.com/",
-  "fileName": "gitbutler_0.23.5.pkg",
+  "fileName": "gitbutler_0.23.6.pkg",
   "type": "app",
   "previous_version": "0.23.5",
-  "sha": "829c6be2604b49861f9053ab536ef21b2a1ef933dc0388ae738a1ec37c0e969a",
+  "sha": "5d7727afbaca36878305b5df8d2ae5ca4e4d798c4d3467493acec00fa0513468",
   "category": "Developer Tools",
   "publisher": "GitButler",
   "homebrew_cask": "gitbutler",
-  "vendor_sha256": "783a91ef5da43e28fab6b672bf9e65d0d49e9671489daaac9646c5429d9122f4"
+  "vendor_sha256": "956921788189c37c481936bfff6f0e2a32078d63d06acef26622a129ed77c1a0"
 }

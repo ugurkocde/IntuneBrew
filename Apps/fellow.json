@@ -11,5 +11,12 @@
   "sha": "bdc96f91256f32ab15451bfd81b0955219dc99bb25afeadfe78e1da60ecd3692",
   "category": "Productivity",
   "publisher": "Fellow.app",
-  "previous_version": "5.7.37"
+  "previous_version": "5.7.37",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "bdc96f91256f32ab15451bfd81b0955219dc99bb25afeadfe78e1da60ecd3692",
+    "url": "https://cdn.fellow.app/desktop/5.7.37/darwin/stable/universal/Fellow-5.7.37-universal.dmg",
+    "appName": "Fellow.app",
+    "bundleId": "com.electron.fellow"
+  }
 }

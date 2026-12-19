@@ -1,14 +1,14 @@
 {
   "name": "Dropbox",
   "description": "Client for the Dropbox cloud storage service",
-  "version": "283.4.6223",
-  "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6223.arm64.dmg",
-  "vendor_url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6223.arm64.dmg",
+  "version": "283.4.6250",
+  "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg",
+  "vendor_url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg",
   "bundleId": "com.getdropbox.dropbox",
   "homepage": "https://www.dropbox.com/",
   "homebrew_cask": "dropbox",
-  "fileName": "Dropbox 283.4.6223.arm64.dmg",
-  "sha": "0cf3def12ebe934bf4e16381d3e90360a20c59fe2de5fc1498c16e028f59a2d8",
+  "fileName": "Dropbox 283.4.6250.arm64.dmg",
+  "sha": "56c01b33f7f686cec5b3c496760801ce7e1ab8b6fbdc4d6bd39d3feda5582cff",
   "changelog": "https://www.dropbox.com/release_notes",
   "qa_info": {
     "qa_timestamp": "2025-05-12T14:23:28Z",
@@ -22,5 +22,12 @@
   },
   "category": "Productivity",
   "publisher": "Dropbox, Inc.",
-  "previous_version": "283.4.6223"
+  "previous_version": "283.4.6223",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "56c01b33f7f686cec5b3c496760801ce7e1ab8b6fbdc4d6bd39d3feda5582cff",
+    "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg",
+    "appName": "Dropbox.app",
+    "bundleId": "com.getdropbox.dropbox"
+  }
 }

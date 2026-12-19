@@ -1,22 +1,15 @@
 {
   "name": "Nextcloud Talk Desktop",
   "description": "Official Nextcloud Talk Desktop client",
-  "version": "2.3.6",
-  "url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg",
-  "vendor_url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg",
+  "version": "2.3.7",
+  "url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.7/Nextcloud.Talk-macos-universal.dmg",
+  "vendor_url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.7/Nextcloud.Talk-macos-universal.dmg",
   "bundleId": "com.nextcloud.talk.mac",
   "homepage": "https://nextcloud.com/talk/",
   "homebrew_cask": "nextcloud-talk",
   "fileName": "Nextcloud.Talk-macos-universal.dmg",
-  "sha": "bc5e95747c8e1b3df2cf5d5387ecfa520191b7383565e808e9a571e46bff00af",
+  "sha": "6f94a577c5dde8b91566dc8ba68b6cc64f11b698010e2e0c3ae15b15b8bcd15b",
   "category": "Communication",
   "publisher": "Nextcloud",
-  "previous_version": "2.3.6",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "bc5e95747c8e1b3df2cf5d5387ecfa520191b7383565e808e9a571e46bff00af",
-    "url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.6/Nextcloud.Talk-macos-universal.dmg",
-    "appName": "Nextcloud Talk.app",
-    "bundleId": "com.nextcloud.talk.mac"
-  }
+  "previous_version": "2.3.6"
 }

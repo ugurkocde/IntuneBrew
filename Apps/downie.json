@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Charlie Monroe",
-  "previous_version": "4.13.9"
+  "previous_version": "4.13.9",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "845a098238f7d2552bed66ea7c561266a69c41c04c191d24abebb94392004a46",
+    "url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5325.dmg",
+    "appName": "Downie 4.app",
+    "bundleId": "com.charliemonroe.Downie-4"
+  }
 }

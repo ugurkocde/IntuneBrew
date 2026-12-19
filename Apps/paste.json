@@ -1,17 +1,17 @@
 {
   "name": "Paste",
   "description": "Limitless clipboard",
-  "version": "7.2.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a4152a8b0a14ee09dc17a979bdc6b23980551ea02615af75d7a949fed6e12b08/paste_7.2.0.pkg",
-  "vendor_url": "https://downloads.pasteapp.io/dist/stable/Paste-7.2.0.zip",
+  "version": "7.2.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fb36f26b6f7f0f0e46c3e7239b45b49ccc8a2cbab181b97aaa2000807a2c79c3/paste_7.2.1.pkg",
+  "vendor_url": "https://downloads.pasteapp.io/dist/stable/Paste-7.2.1.zip",
   "bundleId": "com.wiheads.paste-direct",
   "homepage": "https://pasteapp.io/",
-  "fileName": "paste_7.2.0.pkg",
+  "fileName": "paste_7.2.1.pkg",
   "type": "app",
   "previous_version": "7.2.0",
-  "sha": "a4152a8b0a14ee09dc17a979bdc6b23980551ea02615af75d7a949fed6e12b08",
+  "sha": "fb36f26b6f7f0f0e46c3e7239b45b49ccc8a2cbab181b97aaa2000807a2c79c3",
   "category": "Productivity",
   "publisher": "Paste",
   "homebrew_cask": "paste",
-  "vendor_sha256": "b9edb8b29d51a14aac5c5bd67814cb5087b4c9c167f3994c329d8f69ab37a00d"
+  "vendor_sha256": "d1fcef4df7177b1821939279daa45d2214d363a40c0949eb1191e01bcc7237eb"
 }

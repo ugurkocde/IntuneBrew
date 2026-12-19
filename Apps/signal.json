@@ -1,17 +1,17 @@
 {
   "name": "Signal",
   "description": "Instant messaging application focusing on security",
-  "version": "8.39.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ddd2eb0a57ac475f093763b5beb1358d3461f47919d7a9d67256b87f285006be/signal_8.39.1.pkg",
-  "vendor_url": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.39.1.zip",
+  "version": "8.39.2",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4271d0498e3c527be7d9e1c1b993f9162cdaedcabe94667615c6633ca54e6d3f/signal_8.39.2.pkg",
+  "vendor_url": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.39.2.zip",
   "bundleId": "org.whispersystems.signal-desktop",
   "homepage": "https://signal.org/",
-  "fileName": "signal_8.39.1.pkg",
+  "fileName": "signal_8.39.2.pkg",
   "type": "app",
-  "sha": "ddd2eb0a57ac475f093763b5beb1358d3461f47919d7a9d67256b87f285006be",
+  "sha": "4271d0498e3c527be7d9e1c1b993f9162cdaedcabe94667615c6633ca54e6d3f",
   "previous_version": "8.39.1",
   "category": "Communication",
   "publisher": "Signal Foundation",
   "homebrew_cask": "signal",
-  "vendor_sha256": "bcefa27501e285ed3c0a177889ad6c65b31f7bf38dc1bebeae96b6611b9625ca"
+  "vendor_sha256": "3f439df10982b3f584f6c5c9e2633f29614847994fd5b8dff8a213ca70699e54"
 }

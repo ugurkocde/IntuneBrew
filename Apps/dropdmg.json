@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "C-Command Software",
-  "previous_version": "3.7.3"
+  "previous_version": "3.7.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "811e7029e4de21837536d2e2a8d5511e63600bb4c1a2b11d985014a203f95811",
+    "url": "https://c-command.com/downloads/DropDMG-3.7.3.dmg",
+    "appName": "DropDMG.app",
+    "bundleId": "com.c-command.DropDMG"
+  }
 }

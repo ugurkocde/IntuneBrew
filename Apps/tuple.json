@@ -1,17 +1,17 @@
 {
   "name": "Tuple",
   "description": "Remote pair programming app",
-  "version": "4.0.5",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/25370234edd04454ee0675ba7fce94f308e9fb34dcfb422514163c3d18b604ac/tuple_4.0.5.pkg",
-  "vendor_url": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.5-2026-12-17-2c22ab8470.zip",
+  "version": "4.0.6",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/65c51e55da5197117d1f124334373e4d593c67e56200cffcaea8a543fb5b015a/tuple_4.0.6.pkg",
+  "vendor_url": "https://d32ifkf9k9ezcg.cloudfront.net/production/sparkle/tuple-4.0.6-2026-12-18-2d95724b7a.zip",
   "bundleId": "app.tuple.app",
   "homepage": "https://tuple.app/",
-  "fileName": "tuple_4.0.5.pkg",
+  "fileName": "tuple_4.0.6.pkg",
   "type": "app",
-  "sha": "25370234edd04454ee0675ba7fce94f308e9fb34dcfb422514163c3d18b604ac",
+  "sha": "65c51e55da5197117d1f124334373e4d593c67e56200cffcaea8a543fb5b015a",
   "category": "Developer Tools",
   "publisher": "Tuple",
   "previous_version": "4.0.5",
   "homebrew_cask": "tuple",
-  "vendor_sha256": "fdc1fe9e24ace46811623cdac0da05a14f08b04e72926db4579d2e93a0b0496d"
+  "vendor_sha256": "3dbbf93e9d50be1f5977674240b936ae6c41457401729844f93a9e18e24ccdf1"
 }

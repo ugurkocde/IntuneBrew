@@ -22,5 +22,12 @@
   },
   "category": "Design",
   "publisher": "JGraph Ltd.",
-  "previous_version": "32.8.8"
+  "previous_version": "32.8.8",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a805769fcf5bf8a219dc2b042b960f12c7beef1f5c0f8ff9ed28c67d28698260",
+    "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-arm64-32.8.8.dmg",
+    "appName": "draw.io.app",
+    "bundleId": "com.jgraph.drawio.desktop"
+  }
 }

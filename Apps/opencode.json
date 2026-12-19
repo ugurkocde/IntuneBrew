@@ -1,14 +1,14 @@
 {
   "name": "OpenCode",
   "description": "AI coding agent desktop client",
-  "version": "2.6.3",
-  "url": "https://opencode.ai/files/bin/2.6.3/opencode-desktop-mac-arm64.dmg",
-  "vendor_url": "https://opencode.ai/files/bin/2.6.3/opencode-desktop-mac-arm64.dmg",
+  "version": "2.6.4",
+  "url": "https://opencode.ai/files/bin/2.6.4/opencode-desktop-mac-arm64.dmg",
+  "vendor_url": "https://opencode.ai/files/bin/2.6.4/opencode-desktop-mac-arm64.dmg",
   "bundleId": "ai.opencode.desktop",
   "homepage": "https://opencode.ai/",
   "homebrew_cask": "opencode-desktop",
   "fileName": "opencode-desktop-mac-arm64.dmg",
-  "sha": "7175c22589602f95d47333b74594f245ef725b405112a17a2d03260c88fd7574",
+  "sha": "c78ddc0d21a18069bd50035165b42deb6e7e720f1671c1f8b90b49dce80d8caf",
   "category": "Developer Tools",
   "publisher": "OpenCode",
   "previous_version": "2.6.3"

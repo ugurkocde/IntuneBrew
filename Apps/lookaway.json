@@ -1,23 +1,16 @@
 {
   "name": "LookAway",
   "description": "Break time reminder app",
-  "version": "2.5.2",
-  "url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.2/LookAway.dmg",
-  "vendor_url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.2/LookAway.dmg",
+  "version": "2.5.3",
+  "url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.3/LookAway.dmg",
+  "vendor_url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.3/LookAway.dmg",
   "bundleId": "com.mysticalbits.lookaway",
   "homepage": "https://lookaway.app/",
   "homebrew_cask": "lookaway",
   "fileName": "LookAway.dmg",
-  "sha": "0c4eab5d2914fcff22a5720a0f8584161a6de45f0cfc6f46449ae01f975cac61",
+  "sha": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
   "changelog": "https://github.com/mysticalbits/lookaway-releases/releases",
   "category": "Productivity",
   "publisher": "LookAway",
-  "previous_version": "2.5.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0c4eab5d2914fcff22a5720a0f8584161a6de45f0cfc6f46449ae01f975cac61",
-    "url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.2/LookAway.dmg",
-    "appName": "LookAway.app",
-    "bundleId": "com.mysticalbits.lookaway"
-  }
+  "previous_version": "2.5.2"
 }

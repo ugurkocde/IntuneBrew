@@ -1,15 +1,15 @@
 {
   "name": "Qoder",
   "description": "Agentic coding platform",
-  "version": "0.6.9",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a5ab47d241868fab7c7b6c5606bcea168096059c5a499e23fcf4abfffebf13b0/qoder_0.6.9.pkg",
-  "vendor_url": "https://download.qoder.com/qoder-app/releases/0.6.9/Qoder-mac-arm64.zip",
+  "version": "0.6.11",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/12e51fce781a14d82a5f671ba911a988b5e86b6490d226cb1cf1d5b7821ed890/qoder_0.6.11.pkg",
+  "vendor_url": "https://download.qoder.com/qoder-app/releases/0.6.11/Qoder-mac-arm64.zip",
   "bundleId": "com.qoder.app",
   "homepage": "https://qoder.com/",
   "homebrew_cask": "qoder",
-  "fileName": "qoder_0.6.9.pkg",
+  "fileName": "qoder_0.6.11.pkg",
   "type": "app",
-  "sha": "a5ab47d241868fab7c7b6c5606bcea168096059c5a499e23fcf4abfffebf13b0",
+  "sha": "12e51fce781a14d82a5f671ba911a988b5e86b6490d226cb1cf1d5b7821ed890",
   "previous_version": "0.6.9",
-  "vendor_sha256": "3d2a074e643397f47d5525c9ae5cd953d156e2af96548083a6d8c28adfa18517"
+  "vendor_sha256": "20d1f5e8be526c3c59103fa10f0605d9e770836d3d7b6dd695062e9581a429f3"
 }

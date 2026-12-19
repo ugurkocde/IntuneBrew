@@ -21,5 +21,12 @@
   },
   "category": "Productivity",
   "publisher": "tisfeng",
-  "previous_version": "2.30.0"
+  "previous_version": "2.30.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "05ad6460b9439e0059ece752584509627c31d6fa7125c5aff271e0b1b3ab8ce8",
+    "url": "https://github.com/tisfeng/Easydict/releases/download/2.30.0/Easydict.dmg",
+    "appName": "Easydict.app",
+    "bundleId": "com.izual.Easydict"
+  }
 }

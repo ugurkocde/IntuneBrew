@@ -1,7 +1,7 @@
 {
   "name": "DockFix",
   "description": "Dock replacement",
-  "version": "5.4.2",
+  "version": "5.6.0",
   "url": "https://www.dockfix.app/downloads/DockFix.dmg",
   "vendor_url": "https://www.dockfix.app/downloads/DockFix.dmg",
   "bundleId": "dk.FIrstForm.DockFix",
@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "DockFix",
   "previous_version": "5.4.2",
-  "sha": "1793b6b2bad11a1eb0ea3c03b43cef39e2281a0293996a0545a5fc37f2c22c6e"
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0c187e8429f40182fb502bbfc1b2705b5b30e4a399aee9becfc3845adc0fdc0f",
+    "url": "https://www.dockfix.app/downloads/DockFix.dmg",
+    "appName": "DockFix.app",
+    "bundleId": "dk.FIrstForm.DockFix"
+  },
+  "sha": "0c187e8429f40182fb502bbfc1b2705b5b30e4a399aee9becfc3845adc0fdc0f"
 }

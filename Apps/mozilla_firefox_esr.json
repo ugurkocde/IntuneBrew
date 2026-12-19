@@ -11,5 +11,12 @@
   "sha": "123e1a3c0da93281fb1e79d68102055861591c7ba05c1ee7322711aa16ef9b6e",
   "category": "Browsers",
   "publisher": "Mozilla Foundation",
-  "previous_version": "153.9.0"
+  "previous_version": "153.9.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "123e1a3c0da93281fb1e79d68102055861591c7ba05c1ee7322711aa16ef9b6e",
+    "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/153.9.0esr/mac/en-US/Firefox%20153.9.0esr.dmg",
+    "appName": "Firefox.app",
+    "bundleId": "org.mozilla.firefox"
+  }
 }

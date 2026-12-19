@@ -1,18 +1,18 @@
 {
   "name": "GitHub Copilot CLI",
   "description": "Brings the power of Copilot coding agent directly to your terminal",
-  "version": "1.0.128",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/13507db88cbdc764b723088d45dfa91ed99ebe32a5c1ad0bdbef65b38e39e6b9/github_copilot_cli_1.0.128.pkg",
-  "vendor_url": "https://github.com/github/copilot-cli/releases/download/v1.0.128/copilot-darwin-arm64.tar.gz",
+  "version": "1.0.129",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e8babd2519160c2bbcefff81e66fbc76ba4626d97c00269f224fa6d19917adb4/github_copilot_cli_1.0.129.pkg",
+  "vendor_url": "https://github.com/github/copilot-cli/releases/download/v1.0.129/copilot-darwin-arm64.tar.gz",
   "bundleId": "com.intunebrew.github_copilot_cli",
   "homepage": "https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli",
   "homebrew_cask": "copilot-cli",
-  "fileName": "github_copilot_cli_1.0.128.pkg",
+  "fileName": "github_copilot_cli_1.0.129.pkg",
   "type": "app",
-  "sha": "13507db88cbdc764b723088d45dfa91ed99ebe32a5c1ad0bdbef65b38e39e6b9",
+  "sha": "e8babd2519160c2bbcefff81e66fbc76ba4626d97c00269f224fa6d19917adb4",
   "category": "Developer Tools",
   "publisher": "GitHub, Inc.",
   "previous_version": "1.0.128",
   "packageIdentifier": "com.intunebrew.github_copilot_cli",
-  "vendor_sha256": "0f3b25a8bb122d748a3ed09338be6aac849530ab58484966e80c72e33c7504e6"
+  "vendor_sha256": "27bfe735803d9b3aabfe1d56a56467e25b651314219c57f7c4657742d6cf1397"
 }

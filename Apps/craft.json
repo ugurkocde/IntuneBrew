@@ -11,5 +11,12 @@
   "category": "Productivity",
   "publisher": "Craft Technologies, Inc.",
   "previous_version": "3.7.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "480b8f1e2b265aead9e2cc21d9492ff0a4e80565e2c974581d4830866bf927d7",
+    "url": "https://res.craft.do/native/sparkle/Craft.dmg",
+    "appName": "Craft.app",
+    "bundleId": "com.lukilabs.lukiapp"
+  },
   "sha": "480b8f1e2b265aead9e2cc21d9492ff0a4e80565e2c974581d4830866bf927d7"
 }

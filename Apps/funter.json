@@ -11,5 +11,12 @@
   "sha": "c8e857e070300debbdfa3b8f54afd57a3470e4f88a369d2774589d8eeb67f8ef",
   "category": "Utilities",
   "publisher": "Nektony",
-  "previous_version": "7.1.5"
+  "previous_version": "7.1.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "c8e857e070300debbdfa3b8f54afd57a3470e4f88a369d2774589d8eeb67f8ef",
+    "url": "https://download.nektony.com/download/funter/Funter.dmg?build=393",
+    "appName": "Funter 7.app",
+    "bundleId": "com.nektony.Funter-SIII"
+  }
 }

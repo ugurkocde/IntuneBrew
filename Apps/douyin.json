@@ -11,5 +11,12 @@
   "sha": "08d553aba402bf667a35a2c712734cb800adafcaf94f846bc036b1b017f4e5f1",
   "category": "Media",
   "publisher": "ByteDance Ltd.",
-  "previous_version": "8.8.1"
+  "previous_version": "8.8.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "08d553aba402bf667a35a2c712734cb800adafcaf94f846bc036b1b017f4e5f1",
+    "url": "https://www.douyin.com/download/pc/obj/douyin-pc-web//douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/darwin-universal/douyin-v8.8.1-darwin-universal.dmg",
+    "appName": "\u6296\u97f3.app",
+    "bundleId": "com.bytedance.douyin.desktop"
+  }
 }
