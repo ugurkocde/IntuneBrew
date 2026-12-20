@@ -37,6 +37,14 @@ elif [ -f "$HOME/Library/Application Support/ai.opencode.desktop" ]; then
     rm -f "$HOME/Library/Application Support/ai.opencode.desktop" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/co.anomaly.opencode
+echo "Removing $HOME/Library/Application Support/co.anomaly.opencode..."
+if [ -d "$HOME/Library/Application Support/co.anomaly.opencode" ]; then
+    rm -rf "$HOME/Library/Application Support/co.anomaly.opencode" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/co.anomaly.opencode" ]; then
+    rm -f "$HOME/Library/Application Support/co.anomaly.opencode" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl*
 echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl*..."
 if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl*" ]; then
@@ -45,12 +53,36 @@ elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.
     rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/rune-opencode.stable
+echo "Removing $HOME/Library/Application Support/rune-opencode.stable..."
+if [ -d "$HOME/Library/Application Support/rune-opencode.stable" ]; then
+    rm -rf "$HOME/Library/Application Support/rune-opencode.stable" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/rune-opencode.stable" ]; then
+    rm -f "$HOME/Library/Application Support/rune-opencode.stable" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/ai.opencode.desktop
 echo "Removing $HOME/Library/Caches/ai.opencode.desktop..."
 if [ -d "$HOME/Library/Caches/ai.opencode.desktop" ]; then
     rm -rf "$HOME/Library/Caches/ai.opencode.desktop" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/ai.opencode.desktop" ]; then
     rm -f "$HOME/Library/Caches/ai.opencode.desktop" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/co.anomaly.opencode
+echo "Removing $HOME/Library/Caches/co.anomaly.opencode..."
+if [ -d "$HOME/Library/Caches/co.anomaly.opencode" ]; then
+    rm -rf "$HOME/Library/Caches/co.anomaly.opencode" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/co.anomaly.opencode" ]; then
+    rm -f "$HOME/Library/Caches/co.anomaly.opencode" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Caches/rune-opencode.stable
+echo "Removing $HOME/Library/Caches/rune-opencode.stable..."
+if [ -d "$HOME/Library/Caches/rune-opencode.stable" ]; then
+    rm -rf "$HOME/Library/Caches/rune-opencode.stable" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/rune-opencode.stable" ]; then
+    rm -f "$HOME/Library/Caches/rune-opencode.stable" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/ai.opencode.desktop
@@ -67,6 +99,14 @@ if [ -d "$HOME/Library/Logs/ai.opencode.desktop" ]; then
     rm -rf "$HOME/Library/Logs/ai.opencode.desktop" 2>/dev/null || true
 elif [ -f "$HOME/Library/Logs/ai.opencode.desktop" ]; then
     rm -f "$HOME/Library/Logs/ai.opencode.desktop" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/opencode-rune.stable
+echo "Removing $HOME/Library/Logs/opencode-rune.stable..."
+if [ -d "$HOME/Library/Logs/opencode-rune.stable" ]; then
+    rm -rf "$HOME/Library/Logs/opencode-rune.stable" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/opencode-rune.stable" ]; then
+    rm -f "$HOME/Library/Logs/opencode-rune.stable" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/ai.opencode.desktop.plist

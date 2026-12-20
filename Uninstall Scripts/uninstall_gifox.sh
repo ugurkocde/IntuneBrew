@@ -35,6 +35,14 @@ elif [ -f "/Applications/Gifox.app" ]; then
     rm -f "/Applications/Gifox.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.gifox.gifox2
+echo "Removing $HOME/Library/Application Support/com.gifox.gifox2..."
+if [ -d "$HOME/Library/Application Support/com.gifox.gifox2" ]; then
+    rm -rf "$HOME/Library/Application Support/com.gifox.gifox2" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.gifox.gifox2" ]; then
+    rm -f "$HOME/Library/Application Support/com.gifox.gifox2" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Gifox 2
 echo "Removing $HOME/Library/Application Support/Gifox 2..."
 if [ -d "$HOME/Library/Application Support/Gifox 2" ]; then
@@ -57,6 +65,14 @@ if [ -d "$HOME/Library/Cookies/com.gifox.gifox2.binarycookies" ]; then
     rm -rf "$HOME/Library/Cookies/com.gifox.gifox2.binarycookies" 2>/dev/null || true
 elif [ -f "$HOME/Library/Cookies/com.gifox.gifox2.binarycookies" ]; then
     rm -f "$HOME/Library/Cookies/com.gifox.gifox2.binarycookies" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.gifox.gifox2*
+echo "Removing $HOME/Library/HTTPStorages/com.gifox.gifox2*..."
+if [ -d "$HOME/Library/HTTPStorages/com.gifox.gifox2*" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.gifox.gifox2*" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.gifox.gifox2*" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.gifox.gifox2*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.gifox.gifox2.plist

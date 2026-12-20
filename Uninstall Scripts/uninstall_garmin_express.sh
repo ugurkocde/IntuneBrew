@@ -57,6 +57,14 @@ elif [ -f "$HOME/Library/Caches/com.garmin.renu.service.crashreporter" ]; then
     rm -f "$HOME/Library/Caches/com.garmin.renu.service.crashreporter" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/HTTPStorages/com.garmin.renu.client
+echo "Removing $HOME/Library/HTTPStorages/com.garmin.renu.client..."
+if [ -d "$HOME/Library/HTTPStorages/com.garmin.renu.client" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.garmin.renu.client" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.garmin.renu.client" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.garmin.renu.client" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/com.garmin.renu*
 echo "Removing $HOME/Library/Preferences/com.garmin.renu*..."
 if [ -d "$HOME/Library/Preferences/com.garmin.renu*" ]; then

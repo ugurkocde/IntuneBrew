@@ -45,6 +45,14 @@ elif [ -f "$HOME/Library/Caches/studio.techflow.badgeify" ]; then
     rm -f "$HOME/Library/Caches/studio.techflow.badgeify" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/HTTPStorages/studio.techflow.badgeify
+echo "Removing $HOME/Library/HTTPStorages/studio.techflow.badgeify..."
+if [ -d "$HOME/Library/HTTPStorages/studio.techflow.badgeify" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/studio.techflow.badgeify" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/studio.techflow.badgeify" ]; then
+    rm -f "$HOME/Library/HTTPStorages/studio.techflow.badgeify" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Logs/studio.techflow.badgeify
 echo "Removing $HOME/Library/Logs/studio.techflow.badgeify..."
 if [ -d "$HOME/Library/Logs/studio.techflow.badgeify" ]; then

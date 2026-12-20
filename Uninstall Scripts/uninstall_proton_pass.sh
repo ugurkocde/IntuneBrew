@@ -17,6 +17,12 @@ fi
 echo "Stopping Proton Pass if running..."
 pkill -f "Proton Pass" 2>/dev/null || true
 
+# Unload service me.proton.pass.electron.xpcservice
+echo "Unloading service me.proton.pass.electron.xpcservice..."
+launchctl unload -w /Library/LaunchAgents/me.proton.pass.electron.xpcservice.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/me.proton.pass.electron.xpcservice.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/me.proton.pass.electron.xpcservice.plist 2>/dev/null || true
+
 # Remove /Applications/Proton Pass.app
 echo "Removing /Applications/Proton Pass.app..."
 if [ -d "/Applications/Proton Pass.app" ]; then

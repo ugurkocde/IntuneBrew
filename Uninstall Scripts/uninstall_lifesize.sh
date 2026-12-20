@@ -25,6 +25,14 @@ elif [ -f "/Applications/Lifesize.app" ]; then
     rm -f "/Applications/Lifesize.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.lifesize.cloud.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Lifesize
 echo "Removing $HOME/Library/Application Support/Lifesize..."
 if [ -d "$HOME/Library/Application Support/Lifesize" ]; then
