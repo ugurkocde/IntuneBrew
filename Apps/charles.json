@@ -1,22 +1,15 @@
 {
   "name": "Charles",
   "description": "Web debugging Proxy application",
-  "version": "5.2.3",
-  "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
-  "vendor_url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
+  "version": "5.2.4",
+  "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg",
+  "vendor_url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg",
   "bundleId": "com.xk72.Charles",
   "homepage": "https://www.charlesproxy.com/",
   "homebrew_cask": "charles",
-  "fileName": "charles-proxy-5.2.3.dmg",
-  "sha": "c6f08d40d39fc865b0d4e4989f89c428f43ba25b0e5404c7943bd981317ff0d2",
+  "fileName": "charles-proxy-5.2.4.dmg",
+  "sha": "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d",
   "category": "Developer Tools",
   "publisher": "XK72 Pty Ltd",
-  "previous_version": "5.2.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c6f08d40d39fc865b0d4e4989f89c428f43ba25b0e5404c7943bd981317ff0d2",
-    "url": "https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3.dmg",
-    "appName": "Charles.app",
-    "bundleId": "com.xk72.Charles"
-  }
+  "previous_version": "5.2.3"
 }

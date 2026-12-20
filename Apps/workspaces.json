@@ -1,17 +1,17 @@
 {
   "name": "Workspaces",
   "description": "Workspace organising app",
-  "version": "2.3",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/workspaces_2.3.pkg",
-  "vendor_url": "https://www.apptorium.com/public/products/workspaces/releases/Workspaces-2.3.zip",
+  "version": "2.3.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d04ef8599d103027e8ee290112484a5a6602847e52385404ea788ac092585983/workspaces_2.3.1.pkg",
+  "vendor_url": "https://www.apptorium.com/public/products/workspaces/releases/Workspaces-2.3.1.zip",
   "bundleId": "com.apptorium.Workspaces2-paddle",
   "homepage": "https://www.apptorium.com/workspaces",
-  "fileName": "workspaces_2.3.pkg",
+  "fileName": "workspaces_2.3.1.pkg",
   "type": "app",
-  "sha": "6d207477108d70bfb61b61ee27e1fe8d4672578171a77485f4de839283003957",
+  "sha": "d04ef8599d103027e8ee290112484a5a6602847e52385404ea788ac092585983",
   "category": "Productivity",
   "publisher": "Apptorium",
   "previous_version": "2.3",
   "homebrew_cask": "workspaces",
-  "vendor_sha256": "eff13cfff0c139eeb7c457297c07a16a65253ad56f9c88a592d228fcae8e6336"
+  "vendor_sha256": "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed"
 }

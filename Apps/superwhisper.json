@@ -1,17 +1,17 @@
 {
   "name": "superwhisper",
   "description": "Dictation tool including LLM reformatting",
-  "version": "3.9.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/42204c9d6921329f5e734df4730abbbae74ddd77ac00a47d800ad64c6222661f/superwhisper_3.9.0.pkg",
-  "vendor_url": "https://builds.superwhisper.com/v3.9.0/superwhisper.zip",
+  "version": "3.9.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/338f9b7059fb43fa5beefb551b3fe9b4f1256343ca21416a1539cace0772b463/superwhisper_3.9.1.pkg",
+  "vendor_url": "https://builds.superwhisper.com/v3.9.1/superwhisper.zip",
   "bundleId": "com.superduper.superwhisper",
   "homepage": "https://superwhisper.com/",
-  "fileName": "superwhisper_3.9.0.pkg",
+  "fileName": "superwhisper_3.9.1.pkg",
   "type": "app",
-  "sha": "42204c9d6921329f5e734df4730abbbae74ddd77ac00a47d800ad64c6222661f",
+  "sha": "338f9b7059fb43fa5beefb551b3fe9b4f1256343ca21416a1539cace0772b463",
   "previous_version": "3.9.0",
   "category": "Productivity",
   "publisher": "Superwhisper",
   "homebrew_cask": "superwhisper",
-  "vendor_sha256": "182fba51235d78810e297b8ce2e1b0cea0b5869994391767b3a9474250ab4fc9"
+  "vendor_sha256": "203f3e8491146cedc85e5a6264a98d6c24d93cbd49a9a9a03d4243d0451e7559"
 }

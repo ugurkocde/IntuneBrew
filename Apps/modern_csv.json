@@ -1,21 +1,21 @@
 {
   "name": "Modern CSV",
   "description": "CSV editor",
-  "version": "3.0.2",
-  "url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.2.dmg",
-  "vendor_url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.2.dmg",
+  "version": "3.0.3",
+  "url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.3.dmg",
+  "vendor_url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.3.dmg",
   "bundleId": "net.galliumdigital.Modern-CSV",
   "homepage": "https://www.moderncsv.com/",
   "homebrew_cask": "modern-csv",
-  "fileName": "ModernCSV-Mac-v3.0.2.dmg",
-  "sha": "e278883ef90574b7054ea6c35b210e8ca03fd3648699469f189d5e4307ced58f",
+  "fileName": "ModernCSV-Mac-v3.0.3.dmg",
+  "sha": "8c97e9559b9601d1b0716f206acd4f9ea18e7349ae54e1ebaed5045092734c42",
   "category": "Productivity",
   "publisher": "Modern CSV",
   "previous_version": "3.0.2",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "e278883ef90574b7054ea6c35b210e8ca03fd3648699469f189d5e4307ced58f",
-    "url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.2.dmg",
+    "artifactSha256": "8c97e9559b9601d1b0716f206acd4f9ea18e7349ae54e1ebaed5045092734c42",
+    "url": "https://www.moderncsv.com/release/ModernCSV-Mac-v3.0.3.dmg",
     "appName": "Modern CSV.app",
     "bundleId": "net.galliumdigital.Modern-CSV"
   }

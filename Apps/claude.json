@@ -1,14 +1,14 @@
 {
   "name": "Claude",
   "description": "Anthropic's official Claude AI desktop app",
-  "version": "19.39161.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1f20c7087a8b03b2aa1085830e28a53cfd1dd81a033e4906543648be9845bd96/claude_19.39161.1.pkg",
-  "vendor_url": "https://downloads.claude.ai/releases/darwin/universal/19.39161.1/Claude-9ab2d3fb0dee39a67278fb51fcc4e138527c5d7f.zip",
+  "version": "19.39161.4",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c882ca2f0fb6b535b4669e426a6b28155acbfc8cad6bcedaf10b608788b1b4a2/claude_19.39161.4.pkg",
+  "vendor_url": "https://downloads.claude.ai/releases/darwin/universal/19.39161.4/Claude-bdcc341237f0c18e7a65968e2f60a781969860d6.zip",
   "bundleId": "com.anthropic.claudefordesktop",
   "homepage": "https://claude.ai/download",
-  "fileName": "claude_19.39161.1.pkg",
+  "fileName": "claude_19.39161.4.pkg",
   "type": "app",
-  "sha": "1f20c7087a8b03b2aa1085830e28a53cfd1dd81a033e4906543648be9845bd96",
+  "sha": "c882ca2f0fb6b535b4669e426a6b28155acbfc8cad6bcedaf10b608788b1b4a2",
   "changelog": "https://docs.anthropic.com/en/release-notes/claude-apps",
   "previous_version": "19.39161.1",
   "qa_info": {
@@ -24,5 +24,5 @@
   "category": "Productivity",
   "publisher": "Anthropic, Inc.",
   "homebrew_cask": "claude",
-  "vendor_sha256": "28ee00ba2a242701284fff21d22f100a1d3f464a3398310d058bd3ba7d784507"
+  "vendor_sha256": "8cc99938dbd1f247a3be4ba34b5f264b33d8656a12e4126a0ecfbd7fb454dee2"
 }

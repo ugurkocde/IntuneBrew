@@ -1,22 +1,15 @@
 {
   "name": "Proton Pass",
   "description": "Desktop client for Proton Pass",
-  "version": "1.45.0",
-  "url": "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg",
-  "vendor_url": "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg",
+  "version": "1.46.0",
+  "url": "https://proton.me/download/pass/macos/ProtonPass_1.46.0.dmg",
+  "vendor_url": "https://proton.me/download/pass/macos/ProtonPass_1.46.0.dmg",
   "bundleId": "me.proton.pass.electron",
   "homepage": "https://proton.me/pass",
   "homebrew_cask": "proton-pass",
-  "fileName": "ProtonPass_1.45.0.dmg",
-  "sha": "c51c3eade4be5f0f5dbd7cf3ba70fadff711a8cb4a617246a278bf91bd8e01ef",
+  "fileName": "ProtonPass_1.46.0.dmg",
+  "sha": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
   "category": "Security",
   "publisher": "Proton AG",
-  "previous_version": "1.45.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c51c3eade4be5f0f5dbd7cf3ba70fadff711a8cb4a617246a278bf91bd8e01ef",
-    "url": "https://proton.me/download/pass/macos/ProtonPass_1.45.0.dmg",
-    "appName": "Proton Pass.app",
-    "bundleId": "me.proton.pass.electron"
-  }
+  "previous_version": "1.45.0"
 }

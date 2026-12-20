@@ -11,7 +11,7 @@
   "sha": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",
   "category": "Security",
   "publisher": "Electrum Technologies GmbH",
-  "previous_version": "4.8.4",
+  "previous_version": "4.9.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",

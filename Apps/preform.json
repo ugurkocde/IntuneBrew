@@ -1,22 +1,15 @@
 {
   "name": "PreForm",
   "description": "3D printing setup, management, and monitoring",
-  "version": "3.66.0",
-  "url": "https://downloads.formlabs.com/PreForm/Release/3.66.0/PreForm_mac_3.66.0_release_releaser_679_169939.dmg",
-  "vendor_url": "https://downloads.formlabs.com/PreForm/Release/3.66.0/PreForm_mac_3.66.0_release_releaser_679_169939.dmg",
+  "version": "3.66.1",
+  "url": "https://downloads.formlabs.com/PreForm/Release/3.66.1/PreForm_mac_3.66.1_release_releaser_681_171465.dmg",
+  "vendor_url": "https://downloads.formlabs.com/PreForm/Release/3.66.1/PreForm_mac_3.66.1_release_releaser_681_171465.dmg",
   "bundleId": "com.formlabs.PreForm",
   "homepage": "https://formlabs.com/tools/preform/",
   "homebrew_cask": "preform",
-  "fileName": "PreForm_mac_3.66.0_release_releaser_679_169939.dmg",
-  "sha": "1095c947741d2894eb23bdaea40fc1b2e326b87125e3bf90a4bf7b5be9ac45d0",
+  "fileName": "PreForm_mac_3.66.1_release_releaser_681_171465.dmg",
+  "sha": "e5823b37f6ad99bd872868b091ac363343392b7b09b0e166111e1a16a4c5d6c9",
   "category": "Design",
   "publisher": "Formlabs",
-  "previous_version": "3.66.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "1095c947741d2894eb23bdaea40fc1b2e326b87125e3bf90a4bf7b5be9ac45d0",
-    "url": "https://downloads.formlabs.com/PreForm/Release/3.66.0/PreForm_mac_3.66.0_release_releaser_679_169939.dmg",
-    "appName": "PreForm.app",
-    "bundleId": "com.formlabs.PreForm"
-  }
+  "previous_version": "3.66.0"
 }

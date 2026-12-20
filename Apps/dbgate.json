@@ -8,7 +8,7 @@
   "homepage": "https://dbgate.org/",
   "homebrew_cask": "dbgate",
   "fileName": "dbgate-7.4.0-mac_universal.dmg",
-  "sha": "8a49185ffbca89838c8d719c39f4dfd97853457def69bff59814531cdd0c140d",
+  "sha": "ad9ebbc808ac102b0e9bed61328406281c28facbc2a7d80836397ee8e5cd7945",
   "changelog": "https://github.com/dbgate/dbgate/releases",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:25:57Z",
@@ -22,7 +22,5 @@
   },
   "category": "Developer Tools",
   "publisher": "DbGate",
-  "previous_version": "7.4.0",
-  "deprecated": true,
-  "deprecation_reason": "held: the declared checksum from the Homebrew cask does not match the file served at the download URL, so uploads would fail checksum verification"
+  "previous_version": "7.4.0"
 }

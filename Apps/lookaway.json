@@ -12,5 +12,12 @@
   "changelog": "https://github.com/mysticalbits/lookaway-releases/releases",
   "category": "Productivity",
   "publisher": "LookAway",
-  "previous_version": "2.5.2"
+  "previous_version": "2.5.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
+    "url": "https://github.com/mysticalbits/lookaway-releases/releases/download/2.5.3/LookAway.dmg",
+    "appName": "LookAway.app",
+    "bundleId": "com.mysticalbits.lookaway"
+  }
 }

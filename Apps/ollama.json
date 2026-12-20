@@ -1,18 +1,18 @@
 {
   "name": "Ollama",
   "description": "Get up and running with large language models locally",
-  "version": "0.40.24",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/06fe9d9df05305172e43aeec64276078a623a8908e071fba3d6768f3ca74fc28/ollama_0.40.24.pkg",
-  "vendor_url": "https://github.com/ollama/ollama/releases/download/v0.40.24/Ollama-darwin.zip",
+  "version": "0.40.25",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d45553c8e5221c1aa8201ad0ec684d99331c1917e7db47f1706f703dcf2c37f9/ollama_0.40.25.pkg",
+  "vendor_url": "https://github.com/ollama/ollama/releases/download/v0.40.25/Ollama-darwin.zip",
   "bundleId": "com.electron.ollama",
   "homepage": "https://ollama.ai/",
-  "fileName": "ollama_0.40.24.pkg",
+  "fileName": "ollama_0.40.25.pkg",
   "type": "app",
-  "sha": "06fe9d9df05305172e43aeec64276078a623a8908e071fba3d6768f3ca74fc28",
+  "sha": "d45553c8e5221c1aa8201ad0ec684d99331c1917e7db47f1706f703dcf2c37f9",
   "changelog": "https://github.com/ollama/ollama/releases",
   "previous_version": "0.40.24",
   "category": "Developer Tools",
   "publisher": "Ollama",
   "homebrew_cask": "ollama-app",
-  "vendor_sha256": "7f807c95fc0cbe77c72addc94354777c87bb7db5490073bd7bb8eef344239e69"
+  "vendor_sha256": "f5aef5fd69ab8da5d075bff558caaae58f663cc10894e7ca1f5ce854aa765c2d"
 }

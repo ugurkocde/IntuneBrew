@@ -12,5 +12,12 @@
   "changelog": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel",
   "category": "Browsers",
   "publisher": "Microsoft Corporation",
-  "previous_version": "159.0.4402.70"
+  "previous_version": "159.0.4402.72",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "93d0ae8586f46f50a43940303a4d3f5a335a8248e355c4d771a30b16c92f149c",
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/4a9e0f88-49ce-4355-8c11-c6c0d56cc807/MicrosoftEdge-159.0.4402.72.dmg",
+    "appName": "Microsoft Edge.app",
+    "bundleId": "com.microsoft.edgemac"
+  }
 }

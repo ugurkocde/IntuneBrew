@@ -11,7 +11,7 @@
   "sha": "65c51e55da5197117d1f124334373e4d593c67e56200cffcaea8a543fb5b015a",
   "category": "Developer Tools",
   "publisher": "Tuple",
-  "previous_version": "4.0.5",
+  "previous_version": "4.0.6",
   "homebrew_cask": "tuple",
   "vendor_sha256": "3dbbf93e9d50be1f5977674240b936ae6c41457401729844f93a9e18e24ccdf1"
 }

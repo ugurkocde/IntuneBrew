@@ -1,22 +1,15 @@
 {
   "name": "DockFix",
   "description": "Dock replacement",
-  "version": "5.6.0",
-  "url": "https://www.dockfix.app/downloads/DockFix.dmg",
-  "vendor_url": "https://www.dockfix.app/downloads/DockFix.dmg",
+  "version": "5.6.1",
+  "url": "https://api.dockfix.app/downloads/DockFix.dmg",
+  "vendor_url": "https://api.dockfix.app/downloads/DockFix.dmg",
   "bundleId": "dk.FIrstForm.DockFix",
   "homepage": "https://www.dockfix.app/",
   "homebrew_cask": "dockfix",
   "fileName": "DockFix.dmg",
   "category": "Utilities",
   "publisher": "DockFix",
-  "previous_version": "5.4.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0c187e8429f40182fb502bbfc1b2705b5b30e4a399aee9becfc3845adc0fdc0f",
-    "url": "https://www.dockfix.app/downloads/DockFix.dmg",
-    "appName": "DockFix.app",
-    "bundleId": "dk.FIrstForm.DockFix"
-  },
-  "sha": "0c187e8429f40182fb502bbfc1b2705b5b30e4a399aee9becfc3845adc0fdc0f"
+  "previous_version": "5.6.0",
+  "sha": "948cb1ff12b49e007559dd1049e5123b6a861a0445ff64d3e11af74aecafd8ff"
 }

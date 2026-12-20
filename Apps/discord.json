@@ -22,7 +22,7 @@
   },
   "category": "Communication",
   "publisher": "Discord, Inc.",
-  "previous_version": "0.0.428",
+  "previous_version": "0.0.429",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "7372306e80395be681a387b18c6d41d6ee27e631d7172081a455ce7688fdf576",

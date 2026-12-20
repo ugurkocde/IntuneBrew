@@ -11,5 +11,12 @@
   "sha": "6f94a577c5dde8b91566dc8ba68b6cc64f11b698010e2e0c3ae15b15b8bcd15b",
   "category": "Communication",
   "publisher": "Nextcloud",
-  "previous_version": "2.3.6"
+  "previous_version": "2.3.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "6f94a577c5dde8b91566dc8ba68b6cc64f11b698010e2e0c3ae15b15b8bcd15b",
+    "url": "https://github.com/nextcloud-releases/talk-desktop/releases/download/v2.3.7/Nextcloud.Talk-macos-universal.dmg",
+    "appName": "Nextcloud Talk.app",
+    "bundleId": "com.nextcloud.talk.mac"
+  }
 }

@@ -1,22 +1,15 @@
 {
   "name": "kiro",
   "description": "Agent-centric IDE with spec-driven development",
-  "version": "1.7.54",
-  "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.54/kiro-ide-1.7.54-stable-darwin-arm64.dmg",
-  "vendor_url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.54/kiro-ide-1.7.54-stable-darwin-arm64.dmg",
+  "version": "1.7.61",
+  "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.61/kiro-ide-1.7.61-stable-darwin-arm64.dmg",
+  "vendor_url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.61/kiro-ide-1.7.61-stable-darwin-arm64.dmg",
   "bundleId": "dev.kiro.desktop",
   "homepage": "https://kiro.dev/",
   "homebrew_cask": "kiro",
-  "fileName": "kiro-ide-1.7.54-stable-darwin-arm64.dmg",
-  "sha": "f39197ee7ec2958466d7f223db390f57477e081f40493d3be6b0b91c34c0869e",
+  "fileName": "kiro-ide-1.7.61-stable-darwin-arm64.dmg",
+  "sha": "0bfe5c1771a709032bdda8417d1589af06744ccdff40d21d7a410772b53b3d41",
   "category": "Developer Tools",
   "publisher": "Kiro",
-  "previous_version": "1.7.54",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f39197ee7ec2958466d7f223db390f57477e081f40493d3be6b0b91c34c0869e",
-    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.54/kiro-ide-1.7.54-stable-darwin-arm64.dmg",
-    "appName": "Kiro.app",
-    "bundleId": "dev.kiro.desktop"
-  }
+  "previous_version": "1.7.54"
 }

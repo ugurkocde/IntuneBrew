@@ -11,5 +11,12 @@
   "sha": "69a9d2d38e651239edf72d8f6e38a6465417ac608b29321943c758fe6ac06dad",
   "category": "Productivity",
   "publisher": "Langdock",
-  "previous_version": "1.1.10"
+  "previous_version": "1.1.11",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "69a9d2d38e651239edf72d8f6e38a6465417ac608b29321943c758fe6ac06dad",
+    "url": "https://desktop.langdock.com/global/stable/Langdock-1.1.11.dmg",
+    "appName": "Langdock.app",
+    "bundleId": "com.langdock.desktop"
+  }
 }

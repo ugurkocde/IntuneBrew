@@ -1,21 +1,21 @@
 {
   "name": "Motrix",
   "description": "Open-source download manager",
-  "version": "2.6.1",
-  "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-arm64.dmg",
-  "vendor_url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-arm64.dmg",
+  "version": "2.7.1",
+  "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-arm64.dmg",
+  "vendor_url": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-arm64.dmg",
   "bundleId": "app.motrix.native",
   "homepage": "https://motrix.app/",
   "homebrew_cask": "motrix",
-  "fileName": "Motrix-2.6.1-arm64.dmg",
-  "sha": "2f76fdda9882ca960afcf1fa3819dc44ef8ae25308866d9a14a84fb04eedf88c",
+  "fileName": "Motrix-2.7.1-arm64.dmg",
+  "sha": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
   "category": "Utilities",
   "publisher": "Motrix Team",
   "previous_version": "2.6.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "2f76fdda9882ca960afcf1fa3819dc44ef8ae25308866d9a14a84fb04eedf88c",
-    "url": "https://github.com/agalwood/Motrix/releases/download/v2.6.1/Motrix-2.6.1-arm64.dmg",
+    "artifactSha256": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
+    "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.1/Motrix-2.7.1-arm64.dmg",
     "appName": "Motrix.app",
     "bundleId": "app.motrix.native"
   }

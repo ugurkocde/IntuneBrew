@@ -11,5 +11,12 @@
   "sha": "76ab90ec5596cc216895c7c2467b93ace196799d152388e5ddd5ec020afab136",
   "category": "Developer Tools",
   "publisher": "Sindre Sorhus",
-  "previous_version": "0.0.77"
+  "previous_version": "0.0.78",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "76ab90ec5596cc216895c7c2467b93ace196799d152388e5ddd5ec020afab136",
+    "url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.78/Markdown-Preview.dmg",
+    "appName": "Markdown Preview.app",
+    "bundleId": "sh.pluk.md-preview"
+  }
 }
