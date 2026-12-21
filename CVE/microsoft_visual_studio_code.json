@@ -1,7 +1,7 @@
 {
   "app_name": "Microsoft Visual Studio Code",
   "app_key": "microsoft_visual_studio_code",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "total_cves": 125,
   "summary": {
     "critical": 4,
