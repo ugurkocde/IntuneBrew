@@ -1162,6 +1162,33 @@ class CatalogConsistencyTests(unittest.TestCase):
         )
         self.assertEqual(codex["homebrew_cask"], "codex-app")
 
+    def test_helium_browser_and_legacy_helium_have_distinct_catalog_identities(self):
+        url = "https://formulae.brew.sh/api/cask/helium-browser.json"
+
+        self.assertIn(url, collect_app_info.homebrew_cask_urls)
+        name = collect_app_info.CASK_NAMES["helium-browser"]
+        self.assertEqual(name, "Helium Browser")
+        filename = collect_app_info.sanitize_filename(name)
+        self.assertEqual(filename, "helium_browser")
+        self.assertNotEqual(filename, "helium")
+
+        helium = json.loads(
+            (ROOT / "Apps" / "helium.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(helium["homebrew_cask"], "helium")
+
+        session = CountingSession({url: cask_response({
+            "name": ["Helium"],
+            "version": "1.0",
+            "url": "https://example.com/helium.dmg",
+            "desc": "Chromium-based browser",
+            "homepage": "https://example.com",
+        })})
+        with patch.object(collect_app_info, "cask_session", session):
+            with patch.dict(collect_app_info.cask_cache, clear=True):
+                app_info = collect_app_info.get_homebrew_app_info(url)
+        self.assertEqual(app_info["name"], "Helium Browser")
+
     def test_mendeley_is_excluded_from_collection_with_history_retained(self):
         """Keep an explicitly excluded app out of future collection runs."""
         source = "https://formulae.brew.sh/api/cask/mendeley-reference-manager.json"
