@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1162-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1163-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -723,7 +723,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | updf | 3.0.1 | 3.1.0 |
 | wins | 4.0 | 4.1 |
 
-42 app updates could not be published. See [catalog sync status](catalog-sync.json).
+37 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

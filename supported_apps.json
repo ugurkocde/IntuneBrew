@@ -1008,6 +1008,7 @@
     "synology_drive": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/synology_drive.json",
     "syntax_highlight": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/syntax_highlight.json",
     "systhist": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/systhist.json",
+    "t3_code": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/t3_code.json",
     "tabby": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/tabby.json",
     "tableau_desktop": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/tableau_desktop.json",
     "tableau_prep": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/tableau_prep.json",

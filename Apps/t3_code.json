@@ -1,0 +1,19 @@
+{
+  "name": "T3 Code",
+  "description": "Minimal GUI for AI code agents",
+  "version": "0.1.17",
+  "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.dmg",
+  "vendor_url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.dmg",
+  "bundleId": "com.t3tools.t3code",
+  "homepage": "https://t3.codes/",
+  "homebrew_cask": "t3-code",
+  "fileName": "T3-Code-0.1.17-arm64.dmg",
+  "sha": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-0.1.17-arm64.dmg",
+    "appName": "T3 Code (Beta).app",
+    "bundleId": "com.t3tools.t3code"
+  }
+}
