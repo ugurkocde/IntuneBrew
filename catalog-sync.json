@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-21T06:55:51.576646Z",
+  "lastPublishedAt": "2026-12-21T07:16:40.317263Z",
   "lastFullSyncAt": "2026-12-21T00:47:32.319289Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -175,7 +175,7 @@
     }
   ],
   "appCount": 1163,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50745024969",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50745785858",
   "identityBackfill": {
     "lastAttempted": "ableton-live-suite"
   },

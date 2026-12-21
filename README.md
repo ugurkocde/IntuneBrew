@@ -723,7 +723,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | updf | 3.0.1 | 3.1.0 |
 | wins | 4.0 | 4.1 |
 
-37 app updates could not be published. See [catalog sync status](catalog-sync.json).
+42 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
