@@ -24,5 +24,13 @@
     ],
     "recorded_at": "2026-12-18T11:39:38.939577+00:00",
     "needs_review": false
+  },
+  {
+    "issue": 514,
+    "casks": [
+      "t3-code"
+    ],
+    "recorded_at": "2026-12-21T06:41:54.686524+00:00",
+    "needs_review": false
   }
 ]
