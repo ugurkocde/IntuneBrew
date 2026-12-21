@@ -41,6 +41,14 @@ elif [ -f "$HOME/Library/Application Support/io.dictionaries.Dictionaries" ]; th
     rm -f "$HOME/Library/Application Support/io.dictionaries.Dictionaries" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/io.dictionaries.Dictionaries*
+echo "Removing $HOME/Library/Caches/io.dictionaries.Dictionaries*..."
+if [ -d "$HOME/Library/Caches/io.dictionaries.Dictionaries*" ]; then
+    rm -rf "$HOME/Library/Caches/io.dictionaries.Dictionaries*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/io.dictionaries.Dictionaries*" ]; then
+    rm -f "$HOME/Library/Caches/io.dictionaries.Dictionaries*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Containers/io.dictionaries.Dictionaries
 echo "Removing $HOME/Library/Containers/io.dictionaries.Dictionaries..."
 if [ -d "$HOME/Library/Containers/io.dictionaries.Dictionaries" ]; then

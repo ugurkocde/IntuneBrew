@@ -57,6 +57,14 @@ elif [ -f "$HOME/Library/Group Containers/9B5WD74GWJ.com.owncloud.desktopclient"
     rm -f "$HOME/Library/Group Containers/9B5WD74GWJ.com.owncloud.desktopclient" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Group Containers/com.owncloud.desktopclient
+echo "Removing $HOME/Library/Group Containers/com.owncloud.desktopclient..."
+if [ -d "$HOME/Library/Group Containers/com.owncloud.desktopclient" ]; then
+    rm -rf "$HOME/Library/Group Containers/com.owncloud.desktopclient" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/com.owncloud.desktopclient" ]; then
+    rm -f "$HOME/Library/Group Containers/com.owncloud.desktopclient" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/com.owncloud.desktopclient.plist
 echo "Removing $HOME/Library/Preferences/com.owncloud.desktopclient.plist..."
 if [ -d "$HOME/Library/Preferences/com.owncloud.desktopclient.plist" ]; then

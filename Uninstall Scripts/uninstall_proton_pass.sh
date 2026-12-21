@@ -31,6 +31,14 @@ elif [ -f "/Applications/Proton Pass.app" ]; then
     rm -f "/Applications/Proton Pass.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice
+echo "Removing $HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice..."
+if [ -d "$HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice" ]; then
+    rm -rf "$HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice" ]; then
+    rm -f "$HOME/Library/Application Scripts/me.proton.pass.electron.xpcservice" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.proton.pass.electron.sfl*
 echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.proton.pass.electron.sfl*..."
 if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/me.proton.pass.electron.sfl*" ]; then
@@ -61,6 +69,14 @@ if [ -d "$HOME/Library/Caches/me.proton.pass.electron.ShipIt" ]; then
     rm -rf "$HOME/Library/Caches/me.proton.pass.electron.ShipIt" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/me.proton.pass.electron.ShipIt" ]; then
     rm -f "$HOME/Library/Caches/me.proton.pass.electron.ShipIt" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/me.proton.pass.electron.xpcservice
+echo "Removing $HOME/Library/Containers/me.proton.pass.electron.xpcservice..."
+if [ -d "$HOME/Library/Containers/me.proton.pass.electron.xpcservice" ]; then
+    rm -rf "$HOME/Library/Containers/me.proton.pass.electron.xpcservice" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/me.proton.pass.electron.xpcservice" ]; then
+    rm -f "$HOME/Library/Containers/me.proton.pass.electron.xpcservice" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/me.proton.pass.electron

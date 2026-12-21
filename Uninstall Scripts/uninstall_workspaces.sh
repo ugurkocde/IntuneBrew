@@ -37,6 +37,14 @@ elif [ -f "$HOME/Library/Application Scripts/com.apptorium.Workspaces*" ]; then
     rm -f "$HOME/Library/Application Scripts/com.apptorium.Workspaces*" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apptorium.workspaces*.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.apptorium.Workspaces*
 echo "Removing $HOME/Library/Application Support/com.apptorium.Workspaces*..."
 if [ -d "$HOME/Library/Application Support/com.apptorium.Workspaces*" ]; then
@@ -61,12 +69,12 @@ elif [ -f "$HOME/Library/Caches/com.apptorium.Workspaces*" ]; then
     rm -f "$HOME/Library/Caches/com.apptorium.Workspaces*" 2>/dev/null || true
 fi
 
-# Remove $HOME/Library/Containers/com.apptorium.Workspaces-Helper
-echo "Removing $HOME/Library/Containers/com.apptorium.Workspaces-Helper..."
-if [ -d "$HOME/Library/Containers/com.apptorium.Workspaces-Helper" ]; then
-    rm -rf "$HOME/Library/Containers/com.apptorium.Workspaces-Helper" 2>/dev/null || true
-elif [ -f "$HOME/Library/Containers/com.apptorium.Workspaces-Helper" ]; then
-    rm -f "$HOME/Library/Containers/com.apptorium.Workspaces-Helper" 2>/dev/null || true
+# Remove $HOME/Library/Containers/com.apptorium.Workspaces*
+echo "Removing $HOME/Library/Containers/com.apptorium.Workspaces*..."
+if [ -d "$HOME/Library/Containers/com.apptorium.Workspaces*" ]; then
+    rm -rf "$HOME/Library/Containers/com.apptorium.Workspaces*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.apptorium.Workspaces*" ]; then
+    rm -f "$HOME/Library/Containers/com.apptorium.Workspaces*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Cookies/com.apptorium.Workspaces*.binarycookies
@@ -75,6 +83,14 @@ if [ -d "$HOME/Library/Cookies/com.apptorium.Workspaces*.binarycookies" ]; then
     rm -rf "$HOME/Library/Cookies/com.apptorium.Workspaces*.binarycookies" 2>/dev/null || true
 elif [ -f "$HOME/Library/Cookies/com.apptorium.Workspaces*.binarycookies" ]; then
     rm -f "$HOME/Library/Cookies/com.apptorium.Workspaces*.binarycookies" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.apptorium.Workspaces*
+echo "Removing $HOME/Library/HTTPStorages/com.apptorium.Workspaces*..."
+if [ -d "$HOME/Library/HTTPStorages/com.apptorium.Workspaces*" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.apptorium.Workspaces*" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.apptorium.Workspaces*" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.apptorium.Workspaces*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.apptorium.Workspaces*.plist

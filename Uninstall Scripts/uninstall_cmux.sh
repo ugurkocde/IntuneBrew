@@ -41,6 +41,14 @@ if [ -f "/Applications/cmux.app/cmux.app/Contents/Resources/bin/cmux" ]; then
     rm -f "/Applications/cmux.app/cmux.app/Contents/Resources/bin/cmux" 2>/dev/null || true
 fi
 
+# Remove $HOME/.cmux
+echo "Removing $HOME/.cmux..."
+if [ -d "$HOME/.cmux" ]; then
+    rm -rf "$HOME/.cmux" 2>/dev/null || true
+elif [ -f "$HOME/.cmux" ]; then
+    rm -f "$HOME/.cmux" 2>/dev/null || true
+fi
+
 # Remove $HOME/.cmuxterm
 echo "Removing $HOME/.cmuxterm..."
 if [ -d "$HOME/.cmuxterm" ]; then
@@ -55,6 +63,14 @@ if [ -d "$HOME/.config/cmux" ]; then
     rm -rf "$HOME/.config/cmux" 2>/dev/null || true
 elif [ -f "$HOME/.config/cmux" ]; then
     rm -f "$HOME/.config/cmux" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Scripts/com.cmuxterm.app.share
+echo "Removing $HOME/Library/Application Scripts/com.cmuxterm.app.share..."
+if [ -d "$HOME/Library/Application Scripts/com.cmuxterm.app.share" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.cmuxterm.app.share" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.cmuxterm.app.share" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.cmuxterm.app.share" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/cmux
@@ -81,6 +97,14 @@ elif [ -f "$HOME/Library/Caches/cmux" ]; then
     rm -f "$HOME/Library/Caches/cmux" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/cmux-home
+echo "Removing $HOME/Library/Caches/cmux-home..."
+if [ -d "$HOME/Library/Caches/cmux-home" ]; then
+    rm -rf "$HOME/Library/Caches/cmux-home" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/cmux-home" ]; then
+    rm -f "$HOME/Library/Caches/cmux-home" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.cmuxterm.app
 echo "Removing $HOME/Library/Caches/com.cmuxterm.app..."
 if [ -d "$HOME/Library/Caches/com.cmuxterm.app" ]; then
@@ -95,6 +119,14 @@ if [ -d "$HOME/Library/Caches/SentryCrash/cmux" ]; then
     rm -rf "$HOME/Library/Caches/SentryCrash/cmux" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/SentryCrash/cmux" ]; then
     rm -f "$HOME/Library/Caches/SentryCrash/cmux" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.cmuxterm.app.share
+echo "Removing $HOME/Library/Containers/com.cmuxterm.app.share..."
+if [ -d "$HOME/Library/Containers/com.cmuxterm.app.share" ]; then
+    rm -rf "$HOME/Library/Containers/com.cmuxterm.app.share" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.cmuxterm.app.share" ]; then
+    rm -f "$HOME/Library/Containers/com.cmuxterm.app.share" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/HTTPStorages/com.cmuxterm.app
@@ -127,6 +159,14 @@ if [ -d "$HOME/Library/Logs/cmux-update.log" ]; then
     rm -rf "$HOME/Library/Logs/cmux-update.log" 2>/dev/null || true
 elif [ -f "$HOME/Library/Logs/cmux-update.log" ]; then
     rm -f "$HOME/Library/Logs/cmux-update.log" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Logs/com.cmuxterm.app
+echo "Removing $HOME/Library/Logs/com.cmuxterm.app..."
+if [ -d "$HOME/Library/Logs/com.cmuxterm.app" ]; then
+    rm -rf "$HOME/Library/Logs/com.cmuxterm.app" 2>/dev/null || true
+elif [ -f "$HOME/Library/Logs/com.cmuxterm.app" ]; then
+    rm -f "$HOME/Library/Logs/com.cmuxterm.app" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.cmuxterm.app.plist

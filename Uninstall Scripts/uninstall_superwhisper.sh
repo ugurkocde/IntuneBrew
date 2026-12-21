@@ -29,20 +29,20 @@ elif [ -f "/Applications/superwhisper.app" ]; then
     rm -f "/Applications/superwhisper.app" 2>/dev/null || true
 fi
 
-# Remove $HOME/Documents/superwhisper
-echo "Removing $HOME/Documents/superwhisper..."
-if [ -d "$HOME/Documents/superwhisper" ]; then
-    rm -rf "$HOME/Documents/superwhisper" 2>/dev/null || true
-elif [ -f "$HOME/Documents/superwhisper" ]; then
-    rm -f "$HOME/Documents/superwhisper" 2>/dev/null || true
-fi
-
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*
 echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*..."
 if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*" ]; then
     rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*" 2>/dev/null || true
 elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*" ]; then
     rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.superduper.superwhisper.sfl*" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Support/com.superduper.superwhisper
+echo "Removing $HOME/Library/Application Support/com.superduper.superwhisper..."
+if [ -d "$HOME/Library/Application Support/com.superduper.superwhisper" ]; then
+    rm -rf "$HOME/Library/Application Support/com.superduper.superwhisper" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.superduper.superwhisper" ]; then
+    rm -f "$HOME/Library/Application Support/com.superduper.superwhisper" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Application Support/superwhisper
@@ -91,6 +91,14 @@ if [ -d "$HOME/Library/WebKit/com.superduper.superwhisper" ]; then
     rm -rf "$HOME/Library/WebKit/com.superduper.superwhisper" 2>/dev/null || true
 elif [ -f "$HOME/Library/WebKit/com.superduper.superwhisper" ]; then
     rm -f "$HOME/Library/WebKit/com.superduper.superwhisper" 2>/dev/null || true
+fi
+
+# Remove $HOME/Documents/superwhisper
+echo "Removing $HOME/Documents/superwhisper..."
+if [ -d "$HOME/Documents/superwhisper" ]; then
+    rm -rf "$HOME/Documents/superwhisper" 2>/dev/null || true
+elif [ -f "$HOME/Documents/superwhisper" ]; then
+    rm -f "$HOME/Documents/superwhisper" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"
