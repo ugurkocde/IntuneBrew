@@ -11,7 +11,7 @@
   "sha": "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0",
   "category": "Utilities",
   "publisher": "LinearMouse",
-  "previous_version": "0.13.0",
+  "previous_version": "0.14.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0",

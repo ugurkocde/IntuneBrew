@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "ab84ad7a50d7d75471ebed8d84d021f4a3eaf0ebb6a44b12f3068feccb87d1bf",
   "changelog": "https://www.postman.com/release-notes/postman-app/",
-  "previous_version": "12.41.3",
+  "previous_version": "12.41.7",
   "category": "Developer Tools",
   "publisher": "Postman, Inc.",
   "homebrew_cask": "postman",

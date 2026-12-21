@@ -11,7 +11,7 @@
   "sha": "b57fab86aeb1a9dafbf43378ab1e6f66fe6534307ac3b4c32a2fd6a498973d96",
   "category": "Media",
   "publisher": "Realmac Software",
-  "previous_version": "4.0.8",
+  "previous_version": "4.0.9",
   "homebrew_cask": "squash",
   "vendor_sha256": "ec429cd68e52af265c4d0dbd786253156c7bce92d49a46d66bfe1b3140bf51fc"
 }

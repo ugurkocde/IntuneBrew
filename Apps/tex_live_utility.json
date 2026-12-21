@@ -1,17 +1,17 @@
 {
   "name": "TeX Live Utility",
   "description": "Graphical user interface for TeX Live Manager",
-  "version": "1.58",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/tex_live_utility_1.58.pkg",
-  "vendor_url": "https://github.com/amaxwell/tlutility/releases/download/1.58/TeX.Live.Utility.app-1.58.zip",
+  "version": "1.61",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/412f562c7b72850c66ba6afafb74b5981a90da92b6810ec395dc8a2c0cae64c6/tex_live_utility_1.61.pkg",
+  "vendor_url": "https://github.com/amaxwell/tlutility/releases/download/1.61/TeX.Live.Utility.app-1.61.zip",
   "bundleId": "com.googlecode.mactlmgr.tlu",
   "homepage": "https://github.com/amaxwell/tlutility",
-  "fileName": "tex_live_utility_1.58.pkg",
+  "fileName": "tex_live_utility_1.61.pkg",
   "type": "app",
-  "sha": "c97200ae3e61955c632fdb80bdf9bdb4f916b369da4bafbd42b6a9eefd81c94c",
+  "sha": "412f562c7b72850c66ba6afafb74b5981a90da92b6810ec395dc8a2c0cae64c6",
   "previous_version": "1.58",
   "category": "Utilities",
   "publisher": "Adam Maxwell",
   "homebrew_cask": "tex-live-utility",
-  "vendor_sha256": "ddc70b940298ffcb919ce6f2c1467c5b17d2f54de62f143535441f93dd5a6e35"
+  "vendor_sha256": "e115514f5c2a6c152960c692f5cda8b68eb942a8373610e486f5fdff79248ad5"
 }

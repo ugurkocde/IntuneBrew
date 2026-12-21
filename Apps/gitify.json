@@ -11,7 +11,7 @@
   "sha": "80a5c0dbabf21dbb0714c50a8fadeb36ed3efdedd91fb93890a5692903361370",
   "category": "Productivity",
   "publisher": "gitify-app",
-  "previous_version": "8.3.0",
+  "previous_version": "8.4.0",
   "homebrew_cask": "gitify",
   "vendor_sha256": "8638d60eefc0e4a280cc7452adc83045d1b3155ad2fb37cd0226ea00dbae376d"
 }

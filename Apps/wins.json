@@ -1,17 +1,17 @@
 {
   "name": "Wins",
   "description": "Window manager",
-  "version": "4.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a415ab55d7c2ae4e9e44903f297bff243b9d341f975756ca925602d47ba19fd9/wins_4.0.pkg",
-  "vendor_url": "https://winswebsite.s3.us-east-005.backblazeb2.com/Wins-4.0.zip",
+  "version": "4.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/661e1324915f1f2487c5b6884c7be375686a0602ed35cdcc93699c86fd0f0f0c/wins_4.1.pkg",
+  "vendor_url": "https://winswebsite.s3.us-east-005.backblazeb2.com/Wins-4.1.zip",
   "bundleId": "cools.wins.main",
   "homepage": "https://wins.cool/",
-  "fileName": "wins_4.0.pkg",
+  "fileName": "wins_4.1.pkg",
   "type": "app",
-  "sha": "a415ab55d7c2ae4e9e44903f297bff243b9d341f975756ca925602d47ba19fd9",
+  "sha": "661e1324915f1f2487c5b6884c7be375686a0602ed35cdcc93699c86fd0f0f0c",
   "category": "Utilities",
   "publisher": "Wins",
   "previous_version": "4.0",
   "homebrew_cask": "wins",
-  "vendor_sha256": "2f51b23ce65b9c0858dce5160a83b68f24580a6857649eccf067daebe3f77bd6"
+  "vendor_sha256": "6788233ecbf6d1688e0702b14c3304b4ffe56c3e15ce9626b102574a82ce6f20"
 }

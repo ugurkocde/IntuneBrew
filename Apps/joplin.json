@@ -1,23 +1,16 @@
 {
   "name": "Joplin",
   "description": "Note taking and to-do application with synchronisation capabilities",
-  "version": "3.7.24",
-  "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
-  "vendor_url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
+  "version": "3.7.27",
+  "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-arm64.DMG",
+  "vendor_url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-arm64.DMG",
   "bundleId": "net.cozic.joplin-desktop",
   "homepage": "https://joplinapp.org/",
   "homebrew_cask": "joplin",
-  "fileName": "Joplin-3.7.24-arm64.DMG",
-  "sha": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e",
+  "fileName": "Joplin-3.7.27-arm64.DMG",
+  "sha": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee",
   "changelog": "https://github.com/laurent22/joplin/releases",
   "category": "Productivity",
   "publisher": "Joplin Team",
-  "previous_version": "3.7.24",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e",
-    "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
-    "appName": "Joplin.app",
-    "bundleId": "net.cozic.joplin-desktop"
-  }
+  "previous_version": "3.7.24"
 }

@@ -1,22 +1,15 @@
 {
   "name": "Franz",
   "description": "Messaging app for WhatsApp, Facebook Messenger, Slack, Telegram and more",
-  "version": "6.13.0",
-  "url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-arm64.dmg",
-  "vendor_url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-arm64.dmg",
+  "version": "6.13.1",
+  "url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.1/Franz-arm64.dmg",
+  "vendor_url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.1/Franz-arm64.dmg",
   "bundleId": "com.meetfranz.franz",
   "homepage": "https://meetfranz.com/",
   "homebrew_cask": "franz",
   "fileName": "Franz-arm64.dmg",
-  "sha": "cab755c0f07ece1cc142cd2e4d967ac5dee05c0924fa43a733fac0bbda8534b4",
+  "sha": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
   "category": "Communication",
   "publisher": "Franz Technologies GmbH",
-  "previous_version": "6.13.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "cab755c0f07ece1cc142cd2e4d967ac5dee05c0924fa43a733fac0bbda8534b4",
-    "url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.0/Franz-arm64.dmg",
-    "appName": "Franz.app",
-    "bundleId": "com.meetfranz.franz"
-  }
+  "previous_version": "6.13.0"
 }

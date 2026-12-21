@@ -1,17 +1,17 @@
 {
   "name": "TRex",
   "description": "Easy to use text extraction tool",
-  "version": "2.0.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/trex_2.0.0.pkg",
-  "vendor_url": "https://github.com/amebalabs/TRex/releases/download/v2.0.0/TRex-2.0.0.zip",
+  "version": "2.1.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/badee9fe9d0fc8bfd48a53d65522b695e751b8eeac611df4860b0262e157d83c/trex_2.1.0.pkg",
+  "vendor_url": "https://github.com/amebalabs/TRex/releases/download/v2.1.0/TRex-2.1.0.zip",
   "bundleId": "com.ameba.TRex",
   "homepage": "https://trex.ameba.co/",
-  "fileName": "trex_2.0.0.pkg",
+  "fileName": "trex_2.1.0.pkg",
   "type": "app",
-  "sha": "c28c8c9f1b5db6d85113f01cf7f8c988026a6f53fca1f7ec6098e38b8247d0a9",
+  "sha": "badee9fe9d0fc8bfd48a53d65522b695e751b8eeac611df4860b0262e157d83c",
   "category": "Utilities",
   "publisher": "TRex",
   "previous_version": "2.0.0",
   "homebrew_cask": "trex",
-  "vendor_sha256": "4e8defc680daa6e09cb2daba576aa243683c775b93a9510ce5f12544d222de4d"
+  "vendor_sha256": "436e756e0fe1803eba6d8825ba9dc449f2d27f229ff007ef19aadc8fa3e1df21"
 }

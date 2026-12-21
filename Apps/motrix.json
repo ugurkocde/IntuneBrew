@@ -11,7 +11,7 @@
   "sha": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
   "category": "Utilities",
   "publisher": "Motrix Team",
-  "previous_version": "2.6.1",
+  "previous_version": "2.7.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",

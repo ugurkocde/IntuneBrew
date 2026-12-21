@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-20T01:08:47.051250Z",
-  "lastFullSyncAt": "2026-12-20T01:08:47.051250Z",
+  "lastPublishedAt": "2026-12-21T00:47:32.319289Z",
+  "lastFullSyncAt": "2026-12-21T00:47:32.319289Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -31,6 +31,10 @@
     },
     {
       "app": "capcut",
+      "stage": "collection"
+    },
+    {
+      "app": "cardpresso",
       "stage": "collection"
     },
     {
@@ -102,15 +106,7 @@
       "stage": "collection"
     },
     {
-      "app": "mural",
-      "stage": "collection"
-    },
-    {
       "app": "nvidia_geforce_now",
-      "stage": "collection"
-    },
-    {
-      "app": "openshot_video_editor",
       "stage": "collection"
     },
     {
@@ -154,10 +150,6 @@
       "stage": "collection"
     },
     {
-      "app": "updf",
-      "stage": "collection"
-    },
-    {
       "app": "utm",
       "stage": "collection"
     },
@@ -183,9 +175,9 @@
     }
   ],
   "appCount": 1162,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50558873966",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50700828256",
   "identityBackfill": {
-    "lastAttempted": "resilio-sync"
+    "lastAttempted": "ableton-live-suite"
   },
   "checksumVerification": {
     "verified": {
@@ -354,8 +346,8 @@
         "date": "2026-12-19T00:46:26.875162Z"
       },
       "aptible": {
-        "sha": "11f010f6cffc635710c09f730dbf9c4650edc387d06c924b916ec617c79500cb",
-        "date": "2026-12-19T00:46:27.690402Z"
+        "sha": "fcfe50f3d3f4f8b7645536828b0584b58127d886a019349a45d5e3725b7be49c",
+        "date": "2026-12-21T00:38:40.538006Z"
       },
       "arduino-ide": {
         "sha": "bd70d36e125943855c27308c97702d69a7017041741a6f123734300424390bf7",
@@ -541,21 +533,185 @@
         "sha": "0ccf442b2c3d0c02d6abae286060d2b647fde61993cab10ec4fd832164f2f3b0",
         "date": "2026-12-20T00:48:31.076315Z"
       },
+      "captain": {
+        "sha": "fa9a7d9efb07c9ed837ab856be7ed9e503a01a7614c8bedaeb11420bc647bcfd",
+        "date": "2026-12-21T00:39:18.783312Z"
+      },
+      "ccleaner": {
+        "sha": "1a641d1d54fe1db5925a3cf15fd25367a92bffc206057f82b83c34ca4850fc7c",
+        "date": "2026-12-21T00:39:24.832149Z"
+      },
+      "chalk": {
+        "sha": "8906a8ffe54a3481fda6f73dbd850fbb7453cc6c78c7b396d30f9c44f24a8bec",
+        "date": "2026-12-21T00:39:26.881042Z"
+      },
       "charles": {
         "sha": "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d",
-        "date": "2026-12-20T00:41:45.461833Z"
+        "date": "2026-12-21T00:39:27.404460Z"
+      },
+      "charmstone": {
+        "sha": "e2f35d667c936a0f0c43551dd8a062d14b8bb0c857a256bd3d8ef8cc883fc231",
+        "date": "2026-12-21T00:39:27.563987Z"
+      },
+      "chatwise": {
+        "sha": "d0ca9127b43fbbbba9bf328b41b487efc00455e455401e2e0bc405193f91eab2",
+        "date": "2026-12-21T00:39:28.217702Z"
+      },
+      "cisco-jabber": {
+        "sha": "4324d47203e6c4375c9f22b9513248ff60d862bfcc0de146368b5920b2e95732",
+        "date": "2026-12-21T00:39:32.173552Z"
+      },
+      "citrix-workspace": {
+        "sha": "6c3183955b8b8d2030fce4c61f3051239c026cfd68b170f7320552bd72397076",
+        "date": "2026-12-21T00:39:36.717682Z"
+      },
+      "clamxav": {
+        "sha": "8a35b1ac2043d655f1f0342dc3548e2e083b5fda794726a3d0ac14186b9ed14b",
+        "date": "2026-12-21T00:39:37.145235Z"
       },
       "claude-code": {
         "sha": "366bea1a9845844a54b928f99fb746a1c1924c3eaceac684b9f601e7a65d5148",
-        "date": "2026-12-20T00:41:52.497717Z"
+        "date": "2026-12-21T00:39:38.607543Z"
+      },
+      "cleanclip": {
+        "sha": "a5e4d694dbd97a1b5371e88bef148dc4e31311bf1f05fdda7693285bdafb088b",
+        "date": "2026-12-21T00:39:38.894508Z"
+      },
+      "cleanmymac-zh": {
+        "sha": "482e1ddad036d062d4af164d5fc584bf0a820838631a43eba661fe0cf4d08415",
+        "date": "2026-12-21T00:39:39.373690Z"
+      },
+      "cleanshot": {
+        "sha": "81f85cd85f4deccc1edf2f9172a85b31f9c62e69811887139cf84cbdb41544ad",
+        "date": "2026-12-21T00:39:43.217966Z"
+      },
+      "clickup": {
+        "sha": "1f894119e742d05a4a715a8c12cf9523319be19ffff52703dc5bfe53cad70115",
+        "date": "2026-12-21T00:39:45.915473Z"
+      },
+      "clion": {
+        "sha": "f73f7e8c72318acf4f5cc9f81de3d94a2375515dcc0c9bb7dd84886d52d993ae",
+        "date": "2026-12-21T00:40:13.306021Z"
+      },
+      "clipbook": {
+        "sha": "a4c55d3c4ed64b56bdd5eaffbf2a8c35214350da71015d713886cfd2ce484943",
+        "date": "2026-12-21T00:40:13.936580Z"
+      },
+      "clipgrab": {
+        "sha": "cb0b5b47ac8c3de64487994bd03519cd5f99a63221100ac97370138802e5dd2c",
+        "date": "2026-12-21T00:40:27.869091Z"
+      },
+      "clipy": {
+        "sha": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+        "date": "2026-12-21T00:40:28.296790Z"
+      },
+      "clop": {
+        "sha": "0b349171533da891bad8ad98cecfbae200aa2cb1e1425e1ba0304da71b3e9bf3",
+        "date": "2026-12-21T00:40:28.779182Z"
+      },
+      "cloudcompare": {
+        "sha": "490f16a203f2196e64d562750bd815d1bb3e1ba5a206dcebfd32ecc882dfd554",
+        "date": "2026-12-21T00:40:31.982379Z"
+      },
+      "cloudflare-warp": {
+        "sha": "6e5a3b00be447d5cf64c44ca967fcc522638e07405f38d86814c39eb0056e02d",
+        "date": "2026-12-21T00:40:34.018129Z"
+      },
+      "cmtrace-open": {
+        "sha": "5f7b5c07b3959bc93ae64add792ef5a654862c955853f14aa83f5bdef9d8ff4b",
+        "date": "2026-12-21T00:40:34.430339Z"
+      },
+      "codeedit": {
+        "sha": "fa5478f80d591c15f08f5e7a93662b5baf33012718768bf0ae800b44ac4eeac9",
+        "date": "2026-12-21T00:40:35.023151Z"
+      },
+      "colour-contrast-analyser": {
+        "sha": "d0e0922642a05149dd95f57e5b8814049149e94a0c7ea89fc9d56dfb60a813d9",
+        "date": "2026-12-21T00:40:36.601228Z"
       },
       "companion": {
         "sha": "fc8b908a7add4fbfa8a8b1a594f0becb3187c191311df42799de63926e9871cd",
-        "date": "2026-12-20T00:42:01.638599Z"
+        "date": "2026-12-21T00:40:42.184462Z"
+      },
+      "connect-fonts": {
+        "sha": "ee7603cf107adc107768ec7d4bb91106375575385b2a23a3195c0ce18fb5370e",
+        "date": "2026-12-21T00:40:43.813522Z"
+      },
+      "connectmenow": {
+        "sha": "001648f6418d472be39900af2decf4d9687c2992374312696073c159faa5dbbe",
+        "date": "2026-12-21T00:40:44.143723Z"
+      },
+      "corretto@21": {
+        "sha": "59a76664d3de70042f4ac37d28a53eb2e3cf7aecc085a8e89ef1955c1e36cdee",
+        "date": "2026-12-21T00:40:48.588167Z"
+      },
+      "coteditor": {
+        "sha": "6665e670faaba5c246ce603240f65d50537b45b184154bd9c640bdedf13829ae",
+        "date": "2026-12-21T00:40:49.234768Z"
+      },
+      "cryptomator": {
+        "sha": "64a264f4b3f313f793170e655bcc28309664eff1005ba81f6baeac1fb113ed4b",
+        "date": "2026-12-21T00:40:50.404603Z"
+      },
+      "crystalfetch": {
+        "sha": "6e428a419bc5deded21da0c9eafae4507fd5b2fb6e2c8cf8b59f97522f01deee",
+        "date": "2026-12-21T00:40:50.807767Z"
+      },
+      "curio": {
+        "sha": "8e87521d2b302d6a09e99d2c9d7cbb898cdfa228a307e8358a7e1a5f35208cae",
+        "date": "2026-12-21T00:40:51.980098Z"
+      },
+      "cursorsense": {
+        "sha": "0afa7f2dbc9d2875033834c0878eb63ebc9036201e56499accb0bc700546df40",
+        "date": "2026-12-21T00:40:53.808712Z"
+      },
+      "cursr": {
+        "sha": "569307aea627b30d40544b6f2daf338fd5eaa1689383922f16f3235bc66556a0",
+        "date": "2026-12-21T00:40:55.418172Z"
+      },
+      "dangerzone": {
+        "sha": "acc8336c119f6437040979af6ac4efafc6dd9592c138c7cdb84e317d2df69f1a",
+        "date": "2026-12-21T00:41:07.021590Z"
+      },
+      "darkmodebuddy": {
+        "sha": "4a13606fa242795353b8256b0a9d0c6a1624aea47b1d2f67b55b2e52ef1a6d77",
+        "date": "2026-12-21T00:41:07.233025Z"
+      },
+      "dataflare": {
+        "sha": "cdff49c8dbef15115cb0e065add739dbb7c842d144554f1a5e68334297cd9443",
+        "date": "2026-12-21T00:41:07.412747Z"
+      },
+      "datagrip": {
+        "sha": "9bda617e1162f734b9f5ecc5c60ea89014dcf9d261844f8c3a76ee6678320d02",
+        "date": "2026-12-21T00:41:25.296337Z"
+      },
+      "db-browser-for-sqlite": {
+        "sha": "a641cfbfcc2ce609f07de44a35134dab53485ecc18e6d9afa297b514d74bd75e",
+        "date": "2026-12-21T00:41:26.012358Z"
+      },
+      "dbeaver-community": {
+        "sha": "e05a8c547893919976edf3b0db167d7d977befbf9af9a352cdb24ba4721e5552",
+        "date": "2026-12-21T00:36:17.912858Z"
       },
       "dbgate": {
         "sha": "ad9ebbc808ac102b0e9bed61328406281c28facbc2a7d80836397ee8e5cd7945",
-        "date": "2026-12-20T00:42:07.475217Z"
+        "date": "2026-12-21T00:41:28.113400Z"
+      },
+      "deckset": {
+        "sha": "6a2657bc2ba1dd7843c8c93701cfce436a6795283597121c76a006da588af7ff",
+        "date": "2026-12-21T00:41:30.376756Z"
+      },
+      "deepgit": {
+        "sha": "56b87d81e05fef9bd8c1f8b723e0835c16de251ab9ee95ccfc056293fb9abc53",
+        "date": "2026-12-21T00:41:31.211826Z"
+      },
+      "deepl": {
+        "sha": "dfa27ea2700e02ef8cc84fcc9c62386b7a6f70766dea6e7a85b72fc6f90245b0",
+        "date": "2026-12-21T00:41:32.045784Z"
+      },
+      "deezer": {
+        "sha": "ce9e1196eaa30d904ae71e327a3b107a5a222cf27d3728bdd994317e89d49fdf",
+        "date": "2026-12-21T00:42:02.511284Z"
       },
       "discord": {
         "sha": "7372306e80395be681a387b18c6d41d6ee27e631d7172081a455ce7688fdf576",
@@ -573,9 +729,25 @@
         "sha": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",
         "date": "2026-12-19T00:22:47.249397Z"
       },
+      "enclave": {
+        "sha": "a3619a7d916afe73bd7c6bf57fedda416a4fe8978e17bbc4e897e68ef2ac5d44",
+        "date": "2026-12-21T00:38:43.430379Z"
+      },
+      "franz": {
+        "sha": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
+        "date": "2026-12-21T00:36:58.501147Z"
+      },
       "granola": {
         "sha": "019f763617991b84a7aab35cb9533f6693a4c6cebb755f40758f38c89eba8dfb",
         "date": "2026-12-19T00:24:34.354843Z"
+      },
+      "handbrake-app": {
+        "sha": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
+        "date": "2026-12-21T00:37:35.058582Z"
+      },
+      "joplin": {
+        "sha": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee",
+        "date": "2026-12-21T00:37:41.886604Z"
       },
       "kiro": {
         "sha": "0bfe5c1771a709032bdda8417d1589af06744ccdff40d21d7a410772b53b3d41",
@@ -592,6 +764,10 @@
       "linearmouse": {
         "sha": "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0",
         "date": "2026-12-20T00:31:04.783997Z"
+      },
+      "lm-studio": {
+        "sha": "5b0eca578539512bfe88159b19c21ca808d44f8c6fe87295456afeeff19cefa2",
+        "date": "2026-12-21T00:37:57.087867Z"
       },
       "lookaway": {
         "sha": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
@@ -626,8 +802,8 @@
         "date": "2026-12-20T00:32:17.021760Z"
       },
       "opencode-desktop": {
-        "sha": "1a790eb7b5a2cbb5814edeb472296e6a45e827c03077b6d828db607d24fa46ca",
-        "date": "2026-12-20T00:32:20.646363Z"
+        "sha": "88aec3f129d94581ee702eef80a1a8587b14b761280d607eb32827175affca17",
+        "date": "2026-12-21T00:38:27.759537Z"
       },
       "paseo": {
         "sha": "5ac6587d6429ec5283b3fa29fab54715af3bc1c40c5ce3e30dd48749b81a1a18",
@@ -665,6 +841,14 @@
         "sha": "ca52ba1d148973001ccf178c986ad0d38f0a49a6b0c81b8008c23e1856295908",
         "date": "2026-12-19T00:39:36.457662Z"
       },
+      "stats": {
+        "sha": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
+        "date": "2026-12-21T00:28:55.264572Z"
+      },
+      "syncovery": {
+        "sha": "e3d485916c924a49446bd46ad943c214096a49739379e5ab170541d6108557df",
+        "date": "2026-12-21T00:29:00.190722Z"
+      },
       "tableau-public": {
         "sha": "bbe23de47aff41af2e37ff0472ba7a0c1750663b36517e59bee80cdb1424916f",
         "date": "2026-12-20T00:44:44.195318Z"
@@ -686,8 +870,8 @@
         "date": "2026-12-20T00:35:23.237004Z"
       }
     },
-    "lastSwept": "capacities",
-    "verifiedCount": 68,
+    "lastSwept": "deezer",
+    "verifiedCount": 56,
     "deferredCount": 0
   }
 }

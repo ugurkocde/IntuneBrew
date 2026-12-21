@@ -11,7 +11,7 @@
   "sha": "d04ef8599d103027e8ee290112484a5a6602847e52385404ea788ac092585983",
   "category": "Productivity",
   "publisher": "Apptorium",
-  "previous_version": "2.3",
+  "previous_version": "2.3.1",
   "homebrew_cask": "workspaces",
   "vendor_sha256": "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed"
 }
