@@ -1264,6 +1264,7 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/markdown-preview.json",
     "https://formulae.brew.sh/api/cask/grok-build.json",
     "https://formulae.brew.sh/api/cask/t3-code.json",
+    "https://formulae.brew.sh/api/cask/helium-browser.json",
 ]
 
 # PKG in DMG URLs
