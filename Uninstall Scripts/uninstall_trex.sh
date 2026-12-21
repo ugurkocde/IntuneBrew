@@ -33,6 +33,22 @@ elif [ -f "$HOME/Library/Application Scripts/com.ameba.TRex-LaunchAtLoginHelper"
     rm -f "$HOME/Library/Application Scripts/com.ameba.TRex-LaunchAtLoginHelper" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences
+echo "Removing $HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences..."
+if [ -d "$HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences" ]; then
+    rm -rf "$HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences" ]; then
+    rm -f "$HOME/Library/Application Scripts/X93LWC49WV.TRex.preferences" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Application Support/TRex
+echo "Removing $HOME/Library/Application Support/TRex..."
+if [ -d "$HOME/Library/Application Support/TRex" ]; then
+    rm -rf "$HOME/Library/Application Support/TRex" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/TRex" ]; then
+    rm -f "$HOME/Library/Application Support/TRex" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Caches/com.ameba.TRex
 echo "Removing $HOME/Library/Caches/com.ameba.TRex..."
 if [ -d "$HOME/Library/Caches/com.ameba.TRex" ]; then
@@ -47,6 +63,22 @@ if [ -d "$HOME/Library/Containers/com.ameba.TRex-LaunchAtLoginHelper" ]; then
     rm -rf "$HOME/Library/Containers/com.ameba.TRex-LaunchAtLoginHelper" 2>/dev/null || true
 elif [ -f "$HOME/Library/Containers/com.ameba.TRex-LaunchAtLoginHelper" ]; then
     rm -f "$HOME/Library/Containers/com.ameba.TRex-LaunchAtLoginHelper" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Group Containers/X93LWC49WV.TRex.preferences
+echo "Removing $HOME/Library/Group Containers/X93LWC49WV.TRex.preferences..."
+if [ -d "$HOME/Library/Group Containers/X93LWC49WV.TRex.preferences" ]; then
+    rm -rf "$HOME/Library/Group Containers/X93LWC49WV.TRex.preferences" 2>/dev/null || true
+elif [ -f "$HOME/Library/Group Containers/X93LWC49WV.TRex.preferences" ]; then
+    rm -f "$HOME/Library/Group Containers/X93LWC49WV.TRex.preferences" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/HTTPStorages/com.ameba.TRex
+echo "Removing $HOME/Library/HTTPStorages/com.ameba.TRex..."
+if [ -d "$HOME/Library/HTTPStorages/com.ameba.TRex" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.ameba.TRex" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.ameba.TRex" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.ameba.TRex" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/com.ameba.TRex.plist

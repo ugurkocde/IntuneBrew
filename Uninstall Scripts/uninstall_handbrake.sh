@@ -25,6 +25,14 @@ elif [ -f "/Applications/HandBrake.app" ]; then
     rm -f "/Applications/HandBrake.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Scripts/fr.handbrake.HandBrake
+echo "Removing $HOME/Library/Application Scripts/fr.handbrake.HandBrake..."
+if [ -d "$HOME/Library/Application Scripts/fr.handbrake.HandBrake" ]; then
+    rm -rf "$HOME/Library/Application Scripts/fr.handbrake.HandBrake" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/fr.handbrake.HandBrake" ]; then
+    rm -f "$HOME/Library/Application Scripts/fr.handbrake.HandBrake" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/fr.handbrake.handbrake.sfl*
 echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/fr.handbrake.handbrake.sfl*..."
 if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/fr.handbrake.handbrake.sfl*" ]; then
@@ -47,6 +55,14 @@ if [ -d "$HOME/Library/Caches/fr.handbrake.HandBrake" ]; then
     rm -rf "$HOME/Library/Caches/fr.handbrake.HandBrake" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/fr.handbrake.HandBrake" ]; then
     rm -f "$HOME/Library/Caches/fr.handbrake.HandBrake" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/fr.handbrake.HandBrake
+echo "Removing $HOME/Library/Containers/fr.handbrake.HandBrake..."
+if [ -d "$HOME/Library/Containers/fr.handbrake.HandBrake" ]; then
+    rm -rf "$HOME/Library/Containers/fr.handbrake.HandBrake" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/fr.handbrake.HandBrake" ]; then
+    rm -f "$HOME/Library/Containers/fr.handbrake.HandBrake" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Preferences/fr.handbrake.HandBrake.plist
