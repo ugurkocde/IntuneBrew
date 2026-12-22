@@ -73,5 +73,13 @@ elif [ -f "$HOME/Library/Saved Application State/org.hejki.osx.sshce.savedState"
     rm -f "$HOME/Library/Saved Application State/org.hejki.osx.sshce.savedState" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/WebKit/org.hejki.osx.sshce
+echo "Removing $HOME/Library/WebKit/org.hejki.osx.sshce..."
+if [ -d "$HOME/Library/WebKit/org.hejki.osx.sshce" ]; then
+    rm -rf "$HOME/Library/WebKit/org.hejki.osx.sshce" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/org.hejki.osx.sshce" ]; then
+    rm -f "$HOME/Library/WebKit/org.hejki.osx.sshce" 2>/dev/null || true
+fi
+
 echo "Uninstallation complete!"
 exit 0

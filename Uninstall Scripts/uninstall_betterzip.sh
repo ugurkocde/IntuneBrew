@@ -123,5 +123,13 @@ elif [ -f "$HOME/Library/Saved Application State/com.macitbetter.betterzip.saved
     rm -f "$HOME/Library/Saved Application State/com.macitbetter.betterzip.savedState" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/WebKit/com.macitbetter.betterzip
+echo "Removing $HOME/Library/WebKit/com.macitbetter.betterzip..."
+if [ -d "$HOME/Library/WebKit/com.macitbetter.betterzip" ]; then
+    rm -rf "$HOME/Library/WebKit/com.macitbetter.betterzip" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.macitbetter.betterzip" ]; then
+    rm -f "$HOME/Library/WebKit/com.macitbetter.betterzip" 2>/dev/null || true
+fi
+
 echo "Uninstallation complete!"
 exit 0
