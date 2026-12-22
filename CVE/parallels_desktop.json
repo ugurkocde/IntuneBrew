@@ -1,7 +1,7 @@
 {
   "app_name": "Parallels Desktop",
   "app_key": "parallels_desktop",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "total_cves": 74,
   "summary": {
     "critical": 0,
@@ -203,12 +203,12 @@
     {
       "cve_id": "CVE-2023-27325",
       "published_date": "2024-05-03",
-      "last_modified_date": "2026-06-17",
+      "last_modified_date": "2026-12-22",
       "description": "Parallels Desktop Updater Improper Initialization Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Parallels Desktop. An attacker must first obtain the ability to execute low-privileged code on the target host system in order to exploit this vulnerability.\n\nThe specific flaw exists within the Updater service. The issue results from the lack of proper initialization of environment variables. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of root.\n. Was ZDI-CAN-18253.",
       "base_score": 7.8,
       "severity": "HIGH",
-      "cvss_version": "3.1",
-      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_version": "3.0",
+      "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "affected_version_start": null,
       "affected_version_start_type": null,
       "affected_version_end": "18.1.0_\\(53311\\)",

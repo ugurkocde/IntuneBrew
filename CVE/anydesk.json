@@ -1,7 +1,7 @@
 {
   "app_name": "Anydesk",
   "app_key": "anydesk",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "total_cves": 19,
   "summary": {
     "critical": 3,

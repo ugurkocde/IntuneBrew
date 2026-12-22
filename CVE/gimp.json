@@ -1,7 +1,7 @@
 {
   "app_name": "Gimp",
   "app_key": "gimp",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "total_cves": 114,
   "summary": {
     "critical": 1,
@@ -35,7 +35,7 @@
     {
       "cve_id": "CVE-2026-90948",
       "published_date": "2026-09-14",
-      "last_modified_date": "2026-12-04",
+      "last_modified_date": "2026-12-21",
       "description": "A flaw was found in GIMP's ICO file loader. When processing an ICO file containing an embedded PNG image, an integer overflow can occur during the calculation of the required buffer size. This leads to an undersized buffer being allocated, causing a heap-based buffer overflow when the decoded pixel data is written. A remote attacker could exploit this by crafting a malicious ICO file, which, when opened, could lead to arbitrary code execution or a crash.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -77,7 +77,7 @@
     {
       "cve_id": "CVE-2026-90947",
       "published_date": "2026-09-14",
-      "last_modified_date": "2026-12-04",
+      "last_modified_date": "2026-12-21",
       "description": "A flaw was found in GIMP. When processing a specially crafted lighting preset file, the Lighting Effects filter does not properly validate the number of light sources. This can lead to an out-of-bounds write, corrupting memory. An attacker could exploit this by convincing a user to open a malicious preset file, potentially causing a crash or enabling arbitrary code execution.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -350,7 +350,7 @@
     {
       "cve_id": "CVE-2026-59090",
       "published_date": "2026-08-10",
-      "last_modified_date": "2026-11-23",
+      "last_modified_date": "2026-12-21",
       "description": "A flaw was found in GIMP's PSD file format plugin. This vulnerability, an unsigned integer underflow in the `block_rem` variable, occurs when a user opens a specially crafted `.psd` image file. The underflow leads to parser confusion, enabling an attacker to inject arbitrary data as layer resource blocks. This can ultimately result in arbitrary code execution, allowing the attacker to run malicious code on the victim's system.",
       "base_score": 8.4,
       "severity": "HIGH",
@@ -392,7 +392,7 @@
     {
       "cve_id": "CVE-2026-66758",
       "published_date": "2026-07-27",
-      "last_modified_date": "2026-11-04",
+      "last_modified_date": "2026-12-21",
       "description": "A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file, the plugin calculates memory allocation sizes using signed 32-bit integers for width and height. If a crafted file sets both values to large values, their product exceeds 2^31 and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when cfitsio subsequently writes a full row of pixels in the buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -455,7 +455,7 @@
     {
       "cve_id": "CVE-2026-58380",
       "published_date": "2026-07-06",
-      "last_modified_date": "2026-11-17",
+      "last_modified_date": "2026-12-21",
       "description": "A flaw was found in GIMP's PNM file format parser. When parsing a specially crafted PNM file, the pnmscanner_gettoken() function writes a null terminator one byte past the end of a stack-allocated buffer due to an off-by-one error in the loop boundary check. This could lead to memory corruption, potentially resulting in denial of service or arbitrary code execution.",
       "base_score": 7.3,
       "severity": "HIGH",
