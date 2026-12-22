@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-22T00:20:47.565Z",
+  "last_full_scan": "2026-12-22T00:59:27.469Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -9590,6 +9590,13 @@
       "status": "verified",
       "source": "file",
       "name": "T3 Code"
+    },
+    "helium_browser": {
+      "last_checked": "2026-12-22T00:59:27.462Z",
+      "bundle_id": "net.imput.helium",
+      "status": "verified",
+      "source": "file",
+      "name": "Helium Browser"
     }
   }
 }
