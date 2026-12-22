@@ -11,5 +11,12 @@
   "sha": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
   "category": "Communication",
   "publisher": "Adium Team",
-  "previous_version": "1.5.10.4"
+  "previous_version": "1.5.10.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
+    "url": "https://adiumx.cachefly.net/Adium_1.5.10.4.dmg",
+    "appName": "Adium.app",
+    "bundleId": "com.adiumX.adiumX"
+  }
 }

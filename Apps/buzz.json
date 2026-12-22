@@ -11,5 +11,12 @@
   "sha": "db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8",
   "category": "Productivity",
   "publisher": "Chidi Williams",
-  "previous_version": "1.4.5"
+  "previous_version": "1.4.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8",
+    "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+    "appName": "Buzz.app",
+    "bundleId": "com.chidiwilliams.buzz"
+  }
 }

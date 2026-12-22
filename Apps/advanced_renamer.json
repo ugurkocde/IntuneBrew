@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Unknown",
-  "previous_version": "4.30"
+  "previous_version": "4.30",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9206d176272cb72d48a5201a279dde98e6dfbd301d4746c0c5ec3f363cfb91a5",
+    "url": "https://www.advancedrenamer.com/down/macos/arm/AdvancedRenamer_4_30.dmg",
+    "appName": "Advanced Renamer.app",
+    "bundleId": "com.HulubuluSoftware.AdvancedRenamer"
+  }
 }

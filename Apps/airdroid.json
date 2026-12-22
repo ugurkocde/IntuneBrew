@@ -11,5 +11,12 @@
   "sha": "f0d8199dedc6daa3a93ca672d5e1c8d33554b07bc7371ba4538802926ea1acba",
   "category": "Utilities",
   "publisher": "Sand Studio Co., Ltd.",
-  "previous_version": "3.7.3.1"
+  "previous_version": "3.7.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f0d8199dedc6daa3a93ca672d5e1c8d33554b07bc7371ba4538802926ea1acba",
+    "url": "https://dl.airdroid.com/AirDroid_Desktop_Client_3.7.3.1.dmg",
+    "appName": "AirDroid.app",
+    "bundleId": "com.sandstudio.airdroid"
+  }
 }

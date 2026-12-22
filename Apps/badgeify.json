@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "Badgeify",
-  "previous_version": "1.15.1"
+  "previous_version": "1.15.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f79750921488ba09ab689670c1730f8ef757ebe6f3ad60fe50e581698f1b470f",
+    "url": "https://api.badgeify.app/release/download/darwin/universal/1.15.1",
+    "appName": "Badgeify.app",
+    "bundleId": "studio.techflow.badgeify"
+  }
 }

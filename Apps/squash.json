@@ -1,17 +1,17 @@
 {
   "name": "squash",
   "description": "Batch image processor, resiser, and converter",
-  "version": "4.0.9",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b57fab86aeb1a9dafbf43378ab1e6f66fe6534307ac3b4c32a2fd6a498973d96/squash_4.0.9.pkg",
-  "vendor_url": "https://dl.devant-cdn.io/v1/app/4ad73d1f-7ab7-4f7f-b9df-8d2d906ef718/Squash-1135.zip/Squash.zip",
+  "version": "4.0.10",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c91e60ed71c745df12cec630a9ab4d1840ba170dda0a6fb45caff084267694d3/squash_4.0.10.pkg",
+  "vendor_url": "https://dl.devant-cdn.io/v1/app/4ad73d1f-7ab7-4f7f-b9df-8d2d906ef718/Squash-1140.zip/Squash.zip",
   "bundleId": "com.realmacsoftware.squash3",
   "homepage": "https://www.realmacsoftware.com/squash/",
-  "fileName": "squash_4.0.9.pkg",
+  "fileName": "squash_4.0.10.pkg",
   "type": "app",
-  "sha": "b57fab86aeb1a9dafbf43378ab1e6f66fe6534307ac3b4c32a2fd6a498973d96",
+  "sha": "c91e60ed71c745df12cec630a9ab4d1840ba170dda0a6fb45caff084267694d3",
   "category": "Media",
   "publisher": "Realmac Software",
   "previous_version": "4.0.9",
   "homebrew_cask": "squash",
-  "vendor_sha256": "ec429cd68e52af265c4d0dbd786253156c7bce92d49a46d66bfe1b3140bf51fc"
+  "vendor_sha256": "c90042eece79cfcea119ff797065d18b0d798b1c776c2767b841ee05d39ec6e8"
 }

@@ -11,7 +11,7 @@
   "sha": "badee9fe9d0fc8bfd48a53d65522b695e751b8eeac611df4860b0262e157d83c",
   "category": "Utilities",
   "publisher": "TRex",
-  "previous_version": "2.0.0",
+  "previous_version": "2.1.0",
   "homebrew_cask": "trex",
   "vendor_sha256": "436e756e0fe1803eba6d8825ba9dc449f2d27f229ff007ef19aadc8fa3e1df21"
 }

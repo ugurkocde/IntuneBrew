@@ -1,23 +1,16 @@
 {
   "name": "Mozilla Firefox",
   "description": "Web browser",
-  "version": "162.0.1",
-  "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/mac/en-US/Firefox%20162.0.1.dmg",
-  "vendor_url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/mac/en-US/Firefox%20162.0.1.dmg",
+  "version": "162.0.2",
+  "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
+  "vendor_url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
   "bundleId": "org.mozilla.firefox",
   "homepage": "https://www.mozilla.org/firefox/",
   "homebrew_cask": "firefox",
-  "fileName": "Firefox 162.0.1.dmg",
-  "sha": "f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835",
+  "fileName": "Firefox 162.0.2.dmg",
+  "sha": "ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6",
   "changelog": "https://www.mozilla.org/en-US/firefox/releases/",
   "category": "Browsers",
   "publisher": "Mozilla Corporation",
-  "previous_version": "162.0.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835",
-    "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.1/mac/en-US/Firefox%20162.0.1.dmg",
-    "appName": "Firefox.app",
-    "bundleId": "org.mozilla.firefox"
-  }
+  "previous_version": "162.0.1"
 }

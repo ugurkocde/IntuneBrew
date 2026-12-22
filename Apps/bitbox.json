@@ -11,5 +11,12 @@
   "sha": "356fe145aa9aadd4d7c20aad7a3c92448f45dbe9f31288cdd3afd09ac68249b6",
   "category": "Security",
   "publisher": "SHIFT Cryptosecurity AG",
-  "previous_version": "4.53.2"
+  "previous_version": "4.53.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "356fe145aa9aadd4d7c20aad7a3c92448f45dbe9f31288cdd3afd09ac68249b6",
+    "url": "https://github.com/BitBoxSwiss/bitbox-wallet-app/releases/download/v4.53.2/BitBox-4.53.2-macOS.dmg",
+    "appName": "BitBox.app",
+    "bundleId": "ch.shiftcrypto.wallet"
+  }
 }

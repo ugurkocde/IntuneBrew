@@ -11,5 +11,12 @@
   "sha": "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e",
   "category": "Productivity",
   "publisher": "ActivityWatch",
-  "previous_version": "0.14.4"
+  "previous_version": "0.14.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e",
+    "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-arm64.dmg",
+    "appName": "ActivityWatch.app",
+    "bundleId": "net.activitywatch.ActivityWatch"
+  }
 }

@@ -21,5 +21,12 @@
   },
   "category": "Communication",
   "publisher": "Aircall",
-  "previous_version": "3.1.66"
+  "previous_version": "3.1.66",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d61c50d9f3466fe3751abe4945bc45d68cc9f6b71865b8ffa2a9bfd616fdb35b",
+    "url": "https://download-electron.aircall.io/Aircall-3.1.66.dmg",
+    "appName": "Aircall.app",
+    "bundleId": "io.aircall.phone"
+  }
 }

@@ -9,7 +9,7 @@
   "fileName": "tex_live_utility_1.61.pkg",
   "type": "app",
   "sha": "412f562c7b72850c66ba6afafb74b5981a90da92b6810ec395dc8a2c0cae64c6",
-  "previous_version": "1.58",
+  "previous_version": "1.61",
   "category": "Utilities",
   "publisher": "Adam Maxwell",
   "homebrew_cask": "tex-live-utility",

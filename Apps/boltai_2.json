@@ -11,5 +11,12 @@
   "sha": "dba48c05ad991aa3be0a431d7b1d22f9a08d44001d1f67b8a2b492a24140b6e2",
   "category": "Productivity",
   "publisher": "Bolt AI",
-  "previous_version": "3.2.0"
+  "previous_version": "3.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "dba48c05ad991aa3be0a431d7b1d22f9a08d44001d1f67b8a2b492a24140b6e2",
+    "url": "https://updates.boltai.com/dmg/BoltAI-3.2.0.dmg",
+    "appName": "BoltAI.app",
+    "bundleId": "co.podzim.boltai-mobile"
+  }
 }

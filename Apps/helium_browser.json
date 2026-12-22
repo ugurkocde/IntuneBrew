@@ -1,0 +1,19 @@
+{
+  "name": "Helium Browser",
+  "description": "Chromium-based web browser",
+  "version": "0.23.4.1",
+  "url": "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_arm64-macos.dmg",
+  "vendor_url": "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_arm64-macos.dmg",
+  "bundleId": "net.imput.helium",
+  "homepage": "https://helium.computer/",
+  "homebrew_cask": "helium-browser",
+  "fileName": "helium_0.23.4.1_arm64-macos.dmg",
+  "sha": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",
+    "url": "https://github.com/imputnet/helium-macos/releases/download/0.23.4.1/helium_0.23.4.1_arm64-macos.dmg",
+    "appName": "Helium.app",
+    "bundleId": "net.imput.helium"
+  }
+}

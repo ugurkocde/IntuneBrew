@@ -1,22 +1,15 @@
 {
   "name": "MacDown 3000",
   "description": "Markdown editor with live preview and syntax highlighting",
-  "version": "3000.0.8",
-  "url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg",
-  "vendor_url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg",
+  "version": "3000.0.9",
+  "url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.9/MacDown-3000.0.9.dmg",
+  "vendor_url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.9/MacDown-3000.0.9.dmg",
   "bundleId": "app.macdown.macdown3000",
   "homepage": "https://macdown.app/",
   "homebrew_cask": "macdown-3000",
-  "fileName": "MacDown-3000.0.8.dmg",
-  "sha": "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7",
+  "fileName": "MacDown-3000.0.9.dmg",
+  "sha": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
   "category": "Developer Tools",
   "publisher": "MacDown Project",
-  "previous_version": "3000.0.8",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9d24f5d9e84319893854819c8ff148a8933015fba1ab69a2e3b0480a5bff65b7",
-    "url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.8/MacDown-3000.0.8.dmg",
-    "appName": "MacDown 3000.app",
-    "bundleId": "app.macdown.macdown3000"
-  }
+  "previous_version": "3000.0.8"
 }

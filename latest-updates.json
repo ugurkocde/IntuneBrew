@@ -1,103 +1,208 @@
 {
-  "lastChecked": "2026-12-21T00:47:32.319289Z",
+  "lastChecked": "2026-12-22T00:57:51.585564Z",
   "updates": [
     {
-      "appName": "aptible toolbelt",
-      "previousVersion": "1.0.8",
-      "newVersion": "1.1.0",
+      "appName": "beeper",
+      "previousVersion": "4.3.446",
+      "newVersion": "4.3.448",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/aptible_toolbelt.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/beeper.png"
     },
     {
-      "appName": "dbeaver community edition",
-      "previousVersion": "26.3.0",
-      "newVersion": "26.3.1",
+      "appName": "bettertouchtool",
+      "previousVersion": "6.1239",
+      "newVersion": "6.1247",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dbeaver_community_edition.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bettertouchtool.png"
     },
     {
-      "appName": "enclave",
-      "previousVersion": "2026.6.3",
-      "newVersion": "2026.12.20",
+      "appName": "capacities",
+      "previousVersion": "1.75.2",
+      "newVersion": "1.75.3",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/enclave.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/capacities.png"
     },
     {
-      "appName": "franz",
-      "previousVersion": "6.13.0",
-      "newVersion": "6.13.1",
+      "appName": "claude",
+      "previousVersion": "19.39161.4",
+      "newVersion": "19.39161.7",
+      "changelog": "https://docs.anthropic.com/en/release-notes/claude-apps",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/claude.png"
+    },
+    {
+      "appName": "dockside",
+      "previousVersion": "2.9.48",
+      "newVersion": "2.9.49",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/franz.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dockside.png"
     },
     {
-      "appName": "handbrake",
-      "previousVersion": "1.11.2",
-      "newVersion": "1.12.0",
+      "appName": "drawio desktop",
+      "previousVersion": "32.8.8",
+      "newVersion": "33.0.6",
+      "changelog": "https://github.com/jgraph/drawio-desktop/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/drawio_desktop.png"
+    },
+    {
+      "appName": "filebot",
+      "previousVersion": "5.3.0",
+      "newVersion": "5.3.1",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/handbrake.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/filebot.png"
     },
     {
-      "appName": "joplin",
-      "previousVersion": "3.7.24",
-      "newVersion": "3.7.27",
-      "changelog": "https://github.com/laurent22/joplin/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/joplin.png"
-    },
-    {
-      "appName": "lm studio",
-      "previousVersion": "0.4.31+1",
-      "newVersion": "0.4.32+3",
-      "changelog": "https://github.com/lmstudio-ai/Release/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/lm_studio.png"
-    },
-    {
-      "appName": "opencode",
-      "previousVersion": "2.6.5",
-      "newVersion": "2.6.6",
+      "appName": "freelens",
+      "previousVersion": "2.1.0",
+      "newVersion": "2.2.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/opencode.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/freelens.png"
     },
     {
-      "appName": "stats",
-      "previousVersion": "3.1.4",
-      "newVersion": "3.1.5",
-      "changelog": "https://github.com/exelban/stats/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/stats.png"
+      "appName": "git gui",
+      "previousVersion": "2.56.1",
+      "newVersion": "2.98.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/git_gui.png"
+    },
+    {
+      "appName": "gitbutler",
+      "previousVersion": "0.23.6",
+      "newVersion": "0.23.7",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/gitbutler.png"
+    },
+    {
+      "appName": "hepta",
+      "previousVersion": "1.119.3",
+      "newVersion": "1.120.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/hepta.png"
+    },
+    {
+      "appName": "keeper password manager",
+      "previousVersion": "18.6.5",
+      "newVersion": "18.7.0",
+      "changelog": "https://docs.keeper.io/release-notes/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/keeper_password_manager.png"
+    },
+    {
+      "appName": "krisp",
+      "previousVersion": "3.20.9",
+      "newVersion": "3.21.4",
+      "changelog": "https://help.krisp.ai/hc/en-us/articles/360012250839-Krisp-Desktop-app-changelog",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/krisp.png"
+    },
+    {
+      "appName": "loom",
+      "previousVersion": "2.0.85",
+      "newVersion": "2.0.88",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/loom.png"
+    },
+    {
+      "appName": "macdown 3000",
+      "previousVersion": "3000.0.8",
+      "newVersion": "3000.0.9",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/macdown_3000.png"
+    },
+    {
+      "appName": "mixxx",
+      "previousVersion": "2.5.7",
+      "newVersion": "2.6.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mixxx.png"
+    },
+    {
+      "appName": "mockoon",
+      "previousVersion": "9.11.0",
+      "newVersion": "9.12.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mockoon.png"
+    },
+    {
+      "appName": "moom",
+      "previousVersion": "4.6.1",
+      "newVersion": "4.6.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/moom.png"
+    },
+    {
+      "appName": "morgen",
+      "previousVersion": "4.6.1",
+      "newVersion": "4.7.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/morgen.png"
+    },
+    {
+      "appName": "mozilla firefox",
+      "previousVersion": "162.0.1",
+      "newVersion": "162.0.2",
+      "changelog": "https://www.mozilla.org/en-US/firefox/releases/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mozilla_firefox.png"
+    },
+    {
+      "appName": "netnewswire",
+      "previousVersion": "7.4",
+      "newVersion": "7.4.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/netnewswire.png"
+    },
+    {
+      "appName": "paseo",
+      "previousVersion": "0.22.1",
+      "newVersion": "0.22.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/paseo.png"
+    },
+    {
+      "appName": "pitch",
+      "previousVersion": "2.158.0-stable.4",
+      "newVersion": "2.158.0-stable.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
+    },
+    {
+      "appName": "simplysign desktop",
+      "previousVersion": "2.10.24-9.4.5.0",
+      "newVersion": "2.10.26-9.4.7.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/simplysign_desktop.png"
+    },
+    {
+      "appName": "squash",
+      "previousVersion": "4.0.9",
+      "newVersion": "4.0.10",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/squash.png"
     },
     {
       "appName": "syncovery",
-      "previousVersion": "12.12.1",
-      "newVersion": "12.12.4",
+      "previousVersion": "12.12.4",
+      "newVersion": "12.12.5",
       "changelog": null,
       "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/syncovery.png"
     },
     {
-      "appName": "tex live utility",
-      "previousVersion": "1.58",
-      "newVersion": "1.61",
+      "appName": "tabtab",
+      "previousVersion": "2.2.7",
+      "newVersion": "2.2.8",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tex_live_utility.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tabtab.png"
     },
     {
-      "appName": "trex",
-      "previousVersion": "2.0.0",
-      "newVersion": "2.1.0",
+      "appName": "vorssaint",
+      "previousVersion": "3.4.6",
+      "newVersion": "3.4.7",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/trex.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/vorssaint.png"
     },
     {
-      "appName": "updf",
-      "previousVersion": "3.0.1",
-      "newVersion": "3.1.0",
+      "appName": "workflowy",
+      "previousVersion": "4.3.2612110552",
+      "newVersion": "4.3.2612201844",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/updf.png"
-    },
-    {
-      "appName": "wins",
-      "previousVersion": "4.0",
-      "newVersion": "4.1",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wins.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/workflowy.png"
     }
   ]
 }

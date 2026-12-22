@@ -1,7 +1,7 @@
 {
   "name": "TabTab",
   "description": "Window and tab manager",
-  "version": "2.2.7",
+  "version": "2.2.8",
   "url": "https://github.com/riccqi/TabTabApp/releases/download/prod/tabtab.dmg",
   "vendor_url": "https://github.com/riccqi/TabTabApp/releases/download/prod/tabtab.dmg",
   "bundleId": "riccqi.TabTab",
@@ -11,12 +11,5 @@
   "category": "Productivity",
   "publisher": "TabTab",
   "previous_version": "2.2.7",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4f3d83e967dfae342678c349ed2f876a51899e86682043c1abdef5583332e22d",
-    "url": "https://github.com/riccqi/TabTabApp/releases/download/prod/tabtab.dmg",
-    "appName": "TabTab.app",
-    "bundleId": "riccqi.TabTab"
-  },
-  "sha": "4f3d83e967dfae342678c349ed2f876a51899e86682043c1abdef5583332e22d"
+  "sha": "907b0bef526d6adee9b099c8bd5674de904fb10dab0813a420dbbcaeb228b781"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-21T07:16:40.317263Z",
-  "lastFullSyncAt": "2026-12-21T00:47:32.319289Z",
+  "lastPublishedAt": "2026-12-22T00:57:51.585564Z",
+  "lastFullSyncAt": "2026-12-22T00:57:51.585564Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -31,10 +31,6 @@
     },
     {
       "app": "capcut",
-      "stage": "collection"
-    },
-    {
-      "app": "cardpresso",
       "stage": "collection"
     },
     {
@@ -83,10 +79,6 @@
     },
     {
       "app": "hoppscotch",
-      "stage": "collection"
-    },
-    {
-      "app": "keeper_password_manager",
       "stage": "collection"
     },
     {
@@ -174,10 +166,10 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1163,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50745785858",
+  "appCount": 1164,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/50934200402",
   "identityBackfill": {
-    "lastAttempted": "ableton-live-suite"
+    "lastAttempted": "drawio"
   },
   "checksumVerification": {
     "verified": {
@@ -530,8 +522,8 @@
         "date": "2026-12-20T00:48:18.244754Z"
       },
       "capacities": {
-        "sha": "0ccf442b2c3d0c02d6abae286060d2b647fde61993cab10ec4fd832164f2f3b0",
-        "date": "2026-12-20T00:48:31.076315Z"
+        "sha": "f219f424631015d19b03740b6384936103ae21cbf160f720e8f2f31e29bef1bf",
+        "date": "2026-12-22T00:25:46.217401Z"
       },
       "captain": {
         "sha": "fa9a7d9efb07c9ed837ab856be7ed9e503a01a7614c8bedaeb11420bc647bcfd",
@@ -713,29 +705,205 @@
         "sha": "ce9e1196eaa30d904ae71e327a3b107a5a222cf27d3728bdd994317e89d49fdf",
         "date": "2026-12-21T00:42:02.511284Z"
       },
+      "descript": {
+        "sha": "ab3537b015e60c19500c47cd1a2c59c0932c05240178bbc718d068e23393ca0c",
+        "date": "2026-12-22T00:36:55.600116Z"
+      },
+      "desktime": {
+        "sha": "497dcf0e1dfdc9bd5ea674fce691f20c9ed7f347e1575ecbc53641312ff3c46c",
+        "date": "2026-12-22T00:36:56.844480Z"
+      },
+      "devknife": {
+        "sha": "a7ad36f962c3c91cb2e0f21a63e97150af54e3ec071c28a9afad7f9afb44eec7",
+        "date": "2026-12-22T00:36:57.504344Z"
+      },
+      "devutils": {
+        "sha": "2e14de0f2b5f6c3a4611b808d05a3ae1408d3c1c0caa9b1dd7d887c9f33d717e",
+        "date": "2026-12-22T00:36:58.229638Z"
+      },
+      "diffusionbee": {
+        "sha": "1c6deb9f4c745ca86631cc830951b69d5359a13bad13e87e34712617881c2977",
+        "date": "2026-12-22T00:37:02.024139Z"
+      },
+      "dingtalk": {
+        "sha": "bc4e965ee8491ffb1680e20a324e8831b73cf7cd632c5ce1f2984e2a0c1b9766",
+        "date": "2026-12-22T00:37:19.065610Z"
+      },
       "discord": {
         "sha": "7372306e80395be681a387b18c6d41d6ee27e631d7172081a455ce7688fdf576",
-        "date": "2026-12-19T00:21:36.787913Z"
+        "date": "2026-12-22T00:37:19.755230Z"
+      },
+      "displaperture": {
+        "sha": "aae036ad827760d949791989125fd1c7cbe1dbdc30e5726836aa63ccde78aadc",
+        "date": "2026-12-22T00:37:21.121706Z"
+      },
+      "displaylink": {
+        "sha": "e03be516a4046a735acf7d378276b155bd565259db83cbcfcf7352a8d686060a",
+        "date": "2026-12-22T00:37:21.382531Z"
+      },
+      "ditto": {
+        "sha": "5862d7a5e845a1209106acc76e864ddd3de980a9028227cca7d10865e185b177",
+        "date": "2026-12-22T00:37:22.016179Z"
       },
       "dockdoor": {
         "sha": "e9a0be00ef6b3d785ace1932bf08be12db5e6267da1271c31865af321c258780",
-        "date": "2026-12-20T00:42:14.945063Z"
+        "date": "2026-12-22T00:37:22.548923Z"
+      },
+      "docker-desktop": {
+        "sha": "2e2c002a2d9c0a673145115f3cdbe07fc2ab2e9166be269eb414f359f9d07f7e",
+        "date": "2026-12-22T00:37:29.307200Z"
+      },
+      "dockside": {
+        "sha": "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b",
+        "date": "2026-12-22T00:26:55.668465Z"
+      },
+      "dorico": {
+        "sha": "2240db8753cdf82354f82bb63d23a9f41d5e3cc4c3090c29533dbef9d1caee0d",
+        "date": "2026-12-22T00:37:47.199861Z"
+      },
+      "dosbox": {
+        "sha": "83493d149318cb7bfe5d68d98d1cd10b003db2f0519374bf06de285dc0bb2768",
+        "date": "2026-12-22T00:37:47.795342Z"
+      },
+      "dotnet-sdk": {
+        "sha": "62fb0bbd124526b0cf0310ca91cf0a6654ad7bc35e21a7a94060e28a12b56ca7",
+        "date": "2026-12-22T00:37:51.680046Z"
+      },
+      "doughnut": {
+        "sha": "56e2a41087ee9793b667feaa1bef2e96e20cee6ff7cd8bee4a9acbd1ca1e8aeb",
+        "date": "2026-12-22T00:37:52.113741Z"
+      },
+      "douyin": {
+        "sha": "08d553aba402bf667a35a2c712734cb800adafcaf94f846bc036b1b017f4e5f1",
+        "date": "2026-12-22T00:38:18.111676Z"
+      },
+      "downie": {
+        "sha": "845a098238f7d2552bed66ea7c561266a69c41c04c191d24abebb94392004a46",
+        "date": "2026-12-22T00:38:18.624547Z"
+      },
+      "drawbot": {
+        "sha": "e7e39a6b4d2345ed7e81d84914c7681bcc7ee9601a5f4d09e6f3dfce64d1903d",
+        "date": "2026-12-22T00:38:20.259214Z"
+      },
+      "drawio": {
+        "sha": "b709f8fd700e6d921dc0cb396921d4f927172f0c84f97d5dcafd7b909e63fdd4",
+        "date": "2026-12-22T00:26:57.332404Z"
       },
       "dropbox": {
         "sha": "56c01b33f7f686cec5b3c496760801ce7e1ab8b6fbdc4d6bd39d3feda5582cff",
-        "date": "2026-12-19T00:22:36.021589Z"
+        "date": "2026-12-22T00:38:24.270194Z"
+      },
+      "dropdmg": {
+        "sha": "811e7029e4de21837536d2e2a8d5511e63600bb4c1a2b11d985014a203f95811",
+        "date": "2026-12-22T00:38:25.163512Z"
+      },
+      "duckduckgo": {
+        "sha": "5d31e1c31982e0ecc5edc79c09308541acfe0100a112272766ad87af0e0c7dfd",
+        "date": "2026-12-22T00:38:27.143221Z"
+      },
+      "duet": {
+        "sha": "2edcc20b4238f1490579595956c1e18dfd441d0e6abbb69c9cba788640e80ab9",
+        "date": "2026-12-22T00:38:27.512484Z"
+      },
+      "duo-connect": {
+        "sha": "12e8dd11775db5094ee2c9577ba3c11fb4c2fc4a3c696260ce2957a8d22e0b29",
+        "date": "2026-12-22T00:38:28.479135Z"
+      },
+      "dymo-connect": {
+        "sha": "5b3b201c99235aadc6178f0dd0dae30d6edb64e7cef6e1de5faa875c5fb5967b",
+        "date": "2026-12-22T00:38:38.469912Z"
+      },
+      "eaglefiler": {
+        "sha": "02275d7a8ffb7f6b764ed30c21f44c82f9b32a7bd4cd2a26a038a42a9016ee9e",
+        "date": "2026-12-22T00:38:39.379377Z"
+      },
+      "easydict": {
+        "sha": "05ad6460b9439e0059ece752584509627c31d6fa7125c5aff271e0b1b3ab8ce8",
+        "date": "2026-12-22T00:38:40.542345Z"
+      },
+      "eclipse-cpp": {
+        "sha": "a54580b0a36298f0131c04a46b77ff92b9f44f9caf9de2917c12c6463eb01579",
+        "date": "2026-12-22T00:38:47.651608Z"
+      },
+      "eclipse-dsl": {
+        "sha": "a13e1161ec1a1e37ada6c3ea4b1f2da40b1fc8f1398a79291422e089a2a27ea9",
+        "date": "2026-12-22T00:38:58.381579Z"
+      },
+      "eclipse-ide": {
+        "sha": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",
+        "date": "2026-12-22T00:39:10.052616Z"
+      },
+      "eclipse-java": {
+        "sha": "e797246289b8a4941389dec5f29f25fb56de1462e76c24e73cd694407ccfe158",
+        "date": "2026-12-22T00:39:16.440551Z"
+      },
+      "eclipse-jee": {
+        "sha": "36ae108cacfafc51e5be99092f820cd74fb7dcb5f87ce0832a187497476194ac",
+        "date": "2026-12-22T00:39:16.440658Z"
+      },
+      "eclipse-modeling": {
+        "sha": "5b9033219efdf4cdcba346fd212ffc57e165363038ed76dc455291518509948d",
+        "date": "2026-12-22T00:39:16.441167Z"
+      },
+      "eclipse-php": {
+        "sha": "128d9022ba614a3379b6c957e3e4332adc1e906bfb6d2b2f22807a8af5b51bd8",
+        "date": "2026-12-22T00:39:26.488908Z"
+      },
+      "eclipse-rcp": {
+        "sha": "d319dd18e828733e0fe892013ac9cb3789c54c04d3111dae4454e8c2d15a2402",
+        "date": "2026-12-22T00:39:37.108403Z"
+      },
+      "egnyte": {
+        "sha": "20eb3efbb8a11b53e5992c02074a9880a7ed7a7072a259c975926332fcc18d47",
+        "date": "2026-12-22T00:39:38.812551Z"
+      },
+      "electron-cash": {
+        "sha": "f76cb700e972179bba131e12eaeae72bde7fec9eb8c2eb904d7a87a8080578e2",
+        "date": "2026-12-22T00:39:40.307735Z"
       },
       "electrum": {
         "sha": "5591a277355952c74f499be59aa772200ccd7db6c4eb34a9936fcdf3156cd331",
-        "date": "2026-12-19T00:22:47.249397Z"
+        "date": "2026-12-22T00:39:40.810939Z"
+      },
+      "elephas": {
+        "sha": "085c4188f1a797e737490ff9f09b67ca88f6355d8fa4b21c61522fbdd4de1d42",
+        "date": "2026-12-22T00:39:42.229804Z"
+      },
+      "elgato-camera-hub": {
+        "sha": "15d91783adf197d356515e604167597853bb1cba77fc73d6485b55d49842dcee",
+        "date": "2026-12-22T00:39:46.802550Z"
+      },
+      "elgato-stream-deck": {
+        "sha": "12f8d7533177bc0280f787754782d2bb6cdb6b60c71e18e3f25d62f4cb60aaf1",
+        "date": "2026-12-22T00:39:51.045082Z"
+      },
+      "elgato-wave-link": {
+        "sha": "e464493fdbdeb5a7e6cdd68f1d3c6972de3e12241caea1b6ebf1782d30001b85",
+        "date": "2026-12-22T00:39:52.428127Z"
+      },
+      "emclient": {
+        "sha": "18fd3ebbaf2db17c390f67d9eb62b7e671ccd1652438c445a13db6d42ff663d7",
+        "date": "2026-12-22T00:39:53.499035Z"
       },
       "enclave": {
         "sha": "a3619a7d916afe73bd7c6bf57fedda416a4fe8978e17bbc4e897e68ef2ac5d44",
-        "date": "2026-12-21T00:38:43.430379Z"
+        "date": "2026-12-22T00:39:55.340378Z"
+      },
+      "filebot": {
+        "sha": "ad9fa43a0f21b4616e3614b5fd769626eb8df1a3d2787bf7b931e826ca2b5dec",
+        "date": "2026-12-22T00:36:22.164649Z"
+      },
+      "firefox": {
+        "sha": "ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6",
+        "date": "2026-12-22T00:27:28.286456Z"
       },
       "franz": {
         "sha": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
         "date": "2026-12-21T00:36:58.501147Z"
+      },
+      "freelens": {
+        "sha": "276ae2e88ad16e8955401a8570b14a4e1a81fda961bd8ced443fa362e20b726f",
+        "date": "2026-12-22T00:28:12.005287Z"
       },
       "granola": {
         "sha": "019f763617991b84a7aab35cb9533f6693a4c6cebb755f40758f38c89eba8dfb",
@@ -745,6 +913,10 @@
         "sha": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
         "date": "2026-12-21T00:37:35.058582Z"
       },
+      "helium-browser": {
+        "sha": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",
+        "date": "2026-12-22T00:28:21.988458Z"
+      },
       "joplin": {
         "sha": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee",
         "date": "2026-12-21T00:37:41.886604Z"
@@ -752,6 +924,10 @@
       "kiro": {
         "sha": "0bfe5c1771a709032bdda8417d1589af06744ccdff40d21d7a410772b53b3d41",
         "date": "2026-12-20T00:43:41.221615Z"
+      },
+      "krisp": {
+        "sha": "d48f1547e153daffc866f719111ef3a0a5b30c547cdb45da219e989fb88392d3",
+        "date": "2026-12-22T00:28:38.873601Z"
       },
       "langdock": {
         "sha": "69a9d2d38e651239edf72d8f6e38a6465417ac608b29321943c758fe6ac06dad",
@@ -773,6 +949,14 @@
         "sha": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
         "date": "2026-12-19T00:27:20.750126Z"
       },
+      "loom": {
+        "sha": "a3cedb92858ae784c6a7cda72079a94b108c420ae6f445be7aa0e2db7b8c8919",
+        "date": "2026-12-22T00:33:49.099992Z"
+      },
+      "macdown-3000": {
+        "sha": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
+        "date": "2026-12-22T00:28:54.502847Z"
+      },
       "markdown-preview": {
         "sha": "76ab90ec5596cc216895c7c2467b93ace196799d152388e5ddd5ec020afab136",
         "date": "2026-12-19T00:27:24.084805Z"
@@ -782,12 +966,24 @@
         "date": "2026-12-19T00:27:36.135435Z"
       },
       "mixxx": {
-        "sha": "1b29d72d7cce0848c39291ecd492e26a24dbeabe658d7e04caabdad2aef8fd59",
-        "date": "2026-12-20T00:31:27.087375Z"
+        "sha": "3ee51a63310277cf73249a4df990ea04725db80822560a6f5b6b28d381bd307c",
+        "date": "2026-12-22T00:29:06.868431Z"
+      },
+      "mockoon": {
+        "sha": "86d8f3a46bbd9ab101161a500646c695f834d5fc0eb1bbaae6254cb2e5836a5e",
+        "date": "2026-12-22T00:29:09.560392Z"
       },
       "modern-csv": {
         "sha": "8c97e9559b9601d1b0716f206acd4f9ea18e7349ae54e1ebaed5045092734c42",
         "date": "2026-12-20T00:31:28.499357Z"
+      },
+      "moom": {
+        "sha": "7f6098ae61bd70b97220d614e83c7b6ecce4238820a999e5e98ee53b14433249",
+        "date": "2026-12-22T00:29:09.961811Z"
+      },
+      "morgen": {
+        "sha": "819def16465221ea46a0b6c55e40e7f6a8c178c33ab94ce64389ce0bedf19dc4",
+        "date": "2026-12-22T00:29:12.243084Z"
       },
       "motrix": {
         "sha": "3801876be4a4c30a2a5d55a50c23f13c5e20abdacbfb3dd37a813d9c30d64b59",
@@ -806,12 +1002,12 @@
         "date": "2026-12-21T00:38:27.759537Z"
       },
       "paseo": {
-        "sha": "5ac6587d6429ec5283b3fa29fab54715af3bc1c40c5ce3e30dd48749b81a1a18",
-        "date": "2026-12-20T00:32:29.824990Z"
+        "sha": "bfbf95785403b6af7691d09de471091f7c60ea80f2d9bb9e220b9a8859098499",
+        "date": "2026-12-22T00:29:34.263372Z"
       },
       "pitch": {
-        "sha": "3609b2855d7515b3be80ad95fcd42b47652990e4d5842a7c517d12aaa0544b9d",
-        "date": "2026-12-18T14:17:51.182509Z"
+        "sha": "48ddef1d920ba04d22641f150f1c74772951650fbdbdf1a84134aece686d042d",
+        "date": "2026-12-22T00:29:38.684622Z"
       },
       "plexamp": {
         "sha": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
@@ -846,8 +1042,8 @@
         "date": "2026-12-21T00:28:55.264572Z"
       },
       "syncovery": {
-        "sha": "e3d485916c924a49446bd46ad943c214096a49739379e5ab170541d6108557df",
-        "date": "2026-12-21T00:29:00.190722Z"
+        "sha": "4cc4a6412bdeaecc5a1b9e142ecc1fd98d3fca20195ee61749779eebeb9ecb09",
+        "date": "2026-12-22T00:30:28.411268Z"
       },
       "t3-code": {
         "sha": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
@@ -865,6 +1061,10 @@
         "sha": "c25e41c0cc0cfd67724f1734c0c5ea9410fcfa4e9dafee9e4d653e2f4851e42c",
         "date": "2026-12-20T00:34:03.495067Z"
       },
+      "vorssaint": {
+        "sha": "dbc8bbc2d9bad40aea49432e87625a22b9d82348b77c3365eaa1e41271990523",
+        "date": "2026-12-22T00:31:20.504330Z"
+      },
       "wealthfolio": {
         "sha": "9858da1ecc8b28199d78aa0075e0ed7489360947b9097b7a5fe7f19f3a9621ba",
         "date": "2026-12-20T00:34:14.042275Z"
@@ -874,8 +1074,8 @@
         "date": "2026-12-20T00:35:23.237004Z"
       }
     },
-    "lastSwept": "deezer",
-    "verifiedCount": 56,
+    "lastSwept": "enclave",
+    "verifiedCount": 64,
     "deferredCount": 0
   }
 }

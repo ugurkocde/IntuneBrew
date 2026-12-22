@@ -21,5 +21,12 @@
   },
   "category": "Utilities",
   "publisher": "AirSquirrels LLC",
-  "previous_version": "3.1.10"
+  "previous_version": "3.1.10",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0422517b786f7666f145762fa2cb16a51f104594eb4b2fae13578b265cde5523",
+    "url": "https://download.airsquirrels.com/AirParrot3/Mac/AirParrot-3.1.10.dmg",
+    "appName": "AirParrot 3.app",
+    "bundleId": "com.squirrels.AirParrot-3"
+  }
 }

@@ -1,14 +1,14 @@
 {
   "name": "Beeper",
   "description": "Universal chat app powered by Matrix",
-  "version": "4.3.446",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ee8c0e0b0b4be69d3d1a12b6db642e19c67b27c47903a22127bcdc5eb027909c/beeper_4.3.446.pkg",
-  "vendor_url": "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.446-arm64-mac.zip",
+  "version": "4.3.448",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8ebedfe94647b44a52593f0b4681bd5e4e4fbd4e8849a0936e18fc5570be1470/beeper_4.3.448.pkg",
+  "vendor_url": "https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.448-arm64-mac.zip",
   "bundleId": "com.automattic.beeper.desktop",
   "homepage": "https://www.beeper.com/",
-  "fileName": "beeper_4.3.446.pkg",
+  "fileName": "beeper_4.3.448.pkg",
   "type": "app",
-  "sha": "ee8c0e0b0b4be69d3d1a12b6db642e19c67b27c47903a22127bcdc5eb027909c",
+  "sha": "8ebedfe94647b44a52593f0b4681bd5e4e4fbd4e8849a0936e18fc5570be1470",
   "previous_version": "4.3.446",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:21:44Z",
@@ -23,5 +23,5 @@
   "category": "Communication",
   "publisher": "Beeper",
   "homebrew_cask": "beeper",
-  "vendor_sha256": "a9ffbe9e38eeb29280ddafe802a9e418a783445142968c9e48baac9c60f02d43"
+  "vendor_sha256": "ea859c210dd992b4395a0dca088b8407e5ea1a2620e4448757ce3ed4a787edb6"
 }

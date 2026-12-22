@@ -1,14 +1,14 @@
 {
   "name": "Freelens",
   "description": "Kubernetes IDE",
-  "version": "2.1.0",
-  "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg",
-  "vendor_url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg",
+  "version": "2.2.0",
+  "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-arm64.dmg",
+  "vendor_url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-arm64.dmg",
   "bundleId": "app.freelens.Freelens",
   "homepage": "https://freelens.app/",
   "homebrew_cask": "freelens",
-  "fileName": "Freelens-2.1.0-macos-arm64.dmg",
-  "sha": "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300",
+  "fileName": "Freelens-2.2.0-macos-arm64.dmg",
+  "sha": "276ae2e88ad16e8955401a8570b14a4e1a81fda961bd8ced443fa362e20b726f",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:15:09Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Developer Tools",
   "publisher": "Freelens",
-  "previous_version": "2.1.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d4e0155c429e828edd5c0fdd111e0dfd21810e638d2baac951a677f7d89e6300",
-    "url": "https://github.com/freelensapp/freelens/releases/download/v2.1.0/Freelens-2.1.0-macos-arm64.dmg",
-    "appName": "Freelens.app",
-    "bundleId": "app.freelens.Freelens"
-  }
+  "previous_version": "2.1.0"
 }
