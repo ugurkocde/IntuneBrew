@@ -23,14 +23,7 @@
       "grok-build"
     ],
     "recorded_at": "2026-12-18T11:39:38.939577+00:00",
-    "needs_review": false
-  },
-  {
-    "issue": 515,
-    "casks": [
-      "helium-browser"
-    ],
-    "recorded_at": "2026-12-21T06:47:28.749709+00:00",
-    "needs_review": false
+    "needs_review": false,
+    "review_notified_at": "2026-12-22T00:58:08.486825+00:00"
   }
 ]
