@@ -1,14 +1,14 @@
 {
   "name": "CleanMyMac",
   "description": "Tool to remove unnecessary files and folders from disk",
-  "version": "5.7.7",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/eb55f13a7bd475160d865ce004bd539237b9d9c861121243b2e8f3e60c3e9c85/cleanmymac_5.7.7.pkg",
-  "vendor_url": "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50707.0.2612152006.zip",
+  "version": "5.8.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8cb29b052b53e37a92f764fdbb99d113e6221ebd7e87b9bc415c6304a5efb562/cleanmymac_5.8.0.pkg",
+  "vendor_url": "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/releases/CleanMyMac5_50800.0.2612221313.zip",
   "bundleId": "com.macpaw.CleanMyMac5",
   "homepage": "https://macpaw.com/cleanmymac",
-  "fileName": "cleanmymac_5.7.7.pkg",
+  "fileName": "cleanmymac_5.8.0.pkg",
   "type": "app",
-  "sha": "eb55f13a7bd475160d865ce004bd539237b9d9c861121243b2e8f3e60c3e9c85",
+  "sha": "8cb29b052b53e37a92f764fdbb99d113e6221ebd7e87b9bc415c6304a5efb562",
   "changelog": "https://macpaw.com/support/cleanmymac/knowledgebase/cleanmymac-x-release-notes",
   "previous_version": "5.7.7",
   "qa_info": {
@@ -24,5 +24,5 @@
   "category": "Utilities",
   "publisher": "MacPaw",
   "homebrew_cask": "cleanmymac",
-  "vendor_sha256": "8b2af96794c34418c43ebb5a03cbe1e79ff2d078a027301ef0dd527b8c48c59f"
+  "vendor_sha256": "30917b692e2c8e9e53b3853262254c61a2590acc22420b0dba3ccc7721e0e54d"
 }

@@ -1,18 +1,18 @@
 {
   "name": "mitmproxy",
   "description": "Intercept, modify, replay, save HTTP/S traffic",
-  "version": "12.3.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/mitmproxy_12.3.1.pkg",
-  "vendor_url": "https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-macos-arm64.tar.gz",
+  "version": "12.3.2",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/83c5698b624a6a55544bb4a4f77e80676f621f922b217306144670d03fb00209/mitmproxy_12.3.2.pkg",
+  "vendor_url": "https://downloads.mitmproxy.org/12.3.2/mitmproxy-12.3.2-macos-arm64.tar.gz",
   "bundleId": "org.mitmproxy",
   "homepage": "https://mitmproxy.org/",
-  "fileName": "mitmproxy_12.3.1.pkg",
+  "fileName": "mitmproxy_12.3.2.pkg",
   "type": "app",
-  "sha": "6492470ba136aa3de35a16f11e4ca9d760d39691b9b198787813c8639e261562",
+  "sha": "83c5698b624a6a55544bb4a4f77e80676f621f922b217306144670d03fb00209",
   "changelog": "https://github.com/mitmproxy/mitmproxy/releases",
   "previous_version": "12.3.1",
   "category": "Developer Tools",
   "publisher": "mitmproxy",
   "homebrew_cask": "mitmproxy",
-  "vendor_sha256": "9b7f7a8e3fd1b1544089c937c579ef1f0f503f0ea598c25bda9eab077c735b93"
+  "vendor_sha256": "4ed01ce49be12ba56c0f07f209fd720bfaeab97309e8567709b02078b2971bd8"
 }

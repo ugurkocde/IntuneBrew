@@ -21,5 +21,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Freelens",
-  "previous_version": "2.1.0"
+  "previous_version": "2.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "276ae2e88ad16e8955401a8570b14a4e1a81fda961bd8ced443fa362e20b726f",
+    "url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-arm64.dmg",
+    "appName": "Freelens.app",
+    "bundleId": "app.freelens.Freelens"
+  }
 }

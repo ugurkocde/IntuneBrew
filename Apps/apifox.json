@@ -1,14 +1,14 @@
 {
   "name": "Apifox",
   "description": "Platform for API documentation, debugging, and testing",
-  "version": "2.8.58",
-  "url": "https://file-assets.apifox.com/download/2.8.58/Apifox-macOS-arm64-2.8.58.dmg",
-  "vendor_url": "https://file-assets.apifox.com/download/2.8.58/Apifox-macOS-arm64-2.8.58.dmg",
+  "version": "2.8.59",
+  "url": "https://file-assets.apifox.com/download/2.8.59/Apifox-macOS-arm64-2.8.59.dmg",
+  "vendor_url": "https://file-assets.apifox.com/download/2.8.59/Apifox-macOS-arm64-2.8.59.dmg",
   "bundleId": "cn.apifox.app",
   "homepage": "https://www.apifox.com/",
   "homebrew_cask": "apifox",
-  "fileName": "Apifox-macOS-arm64-2.8.58.dmg",
-  "sha": "8efc9109ecf502619010fabd17b44f3fc049fbcd9c6015183f435e5c67669ee9",
+  "fileName": "Apifox-macOS-arm64-2.8.59.dmg",
+  "sha": "f11791688b8984f63b0b34383b592900e85bed9854ba0a2d7179a8526b0ba8eb",
   "qa_info": {
     "qa_timestamp": "2025-05-19T06:52:32Z",
     "qa_result": "Installation successful and verified",
@@ -21,12 +21,5 @@
   },
   "category": "Developer Tools",
   "publisher": "Apifox",
-  "previous_version": "2.8.58",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "8efc9109ecf502619010fabd17b44f3fc049fbcd9c6015183f435e5c67669ee9",
-    "url": "https://file-assets.apifox.com/download/2.8.58/Apifox-macOS-arm64-2.8.58.dmg",
-    "appName": "Apifox.app",
-    "bundleId": "cn.apifox.app"
-  }
+  "previous_version": "2.8.58"
 }

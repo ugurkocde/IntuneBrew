@@ -1,23 +1,16 @@
 {
   "name": "Obsidian",
   "description": "Knowledge base that works on top of a local folder of plain text Markdown files",
-  "version": "1.15.1",
-  "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
-  "vendor_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
+  "version": "1.16.2",
+  "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
+  "vendor_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
   "bundleId": "md.obsidian",
   "homepage": "https://obsidian.md/",
   "homebrew_cask": "obsidian",
-  "fileName": "Obsidian-1.15.1.dmg",
-  "sha": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
+  "fileName": "Obsidian-1.16.2.dmg",
+  "sha": "fbe15c03e21526a54c8a770de4abbb3fa8b9771bdb8db5a6084c6b0ec50ec81c",
   "changelog": "https://github.com/obsidianmd/obsidian-releases/releases",
   "category": "Productivity",
   "publisher": "Obsidian",
-  "previous_version": "1.15.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
-    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
-    "appName": "Obsidian.app",
-    "bundleId": "md.obsidian"
-  }
+  "previous_version": "1.15.1"
 }

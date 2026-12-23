@@ -1,22 +1,15 @@
 {
   "name": "QGIS",
   "description": "Geographic Information System",
-  "version": "4.4.0",
-  "url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_0.dmg",
-  "vendor_url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_0.dmg",
+  "version": "4.4.1",
+  "url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_1.dmg",
+  "vendor_url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_1.dmg",
   "bundleId": "org.qgis.qgis3",
   "homepage": "https://www.qgis.org/",
   "homebrew_cask": "qgis",
-  "fileName": "qgis_pr_final-4_4_0.dmg",
-  "sha": "0c87c163ab6d797479fc13957b0ecc80a3a5f78da99da2bd1219368f480a51cb",
+  "fileName": "qgis_pr_final-4_4_1.dmg",
+  "sha": "f975372b6330fa7449f7aa7661865ff55c8e59209a319e7ad64baa62d5a4d94b",
   "category": "Productivity",
   "publisher": "QGIS.org",
-  "previous_version": "4.4.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "0c87c163ab6d797479fc13957b0ecc80a3a5f78da99da2bd1219368f480a51cb",
-    "url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_0.dmg",
-    "appName": "QGIS-final-4_4_0.app",
-    "bundleId": "org.qgis.qgis3"
-  }
+  "previous_version": "4.4.0"
 }

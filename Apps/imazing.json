@@ -1,23 +1,16 @@
 {
   "name": "iMazing",
   "description": "iPhone management application",
-  "version": "3.7.0",
-  "url": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
-  "vendor_url": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
+  "version": "3.7.2",
+  "url": "https://downloads.imazing.com/mac/iMazing/3.7.2.25748/iMazing_3.7.2.25748.dmg",
+  "vendor_url": "https://downloads.imazing.com/mac/iMazing/3.7.2.25748/iMazing_3.7.2.25748.dmg",
   "bundleId": "com.DigiDNA.iMazing3Mac",
   "homepage": "https://imazing.com/",
   "homebrew_cask": "imazing",
-  "fileName": "iMazing_3.7.0.25729.dmg",
-  "sha": "c5cbfca9e77c6b639468210cbaa2382bf1c030f15208f92f6fa8cb0e531642e0",
+  "fileName": "iMazing_3.7.2.25748.dmg",
+  "sha": "2b106f7f5d27689977882cfedf0d49564ef152f41718841cabdfe78a05f8357e",
   "changelog": "https://imazing.com/guides/imazing-release-notes",
   "category": "Utilities",
   "publisher": "DigiDNA SA",
-  "previous_version": "3.7.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "c5cbfca9e77c6b639468210cbaa2382bf1c030f15208f92f6fa8cb0e531642e0",
-    "url": "https://downloads.imazing.com/mac/iMazing/3.7.0.25729/iMazing_3.7.0.25729.dmg",
-    "appName": "iMazing.app",
-    "bundleId": "com.DigiDNA.iMazing3Mac"
-  }
+  "previous_version": "3.7.0"
 }

@@ -1,14 +1,14 @@
 {
   "name": "DockDoor",
   "description": "Window peeking utility app",
-  "version": "1.42.6",
-  "url": "https://github.com/ejbills/DockDoor/releases/download/1.42.6/DockDoor.dmg",
-  "vendor_url": "https://github.com/ejbills/DockDoor/releases/download/1.42.6/DockDoor.dmg",
+  "version": "1.42.7",
+  "url": "https://github.com/ejbills/DockDoor/releases/download/1.42.7/DockDoor.dmg",
+  "vendor_url": "https://github.com/ejbills/DockDoor/releases/download/1.42.7/DockDoor.dmg",
   "bundleId": "com.ethanbills.DockDoor",
   "homepage": "https://dockdoor.net/",
   "homebrew_cask": "dockdoor",
   "fileName": "DockDoor.dmg",
-  "sha": "e9a0be00ef6b3d785ace1932bf08be12db5e6267da1271c31865af321c258780",
+  "sha": "795ef6f0a2a2ee84fa1a206e7dd8fda42feed43610b947ee7af3e0e552780ff3",
   "qa_info": {
     "qa_timestamp": "2025-05-12T12:26:40Z",
     "qa_result": "Installation successful and verified",

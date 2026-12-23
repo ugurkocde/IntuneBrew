@@ -11,5 +11,12 @@
   "sha": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
   "category": "Communication",
   "publisher": "Franz Technologies GmbH",
-  "previous_version": "6.13.1"
+  "previous_version": "6.13.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7dee021dfee36edb4db67674164a73502aae85fc96a139cb8b6b3c0379b201b8",
+    "url": "https://github.com/meetfranz/franz-6/releases/download/v6.13.1/Franz-arm64.dmg",
+    "appName": "Franz.app",
+    "bundleId": "com.meetfranz.franz"
+  }
 }

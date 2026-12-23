@@ -1,22 +1,15 @@
 {
   "name": "Langdock",
   "description": "Platform for AI Adoption",
-  "version": "1.1.11",
-  "url": "https://desktop.langdock.com/global/stable/Langdock-1.1.11.dmg",
-  "vendor_url": "https://desktop.langdock.com/global/stable/Langdock-1.1.11.dmg",
+  "version": "1.1.12",
+  "url": "https://desktop.langdock.com/global/stable/Langdock-1.1.12.dmg",
+  "vendor_url": "https://desktop.langdock.com/global/stable/Langdock-1.1.12.dmg",
   "bundleId": "com.langdock.desktop",
   "homepage": "https://langdock.com/products/desktop",
   "homebrew_cask": "langdock",
-  "fileName": "Langdock-1.1.11.dmg",
-  "sha": "69a9d2d38e651239edf72d8f6e38a6465417ac608b29321943c758fe6ac06dad",
+  "fileName": "Langdock-1.1.12.dmg",
+  "sha": "b25e3bf3f2437acab7164e1979ec65d4b544acd0e3662bccc76edf6c74cfb905",
   "category": "Productivity",
   "publisher": "Langdock",
-  "previous_version": "1.1.11",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "69a9d2d38e651239edf72d8f6e38a6465417ac608b29321943c758fe6ac06dad",
-    "url": "https://desktop.langdock.com/global/stable/Langdock-1.1.11.dmg",
-    "appName": "Langdock.app",
-    "bundleId": "com.langdock.desktop"
-  }
+  "previous_version": "1.1.11"
 }

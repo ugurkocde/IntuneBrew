@@ -1,15 +1,15 @@
 {
   "name": "Mixxx",
   "description": "Open-source DJ software",
-  "version": "2.6.0",
-  "url": "https://downloads.mixxx.org/releases/2.6.0/mixxx-2.6.0-macosarm.dmg",
-  "vendor_url": "https://downloads.mixxx.org/releases/2.6.0/mixxx-2.6.0-macosarm.dmg",
+  "version": "2.6.1",
+  "url": "https://downloads.mixxx.org/releases/2.6.1/mixxx-2.6.1-macosarm.dmg",
+  "vendor_url": "https://downloads.mixxx.org/releases/2.6.1/mixxx-2.6.1-macosarm.dmg",
   "bundleId": "org.mixxx.mixxx",
   "homepage": "https://www.mixxx.org/",
   "homebrew_cask": "mixxx",
-  "fileName": "mixxx-2.6.0-macosarm.dmg",
-  "sha": "3ee51a63310277cf73249a4df990ea04725db80822560a6f5b6b28d381bd307c",
+  "fileName": "mixxx-2.6.1-macosarm.dmg",
+  "sha": "247f0f3bbe957e82db7f332332ffc24c9cf7bc5e9c053fc9d520d9dcb3b630f3",
   "category": "Media",
   "publisher": "The Mixxx Team",
-  "previous_version": "2.5.7"
+  "previous_version": "2.6.0"
 }

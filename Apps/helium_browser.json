@@ -9,6 +9,7 @@
   "homebrew_cask": "helium-browser",
   "fileName": "helium_0.23.4.1_arm64-macos.dmg",
   "sha": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",
+  "previous_version": "0.23.4.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "58cfa73de95d0a0ee843680797baa93819bd82e33dff40a266162f550ef85337",

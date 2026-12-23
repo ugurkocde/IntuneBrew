@@ -1,23 +1,16 @@
 {
   "name": "LibreOffice",
   "description": "Free cross-platform office suite, fresh version",
-  "version": "26.8.3.1",
-  "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
-  "vendor_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
+  "version": "26.8.4.1",
+  "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
+  "vendor_url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
   "bundleId": "org.libreoffice.script",
   "homepage": "https://www.libreoffice.org/",
   "homebrew_cask": "libreoffice",
-  "fileName": "LibreOffice_26.8.3_MacOS_aarch64.dmg",
-  "sha": "66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454",
+  "fileName": "LibreOffice_26.8.4_MacOS_aarch64.dmg",
+  "sha": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
   "changelog": "https://www.libreoffice.org/download/release-notes/",
   "category": "Productivity",
   "publisher": "The Document Foundation",
-  "previous_version": "26.8.3.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454",
-    "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg",
-    "appName": "LibreOffice.app",
-    "bundleId": "org.libreoffice.script"
-  }
+  "previous_version": "26.8.3.1"
 }

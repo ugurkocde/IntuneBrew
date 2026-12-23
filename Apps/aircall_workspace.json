@@ -1,15 +1,15 @@
 {
   "name": "Aircall Workspace",
   "description": "Aircall calling and messaging workspace",
-  "version": "1.19.22",
+  "version": "1.19.23",
   "previous_version": "1.19.22",
-  "url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.22-arm64.pkg",
+  "url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.23-arm64.pkg",
   "bundleId": "io.aircall.workspace",
   "homepage": "https://aircall.io/download/",
-  "fileName": "Aircall-Workspace-1.19.22-arm64.pkg",
+  "fileName": "Aircall-Workspace-1.19.23-arm64.pkg",
   "type": "pkg",
-  "sha": "26af06175cfca4703f1592bf1a10a333d1b154348005a65d6a882987ce1a10ec",
+  "sha": "478bf52bbb20298da3fac6528f428bf3c4b2106575563159f37ce69a60d7c10f",
   "publisher": "Aircall",
   "category": "Communication",
-  "vendor_url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.22-arm64.pkg"
+  "vendor_url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.23-arm64.pkg"
 }

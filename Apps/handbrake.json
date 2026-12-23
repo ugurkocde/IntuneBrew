@@ -11,5 +11,12 @@
   "sha": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
   "category": "Media",
   "publisher": "The HandBrake Team",
-  "previous_version": "1.12.0"
+  "previous_version": "1.12.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
+    "url": "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0.dmg&update=true",
+    "appName": "HandBrake.app",
+    "bundleId": "fr.handbrake.HandBrake"
+  }
 }

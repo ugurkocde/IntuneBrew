@@ -1,23 +1,16 @@
 {
   "name": "Rectangle",
   "description": "Move and resize windows using keyboard shortcuts or snap areas",
-  "version": "2.0.6",
-  "url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.6/Rectangle2.0.6.dmg",
-  "vendor_url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.6/Rectangle2.0.6.dmg",
+  "version": "2.0.7",
+  "url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.dmg",
+  "vendor_url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.dmg",
   "bundleId": "com.knollsoft.Rectangle",
   "homepage": "https://rectangleapp.com/",
   "homebrew_cask": "rectangle",
-  "fileName": "Rectangle2.0.6.dmg",
-  "sha": "139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af",
+  "fileName": "Rectangle2.0.7.dmg",
+  "sha": "b01cbc6308cbaa9130c80dd51e326abe404eda78e1485c5f090167270173827a",
   "changelog": "https://github.com/rxhanson/Rectangle/releases",
   "category": "Utilities",
   "publisher": "Rectangle",
-  "previous_version": "2.0.6",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af",
-    "url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.6/Rectangle2.0.6.dmg",
-    "appName": "Rectangle.app",
-    "bundleId": "com.knollsoft.Rectangle"
-  }
+  "previous_version": "2.0.6"
 }

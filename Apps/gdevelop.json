@@ -1,21 +1,21 @@
 {
   "name": "GDevelop",
   "description": "Open-source, cross-platform game engine designed to be used by everyone",
-  "version": "5.6.289",
-  "url": "https://github.com/4ian/GDevelop/releases/download/v5.6.289/GDevelop-5-5.6.289-universal.dmg",
-  "vendor_url": "https://github.com/4ian/GDevelop/releases/download/v5.6.289/GDevelop-5-5.6.289-universal.dmg",
+  "version": "5.7.290",
+  "url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290-universal.dmg",
+  "vendor_url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290-universal.dmg",
   "bundleId": "com.gdevelop-app.ide",
   "homepage": "https://gdevelop.io/",
   "homebrew_cask": "gdevelop",
-  "fileName": "GDevelop-5-5.6.289-universal.dmg",
-  "sha": "7e31f49c5e27f8b3aa578594ec80b32bc66b7a9eb4d7aeb2a55eb925feaba98b",
+  "fileName": "GDevelop-5-5.7.290-universal.dmg",
+  "sha": "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
   "category": "Developer Tools",
   "publisher": "Florian Rival",
   "previous_version": "5.6.289",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "7e31f49c5e27f8b3aa578594ec80b32bc66b7a9eb4d7aeb2a55eb925feaba98b",
-    "url": "https://github.com/4ian/GDevelop/releases/download/v5.6.289/GDevelop-5-5.6.289-universal.dmg",
+    "artifactSha256": "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
+    "url": "https://github.com/4ian/GDevelop/releases/download/v5.7.290/GDevelop-5-5.7.290-universal.dmg",
     "appName": "GDevelop 5.app",
     "bundleId": "com.gdevelop-app.ide"
   }

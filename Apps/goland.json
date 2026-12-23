@@ -21,5 +21,12 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2"
+  "previous_version": "2026.3.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "940c0a160cab3a9b8be21c1c69bb487b67949d704c168e3306307811d451d633",
+    "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg",
+    "appName": "GoLand.app",
+    "bundleId": "com.jetbrains.goland"
+  }
 }

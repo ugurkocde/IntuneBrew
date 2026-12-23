@@ -1,14 +1,14 @@
 {
   "name": "Canva",
   "description": "Design tool",
-  "version": "1.130.0",
-  "url": "https://desktop-release.canva.com/Canva-1.130.0-universal.dmg",
-  "vendor_url": "https://desktop-release.canva.com/Canva-1.130.0-universal.dmg",
+  "version": "1.130.1",
+  "url": "https://desktop-release.canva.com/Canva-1.130.1-universal.dmg",
+  "vendor_url": "https://desktop-release.canva.com/Canva-1.130.1-universal.dmg",
   "bundleId": "com.canva.CanvaDesktop",
   "homepage": "https://www.canva.com/",
   "homebrew_cask": "canva",
-  "fileName": "Canva-1.130.0-universal.dmg",
-  "sha": "b2e04598ca333c22f1274861e31686e1e56ba0de3ba5f90ba77f1074cfaf8ec2",
+  "fileName": "Canva-1.130.1-universal.dmg",
+  "sha": "7ac5cda81aed3620b2d268be615fa36e746b93b1d69f62838a2b6024cdbcf780",
   "changelog": "https://www.canva.com/help/canva-desktop-app/",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:25:36Z",
@@ -22,12 +22,5 @@
   },
   "category": "Design",
   "publisher": "Canva Pty Ltd",
-  "previous_version": "1.130.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "b2e04598ca333c22f1274861e31686e1e56ba0de3ba5f90ba77f1074cfaf8ec2",
-    "url": "https://desktop-release.canva.com/Canva-1.130.0-universal.dmg",
-    "appName": "Canva.app",
-    "bundleId": "com.canva.CanvaDesktop"
-  }
+  "previous_version": "1.130.0"
 }

@@ -1,22 +1,15 @@
 {
   "name": "OmniFocus",
   "description": "Scheduling application focusing on organisation",
-  "version": "4.10.2",
-  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
-  "vendor_url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
+  "version": "4.10.3",
+  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.3.dmg",
+  "vendor_url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.3.dmg",
   "bundleId": "com.omnigroup.OmniFocus4",
   "homepage": "https://www.omnigroup.com/omnifocus/",
   "homebrew_cask": "omnifocus",
-  "fileName": "OmniFocus-4.10.2.dmg",
-  "sha": "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5",
+  "fileName": "OmniFocus-4.10.3.dmg",
+  "sha": "aa354f6d428e682108e833e25ac52174b89d19cb01e2c7009a2e4aed37c8ee1e",
   "category": "Productivity",
   "publisher": "The Omni Group",
-  "previous_version": "4.10.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "6304bb18302be65175b17c4a3ed8125aa61bcbb5b249a2c7e1a021d544e1e4d5",
-    "url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
-    "appName": "OmniFocus.app",
-    "bundleId": "com.omnigroup.OmniFocus4"
-  }
+  "previous_version": "4.10.2"
 }

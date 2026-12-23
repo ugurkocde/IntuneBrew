@@ -1,17 +1,17 @@
 {
   "name": "HEY",
   "description": "Access the HEY email service",
-  "version": "1.3.10",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/hey_1.3.10.pkg",
-  "vendor_url": "https://hey.com/desktop/HEY-1.3.10-arm64-mac.zip",
+  "version": "1.3.11",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9905268baa8aba811da31277cde7d2639d87b02c4b4d20647b5141ab35bfc870/hey_1.3.11.pkg",
+  "vendor_url": "https://hey.com/desktop/HEY-1.3.11-arm64-mac.zip",
   "bundleId": "com.hey.app.desktop",
   "homepage": "https://hey.com/",
-  "fileName": "hey_1.3.10.pkg",
+  "fileName": "hey_1.3.11.pkg",
   "type": "app",
-  "sha": "79d387218500622dec39e8c2155f1732bc259e0af50cf1c88ad70a6a863cd100",
+  "sha": "9905268baa8aba811da31277cde7d2639d87b02c4b4d20647b5141ab35bfc870",
   "previous_version": "1.3.10",
   "category": "Communication",
   "publisher": "Basecamp, LLC",
   "homebrew_cask": "hey-desktop",
-  "vendor_sha256": "63aab4bd632d837697e29b2a0d4278a1b73a02c8710867b22db4b788a276e754"
+  "vendor_sha256": "1d9e557fcc38d24ce1b8d161ae188e8dc963098437f719f7e7f146ebd433d721"
 }
