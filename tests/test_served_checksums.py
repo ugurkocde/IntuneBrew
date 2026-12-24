@@ -116,6 +116,27 @@ class ServedChecksumTests(unittest.TestCase):
                 self.assertEqual(self.report()["failures"], [])
                 self.assertEqual(json.loads(path.read_text())["version"], data["version"])
 
+    def test_wireshark_is_only_a_regular_cask(self):
+        url = "https://formulae.brew.sh/api/cask/wireshark-app.json"
+        self.assertEqual(c.homebrew_cask_urls.count(url), 1)
+        for sources in (c.app_urls, c.pkg_urls, c.pkg_in_dmg_urls, c.pkg_in_pkg_urls):
+            self.assertNotIn(url, sources)
+
+    def test_existing_pkg_in_dmg_becomes_regular_dmg_during_collection(self):
+        data = fixture("wireshark-app", "Wireshark", SHA)
+        data["artifacts"].insert(0, {"pkg": ["Install ChmodBPF.pkg"]})
+        path = self.write_prior(data, type="pkg_in_dmg", vendor_url=data["url"],
+                                url="https://example.test/wireshark.pkg", sha=OTHER_SHA,
+                                fileName="wireshark.pkg")
+        with self.collector([data]):
+            c.main()
+        self.assertEqual(self.report()["failures"], [])
+        entry = json.loads(path.read_text())
+        self.assertNotIn("type", entry)
+        self.assertEqual(entry["url"], data["url"])
+        self.assertEqual(entry["sha"], SHA)
+        self.assertTrue(entry["fileName"].endswith(".dmg"))
+
     def test_existing_dmg_becomes_pkg_in_dmg_during_collection(self):
         data = self.cask("sf-symbols")
         data["name"] = ["SF Symbols"]
