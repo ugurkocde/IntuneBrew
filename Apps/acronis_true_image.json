@@ -4,7 +4,7 @@
   "version": "29.2",
   "url": "https://dl.acronis.com/u/AcronisTrueImage_42065.dmg",
   "vendor_url": "https://dl.acronis.com/u/AcronisTrueImage_42065.dmg",
-  "bundleId": "com.acronis.backup",
+  "bundleId": "com.acronis.CyberProtectHomeOffice",
   "homepage": "https://www.acronis.com/products/true-image/",
   "homebrew_cask": "acronis-true-image",
   "fileName": "AcronisTrueImage_42065.dmg",

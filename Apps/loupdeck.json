@@ -4,7 +4,7 @@
   "version": "6.5.0.429",
   "url": "https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.dmg",
   "vendor_url": "https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.dmg",
-  "bundleId": "com.loupedeck.Loupedeck2",
+  "bundleId": "com.loupedeck.loupedeckApp",
   "homepage": "https://loupedeck.com/",
   "homebrew_cask": "loupedeck",
   "fileName": "LoupedeckInstaller_6.5.0.429.dmg",

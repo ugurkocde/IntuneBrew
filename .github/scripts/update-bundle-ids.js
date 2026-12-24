@@ -26,12 +26,20 @@ const TEMP_DIR = path.join(__dirname, '../temp');
 
 // These app keys belong to EXPECTED_IDS in publish_app_package.py.
 const REVIEWED_PKG_APPS = new Set([
+  'acronis_true_image',
   'adobe_acrobat_reader',
+  'adobe_digital_editions',
   'blurscreen',
+  'dingtalk',
   'gpg_suite',
   'jabra_direct',
+  'karabiner_elements',
+  'loupdeck',
   'omnissa_horizon_client',
   'simplysign_desktop',
+  'splashtop_business',
+  'syncovery',
+  'zwift',
 ]);
 
 // How many days before we re-verify an app's bundle ID
