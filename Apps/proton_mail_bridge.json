@@ -11,5 +11,12 @@
   "sha": "5c33718a260c9f1ace35e8a885275a3eb3641ff8ba9bd3aea499d1023e7dc1bd",
   "category": "Productivity",
   "publisher": "Proton AG",
-  "previous_version": "3.27.3"
+  "previous_version": "3.27.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5c33718a260c9f1ace35e8a885275a3eb3641ff8ba9bd3aea499d1023e7dc1bd",
+    "url": "https://github.com/ProtonMail/proton-bridge/releases/download/v3.27.3/Bridge-Installer.dmg",
+    "appName": "Proton Mail Bridge.app",
+    "bundleId": "com.protonmail.bridge"
+  }
 }

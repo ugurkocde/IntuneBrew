@@ -13,7 +13,5 @@
   "sha": "94d803d91d60b99628ef111470c247875bcf7884e9ff8bb61a2e280823e68d4d",
   "category": "Utilities",
   "publisher": "GN Audio A/S",
-  "previous_version": "8.5.32302",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging uses a bundle ID that does not belong to the app."
+  "previous_version": "8.5.32302"
 }

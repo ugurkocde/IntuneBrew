@@ -24,7 +24,5 @@
   },
   "category": "Productivity",
   "publisher": "Adobe Inc.",
-  "previous_version": "26.003.22210",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging uses a bundle ID that does not belong to the app."
+  "previous_version": "26.003.22210"
 }

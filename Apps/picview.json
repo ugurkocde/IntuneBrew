@@ -11,5 +11,12 @@
   "sha": "9d01b74a6ec4e8cb3903f0b6a0a83226aad9533926bda171c256451f7a659c06",
   "category": "Media",
   "publisher": "PicView",
-  "previous_version": "5.3.1"
+  "previous_version": "5.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9d01b74a6ec4e8cb3903f0b6a0a83226aad9533926bda171c256451f7a659c06",
+    "url": "https://github.com/Ruben2776/PicView/releases/download/5.3.1/PicView-5.3.1-macOS-arm64.dmg",
+    "appName": "PicView.app",
+    "bundleId": "com.ruben2776.picview"
+  }
 }

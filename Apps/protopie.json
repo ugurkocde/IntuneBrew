@@ -11,5 +11,12 @@
   "sha": "2ec743a2d0c6cdc5f3e58b0ee696b56be74408ad205c4aa031c16876adf43853",
   "category": "Design",
   "publisher": "ProtoPie GmbH",
-  "previous_version": "10.7.0"
+  "previous_version": "10.7.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2ec743a2d0c6cdc5f3e58b0ee696b56be74408ad205c4aa031c16876adf43853",
+    "url": "https://release.protopie.io/ProtoPie-10.7.0-universal.dmg",
+    "appName": "ProtoPie.app",
+    "bundleId": "io.protopie"
+  }
 }

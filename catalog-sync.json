@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-24T16:22:26.576083Z",
-  "lastFullSyncAt": "2026-12-24T16:22:26.576083Z",
+  "lastPublishedAt": "2026-12-24T17:44:48.810393Z",
+  "lastFullSyncAt": "2026-12-24T17:44:48.810393Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -94,6 +94,10 @@
       "stage": "collection"
     },
     {
+      "app": "orca_slicer",
+      "stage": "collection"
+    },
+    {
       "app": "prusaslicer",
       "stage": "collection"
     },
@@ -162,10 +166,10 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1128,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51621063866",
+  "appCount": 1131,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51632763969",
   "identityBackfill": {
-    "lastAttempted": "openshot-video-editor"
+    "lastAttempted": "vuescan"
   },
   "checksumVerification": {
     "verified": {
@@ -1547,7 +1551,7 @@
       }
     },
     "lastSwept": "kicad",
-    "verifiedCount": 8,
+    "verifiedCount": 2,
     "deferredCount": 0
   }
 }

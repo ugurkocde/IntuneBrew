@@ -18,9 +18,9 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1128-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1131-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -708,9 +708,10 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-24T16:22:26.576083Z*
+*Last checked: 2026-12-24T17:44:48.810393Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
@@ -727,7 +728,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | tuple | 4.0.7 | 4.0.8 |
 | unsloth desktop | 0.1.941-beta | 0.1.942-beta |
 
-39 app updates could not be published. See [catalog sync status](catalog-sync.json).
+40 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -773,6 +774,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/actual.png' width='32' height='32'> Actual | 26.12.0 |
 | <img src='Logos/adium.png' width='32' height='32'> Adium | 1.5.10.4 |
 | <img src='Logos/adobe_acrobat_pro_dc.png' width='32' height='32'> Adobe Acrobat Pro DC | 26.003.22210 |
+| <img src='Logos/adobe_acrobat_reader.png' width='32' height='32'> Adobe Acrobat Reader | 26.003.22210 |
 | <img src='Logos/adobe_creative_cloud.png' width='32' height='32'> Adobe Creative Cloud | 6.11.1.1.9 |
 | <img src='Logos/advanced_renamer.png' width='32' height='32'> Advanced Renamer | 4.30 |
 | <img src='Logos/affinity.png' width='32' height='32'> Affinity | 3.3.4 |
@@ -878,6 +880,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/blockblock.png' width='32' height='32'> BlockBlock | 2.5.2 |
 | <img src='Logos/bluej.png' width='32' height='32'> BlueJ | 6.0.1 |
 | <img src='Logos/bluewallet.png' width='32' height='32'> BlueWallet | 8.0.2 |
+| <img src='Logos/blurscreen.png' width='32' height='32'> BlurScreen | 1.0 |
 | <img src='Logos/boltai.png' width='32' height='32'> BoltAI | 1.36.5 |
 | <img src='Logos/boltai_2.png' width='32' height='32'> BoltAI 2 | 3.2.2 |
 | <img src='Logos/bome_network.png' width='32' height='32'> Bome Network | 1.8.0 |
@@ -1216,6 +1219,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/istherenet.png' width='32' height='32'> IsThereNet | 1.7.3 |
 | <img src='Logos/iterm2.png' width='32' height='32'> iTerm2 | 3.7.10 |
 | <img src='Logos/itsycal.png' width='32' height='32'> Itsycal | 0.29.0 |
+| <img src='Logos/jabra_direct.png' width='32' height='32'> Jabra Direct | 8.5.32302 |
 | <img src='Logos/jami.png' width='32' height='32'> Jami | 2.43 |
 | <img src='Logos/jamie.png' width='32' height='32'> Jamie | 5.8.2 |
 | <img src='Logos/jasp.png' width='32' height='32'> JASP | 0.99 |
