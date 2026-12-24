@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1163-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1162-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -844,7 +844,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/android_ndk.png' width='32' height='32'> Android NDK | 30 |
 | <img src='Logos/android_sdk_commandline_tools.png' width='32' height='32'> Android SDK Command-line Tools | 17093898 |
 | <img src='Logos/android_sdk_platformtools.png' width='32' height='32'> Android SDK Platform-Tools | 37.0.3 |
-| <img src='Logos/android_studio.png' width='32' height='32'> Android Studio | 2026.2.1.8 |
 | <img src='Logos/anki.png' width='32' height='32'> Anki | 26.11 |
 | <img src='Logos/another_redis_desktop_manager.png' width='32' height='32'> Another Redis Desktop Manager | 1.7.6 |
 | <img src='Logos/antinote.png' width='32' height='32'> Antinote | 2.1.3 |

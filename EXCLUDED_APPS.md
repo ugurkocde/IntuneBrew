@@ -14,6 +14,7 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Autodesk Fusion 360 | Public download is a bootstrap app, not the required deployable installer. |
 | Send to Kindle | Vendor download returns HTTP 403. |
 | Avast Secure Browser | Vendor installer returns HTTP 404. |
+| Android Studio | Temporarily withdrawn. Intune detection fails because the catalog version differs from the version in the app bundle. Historical metadata is retained. |
 | Contexts | Vendor installer fails TLS validation. |
 | jamovi | Vendor installer redirects to an HTML error page. |
 | BusyContacts | Published artifact contains AppleDouble metadata instead of a macOS installer. |

@@ -55,7 +55,6 @@
     "android_ndk": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/android_ndk.json",
     "android_sdk_commandline_tools": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/android_sdk_commandline_tools.json",
     "android_sdk_platformtools": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/android_sdk_platformtools.json",
-    "android_studio": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/android_studio.json",
     "anki": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/anki.json",
     "another_redis_desktop_manager": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/another_redis_desktop_manager.json",
     "antinote": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/antinote.json",

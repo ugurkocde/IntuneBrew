@@ -569,6 +569,46 @@ class PrefetchTests(unittest.TestCase):
         collect_app_info.cask_cache.clear()
         del collect_app_info.filename_collisions[:]
 
+    def test_withdrawal_survives_collection_and_publication_until_removed(self):
+        import publish_catalog
+
+        studio = "https://formulae.brew.sh/api/cask/android-studio.json"
+        healthy = "https://formulae.brew.sh/api/cask/tailscale.json"
+        studio_data = dict(TAILSCALE_PAYLOAD, name=["Android Studio"], version="2026.2.1.8",
+                           url="https://example.com/android-studio.dmg", sha256="0" * 64)
+        session = CountingSession({healthy: cask_response(dict(TAILSCALE_PAYLOAD, sha256="0" * 64))})
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            run_collector(directory, [studio, healthy], session),
+            patch.dict(os.environ, {"CATALOG_COLLECTION_REPORT": "collection-report.json"}),
+        ):
+            Path("Apps").mkdir()
+            path = Path("Apps/android_studio.json")
+            path.write_text(json.dumps(dict(name="Android Studio", homebrew_cask="android-studio",
+                                            version=studio_data["version"], bundleId="com.google.android.studio")))
+            healthy_path = Path("Apps/tailscale.json")
+            healthy_path.write_text(json.dumps(dict(CASK_INFO[healthy], version="1.79.0")))
+
+            for response in (cask_response(studio_data), cask_response(status_code=503)):
+                session.responses[studio] = response
+                collect_app_info.main()
+                self.assertEqual(json.loads(Path("collection-report.json").read_text())["failures"], [])
+                data = json.loads(path.read_text())
+                self.assertTrue(data["deprecated"])
+                self.assertEqual(data["deprecation_reason"], collect_app_info.WITHDRAWN_CASKS["android-studio"])
+                publish_catalog.publish()
+                self.assertEqual(list(json.loads(Path("supported_apps.json").read_text())), ["tailscale"])
+                self.assertEqual(json.loads(healthy_path.read_text())["version"], TAILSCALE_PAYLOAD["version"])
+
+            session.responses[studio] = cask_response(studio_data)
+            with patch.dict(collect_app_info.WITHDRAWN_CASKS, {}, clear=True):
+                collect_app_info.main()
+            restored = json.loads(path.read_text())
+            self.assertNotIn("deprecated", restored)
+            self.assertNotIn("deprecation_reason", restored)
+            publish_catalog.publish()
+            self.assertIn("android_studio", json.loads(Path("supported_apps.json").read_text()))
+
     def test_rstudio_preserves_embedded_build_version(self):
         url = "https://formulae.brew.sh/api/cask/rstudio.json"
         collect_app_info.cask_cache[url] = {
