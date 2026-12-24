@@ -12,5 +12,12 @@
   "changelog": "https://github.com/obsidianmd/obsidian-releases/releases",
   "category": "Productivity",
   "publisher": "Obsidian",
-  "previous_version": "1.15.1"
+  "previous_version": "1.16.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fbe15c03e21526a54c8a770de4abbb3fa8b9771bdb8db5a6084c6b0ec50ec81c",
+    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
+    "appName": "Obsidian.app",
+    "bundleId": "md.obsidian"
+  }
 }

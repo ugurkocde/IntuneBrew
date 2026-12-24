@@ -11,7 +11,7 @@
   "sha": "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
   "category": "Developer Tools",
   "publisher": "Florian Rival",
-  "previous_version": "5.6.289",
+  "previous_version": "5.7.290",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",

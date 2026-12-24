@@ -1,15 +1,22 @@
 {
   "name": "OpenWork",
   "description": "Unofficial desktop GUI for OpenCode",
-  "version": "0.18.82",
-  "url": "https://github.com/different-ai/openwork/releases/download/v0.18.82/openwork-mac-arm64-0.18.82.dmg",
-  "vendor_url": "https://github.com/different-ai/openwork/releases/download/v0.18.82/openwork-mac-arm64-0.18.82.dmg",
+  "version": "0.18.83",
+  "url": "https://github.com/different-ai/openwork/releases/download/v0.18.83/openwork-mac-arm64-0.18.83.dmg",
+  "vendor_url": "https://github.com/different-ai/openwork/releases/download/v0.18.83/openwork-mac-arm64-0.18.83.dmg",
   "bundleId": "com.differentai.openwork",
   "homepage": "https://openworklabs.com/",
   "homebrew_cask": "openwork",
-  "fileName": "openwork-mac-arm64-0.18.82.dmg",
-  "sha": "01b7f4f7dfaf2cb82b66b2092af09be9c3d011ca5a52c9a41cf42121a8b7bc9e",
+  "fileName": "openwork-mac-arm64-0.18.83.dmg",
+  "sha": "d295878cd528d5ac01b6287ffce332a1931b18e6b7946eb2a5465395c01b41f0",
   "category": "Developer Tools",
   "publisher": "OpenWork Labs",
-  "previous_version": "0.18.81"
+  "previous_version": "0.18.82",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d295878cd528d5ac01b6287ffce332a1931b18e6b7946eb2a5465395c01b41f0",
+    "url": "https://github.com/different-ai/openwork/releases/download/v0.18.83/openwork-mac-arm64-0.18.83.dmg",
+    "appName": "OpenWork.app",
+    "bundleId": "com.differentai.openwork"
+  }
 }

@@ -1,22 +1,15 @@
 {
   "name": "TablePlus",
   "description": "Native GUI tool for relational databases",
-  "version": "27.5.0",
-  "url": "https://files.tableplus.com/macos/862/TablePlus.dmg",
-  "vendor_url": "https://files.tableplus.com/macos/862/TablePlus.dmg",
+  "version": "27.6.0",
+  "url": "https://files.tableplus.com/macos/868/TablePlus.dmg",
+  "vendor_url": "https://files.tableplus.com/macos/868/TablePlus.dmg",
   "bundleId": "com.tinyapp.TablePlus",
   "homepage": "https://tableplus.com/",
   "homebrew_cask": "tableplus",
   "fileName": "TablePlus.dmg",
-  "sha": "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf",
+  "sha": "b563ee155a2f6d740f41a69dfdc9ab72d1944b1e071c481433ac3c62e4dd8637",
   "category": "Developer Tools",
   "publisher": "TablePlus",
-  "previous_version": "27.5.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "42d045053c9cbf0e07cde39449557f3c1a72b1482bf0ba714ecac60863dcf8cf",
-    "url": "https://files.tableplus.com/macos/862/TablePlus.dmg",
-    "appName": "TablePlus.app",
-    "bundleId": "com.tinyapp.TablePlus"
-  }
+  "previous_version": "27.5.0"
 }

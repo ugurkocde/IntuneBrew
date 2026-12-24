@@ -18,9 +18,9 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1164-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1163-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -704,74 +704,64 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-23T01:02:34.535166Z*
+*Last checked: 2026-12-24T01:01:24.805203Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| activitywatch | 0.14.4 | 0.14.5 |
-| aircall workspace | 1.19.22 | 1.19.23 |
-| apidog | 2.8.58 | 2.8.59 |
-| apifox | 2.8.58 | 2.8.59 |
-| basecamp | 5.2.6 | 5.2.7 |
-| beekeeper studio | 6.3.5 | 6.3.6 |
-| bettertouchtool | 6.1247 | 6.1253 |
-| boltai 2 | 3.2.0 | 3.2.1 |
-| canva | 1.130.0 | 1.130.1 |
-| chatgpt | 26.1215.41732 | 26.1218.42203 |
-| claude | 19.39161.7 | 19.56994.1 |
-| cleanmymac | 5.7.7 | 5.8.0 |
-| clop | 3.8.9 | 3.8.11 |
-| dia | 1.62.2 | 1.63.0 |
-| dockdoor | 1.42.6 | 1.42.7 |
-| dockview | 2.6.9 | 2.7.0 |
-| enpass | 6.12.8.2837 | 6.14.0.2915 |
-| gdevelop | 5.6.289 | 5.7.290 |
-| grandperspective | 3.8.2 | 3.8.3 |
-| granola | 7.971.4 | 7.971.5 |
-| headlamp | 0.46.0 | 0.47.0 |
-| hepta | 1.120.0 | 1.120.1 |
-| hey | 1.3.10 | 1.3.11 |
-| imazing | 3.7.0 | 3.7.2 |
-| kiro | 1.7.61 | 1.7.76 |
-| langdock | 1.1.11 | 1.1.12 |
-| libreoffice | 26.8.3.1 | 26.8.4.1 |
-| magnific desktop | 2.0.8 | 2.0.9 |
-| melodics | 5.1.24 | 5.1.47 |
-| milanote | 3.18.158 | 3.18.160 |
-| mitmproxy | 12.3.1 | 12.3.2 |
-| mixxx | 2.6.0 | 2.6.1 |
-| nextcloud | 35.0.6 | 35.0.7 |
-| obsidian | 1.15.1 | 1.16.2 |
-| omnifocus | 4.10.2 | 4.10.3 |
-| opencode | 2.6.6 | 2.6.7 |
-| openvpn connect client | 3.9.1 | 3.9.2 |
-| openwork | 0.18.81 | 0.18.82 |
-| orion browser | 1.1.5 | 1.1.6 |
-| pale moon | 35.1.0 | 35.1.1 |
-| paseo | 0.22.2 | 0.22.3 |
-| picview | 5.3.0 | 5.3.1 |
-| pitch | 2.158.0-stable.5 | 2.159.0-stable.1 |
-| postman | 12.41.7 | 12.42.2 |
-| proton mail | 1.16.1 | 1.17.0 |
-| proton mail bridge | 3.27.2 | 3.27.3 |
-| qgis | 4.4.0 | 4.4.1 |
-| quarto | 1.11.9 | 1.11.10 |
-| rectangle | 2.0.6 | 2.0.7 |
-| rectangle pro | 3.107 | 3.108 |
-| responsively | 2.0.0 | 2.0.1 |
-| rive | 0.9.1224 | 0.9.1325 |
-| santa | 2026.10 | 2026.11 |
-| simplenote | 2.27.2 | 2.27.3 |
-| teamviewer | 15.85.3 | 15.85.6 |
-| tuple | 4.0.6 | 4.0.7 |
-| unity hub | 4.0.3 | 4.0.4 |
-| unsloth desktop | 0.1.939-beta | 0.1.940-beta |
-| zoom | 7.2.5.90525 | 7.3.0.93366 |
-| zotero | 10.0.11 | 11.0 |
+| adguard | 2.20.5.2645 | 2.20.6.2652 |
+| akiflow | 2.88.5 | 2.88.9 |
+| amie | 261216.0.0 | 261223.1.0 |
+| android sdk commandline tools | 15859902 | 17093898 |
+| appflowy | 0.15.3 | 0.16.0 |
+| beeper | 4.3.448 | 4.3.462 |
+| betterdisplay | 5.4.1 | 5.4.2 |
+| boltai 2 | 3.2.1 | 3.2.2 |
+| camunda modeler | 5.54.0 | 5.55.0 |
+| chatgpt | 26.1218.42203 | 26.1218.51550 |
+| clion | 2026.3.2 | 2026.3.2.1 |
+| codex cli | 0.179.0 | 0.180.0 |
+| dorico | 6.2.31 | 6.2.51 |
+| fathom | 3.16.0 | 3.17.0 |
+| fellow | 5.7.37 | 5.7.40 |
+| google antigravity | 2.42.0 | 2.43.0 |
+| houdahspot | 6.9.1 | 7.0 |
+| http toolkit | 1.27.4 | 1.28.0 |
+| insta360 studio | 6.0.8 | 6.1.2 |
+| linphone | 6.2.5 | 6.2.6 |
+| markdown preview | 0.0.78 | 0.0.79 |
+| masscode | 6.5.0 | 6.5.1 |
+| milanote | 3.18.160 | 3.18.161 |
+| mongodb compass | 1.54.1 | 1.55.0 |
+| motrix | 2.7.1 | 2.7.2 |
+| mqttx | 1.13.3 | 1.14.1 |
+| multiviewer | 2.18.0 | 2.18.1 |
+| mysql workbench | 26.10.0 | 26.10.0.1 |
+| one switch | 1.35.4 | 2.0 |
+| openwork | 0.18.82 | 0.18.83 |
+| paseo | 0.22.3 | 0.22.4 |
+| pdf expert | 3.13.6 | 3.13.8 |
+| pingplotter | 5.28.2 | 5.28.3 |
+| pitch | 2.159.0-stable.1 | 2.159.0-stable.2 |
+| postman | 12.42.2 | 12.42.3 |
+| remnote | 1.30.18 | 1.30.24 |
+| reqable | 3.3.19 | 3.3.20 |
+| rubymine | 2026.3.2 | 2026.3.2.1 |
+| surge | 6.13.0 | 6.13.1 |
+| synology drive | 4.2.1 | 4.0.4 |
+| tableplus | 27.5.0 | 27.6.0 |
+| tabtab | 2.2.8 | 2.2.9 |
+| texshop | 6.00 | 6.01 |
+| thaw | 3.0.1 | 3.0.2 |
+| unsloth desktop | 0.1.940-beta | 0.1.941-beta |
+| vox | 3.8.1 | 3.8.2 |
+| wealthfolio | 3.14.0 | 3.14.1 |
+| weasis | 4.8.1 | 4.8.2 |
+| zen browser | 1.27.1b | 1.28b |
 
-40 app updates could not be published. See [catalog sync status](catalog-sync.json).
+43 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -816,7 +806,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/activedock.png' width='32' height='32'> ActiveDock | 2.884 |
 | <img src='Logos/activitywatch.png' width='32' height='32'> ActivityWatch | 0.14.5 |
 | <img src='Logos/actual.png' width='32' height='32'> Actual | 26.12.0 |
-| <img src='Logos/adguard.png' width='32' height='32'> AdGuard | 2.20.5.2645 |
+| <img src='Logos/adguard.png' width='32' height='32'> AdGuard | 2.20.6.2652 |
 | <img src='Logos/adium.png' width='32' height='32'> Adium | 1.5.10.4 |
 | <img src='Logos/adlock.png' width='32' height='32'> AdLock | 2.2.0.9 |
 | <img src='Logos/adobe_acrobat_pro_dc.png' width='32' height='32'> Adobe Acrobat Pro DC | 26.003.22210 |
@@ -836,7 +826,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/airtable.png' width='32' height='32'> Airtable | 1.7.4 |
 | <img src='Logos/airtame.png' width='32' height='32'> Airtame | 4.16.1 |
 | <img src='Logos/airy.png' width='32' height='32'> Airy | 3.29.2 |
-| <img src='Logos/akiflow.png' width='32' height='32'> Akiflow | 2.88.5 |
+| <img src='Logos/akiflow.png' width='32' height='32'> Akiflow | 2.88.9 |
 | <img src='Logos/alcove.png' width='32' height='32'> Alcove | 1.7.11 |
 | <img src='Logos/aldente.png' width='32' height='32'> AlDente | 1.40.3 |
 | <img src='Logos/alfred.png' width='32' height='32'> Alfred | 6.0.6 |
@@ -849,10 +839,10 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/amazon_music.png' width='32' height='32'> Amazon Music | 9.5.2.2478 |
 | <img src='Logos/amazon_workspaces.png' width='32' height='32'> Amazon Workspaces | 5.33.1.6190 |
 | <img src='Logos/amethyst.png' width='32' height='32'> Amethyst | 0.25.1 |
-| <img src='Logos/amie.png' width='32' height='32'> Amie | 261216.0.0 |
+| <img src='Logos/amie.png' width='32' height='32'> Amie | 261223.1.0 |
 | <img src='Logos/android_file_transfer.png' width='32' height='32'> Android File Transfer | 5071136 |
 | <img src='Logos/android_ndk.png' width='32' height='32'> Android NDK | 30 |
-| <img src='Logos/android_sdk_commandline_tools.png' width='32' height='32'> Android SDK Command-line Tools | 15859902 |
+| <img src='Logos/android_sdk_commandline_tools.png' width='32' height='32'> Android SDK Command-line Tools | 17093898 |
 | <img src='Logos/android_sdk_platformtools.png' width='32' height='32'> Android SDK Platform-Tools | 37.0.3 |
 | <img src='Logos/android_studio.png' width='32' height='32'> Android Studio | 2026.2.1.8 |
 | <img src='Logos/anki.png' width='32' height='32'> Anki | 26.11 |
@@ -864,7 +854,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/apidog.png' width='32' height='32'> Apidog | 2.8.59 |
 | <img src='Logos/apifox.png' width='32' height='32'> Apifox | 2.8.59 |
 | <img src='Logos/apparency.png' width='32' height='32'> Apparency | 3.5 |
-| <img src='Logos/appflowy.png' width='32' height='32'> AppFlowy | 0.15.3 |
+| <img src='Logos/appflowy.png' width='32' height='32'> AppFlowy | 0.16.0 |
 | <img src='Logos/appgate_sdp_client_for_macos.png' width='32' height='32'> AppGate SDP Client for macOS | 7.0.0 |
 | <img src='Logos/applite.png' width='32' height='32'> Applite | 1.4.2 |
 | <img src='Logos/aptible_toolbelt.png' width='32' height='32'> Aptible Toolbelt | 1.1.0 |
@@ -901,9 +891,9 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/bdash.png' width='32' height='32'> Bdash | 1.36.0 |
 | <img src='Logos/beaver_notes.png' width='32' height='32'> Beaver Notes | 5.0.2 |
 | <img src='Logos/beekeeper_studio.png' width='32' height='32'> Beekeeper Studio | 6.3.6 |
-| <img src='Logos/beeper.png' width='32' height='32'> Beeper | 4.3.448 |
+| <img src='Logos/beeper.png' width='32' height='32'> Beeper | 4.3.462 |
 | <img src='Logos/berkeley_open_infrastructure_for_network_computing.png' width='32' height='32'> Berkeley Open Infrastructure for Network Computing | 8.2.11 |
-| <img src='Logos/betterdisplay.png' width='32' height='32'> BetterDisplay | 5.4.1 |
+| <img src='Logos/betterdisplay.png' width='32' height='32'> BetterDisplay | 5.4.2 |
 | <img src='Logos/bettermouse.png' width='32' height='32'> BetterMouse | 1.7 |
 | <img src='Logos/bettertouchtool.png' width='32' height='32'> BetterTouchTool | 6.1253 |
 | <img src='Logos/betterzip.png' width='32' height='32'> BetterZip | 6.2.1 |
@@ -932,7 +922,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/bluewallet.png' width='32' height='32'> BlueWallet | 8.0.2 |
 | <img src='Logos/blurscreen.png' width='32' height='32'> BlurScreen | 1.0 |
 | <img src='Logos/boltai.png' width='32' height='32'> BoltAI | 1.36.5 |
-| <img src='Logos/boltai_2.png' width='32' height='32'> BoltAI 2 | 3.2.1 |
+| <img src='Logos/boltai_2.png' width='32' height='32'> BoltAI 2 | 3.2.2 |
 | <img src='Logos/bome_network.png' width='32' height='32'> Bome Network | 1.8.0 |
 | <img src='Logos/boom_3d.png' width='32' height='32'> Boom 3D | 3.0.0 |
 | <img src='Logos/boop.png' width='32' height='32'> Boop | 1.4.0 |
@@ -955,7 +945,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/calibrite_profiler.png' width='32' height='32'> calibrite PROFILER | 3.1.3 |
 | <img src='Logos/calmly_writer.png' width='32' height='32'> Calmly Writer | 2.0.66 |
 | <img src='Logos/camtasia.png' width='32' height='32'> Camtasia | 2027.0.3 |
-| <img src='Logos/camunda_modeler.png' width='32' height='32'> Camunda Modeler | 5.54.0 |
+| <img src='Logos/camunda_modeler.png' width='32' height='32'> Camunda Modeler | 5.55.0 |
 | <img src='Logos/canva.png' width='32' height='32'> Canva | 1.130.1 |
 | <img src='Logos/capacities.png' width='32' height='32'> Capacities | 1.75.3 |
 | <img src='Logos/capcut.png' width='32' height='32'> CapCut | 9.5.0.4590 |
@@ -970,7 +960,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/chalk.png' width='32' height='32'> Chalk | 1.7.5 |
 | <img src='Logos/charles.png' width='32' height='32'> Charles | 5.2.4 |
 | <img src='Logos/charmstone.png' width='32' height='32'> Charmstone | 1.46 |
-| <img src='Logos/chatgpt.png' width='32' height='32'> ChatGPT | 26.1218.42203 |
+| <img src='Logos/chatgpt.png' width='32' height='32'> ChatGPT | 26.1218.51550 |
 | <img src='Logos/chatgpt_classic.png' width='32' height='32'> ChatGPT Classic | 1.2026.184 |
 | <img src='Logos/chatwise.png' width='32' height='32'> ChatWise | 26.9.1 |
 | <img src='Logos/chatwork.png' width='32' height='32'> ChatWork | 2.26.0 |
@@ -991,7 +981,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/cleanshot.png' width='32' height='32'> CleanShot | 5.0.5 |
 | <img src='Logos/clickshare.png' width='32' height='32'> ClickShare | 4.52.0 |
 | <img src='Logos/clickup.png' width='32' height='32'> ClickUp | 3.5.484 |
-| <img src='Logos/clion.png' width='32' height='32'> CLion | 2026.3.2 |
+| <img src='Logos/clion.png' width='32' height='32'> CLion | 2026.3.2.1 |
 | <img src='Logos/clipbook.png' width='32' height='32'> ClipBook | 2.7.2 |
 | <img src='Logos/clipgrab.png' width='32' height='32'> ClipGrab | 3.9.16 |
 | <img src='Logos/clipy.png' width='32' height='32'> Clipy | 1.4.2 |
@@ -1005,7 +995,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/coconutbattery.png' width='32' height='32'> coconutBattery | 4.5.0 |
 | <img src='Logos/codeedit.png' width='32' height='32'> CodeEdit | 0.3.6 |
 | <img src='Logos/coderunner.png' width='32' height='32'> CodeRunner | 4.6 |
-| ❌ Codex CLI | 0.179.0 |
+| ❌ Codex CLI | 0.180.0 |
 | <img src='Logos/coherence_x.png' width='32' height='32'> Coherence X | 5.1.4 |
 | <img src='Logos/colorsnapper_2.png' width='32' height='32'> ColorSnapper 2 | 1.7.1 |
 | <img src='Logos/colorwell.png' width='32' height='32'> ColorWell | 8.2.1 |
@@ -1073,7 +1063,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/dockfix.png' width='32' height='32'> DockFix | 5.6.1 |
 | <img src='Logos/dockside.png' width='32' height='32'> Dockside | 2.9.49 |
 | <img src='Logos/dockview.png' width='32' height='32'> DockView | 2.7.0 |
-| <img src='Logos/dorico.png' width='32' height='32'> Dorico | 6.2.31 |
+| <img src='Logos/dorico.png' width='32' height='32'> Dorico | 6.2.51 |
 | <img src='Logos/dosbox.png' width='32' height='32'> DOSBox | 0.74-3 |
 | <img src='Logos/doughnut.png' width='32' height='32'> Doughnut | 2.0.1 |
 | <img src='Logos/douyin.png' width='32' height='32'> Douyin | 8.8.1 |
@@ -1139,8 +1129,8 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/farrago.png' width='32' height='32'> Farrago | 2.2.1 |
 | <img src='Logos/fastmail.png' width='32' height='32'> Fastmail | 1.9.0 |
 | <img src='Logos/fastscripts.png' width='32' height='32'> FastScripts | 3.3.9 |
-| <img src='Logos/fathom.png' width='32' height='32'> Fathom | 3.16.0 |
-| <img src='Logos/fellow.png' width='32' height='32'> Fellow | 5.7.37 |
+| <img src='Logos/fathom.png' width='32' height='32'> Fathom | 3.17.0 |
+| <img src='Logos/fellow.png' width='32' height='32'> Fellow | 5.7.40 |
 | <img src='Logos/ferdium.png' width='32' height='32'> Ferdium | 7.2.3 |
 | <img src='Logos/figma.png' width='32' height='32'> Figma | 126.13.7 |
 | <img src='Logos/file_juicer.png' width='32' height='32'> File Juicer | 4.115 |
@@ -1209,7 +1199,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/goland.png' width='32' height='32'> Goland | 2026.3.2 |
 | <img src='Logos/goodsync.png' width='32' height='32'> GoodSync | 12.11.11 |
 | <img src='Logos/google_ads_editor.png' width='32' height='32'> Google Ads Editor | 2.13 |
-| <img src='Logos/google_antigravity.png' width='32' height='32'> Google Antigravity | 2.42.0 |
+| <img src='Logos/google_antigravity.png' width='32' height='32'> Google Antigravity | 2.43.0 |
 | <img src='Logos/google_chrome.png' width='32' height='32'> Google Chrome | 159.0.8154.113 |
 | <img src='Logos/google_drive.png' width='32' height='32'> Google Drive | 135.0.1 |
 | <img src='Logos/google_earth_pro.png' width='32' height='32'> Google Earth Pro | 7.3.7.1463 |
@@ -1247,9 +1237,9 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | ❌ Hopper Disassembler | 6.6.0 |
 | <img src='Logos/hoppscotch.png' width='32' height='32'> Hoppscotch | 26.9.0-0 |
 | <img src='Logos/hot.png' width='32' height='32'> Hot | 1.9.4 |
-| <img src='Logos/houdahspot.png' width='32' height='32'> HoudahSpot | 6.9.1 |
+| <img src='Logos/houdahspot.png' width='32' height='32'> HoudahSpot | 7.0 |
 | <img src='Logos/hp_easy_admin.png' width='32' height='32'> HP Easy Admin | 2.17.1 |
-| <img src='Logos/http_toolkit.png' width='32' height='32'> HTTP Toolkit | 1.27.4 |
+| <img src='Logos/http_toolkit.png' width='32' height='32'> HTTP Toolkit | 1.28.0 |
 | <img src='Logos/hyperkey.png' width='32' height='32'> Hyperkey | 1.60 |
 | <img src='Logos/ibm_aspera_connect.png' width='32' height='32'> IBM Aspera Connect | 4.2.13.820 |
 | <img src='Logos/ice.png' width='32' height='32'> Ice | 0.11.12 |
@@ -1267,7 +1257,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/input_source_pro.png' width='32' height='32'> Input Source Pro | 2.14.0 |
 | <img src='Logos/insomnia.png' width='32' height='32'> Insomnia | 13.5.0 |
 | <img src='Logos/insta360_link_controller.png' width='32' height='32'> Insta360 Link Controller | 2.2.5 |
-| <img src='Logos/insta360_studio.png' width='32' height='32'> Insta360 Studio | 6.0.8 |
+| <img src='Logos/insta360_studio.png' width='32' height='32'> Insta360 Studio | 6.1.2 |
 | <img src='Logos/integrity.png' width='32' height='32'> Integrity | 12.13.1 |
 | <img src='Logos/intellidock.png' width='32' height='32'> IntelliDock | 1.0 |
 | <img src='Logos/intellij_idea_ultimate.png' width='32' height='32'> IntelliJ IDEA Ultimate | 2026.3.2 |
@@ -1331,7 +1321,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/lightburn.png' width='32' height='32'> LightBurn | 2.2.02 |
 | <img src='Logos/linear.png' width='32' height='32'> Linear | 1.28.13 |
 | <img src='Logos/linearmouse.png' width='32' height='32'> LinearMouse | 0.14.0 |
-| ❌ Linphone | 6.2.5 |
+| ❌ Linphone | 6.2.6 |
 | <img src='Logos/little_snitch.png' width='32' height='32'> Little Snitch | 7.0 |
 | <img src='Logos/lm_studio.png' width='32' height='32'> LM Studio | 0.4.32+3 |
 | <img src='Logos/local.png' width='32' height='32'> Local | 10.2.0 |
@@ -1373,11 +1363,11 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/malwarebytes_for_mac.png' width='32' height='32'> Malwarebytes for Mac | 5.31.1.4442 |
 | <img src='Logos/mamp.png' width='32' height='32'> MAMP | 7.6 |
 | <img src='Logos/marginnote.png' width='32' height='32'> MarginNote | 5.0.4 |
-| <img src='Logos/markdown_preview.png' width='32' height='32'> Markdown Preview | 0.0.78 |
+| <img src='Logos/markdown_preview.png' width='32' height='32'> Markdown Preview | 0.0.79 |
 | <img src='Logos/markedit.png' width='32' height='32'> MarkEdit | 1.38.0 |
 | <img src='Logos/marsedit.png' width='32' height='32'> MarsEdit | 5.4.8 |
 | <img src='Logos/marta_file_manager.png' width='32' height='32'> Marta File Manager | 0.8.2 |
-| <img src='Logos/masscode.png' width='32' height='32'> massCode | 6.5.0 |
+| <img src='Logos/masscode.png' width='32' height='32'> massCode | 6.5.1 |
 | <img src='Logos/mattermost.png' width='32' height='32'> Mattermost | 6.4.3 |
 | <img src='Logos/mediainfo.png' width='32' height='32'> MediaInfo | 26.12 |
 | <img src='Logos/medis.png' width='32' height='32'> Medis | 2.16.1 |
@@ -1410,7 +1400,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/microsoft_word.png' width='32' height='32'> Microsoft Word | 16.118.26121439 |
 | <img src='Logos/middle.png' width='32' height='32'> Middle | 1.16 |
 | <img src='Logos/middleclick.png' width='32' height='32'> MiddleClick | 3.3.1 |
-| <img src='Logos/milanote.png' width='32' height='32'> Milanote | 3.18.160 |
+| <img src='Logos/milanote.png' width='32' height='32'> Milanote | 3.18.161 |
 | <img src='Logos/mimestream.png' width='32' height='32'> Mimestream | 1.10.8 |
 | <img src='Logos/mindmac.png' width='32' height='32'> MindMac | 1.9.28 |
 | <img src='Logos/mindmanager.png' width='32' height='32'> Mindmanager | 26.0.111 |
@@ -1427,7 +1417,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/mobirise.png' width='32' height='32'> Mobirise | 6.3.0 |
 | <img src='Logos/mockoon.png' width='32' height='32'> Mockoon | 9.12.0 |
 | <img src='Logos/modern_csv.png' width='32' height='32'> Modern CSV | 3.0.3 |
-| <img src='Logos/mongodb_compass.png' width='32' height='32'> MongoDB Compass | 1.54.1 |
+| <img src='Logos/mongodb_compass.png' width='32' height='32'> MongoDB Compass | 1.55.0 |
 | <img src='Logos/monitorcontrol.png' width='32' height='32'> MonitorControl | 4.4.0 |
 | <img src='Logos/monodraw.png' width='32' height='32'> Monodraw | 1.7.1 |
 | ❌ Monotype Desktop App | 7.8.2 |
@@ -1435,7 +1425,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/moonlight.png' width='32' height='32'> Moonlight | 6.2.0 |
 | <img src='Logos/morgen.png' width='32' height='32'> Morgen | 4.7.0 |
 | <img src='Logos/mos.png' width='32' height='32'> Mos | 4.4.1 |
-| <img src='Logos/motrix.png' width='32' height='32'> Motrix | 2.7.1 |
+| <img src='Logos/motrix.png' width='32' height='32'> Motrix | 2.7.2 |
 | <img src='Logos/mountain_duck.png' width='32' height='32'> Mountain Duck | 5.5.0 |
 | <img src='Logos/mounty_for_ntfs.png' width='32' height='32'> Mounty for NTFS | 2.4 |
 | <img src='Logos/mouseless.png' width='32' height='32'> mouseless | 1.1.0 |
@@ -1444,20 +1434,20 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/mozilla_firefox_developer_edition.png' width='32' height='32'> Mozilla Firefox Developer Edition | 159.0b4 |
 | <img src='Logos/mozilla_firefox_esr.png' width='32' height='32'> Mozilla Firefox ESR | 153.9.0 |
 | <img src='Logos/mozilla_thunderbird.png' width='32' height='32'> Mozilla Thunderbird | 162.0 |
-| <img src='Logos/mqttx.png' width='32' height='32'> MQTTX | 1.13.3 |
+| <img src='Logos/mqttx.png' width='32' height='32'> MQTTX | 1.14.1 |
 | <img src='Logos/mucommander.png' width='32' height='32'> muCommander | 1.6.2-1 |
 | <img src='Logos/mullvad_browser.png' width='32' height='32'> Mullvad Browser | 16.0.4 |
 | <img src='Logos/mullvad_vpn.png' width='32' height='32'> Mullvad VPN | 2026.6 |
 | <img src='Logos/multi.png' width='32' height='32'> Multi | 3.0.2 |
 | <img src='Logos/multipass.png' width='32' height='32'> Multipass | 1.17.2 |
 | <img src='Logos/multitouch.png' width='32' height='32'> Multitouch | 2.4 |
-| <img src='Logos/multiviewer.png' width='32' height='32'> MultiViewer | 2.18.0 |
+| <img src='Logos/multiviewer.png' width='32' height='32'> MultiViewer | 2.18.1 |
 | <img src='Logos/mural.png' width='32' height='32'> MURAL | 3.0.4 |
 | <img src='Logos/museeks.png' width='32' height='32'> Museeks | 0.23.4 |
 | <img src='Logos/musescore.png' width='32' height='32'> MuseScore | 4.7.8 |
 | <img src='Logos/music_decoy.png' width='32' height='32'> Music Decoy | 1.3 |
 | <img src='Logos/mx_power_gadget.png' width='32' height='32'> Mx Power Gadget | 1.6.5 |
-| <img src='Logos/mysql_workbench.png' width='32' height='32'> MySQL Workbench | 26.10.0 |
+| <img src='Logos/mysql_workbench.png' width='32' height='32'> MySQL Workbench | 26.10.0.1 |
 | <img src='Logos/name_mangler.png' width='32' height='32'> Name Mangler | 3.9.3 |
 | <img src='Logos/namechanger.png' width='32' height='32'> NameChanger | 3.4.4 |
 | <img src='Logos/naps2.png' width='32' height='32'> NAPS2 | 8.6.1 |
@@ -1510,7 +1500,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/omnioutliner.png' width='32' height='32'> OmniOutliner | 6.4.1 |
 | <img src='Logos/omniplan.png' width='32' height='32'> OmniPlan | 4.11 |
 | <img src='Logos/omnissa_horizon_client.png' width='32' height='32'> Omnissa Horizon Client | 2609-8.20.1-49466562639 |
-| <img src='Logos/one_switch.png' width='32' height='32'> One Switch | 1.35.4 |
+| <img src='Logos/one_switch.png' width='32' height='32'> One Switch | 2.0 |
 | <img src='Logos/onedrive.png' width='32' height='32'> OneDrive | 26.228.1122.0003 |
 | <img src='Logos/onionshare.png' width='32' height='32'> OnionShare | 2.7.3 |
 | <img src='Logos/onlyoffice.png' width='32' height='32'> ONLYOFFICE | 10.0.0 |
@@ -1528,7 +1518,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/openvpn_connect_client.png' width='32' height='32'> OpenVPN Connect client | 3.9.2 |
 | <img src='Logos/openwebstart.png' width='32' height='32'> OpenWebStart | 1.14.1 |
 | <img src='Logos/openwhispr.png' width='32' height='32'> OpenWhispr | 1.12.7 |
-| <img src='Logos/openwork.png' width='32' height='32'> OpenWork | 0.18.82 |
+| <img src='Logos/openwork.png' width='32' height='32'> OpenWork | 0.18.83 |
 | <img src='Logos/opera.png' width='32' height='32'> Opera | 142.0 |
 | <img src='Logos/opera_gx.png' width='32' height='32'> Opera GX | 142.0 |
 | <img src='Logos/optimus_player.png' width='32' height='32'> Optimus Player | 1.5 |
@@ -1553,11 +1543,11 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/parallels_client.png' width='32' height='32'> Parallels Client | 19.4.3 |
 | <img src='Logos/parallels_desktop.png' width='32' height='32'> Parallels Desktop | 27.1.0 |
 | <img src='Logos/parsec.png' width='32' height='32'> Parsec | 150-105c |
-| <img src='Logos/paseo.png' width='32' height='32'> Paseo | 0.22.3 |
+| <img src='Logos/paseo.png' width='32' height='32'> Paseo | 0.22.4 |
 | <img src='Logos/paste.png' width='32' height='32'> Paste | 7.2.1 |
 | <img src='Logos/pastebot.png' width='32' height='32'> Pastebot | 3.2.1 |
 | <img src='Logos/path_finder.png' width='32' height='32'> Path Finder | 26.1.10 |
-| <img src='Logos/pdf_expert.png' width='32' height='32'> PDF Expert | 3.13.6 |
+| <img src='Logos/pdf_expert.png' width='32' height='32'> PDF Expert | 3.13.8 |
 | <img src='Logos/pdf_pals.png' width='32' height='32'> PDF Pals | 1.12.0 |
 | <img src='Logos/pdfsam_basic.png' width='32' height='32'> PDFsam Basic | 6.0.11 |
 | <img src='Logos/pearcleaner.png' width='32' height='32'> Pearcleaner | 5.4.3 |
@@ -1573,10 +1563,10 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/picview.png' width='32' height='32'> PicView | 5.3.1 |
 | <img src='Logos/piezo.png' width='32' height='32'> Piezo | 1.9.10 |
 | <img src='Logos/pika.png' width='32' height='32'> Pika | 2.1.1 |
-| <img src='Logos/pingplotter.png' width='32' height='32'> PingPlotter | 5.28.2 |
+| <img src='Logos/pingplotter.png' width='32' height='32'> PingPlotter | 5.28.3 |
 | <img src='Logos/piphero.png' width='32' height='32'> PiPHero | 1.2.0 |
 | <img src='Logos/piriform_ccleaner.png' width='32' height='32'> Piriform CCleaner | 2.11.194 |
-| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.159.0-stable.1 |
+| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.159.0-stable.2 |
 | <img src='Logos/pixelsnap.png' width='32' height='32'> PixelSnap | 2.6.5 |
 | <img src='Logos/plex.png' width='32' height='32'> Plex | 1.115.0.426 |
 | <img src='Logos/plex_htpc.png' width='32' height='32'> Plex HTPC | 1.71.1.346 |
@@ -1591,7 +1581,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/popsql.png' width='32' height='32'> PopSQL | 1.0.135 |
 | <img src='Logos/positron.png' width='32' height='32'> Positron | 2026.12.0-353 |
 | <img src='Logos/postico.png' width='32' height='32'> Postico | 2.3.6 |
-| <img src='Logos/postman.png' width='32' height='32'> Postman | 12.42.2 |
+| <img src='Logos/postman.png' width='32' height='32'> Postman | 12.42.3 |
 | <img src='Logos/powerphotos.png' width='32' height='32'> PowerPhotos | 3.6 |
 | <img src='Logos/powershell_preview.png' width='32' height='32'> PowerShell Preview | 7.7.0-rc.1 |
 | <img src='Logos/pppc_utility.png' width='32' height='32'> PPPC Utility | 2.0.0 |
@@ -1648,11 +1638,11 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/reflect_notes.png' width='32' height='32'> Reflect Notes | 3.3.6 |
 | <img src='Logos/reflector.png' width='32' height='32'> Reflector | 4.1.4 |
 | <img src='Logos/reminders_menubar.png' width='32' height='32'> Reminders MenuBar | 2.2.0 |
-| <img src='Logos/remnote.png' width='32' height='32'> RemNote | 1.30.18 |
+| <img src='Logos/remnote.png' width='32' height='32'> RemNote | 1.30.24 |
 | <img src='Logos/remote_buddy.png' width='32' height='32'> Remote Buddy | 2.8.1 |
 | <img src='Logos/remote_desktop_manager.png' width='32' height='32'> Remote Desktop Manager | 2027.1.0.6 |
 | <img src='Logos/remote_help.png' width='32' height='32'> Remote Help | 1.0.2606021 |
-| <img src='Logos/reqable.png' width='32' height='32'> Reqable | 3.3.19 |
+| <img src='Logos/reqable.png' width='32' height='32'> Reqable | 3.3.20 |
 | <img src='Logos/requestly.png' width='32' height='32'> Requestly | 26.12.16 |
 | <img src='Logos/resilio_sync.png' width='32' height='32'> Resilio Sync | 3.1.2.1076 |
 | <img src='Logos/responsively.png' width='32' height='32'> Responsively | 2.0.1 |
@@ -1679,7 +1669,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/royal_tsx.png' width='32' height='32'> Royal TSX | 6.4.5.1000 |
 | <img src='Logos/rstudio.png' width='32' height='32'> RStudio | 2026.11.0+203 |
 | <img src='Logos/rsyncui.png' width='32' height='32'> RsyncUI | 3.6.0 |
-| <img src='Logos/rubymine.png' width='32' height='32'> RubyMine | 2026.3.2 |
+| <img src='Logos/rubymine.png' width='32' height='32'> RubyMine | 2026.3.2.1 |
 | <img src='Logos/runjs.png' width='32' height='32'> RunJS | 4.1.0 |
 | <img src='Logos/rustdesk.png' width='32' height='32'> RustDesk | 1.5.5 |
 | <img src='Logos/rustrover.png' width='32' height='32'> RustRover | 2026.3.3 |
@@ -1795,7 +1785,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/support_companion.png' width='32' height='32'> Support Companion | 3.0.0.81153 |
 | <img src='Logos/supremo.png' width='32' height='32'> Supremo | 4.12.0.3004 |
 | <img src='Logos/surfshark.png' width='32' height='32'> Surfshark | 4.32.0 |
-| <img src='Logos/surge.png' width='32' height='32'> Surge | 6.13.0 |
+| <img src='Logos/surge.png' width='32' height='32'> Surge | 6.13.1 |
 | <img src='Logos/suspicious_package.png' width='32' height='32'> Suspicious Package | 4.8 |
 | <img src='Logos/swift_quit.png' width='32' height='32'> Swift Quit | 1.5 |
 | <img src='Logos/swift_shift.png' width='32' height='32'> Swift Shift | 1.6.2 |
@@ -1806,7 +1796,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/sync.png' width='32' height='32'> Sync | 2.2.66.2 |
 | <img src='Logos/syncmate.png' width='32' height='32'> SyncMate | 8.11.604 |
 | <img src='Logos/syncovery.png' width='32' height='32'> Syncovery | 12.12.5 |
-| <img src='Logos/synology_drive.png' width='32' height='32'> Synology Drive | 4.2.1 |
+| <img src='Logos/synology_drive.png' width='32' height='32'> Synology Drive | 4.0.4 |
 | <img src='Logos/syntax_highlight.png' width='32' height='32'> Syntax Highlight | 2.1.32 |
 | <img src='Logos/systhist.png' width='32' height='32'> SystHist | 1.22 |
 | <img src='Logos/t3_code.png' width='32' height='32'> T3 Code | 0.1.17 |
@@ -1815,8 +1805,8 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/tableau_prep.png' width='32' height='32'> Tableau Prep | 2026.3.3 |
 | <img src='Logos/tableau_public.png' width='32' height='32'> Tableau Public | 2026.3.3 |
 | <img src='Logos/tableau_reader.png' width='32' height='32'> Tableau Reader | 2026.3.3 |
-| <img src='Logos/tableplus.png' width='32' height='32'> TablePlus | 27.5.0 |
-| <img src='Logos/tabtab.png' width='32' height='32'> TabTab | 2.2.8 |
+| <img src='Logos/tableplus.png' width='32' height='32'> TablePlus | 27.6.0 |
+| <img src='Logos/tabtab.png' width='32' height='32'> TabTab | 2.2.9 |
 | <img src='Logos/tabula.png' width='32' height='32'> Tabula | 1.2.1 |
 | <img src='Logos/taccy.png' width='32' height='32'> Taccy | 1.15 |
 | <img src='Logos/tailscale.png' width='32' height='32'> Tailscale | 1.106.7 |
@@ -1830,10 +1820,10 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/tenable_nessus_agent.png' width='32' height='32'> Tenable Nessus Agent | 11.2.4 |
 | <img src='Logos/termius.png' width='32' height='32'> Termius | 10.4.1 |
 | <img src='Logos/tex_live_utility.png' width='32' height='32'> TeX Live Utility | 1.61 |
-| <img src='Logos/texshop.png' width='32' height='32'> TeXShop | 6.00 |
+| <img src='Logos/texshop.png' width='32' height='32'> TeXShop | 6.01 |
 | <img src='Logos/textexpander.png' width='32' height='32'> TextExpander | 8.7 |
 | <img src='Logos/textmate.png' width='32' height='32'> TextMate | 2.0.23 |
-| <img src='Logos/thaw.png' width='32' height='32'> Thaw | 3.0.1 |
+| <img src='Logos/thaw.png' width='32' height='32'> Thaw | 3.0.2 |
 | <img src='Logos/the_unarchiver.png' width='32' height='32'> The Unarchiver | 4.3.9 |
 | <img src='Logos/thonny.png' width='32' height='32'> Thonny | 5.0.1 |
 | <img src='Logos/threema.png' width='32' height='32'> Threema | 1.2.50 |
@@ -1880,7 +1870,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/unity_hub.png' width='32' height='32'> Unity Hub | 4.0.4 |
 | <img src='Logos/unnaturalscrollwheels.png' width='32' height='32'> UnnaturalScrollWheels | 1.4.2 |
 | <img src='Logos/unraid_usb_creator.png' width='32' height='32'> Unraid USB Creator | v2.0.11.1-unraid.1 |
-| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.940-beta |
+| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.941-beta |
 | <img src='Logos/updf.png' width='32' height='32'> UPDF | 3.1.0 |
 | <img src='Logos/upscayl.png' width='32' height='32'> Upscayl | 2.15.0 |
 | <img src='Logos/utm.png' width='32' height='32'> UTM | 5.0.9 |
@@ -1899,7 +1889,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/viz.png' width='32' height='32'> Viz | 2.3.3 |
 | <img src='Logos/vlc_media_player.png' width='32' height='32'> VLC media player | 3.0.24 |
 | <img src='Logos/vorssaint.png' width='32' height='32'> Vorssaint | 3.4.7 |
-| <img src='Logos/vox.png' width='32' height='32'> VOX | 3.8.1 |
+| <img src='Logos/vox.png' width='32' height='32'> VOX | 3.8.2 |
 | <img src='Logos/vpn_tracker_365.png' width='32' height='32'> VPN Tracker 365 | 26.9 |
 | <img src='Logos/vscodium.png' width='32' height='32'> VSCodium | 1.143.17232 |
 | <img src='Logos/vuescan.png' width='32' height='32'> VueScan | 9.8.60 |
@@ -1911,8 +1901,8 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/wave_terminal.png' width='32' height='32'> Wave Terminal | 0.14.5 |
 | <img src='Logos/wavebox.png' width='32' height='32'> Wavebox | 159.3.55.2 |
 | ❌ Wazuh Agent | 4.14.11 |
-| <img src='Logos/wealthfolio.png' width='32' height='32'> Wealthfolio | 3.14.0 |
-| <img src='Logos/weasis.png' width='32' height='32'> Weasis | 4.8.1 |
+| <img src='Logos/wealthfolio.png' width='32' height='32'> Wealthfolio | 3.14.1 |
+| <img src='Logos/weasis.png' width='32' height='32'> Weasis | 4.8.2 |
 | <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 85.4.1 |
 | <img src='Logos/webex.png' width='32' height='32'> Webex | 46.12.0.36362 |
 | <img src='Logos/webstorm.png' width='32' height='32'> WebStorm | 2026.3.2 |
@@ -1952,10 +1942,9 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/yoink.png' width='32' height='32'> Yoink | 3.7.7 |
 | <img src='Logos/yubico_authenticator.png' width='32' height='32'> Yubico Authenticator | 7.5.2 |
 | <img src='Logos/yworks_yed.png' width='32' height='32'> yWorks yEd | 3.25.1 |
-| <img src='Logos/zappy.png' width='32' height='32'> Zappy | 5.0.1 |
 | <img src='Logos/zed.png' width='32' height='32'> Zed | 1.33.0 |
 | <img src='Logos/zed_attack_proxy.png' width='32' height='32'> Zed Attack Proxy | 2.17.1 |
-| <img src='Logos/zen_browser.png' width='32' height='32'> Zen Browser | 1.27.1b |
+| <img src='Logos/zen_browser.png' width='32' height='32'> Zen Browser | 1.28b |
 | <img src='Logos/zeplin.png' width='32' height='32'> Zeplin | 10.33.1 |
 | <img src='Logos/zettlr.png' width='32' height='32'> Zettlr | 4.11.1 |
 | <img src='Logos/zight.png' width='32' height='32'> Zight | 8.8.0 |

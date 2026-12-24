@@ -1,22 +1,15 @@
 {
   "name": "massCode",
   "description": "Code snippets manager for developers",
-  "version": "6.5.0",
-  "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.0/massCode-6.5.0-arm64.dmg",
-  "vendor_url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.0/massCode-6.5.0-arm64.dmg",
+  "version": "6.5.1",
+  "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64.dmg",
+  "vendor_url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.1/massCode-6.5.1-arm64.dmg",
   "bundleId": "io.masscode.app",
   "homepage": "https://masscode.io/",
   "homebrew_cask": "masscode",
-  "fileName": "massCode-6.5.0-arm64.dmg",
-  "sha": "1869d64a035fb7671787e55efd3b1031738902a97cc70e225ff0ac54e532770d",
+  "fileName": "massCode-6.5.1-arm64.dmg",
+  "sha": "3f890d321bd6531d97d20904473f2b1fb496b93125d8115bfe2d36f50f799a8c",
   "category": "Developer Tools",
   "publisher": "MassCode",
-  "previous_version": "6.5.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "1869d64a035fb7671787e55efd3b1031738902a97cc70e225ff0ac54e532770d",
-    "url": "https://github.com/massCodeIO/massCode/releases/download/v6.5.0/massCode-6.5.0-arm64.dmg",
-    "appName": "massCode.app",
-    "bundleId": "io.masscode.app"
-  }
+  "previous_version": "6.5.0"
 }

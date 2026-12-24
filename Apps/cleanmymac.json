@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "8cb29b052b53e37a92f764fdbb99d113e6221ebd7e87b9bc415c6304a5efb562",
   "changelog": "https://macpaw.com/support/cleanmymac/knowledgebase/cleanmymac-x-release-notes",
-  "previous_version": "5.7.7",
+  "previous_version": "5.8.0",
   "qa_info": {
     "qa_timestamp": "2025-05-14T06:44:22Z",
     "qa_result": "Installation successful and verified",

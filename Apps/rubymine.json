@@ -1,22 +1,15 @@
 {
   "name": "RubyMine",
   "description": "Ruby on Rails IDE",
-  "version": "2026.3.2",
-  "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.2-aarch64.dmg",
-  "vendor_url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.2-aarch64.dmg",
+  "version": "2026.3.2.1",
+  "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.2.1-aarch64.dmg",
+  "vendor_url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.2.1-aarch64.dmg",
   "bundleId": "com.jetbrains.rubymine",
   "homepage": "https://www.jetbrains.com/ruby/",
   "homebrew_cask": "rubymine",
-  "fileName": "RubyMine-2026.3.2-aarch64.dmg",
-  "sha": "d58c684502b55fa8e3760b3573f84a2ebefaff3db2dedb501baf42e4b5d98ea4",
+  "fileName": "RubyMine-2026.3.2.1-aarch64.dmg",
+  "sha": "250a833993ce78562bd4d96581f4792f9e19db142989534ccd084d3438765292",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d58c684502b55fa8e3760b3573f84a2ebefaff3db2dedb501baf42e4b5d98ea4",
-    "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.2-aarch64.dmg",
-    "appName": "RubyMine.app",
-    "bundleId": "com.jetbrains.rubymine"
-  }
+  "previous_version": "2026.3.2"
 }

@@ -1,17 +1,17 @@
 {
   "name": "Thaw",
   "description": "Menu bar manager",
-  "version": "3.0.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d19a6c5e334ea4b1c711d6bf690fa5c370419de3532af7dd74c0ad053d84599a/thaw_3.0.1.pkg",
-  "vendor_url": "https://github.com/thaw-app/Thaw/releases/download/3.0.1/Thaw_3.0.1.zip",
+  "version": "3.0.2",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/64f37a90df480d4ccbf175be1c5ee87f7115401adeec1a329a4b62ddd038b6b2/thaw_3.0.2.pkg",
+  "vendor_url": "https://github.com/thaw-app/Thaw/releases/download/3.0.2/Thaw_3.0.2.zip",
   "bundleId": "com.stonerl.Thaw",
   "homepage": "https://github.com/stonerl/Thaw/",
-  "fileName": "thaw_3.0.1.pkg",
+  "fileName": "thaw_3.0.2.pkg",
   "type": "app",
-  "sha": "d19a6c5e334ea4b1c711d6bf690fa5c370419de3532af7dd74c0ad053d84599a",
+  "sha": "64f37a90df480d4ccbf175be1c5ee87f7115401adeec1a329a4b62ddd038b6b2",
   "category": "Utilities",
   "publisher": "stonerl",
   "previous_version": "3.0.1",
   "homebrew_cask": "thaw",
-  "vendor_sha256": "618110c1cce4508544d2599a4e16c89e273804ea912ecb2a5321f069459fcc7b"
+  "vendor_sha256": "86f50c6de9066435503698305d71178efbb880d3cd053803a7cf181d4df8e350"
 }

@@ -12,5 +12,12 @@
   "changelog": "https://blogs.opera.com/desktop/",
   "category": "Browsers",
   "publisher": "Opera Software AS",
-  "previous_version": "142.0"
+  "previous_version": "142.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "041df96fb7b9632e03d8cdd4ed615062e1180f03ec7de33295c2c123b98dd25b",
+    "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/mac/Opera_142.0.6098.63_Setup.dmg",
+    "appName": "Opera.app",
+    "bundleId": "com.operasoftware.Opera"
+  }
 }

@@ -1,17 +1,17 @@
 {
   "name": "Surge",
   "description": "Network toolbox",
-  "version": "6.13.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b4d42dbd945589118e315171a193f228a16cdac6c2ba511f287cb3a5b6a2a686/surge_6.13.0.pkg",
-  "vendor_url": "https://dl.nssurge.com/mac/v6/Surge-6.13.0-13100-2c6be12d19335cd162d8d4118371a045.zip",
+  "version": "6.13.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/73c6c20ae42dea2d7980b56f181e668b8f096538ce12d35f15bdc968526992b3/surge_6.13.1.pkg",
+  "vendor_url": "https://dl.nssurge.com/mac/v6/Surge-6.13.1-13110-195e62896e5ef7192efd39663ac10ec0.zip",
   "bundleId": "com.nssurge.surge-mac",
   "homepage": "https://nssurge.com/",
-  "fileName": "surge_6.13.0.pkg",
+  "fileName": "surge_6.13.1.pkg",
   "type": "app",
-  "sha": "b4d42dbd945589118e315171a193f228a16cdac6c2ba511f287cb3a5b6a2a686",
+  "sha": "73c6c20ae42dea2d7980b56f181e668b8f096538ce12d35f15bdc968526992b3",
   "category": "Utilities",
   "publisher": "NSSurge",
   "previous_version": "6.13.0",
   "homebrew_cask": "surge",
-  "vendor_sha256": "71256fc3d4355fafe95a73e3431d5275e6d91207e6d6467bf20abec2b54c2333"
+  "vendor_sha256": "e7cb8f651de025d139eeb691adc755d961589006a535fb2468fa145e4f0d6df6"
 }

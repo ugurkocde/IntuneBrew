@@ -1,22 +1,15 @@
 {
   "name": "MultiViewer",
   "description": "Unofficial desktop client for F1 TV",
-  "version": "2.18.0",
-  "url": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg",
-  "vendor_url": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg",
+  "version": "2.18.1",
+  "url": "https://releases.multiviewer.app/v/2.18.1/1/4e4R694qwLd9Drgzm7ujix18hcONwv3o/MultiViewer-2.18.1-arm64.dmg",
+  "vendor_url": "https://releases.multiviewer.app/v/2.18.1/1/4e4R694qwLd9Drgzm7ujix18hcONwv3o/MultiViewer-2.18.1-arm64.dmg",
   "bundleId": "com.electron.multiviewer-for-f1",
   "homepage": "https://multiviewer.app/",
   "homebrew_cask": "multiviewer",
-  "fileName": "MultiViewer-2.18.0-arm64.dmg",
-  "sha": "d759c7793510dd32b6e93f256e18e3a648464729aeff9fcd6b02643bf4e41f35",
+  "fileName": "MultiViewer-2.18.1-arm64.dmg",
+  "sha": "14bc662b11b144f21e3f70e531b82584652e93ee72e78b56f79df1b0ea91db70",
   "category": "Media",
   "publisher": "MultiViewer",
-  "previous_version": "2.18.0",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d759c7793510dd32b6e93f256e18e3a648464729aeff9fcd6b02643bf4e41f35",
-    "url": "https://releases.multiviewer.app/v/2.18.0/1/WcSO1Js2Ohio6q5Bvk0zzbI5yl3No8N6/MultiViewer-2.18.0-arm64.dmg",
-    "appName": "MultiViewer.app",
-    "bundleId": "com.electron.multiviewer-for-f1"
-  }
+  "previous_version": "2.18.0"
 }

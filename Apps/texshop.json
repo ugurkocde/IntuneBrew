@@ -1,17 +1,17 @@
 {
   "name": "TeXShop",
   "description": "LaTeX and TeX editor and previewer",
-  "version": "6.00",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e7cc8c491a72e6ad3815b17df35ef380b5e8befc3d19bd8c6519aff326290465/texshop_6.00.pkg",
-  "vendor_url": "https://github.com/TeXShopProject/TeXShop/releases/download/v.6.00/TeXShop-6.00.zip",
+  "version": "6.01",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2e9d9ded63f1dc8a340b14e90a5b31de12a78d40ef4e944b7953e201b7b42436/texshop_6.01.pkg",
+  "vendor_url": "https://github.com/TeXShopProject/TeXShop/releases/download/v.6.01/TeXShop-6.01.zip",
   "bundleId": "TeXShop",
   "homepage": "https://pages.uoregon.edu/koch/texshop/",
-  "fileName": "texshop_6.00.pkg",
+  "fileName": "texshop_6.01.pkg",
   "type": "app",
-  "sha": "e7cc8c491a72e6ad3815b17df35ef380b5e8befc3d19bd8c6519aff326290465",
+  "sha": "2e9d9ded63f1dc8a340b14e90a5b31de12a78d40ef4e944b7953e201b7b42436",
   "category": "Productivity",
   "publisher": "The TeXShop Team",
   "previous_version": "6.00",
   "homebrew_cask": "texshop",
-  "vendor_sha256": "896a5b80b7a409151d498bd343266992e5fc31f3f2f8e97707d6bbbd8a9162e5"
+  "vendor_sha256": "f5798c5b5e8ccf4eb84bb0f5988da58811e51c8faeaa1e06e8cf5226d23db2bd"
 }

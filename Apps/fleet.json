@@ -13,5 +13,5 @@
   "previous_version": "1.48.261",
   "homebrew_cask": "fleet",
   "deprecated": true,
-  "deprecation_reason": "disabled in Homebrew: no_longer_available"
+  "deprecation_reason": "cask removed from Homebrew"
 }

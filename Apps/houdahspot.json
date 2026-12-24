@@ -1,22 +1,15 @@
 {
   "name": "HoudahSpot",
   "description": "File searching application",
-  "version": "6.9.1",
-  "url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/0f626f90-6c3e-4562-a25e-bde7bd319aa3/HoudahSpot_6.9.1.dmg",
-  "vendor_url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/0f626f90-6c3e-4562-a25e-bde7bd319aa3/HoudahSpot_6.9.1.dmg",
+  "version": "7.0",
+  "url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/d3a3d1c5-9414-4301-93a8-5883deaa84cf/HoudahSpot_7.0.dmg",
+  "vendor_url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/d3a3d1c5-9414-4301-93a8-5883deaa84cf/HoudahSpot_7.0.dmg",
   "bundleId": "com.houdah.HoudahSpot4",
   "homepage": "https://www.houdah.com/houdahSpot/",
   "homebrew_cask": "houdahspot",
-  "fileName": "HoudahSpot_6.9.1.dmg",
-  "sha": "071eae5aa7baf24f617c6670b82c08d23d1ff8bbbe71d07bbc286b4a01e7b467",
+  "fileName": "HoudahSpot_7.0.dmg",
+  "sha": "15cd60612d01cea5f3054e313dd0422deea85c0a9b8186764e14f08979952032",
   "category": "Utilities",
   "publisher": "Houdah Software",
-  "previous_version": "6.9.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "071eae5aa7baf24f617c6670b82c08d23d1ff8bbbe71d07bbc286b4a01e7b467",
-    "url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/0f626f90-6c3e-4562-a25e-bde7bd319aa3/HoudahSpot_6.9.1.dmg",
-    "appName": "HoudahSpot.app",
-    "bundleId": "com.houdah.HoudahSpot4"
-  }
+  "previous_version": "6.9.1"
 }

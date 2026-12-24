@@ -1,22 +1,15 @@
 {
   "name": "One Switch",
   "description": "All system and utility switches in one place",
-  "version": "1.35.4",
-  "url": "https://fireball.studio/media/uploads/files/OneSwitchOfficial-440.dmg",
-  "vendor_url": "https://fireball.studio/media/uploads/files/OneSwitchOfficial-440.dmg",
+  "version": "2.0",
+  "url": "https://fireball.studio/api/release_manager/downloads/studio.fireball.OneSwitchOfficial/479.zip",
+  "vendor_url": "https://fireball.studio/api/release_manager/downloads/studio.fireball.OneSwitchOfficial/479.zip",
   "bundleId": "studio.fireball.OneSwitch",
   "homepage": "https://fireball.studio/oneswitch",
   "homebrew_cask": "one-switch",
-  "fileName": "OneSwitchOfficial-440.dmg",
-  "sha": "3c52cfa634a0806385527aea1053bf09ef556d50e97a18ba4349d9a5b481ce9a",
+  "fileName": "479.zip",
+  "sha": "499cc6698868443a2751aa3aba9994f46b5b9823e6a9f91fe41f375dc6595302",
   "category": "Utilities",
   "publisher": "Fireball Studio",
-  "previous_version": "1.35.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "3c52cfa634a0806385527aea1053bf09ef556d50e97a18ba4349d9a5b481ce9a",
-    "url": "https://fireball.studio/media/uploads/files/OneSwitchOfficial-440.dmg",
-    "appName": "One Switch.app",
-    "bundleId": "studio.fireball.OneSwitch"
-  }
+  "previous_version": "1.35.4"
 }

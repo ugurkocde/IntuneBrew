@@ -1,18 +1,18 @@
 {
   "name": "Codex CLI",
   "description": "OpenAI's coding agent that runs in your terminal",
-  "version": "0.179.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e7f85ff8a15e4e409180d8e0d5b03433ecbf5bd138b06255bb9a2a8cfeea7ebf/codex_cli_0.179.0.pkg",
-  "vendor_url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-apple-darwin.tar.gz",
+  "version": "0.180.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9b6971ba8a5b91339c383dec9148fd3706af105075871489d528725aa8e6485a/codex_cli_0.180.0.pkg",
+  "vendor_url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-package-aarch64-apple-darwin.tar.gz",
   "bundleId": "com.intunebrew.codex_cli",
   "homepage": "https://github.com/openai/codex",
   "homebrew_cask": "codex",
-  "fileName": "codex_cli_0.179.0.pkg",
+  "fileName": "codex_cli_0.180.0.pkg",
   "type": "app",
   "packageIdentifier": "com.intunebrew.codex_cli",
-  "sha": "e7f85ff8a15e4e409180d8e0d5b03433ecbf5bd138b06255bb9a2a8cfeea7ebf",
+  "sha": "9b6971ba8a5b91339c383dec9148fd3706af105075871489d528725aa8e6485a",
   "category": "Developer Tools",
   "publisher": "OpenAI",
   "previous_version": "0.179.0",
-  "vendor_sha256": "f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333"
+  "vendor_sha256": "5f97f7d00c22de7823bfd2da5561a0f76c444749b7b0917fd6ffaa33831934b1"
 }

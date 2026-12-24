@@ -18,5 +18,7 @@
     "url": "https://zappy.zapier.com/releases/zappy_5.0.1.dmg",
     "appName": "Zappy.app",
     "bundleId": "com.blackbeltlabs.Zappy"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "disabled in Homebrew: no_longer_available"
 }

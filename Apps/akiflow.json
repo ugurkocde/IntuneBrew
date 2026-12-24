@@ -1,22 +1,15 @@
 {
   "name": "Akiflow",
   "description": "Time blocking and productivity platform",
-  "version": "2.88.5",
-  "url": "https://download.akiflow.com/builds/Akiflow-2.88.5-9bf86f0a-universal.dmg",
-  "vendor_url": "https://download.akiflow.com/builds/Akiflow-2.88.5-9bf86f0a-universal.dmg",
+  "version": "2.88.9",
+  "url": "https://download.akiflow.com/builds/Akiflow-2.88.9-0e061240-universal.dmg",
+  "vendor_url": "https://download.akiflow.com/builds/Akiflow-2.88.9-0e061240-universal.dmg",
   "bundleId": "com.akiflow.akiflow",
   "homepage": "https://akiflow.com/",
   "homebrew_cask": "akiflow",
-  "fileName": "Akiflow-2.88.5-9bf86f0a-universal.dmg",
-  "sha": "4d2dcf4dc950d4997612b4528768fc7282ce23e7a8d3fbeb04b2317e17ac3867",
+  "fileName": "Akiflow-2.88.9-0e061240-universal.dmg",
+  "sha": "dffb2f25260cbdc56f90b9352c123dde11a7e412867427240d6476130db1d3b4",
   "category": "Productivity",
   "publisher": "Akiflow",
-  "previous_version": "2.88.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4d2dcf4dc950d4997612b4528768fc7282ce23e7a8d3fbeb04b2317e17ac3867",
-    "url": "https://download.akiflow.com/builds/Akiflow-2.88.5-9bf86f0a-universal.dmg",
-    "appName": "Akiflow.app",
-    "bundleId": "com.akiflow.akiflow"
-  }
+  "previous_version": "2.88.5"
 }

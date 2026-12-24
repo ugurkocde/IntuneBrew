@@ -11,5 +11,12 @@
   "sha": "e28cc2ccbe8dc66efd812fb793222517c56989f68c53ab6edd232890f7cf5fc0",
   "category": "Browsers",
   "publisher": "Opera Software AS",
-  "previous_version": "142.0"
+  "previous_version": "142.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e28cc2ccbe8dc66efd812fb793222517c56989f68c53ab6edd232890f7cf5fc0",
+    "url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.68/mac/Opera_GX_142.0.6098.68_Setup.dmg",
+    "appName": "Opera GX.app",
+    "bundleId": "com.operasoftware.OperaGX"
+  }
 }

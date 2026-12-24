@@ -11,5 +11,12 @@
   "sha": "7419ea32a4b1fbc92ad46407ce3dea6ac93655206a36e3a7c4a134b129434acf",
   "category": "Developer Tools",
   "publisher": "Phoenix Code",
-  "previous_version": "5.5.13"
+  "previous_version": "5.5.13",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "7419ea32a4b1fbc92ad46407ce3dea6ac93655206a36e3a7c4a134b129434acf",
+    "url": "https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.13/Phoenix.Code_5.5.13_aarch64.dmg",
+    "appName": "Phoenix Code.app",
+    "bundleId": "io.phcode"
+  }
 }

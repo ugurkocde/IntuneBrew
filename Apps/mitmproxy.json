@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "83c5698b624a6a55544bb4a4f77e80676f621f922b217306144670d03fb00209",
   "changelog": "https://github.com/mitmproxy/mitmproxy/releases",
-  "previous_version": "12.3.1",
+  "previous_version": "12.3.2",
   "category": "Developer Tools",
   "publisher": "mitmproxy",
   "homebrew_cask": "mitmproxy",

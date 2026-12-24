@@ -11,7 +11,7 @@
   "sha": "a61d6006e780392a251a3b548321a0b76e07c6e2bee504f22bef183a4df1cc92",
   "category": "Utilities",
   "publisher": "Erwin Bolwidt",
-  "previous_version": "3.8.2",
+  "previous_version": "3.8.3",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "a61d6006e780392a251a3b548321a0b76e07c6e2bee504f22bef183a4df1cc92",

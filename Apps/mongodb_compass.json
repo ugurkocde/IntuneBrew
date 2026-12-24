@@ -1,23 +1,16 @@
 {
   "name": "MongoDB Compass",
   "description": "Interactive tool for analyzing MongoDB data",
-  "version": "1.54.1",
-  "url": "https://downloads.mongodb.com/compass/mongodb-compass-1.54.1-darwin-arm64.dmg",
-  "vendor_url": "https://downloads.mongodb.com/compass/mongodb-compass-1.54.1-darwin-arm64.dmg",
+  "version": "1.55.0",
+  "url": "https://downloads.mongodb.com/compass/mongodb-compass-1.55.0-darwin-arm64.dmg",
+  "vendor_url": "https://downloads.mongodb.com/compass/mongodb-compass-1.55.0-darwin-arm64.dmg",
   "bundleId": "com.mongodb.compass",
   "homepage": "https://www.mongodb.com/products/compass",
   "homebrew_cask": "mongodb-compass",
-  "fileName": "mongodb-compass-1.54.1-darwin-arm64.dmg",
-  "sha": "adb27d0c46810c670e634a6c8547cdbe89486b95dbda75d53a7bf00db8ce8c9b",
+  "fileName": "mongodb-compass-1.55.0-darwin-arm64.dmg",
+  "sha": "ed7d164313afc5e2fe14b99d7254aa8fc017975cb4f75f52d188a52694128765",
   "changelog": "https://www.mongodb.com/docs/compass/current/release-notes/",
   "category": "Developer Tools",
   "publisher": "MongoDB, Inc.",
-  "previous_version": "1.54.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "adb27d0c46810c670e634a6c8547cdbe89486b95dbda75d53a7bf00db8ce8c9b",
-    "url": "https://downloads.mongodb.com/compass/mongodb-compass-1.54.1-darwin-arm64.dmg",
-    "appName": "MongoDB Compass.app",
-    "bundleId": "com.mongodb.compass"
-  }
+  "previous_version": "1.54.1"
 }

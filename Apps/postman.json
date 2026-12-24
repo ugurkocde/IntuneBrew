@@ -1,18 +1,18 @@
 {
   "name": "Postman",
   "description": "Collaboration platform for API development",
-  "version": "12.42.2",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d610ef597c9629526c62eb653e85169560f225cc72d8710e002a00c45c17ff6e/postman_12.42.2.pkg",
-  "vendor_url": "https://dl.pstmn.io/download/version/12.42.2/osx_arm64",
+  "version": "12.42.3",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a881e77a58b35ed25b5caf44794b4b1e12b9b9045ab58fe7e840746055b8f47b/postman_12.42.3.pkg",
+  "vendor_url": "https://dl.pstmn.io/download/version/12.42.3/osx_arm64",
   "bundleId": "com.postmanlabs.mac",
   "homepage": "https://www.postman.com/",
-  "fileName": "postman_12.42.2.pkg",
+  "fileName": "postman_12.42.3.pkg",
   "type": "app",
-  "sha": "d610ef597c9629526c62eb653e85169560f225cc72d8710e002a00c45c17ff6e",
+  "sha": "a881e77a58b35ed25b5caf44794b4b1e12b9b9045ab58fe7e840746055b8f47b",
   "changelog": "https://www.postman.com/release-notes/postman-app/",
-  "previous_version": "12.41.7",
+  "previous_version": "12.42.2",
   "category": "Developer Tools",
   "publisher": "Postman, Inc.",
   "homebrew_cask": "postman",
-  "vendor_sha256": "9247d5e4327f89b22cae04aa8cf2b49b0984995dd6e0e1043188256ca95e13b3"
+  "vendor_sha256": "70160c32594dceb420b9350bbdaaabe83d09026dd967cc6f9dea656cbbeacb83"
 }

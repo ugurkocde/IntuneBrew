@@ -1,18 +1,18 @@
 {
   "name": "ChatGPT",
   "description": "OpenAI's official ChatGPT desktop app",
-  "version": "26.1218.42203",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4b87e3541bad55ded4cb9dc21224938dea12565cd3bc09751dd9c7c0eca1f694/chatgpt_26.1218.42203.pkg",
-  "vendor_url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.42203.zip",
+  "version": "26.1218.51550",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/38d5f073799a18114b46b44027e6261ff3d4c3a7024a114d462467799e528012/chatgpt_26.1218.51550.pkg",
+  "vendor_url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.51550.zip",
   "bundleId": "com.openai.codex",
   "homepage": "https://chatgpt.com/",
   "homebrew_cask": "chatgpt",
-  "fileName": "chatgpt_26.1218.42203.pkg",
-  "sha": "4b87e3541bad55ded4cb9dc21224938dea12565cd3bc09751dd9c7c0eca1f694",
+  "fileName": "chatgpt_26.1218.51550.pkg",
+  "sha": "38d5f073799a18114b46b44027e6261ff3d4c3a7024a114d462467799e528012",
   "changelog": "https://help.openai.com/en/articles/9703738-macos-app-release-notes",
   "category": "Productivity",
   "publisher": "OpenAI",
-  "previous_version": "26.1215.41732",
+  "previous_version": "26.1218.42203",
   "type": "app",
-  "vendor_sha256": "c29daddbbfee77613fb01fd17740d09a851e10795064a6216086036274f81f6b"
+  "vendor_sha256": "c8dac12ed4fc2bfb8cb8c4cffde6069229f1a1e70ec3d6f550afd621dc13299b"
 }

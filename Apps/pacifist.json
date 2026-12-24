@@ -11,5 +11,12 @@
   "sha": "4d929772eb822b2e994e0876d6a0a0aa0067088f3cfadc595021dd79ddec1304",
   "category": "Utilities",
   "publisher": "CharlesSoft",
-  "previous_version": "4.1.6"
+  "previous_version": "4.1.6",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "4d929772eb822b2e994e0876d6a0a0aa0067088f3cfadc595021dd79ddec1304",
+    "url": "https://www.charlessoft.com/pacifist_download/Pacifist_4.1.6.dmg",
+    "appName": "Pacifist.app",
+    "bundleId": "com.charlessoft.pacifist"
+  }
 }
