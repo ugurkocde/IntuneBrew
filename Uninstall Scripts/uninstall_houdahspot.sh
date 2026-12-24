@@ -17,6 +17,10 @@ fi
 echo "Stopping HoudahSpot if running..."
 pkill -f "HoudahSpot" 2>/dev/null || true
 
+# Kill application with bundle ID com.houdah.HoudahSpot4 if running
+echo "Stopping application with bundle ID com.houdah.HoudahSpot4 if running..."
+killall -9 "com.houdah.HoudahSpot4" 2>/dev/null || true
+
 # Remove /Applications/HoudahSpot.app
 echo "Removing /Applications/HoudahSpot.app..."
 if [ -d "/Applications/HoudahSpot.app" ]; then
@@ -103,6 +107,14 @@ if [ -d "$HOME/Library/Preferences/com.houdah.HoudahSpot4.plist" ]; then
     rm -rf "$HOME/Library/Preferences/com.houdah.HoudahSpot4.plist" 2>/dev/null || true
 elif [ -f "$HOME/Library/Preferences/com.houdah.HoudahSpot4.plist" ]; then
     rm -f "$HOME/Library/Preferences/com.houdah.HoudahSpot4.plist" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/WebKit/com.houdah.HoudahSpot4
+echo "Removing $HOME/Library/WebKit/com.houdah.HoudahSpot4..."
+if [ -d "$HOME/Library/WebKit/com.houdah.HoudahSpot4" ]; then
+    rm -rf "$HOME/Library/WebKit/com.houdah.HoudahSpot4" 2>/dev/null || true
+elif [ -f "$HOME/Library/WebKit/com.houdah.HoudahSpot4" ]; then
+    rm -f "$HOME/Library/WebKit/com.houdah.HoudahSpot4" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

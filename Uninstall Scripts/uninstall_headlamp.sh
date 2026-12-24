@@ -29,6 +29,14 @@ elif [ -f "/Applications/Headlamp.app" ]; then
     rm -f "/Applications/Headlamp.app" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.microsoft.headlamp.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Headlamp
 echo "Removing $HOME/Library/Application Support/Headlamp..."
 if [ -d "$HOME/Library/Application Support/Headlamp" ]; then
@@ -51,6 +59,14 @@ if [ -d "$HOME/Library/Preferences/com.kinvolk.headlamp.plist" ]; then
     rm -rf "$HOME/Library/Preferences/com.kinvolk.headlamp.plist" 2>/dev/null || true
 elif [ -f "$HOME/Library/Preferences/com.kinvolk.headlamp.plist" ]; then
     rm -f "$HOME/Library/Preferences/com.kinvolk.headlamp.plist" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Preferences/com.microsoft.Headlamp.plist
+echo "Removing $HOME/Library/Preferences/com.microsoft.Headlamp.plist..."
+if [ -d "$HOME/Library/Preferences/com.microsoft.Headlamp.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/com.microsoft.Headlamp.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/com.microsoft.Headlamp.plist" ]; then
+    rm -f "$HOME/Library/Preferences/com.microsoft.Headlamp.plist" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

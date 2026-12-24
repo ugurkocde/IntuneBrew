@@ -47,6 +47,14 @@ elif [ -f "$HOME/Library/Preferences/pl.ads.SimplySign-Desktop.plist" ]; then
     rm -f "$HOME/Library/Preferences/pl.ads.SimplySign-Desktop.plist" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist
+echo "Removing $HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist..."
+if [ -d "$HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist" ]; then
+    rm -rf "$HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist" 2>/dev/null || true
+elif [ -f "$HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist" ]; then
+    rm -f "$HOME/Library/Preferences/pl.unizeto.pcja.SmartSign.plist" 2>/dev/null || true
+fi
+
 # Remove $HOME/SimplySignDesktop.xml
 echo "Removing $HOME/SimplySignDesktop.xml..."
 if [ -d "$HOME/SimplySignDesktop.xml" ]; then
