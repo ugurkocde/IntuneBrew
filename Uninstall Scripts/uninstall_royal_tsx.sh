@@ -53,6 +53,14 @@ elif [ -f "$HOME/Library/Caches/com.lemonmojo.RoyalTSX.App" ]; then
     rm -f "$HOME/Library/Caches/com.lemonmojo.RoyalTSX.App" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App
+echo "Removing $HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App..."
+if [ -d "$HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App" ]; then
+    rm -rf "$HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App" 2>/dev/null || true
+elif [ -f "$HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App" ]; then
+    rm -f "$HOME/Library/HTTPStorages/com.lemonmojo.RoyalTSX.App" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/com.lemonmojo.RoyalTSX.App.plist
 echo "Removing $HOME/Library/Preferences/com.lemonmojo.RoyalTSX.App.plist..."
 if [ -d "$HOME/Library/Preferences/com.lemonmojo.RoyalTSX.App.plist" ]; then
