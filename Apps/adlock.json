@@ -11,5 +11,7 @@
   "category": "Security",
   "publisher": "AdLock",
   "previous_version": "2.2.0.9",
-  "sha": "f59acca251efa50d877d421012eb18ccc1c213b187aeed2930958eddb155acb7"
+  "sha": "f59acca251efa50d877d421012eb18ccc1c213b187aeed2930958eddb155acb7",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 }

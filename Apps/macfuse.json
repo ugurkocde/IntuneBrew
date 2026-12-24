@@ -12,5 +12,7 @@
   "changelog": "https://github.com/macfuse/macfuse/releases",
   "category": "Developer Tools",
   "publisher": "The macFUSE Project",
-  "previous_version": "5.5.0"
+  "previous_version": "5.5.0",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. There is no app with a usable bundle ID or version for detection."
 }

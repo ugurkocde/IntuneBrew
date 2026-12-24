@@ -11,5 +11,7 @@
   "category": "Utilities",
   "publisher": "Google LLC",
   "previous_version": "7.3.7.1463",
-  "sha": "305170915f08c664c0392e385d9b5b86f07a7429f32e080f5f3f6b6aa8925280"
+  "sha": "305170915f08c664c0392e385d9b5b86f07a7429f32e080f5f3f6b6aa8925280",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 }

@@ -68,17 +68,61 @@ class ServedChecksumTests(unittest.TestCase):
     def report(self):
         return json.loads(Path("collection-report.json").read_text())
 
-    def test_pkg_only_dmg_sources_and_baseline(self):
+    def test_pkg_only_dmg_sources(self):
         for token in ("sf-symbols", "sonobus"):
             url = f"https://formulae.brew.sh/api/cask/{token}.json"
             self.assertEqual(c.pkg_in_dmg_urls.count(url), 1)
             for sources in (c.homebrew_cask_urls, c.app_urls, c.pkg_urls, c.pkg_in_pkg_urls):
                 self.assertNotIn(url, sources)
         regular = set(map(c.get_cask_token, c.homebrew_cask_urls))
-        self.assertEqual(len(c.PKG_ONLY_DMG_BASELINE), 24)
-        self.assertIn("veracrypt", c.PKG_ONLY_DMG_BASELINE)
+        self.assertIn("veracrypt", regular)
         self.assertNotIn("https://formulae.brew.sh/api/cask/veracrypt.json", c.pkg_in_dmg_urls)
-        self.assertEqual(c.PKG_ONLY_DMG_BASELINE - regular, set())
+
+    def test_withdrawn_casks_stay_out_of_publication(self):
+        expected = set("""
+            acronis-true-image adguard adlock adobe-acrobat-reader adobe-digital-editions
+            adobe-dng-converter android-studio blurscreen ccleaner chronosync dingtalk dorico
+            garmin-express google-earth-pro gpg-suite insta360-studio jabra-direct karabiner-elements
+            loupedeck macfuse omnissa-horizon-client oracle-jdk orka packages santa simplysign
+            splashtop-business syncovery synology-drive teamviewer-host tenable-nessus-agent
+            veracrypt virtualbox zulu zwift
+        """.split())
+        self.assertEqual(len(expected), 35)
+        self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
+
+        def withdrawn(urls):
+            return [self.cask(c.get_cask_token(url)) for url in urls if c.get_cask_token(url) in expected]
+
+        regular = withdrawn(c.homebrew_cask_urls)
+        dmg = withdrawn(c.pkg_in_dmg_urls)
+        pkg = withdrawn(c.pkg_in_pkg_urls)
+        self.assertCountEqual([data["token"] for data in regular + dmg + pkg], expected)
+        paths = {data["token"]: self.write_prior(data) for data in regular + dmg + pkg}
+        self.write_prior(self.cask("healthy"))
+        for _ in range(2):
+            with self.collector(regular, pkg_in_dmg=dmg, pkg_in_pkg=pkg) as download:
+                c.main()
+                download.assert_not_called()
+            self.assertEqual(self.report()["failures"], [])
+            for token, path in paths.items():
+                data = json.loads(path.read_text())
+                self.assertTrue(data["deprecated"], token)
+                self.assertEqual(data["deprecation_reason"], c.WITHDRAWN_CASKS[token])
+            publish_catalog.publish()
+            self.assertEqual(list(json.loads(Path("supported_apps.json").read_text())), ["healthy"])
+
+    def test_reenabled_pkg_only_dmg_is_held(self):
+        data = self.cask("chronosync")
+        data["artifacts"] = [{"pkg": ["Setup.pkg"]}]
+        path = self.write_prior(data, deprecated=True, deprecation_reason=c.WITHDRAWN_CASKS["chronosync"])
+        before = path.read_bytes()
+        with patch.dict(c.WITHDRAWN_CASKS), self.collector([data]) as download:
+            del c.WITHDRAWN_CASKS["chronosync"]
+            c.main()
+            download.assert_not_called()
+        self.assertEqual(self.report()["failures"], [
+            {"cask": "chronosync", "stage": "collection", "reason": "PKG_ONLY_DMG"}])
+        self.assertEqual(path.read_bytes(), before)
 
     def test_pkg_only_dmg_hold_precedes_download_and_write(self):
         data = self.cask("future")
@@ -100,7 +144,7 @@ class ServedChecksumTests(unittest.TestCase):
         app = {"app": ["Example.app"]}
         for token, artifacts in (
             ("ordinary", [app]), ("mixed", [app, pkg]), ("suite", [{"suite": ["Suite"]}, pkg]),
-            ("direct", [pkg]), ("chronosync", [pkg]), ("nested", [pkg]),
+            ("direct", [pkg]), ("nested", [pkg]),
             ("installer", [{"installer": [{"manual": "Setup.app"}]}]),
         ):
             with self.subTest(token=token):

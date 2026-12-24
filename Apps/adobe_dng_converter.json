@@ -11,5 +11,7 @@
   "sha": "fa71246888af241018c01d3e087b95e89719243aeae95fe909c66ad421f666f6",
   "category": "Utilities",
   "publisher": "Adobe Inc.",
-  "previous_version": "19.1"
+  "previous_version": "19.1",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 }

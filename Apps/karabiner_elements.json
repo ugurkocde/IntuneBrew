@@ -12,5 +12,7 @@
   "changelog": "https://github.com/pqrs-org/Karabiner-Elements/releases",
   "category": "Utilities",
   "publisher": "pqrs.org",
-  "previous_version": "17.0.0"
+  "previous_version": "17.0.0",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 }

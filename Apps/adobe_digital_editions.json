@@ -11,5 +11,7 @@
   "sha": "6d4f365dd04cf76c7303ac5682f99b37fe5962a1f327789fb2a77f019ff978e2",
   "category": "Media",
   "publisher": "Adobe Inc.",
-  "previous_version": "4.5.12"
+  "previous_version": "4.5.12",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 }

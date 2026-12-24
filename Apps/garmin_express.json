@@ -11,5 +11,7 @@
   "category": "Utilities",
   "publisher": "Garmin Ltd.",
   "previous_version": "8.0.1.0",
-  "sha": "c331a1884f59c5fb045d825c53f2f2eb6540bae1b807d8af362903bbb87e8355"
+  "sha": "c331a1884f59c5fb045d825c53f2f2eb6540bae1b807d8af362903bbb87e8355",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. Our packaging would select a background service for detection."
 }

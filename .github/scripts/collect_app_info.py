@@ -2392,17 +2392,6 @@ class CatalogVersionHold(RuntimeError):
         super().__init__("DMG release held: " + code)
 
 
-# Existing PKG-only DMGs awaiting review. Move or withdraw each one; never add entries.
-# VeraCrypt needs a package search that tolerates unreadable folders on the DMG.
-PKG_ONLY_DMG_BASELINE = frozenset({
-    "acronis-true-image", "adguard", "adlock", "adobe-digital-editions",
-    "adobe-dng-converter", "ccleaner", "chronosync", "dingtalk", "dorico",
-    "garmin-express", "google-earth-pro", "karabiner-elements", "loupedeck",
-    "macfuse", "packages", "santa", "splashtop-business", "syncovery",
-    "synology-drive", "teamviewer-host", "veracrypt", "virtualbox", "zulu", "zwift",
-})
-
-
 def is_pkg_only_dmg(cask):
     if not urlparse(cask.get("url", "")).path.lower().endswith(".dmg"):
         return False
@@ -2954,8 +2943,48 @@ def find_bundle_id(json_string):
     return None
 
 # Reviewed catalog withdrawals. Remove a token to resume normal collection.
+PKG_ONLY_DMG = "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+PKG_ONLY_DMG_VERSION = "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
+WRONG_BUNDLE_ID = "Our packaging uses a bundle ID that does not belong to the app."
+WRONG_BUNDLE_ID_VERSION = "Our packaging uses a bundle ID and version that do not belong to the app."
+NO_APP_OR_BUNDLE_ID = "Our packaging targets a bundle ID absent from the package, which installs no app."
+
 WITHDRAWN_CASKS = {
+    "acronis-true-image": PKG_ONLY_DMG,
+    "adguard": PKG_ONLY_DMG_VERSION,
+    "adlock": PKG_ONLY_DMG,
+    "adobe-acrobat-reader": WRONG_BUNDLE_ID,
+    "adobe-digital-editions": PKG_ONLY_DMG,
+    "adobe-dng-converter": PKG_ONLY_DMG_VERSION,
     "android-studio": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2.",
+    "blurscreen": WRONG_BUNDLE_ID,
+    "ccleaner": PKG_ONLY_DMG_VERSION,
+    "chronosync": PKG_ONLY_DMG + " The DMG also contains an uninstaller PKG that our packaging could select.",
+    "dingtalk": PKG_ONLY_DMG,
+    "dorico": PKG_ONLY_DMG_VERSION,
+    "garmin-express": PKG_ONLY_DMG + " Our packaging would select a background service for detection.",
+    "google-earth-pro": PKG_ONLY_DMG_VERSION,
+    "gpg-suite": WRONG_BUNDLE_ID_VERSION,
+    "insta360-studio": "Our published package does not contain the app.",
+    "jabra-direct": WRONG_BUNDLE_ID,
+    "karabiner-elements": PKG_ONLY_DMG,
+    "loupedeck": PKG_ONLY_DMG,
+    "macfuse": PKG_ONLY_DMG + " There is no app with a usable bundle ID or version for detection.",
+    "omnissa-horizon-client": WRONG_BUNDLE_ID_VERSION,
+    "oracle-jdk": NO_APP_OR_BUNDLE_ID,
+    "orka": NO_APP_OR_BUNDLE_ID,
+    "packages": PKG_ONLY_DMG,
+    "santa": PKG_ONLY_DMG,
+    "simplysign": WRONG_BUNDLE_ID_VERSION,
+    "splashtop-business": PKG_ONLY_DMG,
+    "syncovery": PKG_ONLY_DMG,
+    "synology-drive": PKG_ONLY_DMG_VERSION,
+    "teamviewer-host": PKG_ONLY_DMG_VERSION,
+    "tenable-nessus-agent": PKG_ONLY_DMG,
+    "veracrypt": PKG_ONLY_DMG + " A folder on the DMG also blocks packaging.",
+    "virtualbox": PKG_ONLY_DMG,
+    "zulu": PKG_ONLY_DMG + " The PKG installs no app.",
+    "zwift": PKG_ONLY_DMG,
 }
 
 
@@ -4037,7 +4066,7 @@ def main():
             app_info = get_homebrew_app_info(url)
             cask_token = get_cask_token(url)
             raw_cask = cask_cache.get(url)
-            if cask_token not in PKG_ONLY_DMG_BASELINE and raw_cask and is_pkg_only_dmg(raw_cask):
+            if raw_cask and is_pkg_only_dmg(raw_cask):
                 raise CatalogVersionHold("PKG_ONLY_DMG")
             declared_sha = raw_cask.get("sha256") if raw_cask is not None else None
             if (isinstance(declared_sha, str)

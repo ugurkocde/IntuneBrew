@@ -13,5 +13,7 @@
   "sha": "ab1ea62077b62033c4d73c1940f619f890df68ddc4cebea3032b6e841ddc2fea",
   "category": "Security",
   "publisher": "GPGTools",
-  "previous_version": "2023.3"
+  "previous_version": "2023.3",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging uses a bundle ID and version that do not belong to the app."
 }
