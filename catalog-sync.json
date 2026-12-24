@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-24T15:10:29.660468Z",
-  "lastFullSyncAt": "2026-12-24T14:09:45.569159Z",
+  "lastPublishedAt": "2026-12-24T16:22:26.576083Z",
+  "lastFullSyncAt": "2026-12-24T16:22:26.576083Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -162,10 +162,10 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1162,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51609249431",
+  "appCount": 1128,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51621063866",
   "identityBackfill": {
-    "lastAttempted": "filemaker-pro"
+    "lastAttempted": "openshot-video-editor"
   },
   "checksumVerification": {
     "verified": {
@@ -197,10 +197,6 @@
         "sha": "d4e4f48b8e2435fae53791efd6470a60513fbf904238bd18c1cee93c45eb2b1a",
         "date": "2026-12-19T00:40:11.475191Z"
       },
-      "acronis-true-image": {
-        "sha": "0bee00e25cf777d2ff059fadae300699dc062adbc0b995819da17897104afffa",
-        "date": "2026-12-19T00:40:33.961262Z"
-      },
       "activitywatch": {
         "sha": "d11a43a15d7ccedaef16a62c2888ccdf66637ee3e9eeadb700833365f291ac79",
         "date": "2026-12-23T00:40:23.671322Z"
@@ -209,10 +205,6 @@
         "sha": "50cf44e1c2dfbf2b09e19c4f8ea5a863424932ade77f5a67969822b0f4838acd",
         "date": "2026-12-19T00:40:37.404123Z"
       },
-      "adguard": {
-        "sha": "738d20f79bf2486e68abe6cb6dd21a3bd36d3556dfcfa742d70250770853e944",
-        "date": "2026-12-24T00:31:55.709526Z"
-      },
       "adium": {
         "sha": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
         "date": "2026-12-19T00:41:02.042657Z"
@@ -220,14 +212,6 @@
       "adobe-creative-cloud": {
         "sha": "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af2280",
         "date": "2026-12-19T00:41:15.855482Z"
-      },
-      "adobe-digital-editions": {
-        "sha": "6d4f365dd04cf76c7303ac5682f99b37fe5962a1f327789fb2a77f019ff978e2",
-        "date": "2026-12-19T00:41:16.696117Z"
-      },
-      "adobe-dng-converter": {
-        "sha": "fa71246888af241018c01d3e087b95e89719243aeae95fe909c66ad421f666f6",
-        "date": "2026-12-19T00:42:56.344503Z"
       },
       "advanced-renamer": {
         "sha": "9206d176272cb72d48a5201a279dde98e6dfbd301d4746c0c5ec3f363cfb91a5",
@@ -525,10 +509,6 @@
         "sha": "fa9a7d9efb07c9ed837ab856be7ed9e503a01a7614c8bedaeb11420bc647bcfd",
         "date": "2026-12-21T00:39:18.783312Z"
       },
-      "ccleaner": {
-        "sha": "1a641d1d54fe1db5925a3cf15fd25367a92bffc206057f82b83c34ca4850fc7c",
-        "date": "2026-12-21T00:39:24.832149Z"
-      },
       "chalk": {
         "sha": "8906a8ffe54a3481fda6f73dbd850fbb7453cc6c78c7b396d30f9c44f24a8bec",
         "date": "2026-12-21T00:39:26.881042Z"
@@ -666,8 +646,8 @@
         "date": "2026-12-21T00:41:07.233025Z"
       },
       "dataflare": {
-        "sha": "cdff49c8dbef15115cb0e065add739dbb7c842d144554f1a5e68334297cd9443",
-        "date": "2026-12-21T00:41:07.412747Z"
+        "sha": "f6fb780426e2be588044941522a92eb094286c1139f518c3af37f4795606a69f",
+        "date": "2026-12-24T16:14:38.369509Z"
       },
       "datagrip": {
         "sha": "9bda617e1162f734b9f5ecc5c60ea89014dcf9d261844f8c3a76ee6678320d02",
@@ -721,10 +701,6 @@
         "sha": "1c6deb9f4c745ca86631cc830951b69d5359a13bad13e87e34712617881c2977",
         "date": "2026-12-22T00:37:02.024139Z"
       },
-      "dingtalk": {
-        "sha": "bc4e965ee8491ffb1680e20a324e8831b73cf7cd632c5ce1f2984e2a0c1b9766",
-        "date": "2026-12-22T00:37:19.065610Z"
-      },
       "discord": {
         "sha": "7372306e80395be681a387b18c6d41d6ee27e631d7172081a455ce7688fdf576",
         "date": "2026-12-22T00:37:19.755230Z"
@@ -753,10 +729,6 @@
         "sha": "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b",
         "date": "2026-12-22T00:26:55.668465Z"
       },
-      "dorico": {
-        "sha": "064727755c684c3d4a0de314474ef2d2c9ac13fb74df0f6275b3c9b23bc7230f",
-        "date": "2026-12-24T00:28:57.200082Z"
-      },
       "dosbox": {
         "sha": "83493d149318cb7bfe5d68d98d1cd10b003db2f0519374bf06de285dc0bb2768",
         "date": "2026-12-22T00:37:47.795342Z"
@@ -782,8 +754,8 @@
         "date": "2026-12-22T00:38:20.259214Z"
       },
       "drawio": {
-        "sha": "b709f8fd700e6d921dc0cb396921d4f927172f0c84f97d5dcafd7b909e63fdd4",
-        "date": "2026-12-22T00:26:57.332404Z"
+        "sha": "a9d2937b97506c23ca395a2741a4c7e809980396cf0eef0dbb692bb9f53e45c5",
+        "date": "2026-12-24T16:14:47.072210Z"
       },
       "dropbox": {
         "sha": "56c01b33f7f686cec5b3c496760801ce7e1ab8b6fbdc4d6bd39d3feda5582cff",
@@ -1213,10 +1185,6 @@
         "sha": "0f4b69d5fd4ec59da7b6e153722314c93dc263db2b81c0d0191e256360473ce3",
         "date": "2026-12-24T00:48:26.972920Z"
       },
-      "karabiner-elements": {
-        "sha": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
-        "date": "2026-12-24T00:48:27.662913Z"
-      },
       "kdenlive": {
         "sha": "cce81689424ecc5a8b70ba442d4c8bdb7e7842724f3675dd4b7ec690fa860b65",
         "date": "2026-12-24T00:48:28.719318Z"
@@ -1354,8 +1322,8 @@
         "date": "2026-12-22T00:29:09.961811Z"
       },
       "morgen": {
-        "sha": "819def16465221ea46a0b6c55e40e7f6a8c178c33ab94ce64389ce0bedf19dc4",
-        "date": "2026-12-22T00:29:12.243084Z"
+        "sha": "a0e8841df4861e2250cac5fd602850339420a302d852906840af3a2efd6d8299",
+        "date": "2026-12-24T16:08:13.093773Z"
       },
       "motrix": {
         "sha": "b3231e0540dd23928fa2c58e4e8df20ff34eaa28aefc39ad38b55ec9603c99cc",
@@ -1405,6 +1373,10 @@
         "sha": "eb00a673e85fb4b2033148e49a7d37ace297d52884cb9b4725363b802785cbc6",
         "date": "2026-12-23T00:43:21.423788Z"
       },
+      "openwhispr": {
+        "sha": "287d7205d70b173503fcedf24a9850bb0fca23aaebef4f6937e9e2bf6679da87",
+        "date": "2026-12-24T16:08:37.085302Z"
+      },
       "openwork": {
         "sha": "d295878cd528d5ac01b6287ffce332a1931b18e6b7946eb2a5465395c01b41f0",
         "date": "2026-12-24T00:23:24.743919Z"
@@ -1430,8 +1402,8 @@
         "date": "2026-12-23T00:28:21.391685Z"
       },
       "pitch": {
-        "sha": "e002d18f5b83f52718344b7e3d93b5d891629a410c54dddd2d3f1fd6d15aa7b0",
-        "date": "2026-12-24T00:24:19.990043Z"
+        "sha": "b7aeb63651295e3af909a97a38ff9f7a80e499d9fd159a715dfc9761d9c327f7",
+        "date": "2026-12-24T16:08:39.688667Z"
       },
       "plexamp": {
         "sha": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
@@ -1497,10 +1469,6 @@
         "sha": "250a833993ce78562bd4d96581f4792f9e19db142989534ccd084d3438765292",
         "date": "2026-12-24T00:25:17.715212Z"
       },
-      "santa": {
-        "sha": "e9fc721ca9c3ec2272d909520ca78ef12233426aa2728f1e71a91703e6a8b157",
-        "date": "2026-12-23T00:37:46.411821Z"
-      },
       "session": {
         "sha": "6becea2d52ab3da12b564af02bada48d25d69af8c2ec35c6ec69599d03fece1c",
         "date": "2026-12-18T14:18:07.180042Z"
@@ -1516,14 +1484,6 @@
       "stats": {
         "sha": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
         "date": "2026-12-21T00:28:55.264572Z"
-      },
-      "syncovery": {
-        "sha": "4cc4a6412bdeaecc5a1b9e142ecc1fd98d3fca20195ee61749779eebeb9ecb09",
-        "date": "2026-12-22T00:30:28.411268Z"
-      },
-      "synology-drive": {
-        "sha": "f8e960f7ba3d5922e0807fe3696ef2dbcc38bb7f47bb99df98738a3270d48040",
-        "date": "2026-12-24T00:26:05.257849Z"
       },
       "t3-code": {
         "sha": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
@@ -1550,8 +1510,8 @@
         "date": "2026-12-23T00:34:10.061242Z"
       },
       "unsloth": {
-        "sha": "6a0ddebdc254aa0df98d07d456f5474529656cc430d5c57593aee38b35592a46",
-        "date": "2026-12-24T00:26:48.996541Z"
+        "sha": "34e521018e9eb991d30421830b15a0566d0bc7a533248c54fe0e715e6570d478",
+        "date": "2026-12-24T16:09:50.303193Z"
       },
       "vorssaint": {
         "sha": "dbc8bbc2d9bad40aea49432e87625a22b9d82348b77c3365eaa1e41271990523",
@@ -1587,7 +1547,7 @@
       }
     },
     "lastSwept": "kicad",
-    "verifiedCount": 2,
+    "verifiedCount": 8,
     "deferredCount": 0
   }
 }

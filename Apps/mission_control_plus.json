@@ -1,17 +1,17 @@
 {
   "name": "Mission Control Plus",
   "description": "Manage your windows in Mission Control",
-  "version": "1.32",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d1bc4910ad5367c1f6aafc38c2893350c9b5416393ff0046eea3c1cdf9635bad/mission_control_plus_1.32.pkg",
-  "vendor_url": "https://github.com/ronyfadel/MissionControlPlusReleases/releases/download/v1.32/Mission.Control.Plus.tgz",
+  "version": "1.33",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f5090064795fc16e53d89adc52dd6a89f6801edf8c518b1001f1968543e007aa/mission_control_plus_1.33.pkg",
+  "vendor_url": "https://github.com/ronyfadel/MissionControlPlusReleases/releases/download/v1.33/Mission.Control.Plus.tgz",
   "bundleId": "io.fadel.MissionControlPlus",
   "homepage": "https://fadel.io/MissionControlPlus",
-  "fileName": "mission_control_plus_1.32.pkg",
+  "fileName": "mission_control_plus_1.33.pkg",
   "type": "app",
-  "sha": "d1bc4910ad5367c1f6aafc38c2893350c9b5416393ff0046eea3c1cdf9635bad",
+  "sha": "f5090064795fc16e53d89adc52dd6a89f6801edf8c518b1001f1968543e007aa",
   "category": "Productivity",
   "publisher": "Fadel",
   "previous_version": "1.32",
   "homebrew_cask": "mission-control-plus",
-  "vendor_sha256": "9202c83f547943f07041afb7b599cc16b6e3536fdc16eb9b205b48f2ed755554"
+  "vendor_sha256": "368f4327a853f5d8e209a5de8f9f473c3688ea681e75e41d7d68cb4f73c133a6"
 }

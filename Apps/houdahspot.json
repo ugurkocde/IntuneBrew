@@ -11,5 +11,12 @@
   "sha": "15cd60612d01cea5f3054e313dd0422deea85c0a9b8186764e14f08979952032",
   "category": "Utilities",
   "publisher": "Houdah Software",
-  "previous_version": "7.0"
+  "previous_version": "7.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "15cd60612d01cea5f3054e313dd0422deea85c0a9b8186764e14f08979952032",
+    "url": "https://dl.houdah.com/houdahSpot/updates/cast_assets/d3a3d1c5-9414-4301-93a8-5883deaa84cf/HoudahSpot_7.0.dmg",
+    "appName": "HoudahSpot.app",
+    "bundleId": "com.houdah.HoudahSpot4"
+  }
 }

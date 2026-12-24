@@ -1,17 +1,17 @@
 {
   "name": "Setapp",
   "description": "Collection of apps available by subscription",
-  "version": "4.0.5",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0d5c0184ec78eff74d710496340575b28a94ef7b219125e01cc87b0b45e1fc24/setapp_4.0.5.pkg",
-  "vendor_url": "https://dl.devmate.com/com.setapp.DesktopClient/171/1797517373/Setapp-171.zip",
+  "version": "4.0.6",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e17938e25596c83d84e514f56eb04c5e7b0789adc678dcf6cb77652552fda9f6/setapp_4.0.6.pkg",
+  "vendor_url": "https://dl.devmate.com/com.setapp.DesktopClient/173/1798109381/Setapp-173.zip",
   "bundleId": "com.setapp.DesktopClient",
   "homepage": "https://setapp.com/",
-  "fileName": "setapp_4.0.5.pkg",
+  "fileName": "setapp_4.0.6.pkg",
   "type": "app",
-  "sha": "0d5c0184ec78eff74d710496340575b28a94ef7b219125e01cc87b0b45e1fc24",
+  "sha": "e17938e25596c83d84e514f56eb04c5e7b0789adc678dcf6cb77652552fda9f6",
   "category": "Productivity",
   "publisher": "MacPaw",
   "previous_version": "4.0.5",
   "homebrew_cask": "setapp",
-  "vendor_sha256": "389a2c90ccd681609be0af0a91bab0613619bc54ceff70fb1420c8f1fdc0d789"
+  "vendor_sha256": "90a9ce41eaeda4d835ea7fb81a4f517428a8468e2e13a0c1b097b58a68134e27"
 }

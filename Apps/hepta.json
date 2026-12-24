@@ -1,17 +1,17 @@
 {
   "name": "Hepta",
   "description": "Note-taking tool for visual learning",
-  "version": "1.120.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e9bc188e10b9e2272f92c787f5198e1991c73fd6ef5dc276219951622ec2d640/hepta_1.120.1.pkg",
-  "vendor_url": "https://github.com/heptameta/project-meta/releases/download/v1.120.1/Heptabase-1.120.1-arm64-mac.zip",
+  "version": "1.120.2",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1e19816674450b14a36c6e1ea85c8c15631f3a989c3da3fc10e69100b8d6d33b/hepta_1.120.2.pkg",
+  "vendor_url": "https://github.com/heptameta/project-meta/releases/download/v1.120.2/Heptabase-1.120.2-arm64-mac.zip",
   "bundleId": "app.projectmeta.projectmeta",
   "homepage": "https://heptabase.com/",
-  "fileName": "hepta_1.120.1.pkg",
+  "fileName": "hepta_1.120.2.pkg",
   "type": "app",
-  "sha": "e9bc188e10b9e2272f92c787f5198e1991c73fd6ef5dc276219951622ec2d640",
+  "sha": "1e19816674450b14a36c6e1ea85c8c15631f3a989c3da3fc10e69100b8d6d33b",
   "category": "Productivity",
   "publisher": "Heptabase",
   "previous_version": "1.120.1",
   "homebrew_cask": "heptabase",
-  "vendor_sha256": "574010c32b419f6f7b53fe14d57736c30a39b06f2fa2d81d48a1c65ed119c209"
+  "vendor_sha256": "e870950951fceeafdea180685e53fecfa3ed53a5340e7ecab3c9079d1ddda63f"
 }
