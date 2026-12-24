@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-24T12:32:11.304Z",
+  "last_full_scan": "2026-12-24T14:10:54.273Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -6934,8 +6934,8 @@
       "name": "Setapp"
     },
     "sf_symbols": {
-      "last_checked": "2026-01-17T08:37:42.171Z",
-      "bundle_id": "com.apple.pkg.SFSymbols",
+      "last_checked": "2026-12-24T14:10:54.269Z",
+      "bundle_id": "com.apple.SFSymbols",
       "status": "verified",
       "source": "file",
       "name": "SF Symbols"
@@ -7165,8 +7165,8 @@
       "name": "Sonic Visualiser"
     },
     "sonobus": {
-      "last_checked": "2026-01-17T08:37:42.175Z",
-      "bundle_id": "net.sonobus.pkg.aax",
+      "last_checked": "2026-12-24T14:10:54.269Z",
+      "bundle_id": "com.Sonosaurus.SonoBus",
       "status": "verified",
       "source": "file",
       "name": "SonoBus"
