@@ -38,21 +38,14 @@ def raise_walk_error(error):
 
 
 def app_versions(root, expected):
-    # --expand-full unpacks distribution components into <component>.pkg/Payload.
+    # --expand-full unpacks distribution components into <component>/Payload.
     for directory, _, files in os.walk(root, onerror=raise_walk_error):
         contents = Path(directory)
         if contents.name != 'Contents' or 'Info.plist' not in files:
             continue
         bundle = contents.parent
-        if bundle.name == 'Payload':
-            # Some components (Jabra Direct) install Contents directly at an .app.
-            info = bundle.parent / 'PackageInfo'
-            if not info.is_file() or info.is_symlink():
-                continue
-            location = ET.parse(info).getroot().get('install-location', '')
-            if not location.rstrip('/').endswith('.app'):
-                continue
-        elif not bundle.name.endswith('.app'):
+        # Some components (Jabra Direct) install Contents directly at an .app.
+        if bundle.name != 'Payload' and not bundle.name.endswith('.app'):
             continue
         plist = contents / 'Info.plist'
         if plist.is_symlink():
@@ -63,7 +56,9 @@ def app_versions(root, expected):
         if identifier is not None and not isinstance(identifier, str):
             raise ValueError('Invalid bundle identifier')
         if identifier == expected:
-            yield bundle, data.get('CFBundleShortVersionString')
+            path = installed_path(bundle, root)
+            if path is not None:
+                yield path, data.get('CFBundleShortVersionString')
 
 
 class VerificationError(ValueError):
@@ -71,18 +66,38 @@ class VerificationError(ValueError):
 
 
 def installed_path(bundle, root):
-    for parent in (bundle, *bundle.parents):
-        if parent == root:
+    # Component names are arbitrary. Only follow expanded components, never
+    # a lookalike PackageInfo/Payload inside scripts, resources or installed data.
+    component = root
+    for part in bundle.relative_to(root).parts:
+        info = component / 'PackageInfo'
+        payload = component / 'Payload'
+        if info.is_symlink():
+            raise ValueError('Unexpected PackageInfo symlink')
+        if component != root and (not info.is_file() or not payload.is_dir() or payload.is_symlink()):
+            return None
+        if part == 'Payload':
             break
-        if parent.name == 'Payload':
-            info = parent.parent / 'PackageInfo'
-            if info.is_symlink():
-                break
-            location = Path(ET.parse(info).getroot().get('install-location', ''))
-            if location.is_absolute() and '..' not in location.parts:
-                return location / bundle.relative_to(parent)
-            break
-    raise ValueError('Unknown application install location')
+        if part in ('Scripts', 'Resources'):
+            return None
+        component /= part
+    else:
+        return None
+
+    relative = bundle.relative_to(payload)
+    if 'Payload' in relative.parts:
+        return None
+    # pkgbuild --root omits install-location for the volume root. An explicit
+    # empty value is invalid and must not inherit that default.
+    location = Path('/')
+    if info.exists():
+        location = Path(ET.parse(info).getroot().get('install-location', '/'))
+    path = location / relative
+    # A matching payload with an unknown destination makes selection unsafe,
+    # even if another component has a valid destination.
+    if not path.is_absolute() or '..' in path.parts or not path.name.endswith('.app'):
+        raise ValueError('Unknown application install location')
+    return path
 
 
 def display_version(value):
@@ -108,17 +123,29 @@ def verify(app_key, package, manifest=None):
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             # Finish reading every plist even if an earlier app matched.
             matches = list(app_versions(root, expected))
+            count = len(matches)
             if app_key == 'omnissa_horizon_client':
                 # Distribution selects this app. The optional Client Next preview
                 # shares its ID and also installs directly in /Applications.
                 main = Path('/Applications/Omnissa Horizon Client.app')
-                matches = [(b, v) for b, v in matches if installed_path(b, root) == main]
-            elif len(matches) > 1:
-                matches = [(b, v) for b, v in matches
-                           if installed_path(b, root).parent == Path('/Applications')]
-            if not expected or len(matches) != 1:
-                raise ValueError('Missing or ambiguous expected application')
+                matches = [(path, v) for path, v in matches if path == main]
+                if count and not matches:
+                    raise VerificationError(
+                        f'Cannot verify package bundle ID for {app_key}: reviewed main app '
+                        f'{main} is missing.'
+                    )
+            elif count > 1:
+                matches = [(path, v) for path, v in matches if path.parent == Path('/Applications')]
+            if count > 1 and len(matches) != 1:
+                raise VerificationError(
+                    f'Cannot verify package bundle ID for {app_key}: {count} apps match '
+                    f'{expected}, no unique main app in /Applications.'
+                )
+            if not expected or not matches:
+                raise ValueError('Missing expected application')
             _, version = matches[0]
+    except VerificationError:
+        raise
     except Exception as error:
         # Package tools and both plist parsers can fail in different ways.
         raise VerificationError(

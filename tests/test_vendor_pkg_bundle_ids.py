@@ -119,12 +119,12 @@ class VendorPackageTests(unittest.TestCase):
         manifest = self.root / 'Apps/blurscreen.json'
         package = self.root / 'input.pkg'
         package.touch()
-        for version in ('0', '2', '1.0', '1 ', None, '', 1, ['1'], '1\r\n::error::x##[warning]'):
+        for version in ('0', '2', '1.0', '1 ', 1, ['1'], '1\r\n::error::x##[warning]'):
             with self.subTest(version=version):
                 original = b'{"version":"1","url":"vendor"}'
                 manifest.write_bytes(original)
-                shutil.rmtree(self.payload / 'Main.app', ignore_errors=True)
-                self.app('Main.app', EXPECTED_IDS['blurscreen'], version)
+                shutil.rmtree(self.payload / 'Payload/Applications/Main.app', ignore_errors=True)
+                self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'], version)
                 with patch.object(subprocess, 'run', side_effect=self.expand) as run:
                     with self.assertRaises(publish_app_package.VerificationError) as error:
                         publish_app_package.publish(package, manifest, '')
@@ -142,6 +142,104 @@ class VendorPackageTests(unittest.TestCase):
         self.assertEqual(command[0], 'pkgutil')
         shutil.copytree(self.payload, command[-1])
 
+    def test_missing_short_version(self):
+        self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'], None)
+        self.build('blurscreen', error='catalog "1", package <missing>')
+
+    def test_empty_short_version(self):
+        self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'], '')
+        self.build('blurscreen', error='catalog "1", package ""')
+
+    def test_version_prefix_is_not_equal(self):
+        for catalog, package in [('2.10.26', '2.10'), ('2.10', '2.10.26')]:
+            with self.subTest(catalog=catalog):
+                self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'], package)
+                with patch.object(subprocess, 'run', side_effect=self.expand):
+                    with self.assertRaisesRegex(publish_app_package.VerificationError, 'Cannot verify version'):
+                        publish_app_package.verify('blurscreen', 'input.pkg', {'version': catalog})
+                shutil.rmtree(self.payload / 'Payload')
+
+    def test_non_string_id_blocks_matching_app(self):
+        self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'])
+        self.app('Payload/Applications/Bad.app', 42)
+        self.build('blurscreen')
+
+    def test_scripts_copy_is_not_installed(self):
+        self.app('Scripts/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        self.build('blurscreen')
+
+    def test_scripts_copy_cannot_override_payload(self):
+        self.app('Scripts/Payload/BlurScreen.app', EXPECTED_IDS['blurscreen'], '2')
+        self.app('Scripts/BlurScreen.app', EXPECTED_IDS['blurscreen'], '2')
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info install-location="/"/>')
+        self.build('blurscreen', EXPECTED_IDS['blurscreen'])
+
+    def test_missing_install_location_defaults_to_root(self):
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info/>')
+        self.build('blurscreen', EXPECTED_IDS['blurscreen'])
+
+    def test_empty_install_location_is_invalid(self):
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info install-location=""/>')
+        self.build('blurscreen')
+
+    @unittest.skipUnless(shutil.which('pkgbuild') and shutil.which('pkgutil'), 'requires macOS package tools')
+    def test_pkgbuild_default_install_location(self):
+        self.app('root/Applications/Fixture.app', EXPECTED_IDS['blurscreen'])
+        package = self.root / 'fixture.pkg'
+        subprocess.run(['pkgbuild', '--root', self.payload / 'root', '--identifier',
+                        'test.fixture', '--version', '1', package], check=True, stdout=subprocess.PIPE)
+        self.assertEqual(publish_app_package.verify('blurscreen', package, {'version': '1'}), '1')
+
+    def test_component_names_need_no_extension(self):
+        for name in ('foo', 'Bar.PKG'):
+            with self.subTest(name=name):
+                self.app(f'{name}/Payload/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+                (self.payload / name / 'PackageInfo').write_text('<pkg-info install-location="/Applications"/>')
+                with patch.object(subprocess, 'run', side_effect=self.expand):
+                    self.assertEqual(publish_app_package.verify('blurscreen', 'input.pkg'), '1')
+                shutil.rmtree(self.payload / name)
+
+    def test_imitation_components_are_ignored(self):
+        component = self.payload / 'Outer.pkg'
+        (component / 'Payload').mkdir(parents=True)
+        (component / 'PackageInfo').write_text('<pkg-info install-location="/"/>')
+        for folder in ('Scripts', 'Resources', 'Payload', 'Wrapper'):
+            with self.subTest(folder=folder):
+                fake = component / folder / 'Fake.pkg'
+                if folder in ('Scripts', 'Resources'):
+                    (fake.parent / 'Payload').mkdir(parents=True)
+                    (fake.parent / 'PackageInfo').write_text('<pkg-info install-location="/"/>')
+                self.app(fake / 'Payload/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+                (fake / 'PackageInfo').write_text('<pkg-info install-location="/Applications"/>')
+                matches = list(publish_app_package.app_versions(self.payload, EXPECTED_IDS['blurscreen']))
+                shutil.rmtree(fake)
+                self.assertEqual(matches, [])
+
+    def test_package_info_symlink_is_refused(self):
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'target').write_text('<pkg-info install-location="/"/>')
+        (self.payload / 'PackageInfo').symlink_to('target')
+        with self.assertRaisesRegex(ValueError, 'PackageInfo symlink'):
+            list(publish_app_package.app_versions(self.payload, EXPECTED_IDS['blurscreen']))
+
+    def test_relative_component_location(self):
+        self.app('Payload/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info install-location="../Applications"/>')
+        self.build('blurscreen')
+
+    def test_relative_app_location(self):
+        self.app('Payload', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info install-location="relative/BlurScreen.app"/>')
+        self.build('blurscreen')
+
+    def test_parent_traversal_in_absolute_location(self):
+        self.app('Payload/BlurScreen.app', EXPECTED_IDS['blurscreen'])
+        (self.payload / 'PackageInfo').write_text('<pkg-info install-location="/tmp/../Applications"/>')
+        self.build('blurscreen')
+
     def test_duplicate_id_requires_one_installed_app(self):
         key = 'blurscreen'
         for component, version in [('Copy', '1'), ('Main', '2')]:
@@ -157,7 +255,8 @@ class VendorPackageTests(unittest.TestCase):
                     if main == '/Applications' and copy == '/Library':
                         self.assertEqual(publish_app_package.verify(key, 'input.pkg'), '2')
                     else:
-                        with self.assertRaises(publish_app_package.VerificationError):
+                        reason = 'no unique main app' if main else 'Cannot verify package bundle ID'
+                        with self.assertRaisesRegex(publish_app_package.VerificationError, reason):
                             publish_app_package.verify(key, 'input.pkg')
 
     def test_omnissa_ignores_optional_preview(self):
@@ -169,15 +268,19 @@ class VendorPackageTests(unittest.TestCase):
         with patch.object(subprocess, 'run', side_effect=self.expand):
             self.assertEqual(publish_app_package.verify(key, 'input.pkg'), '8.20.1')
             shutil.rmtree(self.payload / 'Omnissa Horizon Client.pkg')
-            with self.assertRaises(publish_app_package.VerificationError):
+            with self.assertRaisesRegex(publish_app_package.VerificationError,
+                                        'reviewed main app /Applications/Omnissa Horizon Client.app is missing'):
                 publish_app_package.verify(key, 'input.pkg')
 
     def test_version_failure_continues_workflow(self):
-        self.app('BlurScreen.app', EXPECTED_IDS['blurscreen'], '2')
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS['blurscreen'], '2')
         self.build('blurscreen', error='Cannot verify version for blurscreen: catalog "1", package "2"')
 
     def test_short_helper_loses_to_nested_component(self):
         self.app('Distribution.pkg/Keychain.pkg/Payload/GPG Keychain.app', 'org.gpgtools.gpgkeychain')
+        (self.payload / 'Distribution.pkg/Payload').mkdir()
+        for component in ('Distribution.pkg', 'Distribution.pkg/Keychain.pkg'):
+            (self.payload / component / 'PackageInfo').write_text('<pkg-info install-location="/"/>')
         self.build('gpg_suite', 'org.gpgtools.gpgkeychain')
 
     def test_component_installed_at_app_root(self):
@@ -194,8 +297,8 @@ class VendorPackageTests(unittest.TestCase):
 
     def test_invalid_nested_plist_after_matching_app_blocks_publication(self):
         # os.walk visits the matching Contents before descending into Helpers.
-        self.app('Main.app', EXPECTED_IDS['blurscreen'])
-        helper = self.payload / 'Main.app/Contents/Helpers/Bad.app/Contents'
+        self.app('Payload/Applications/Main.app', EXPECTED_IDS['blurscreen'])
+        helper = self.payload / 'Payload/Applications/Main.app/Contents/Helpers/Bad.app/Contents'
         helper.mkdir(parents=True)
         (helper / 'Info.plist').write_bytes(b'invalid plist')
         self.build('blurscreen')
@@ -235,7 +338,7 @@ class VendorPackageTests(unittest.TestCase):
         self.assertCountEqual(ast.literal_eval(keys), EXPECTED_IDS.keys())
 
     def test_verify_only_never_uploads(self):
-        self.app('BlurScreen.app', 'com.sanskar.blurscreen')
+        self.app('Payload/Applications/BlurScreen.app', 'com.sanskar.blurscreen')
         for tool, body in [('pkgutil', 'cp -R expanded "$3"'), ('az', 'touch uploaded')]:
             executable = self.root / tool
             executable.write_text('#!/bin/bash\n' + body + '\n')
@@ -315,7 +418,7 @@ class VendorPackageTests(unittest.TestCase):
             for path in prior:
                 self.assertEqual(json.loads(path.read_text())['bundleId'], EXPECTED_IDS[path.stem])
 
-        self.app('BlurScreen.app', EXPECTED_IDS[rebuild], '2')
+        self.app('Payload/Applications/BlurScreen.app', EXPECTED_IDS[rebuild], '2')
         uploads = []
 
         def run(command, **kwargs):
@@ -376,7 +479,7 @@ class VendorPackageTests(unittest.TestCase):
             self.assertEqual(json.loads(Path('Apps', rebuild + '.json').read_text())['version'], '2')
 
     def test_unreadable_plist_fails_even_with_a_match(self):
-        self.app('BlurScreen.app', 'com.sanskar.blurscreen')
+        self.app('Payload/Applications/BlurScreen.app', 'com.sanskar.blurscreen')
         (self.payload / 'H.app/Contents/Info.plist').write_bytes(b'broken')
         self.build('blurscreen')
 
