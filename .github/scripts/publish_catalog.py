@@ -1,4 +1,5 @@
 """Publish a consistent catalog after collection and packaging, without network I/O."""
+import ast
 import json
 import os
 import re
@@ -75,6 +76,37 @@ def checksum_progress(previous, progress, direct_checksums, full):
     return record
 
 
+def withdrawn_tokens():
+    # Read only literal keys. Importing the collector initializes its HTTP session and timer.
+    source = Path(__file__).with_name("collect_app_info.py")
+    for node in ast.parse(source.read_text()).body:
+        if (isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict)
+                and any(isinstance(t, ast.Name) and t.id == "WITHDRAWN_CASKS" for t in node.targets)):
+            if all(isinstance(key, ast.Constant) and isinstance(key.value, str) for key in node.value.keys):
+                return {key.value for key in node.value.keys}
+    raise RuntimeError("Expected WITHDRAWN_CASKS to be a dictionary literal")
+
+
+def withdrawn_apps(candidates):
+    seen = set()
+    entries = []
+    for app, name in sorted(candidates.items()):
+        # Match the website's UTF-16 length and whitespace checks.
+        if (not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,127}", app) or app.lower() in seen
+                or not isinstance(name, str) or name != name.strip().strip("\ufeff")
+                or re.search(r"[\x00-\x1f\x7f-\x9f\ud800-\udfff]", name)
+                or not 1 <= len(name.encode("utf-16-le")) // 2 <= 200):
+            key = re.sub(r"[^a-zA-Z0-9_.+-]", "_", app)
+            print(f"::warning::Skipping invalid or duplicate withdrawn app: {key}")
+            continue
+        seen.add(app.lower())
+        entries.append({"app": app, "name": name})
+    if len(entries) > 500:
+        print("::warning::Publishing only the first 500 withdrawn apps")
+        entries = entries[:500]
+    return entries
+
+
 def publish(scope="all"):
     report = load(Path("collection-report.json"), {"failures": [], "collisions": []})
     previous = load(Path("catalog-sync.json"), {})
@@ -97,10 +129,16 @@ def publish(scope="all"):
     for name in failures:
         restore(Path("Apps") / name)
 
+    try:
+        tokens = withdrawn_tokens()
+    except Exception:
+        # The website hint must never block catalog updates.
+        print("::warning::Could not read WITHDRAWN_CASKS, omitting withdrawnApps")
+        tokens = None
+    withdrawn = {}
     apps = {}
     direct_checksums = {}
     updates = []
-    excluded = []
     for path in sorted(Path("Apps").glob("*.json")):
         data = load(path, {})
         validation = ("bundle ID validation" if not valid_bundle_id(data) else
@@ -111,10 +149,10 @@ def publish(scope="all"):
             if not path.exists():
                 continue
             data = load(path, {})
-        if data.get("deprecated"):
-            continue
-        if not valid_bundle_id(data) or not valid_package(data):
-            excluded.append(path.stem)
+        if data.get("deprecated") or not valid_bundle_id(data) or not valid_package(data):
+            token = data.get("homebrew_cask")
+            if tokens and isinstance(token, str) and token in tokens:
+                withdrawn[path.stem] = data.get("name")
             continue
         apps[path.stem] = f"https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/{path.name}"
         if data.get("homebrew_cask") and data.get("type") not in REPACKAGED:
@@ -151,6 +189,8 @@ def publish(scope="all"):
         "appCount": len(apps),
         "runUrl": f"https://github.com/ugurkocde/IntuneBrew/actions/runs/{os.environ['GITHUB_RUN_ID']}" if os.environ.get("GITHUB_RUN_ID") else None,
     }
+    if tokens is not None:
+        state["withdrawnApps"] = withdrawn_apps(withdrawn)
     # Carry only the bounded progress cursor, never treat it as identity proof.
     # Scoped runs do not move the cursor of the full-catalog backfill.
     progress = report.get("identityBackfill") if full else None
