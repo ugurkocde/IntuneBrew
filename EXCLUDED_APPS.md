@@ -17,7 +17,6 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Android Studio | Temporarily withdrawn. Intune detection fails because the catalog version differs from the version in the app bundle. Historical metadata is retained. |
 | Acronis True Image, AdLock, Adobe Digital Editions, DingTalk, Karabiner Elements, Loupdeck, Packages, Santa, Splashtop Business, Syncovery, Tenable Nessus Agent, Oracle VirtualBox, Zwift | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. |
 | AdGuard, Adobe DNG Converter, Piriform CCleaner, Dorico, Google Earth Pro, Synology Drive, TeamViewer Host | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version. |
-| Adobe Acrobat Reader, BlurScreen, Jabra Direct | Temporarily withdrawn. Our packaging uses a bundle ID that does not belong to the app. |
 | Azul Zulu Java Standard Edition Development Kit | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The PKG installs no app. |
 | ChronoSync | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The DMG also contains an uninstaller PKG that our packaging could select. |
 | GPG Suite, Omnissa Horizon Client, SimplySign Desktop | Temporarily withdrawn. Our packaging uses a bundle ID and version that do not belong to the app. |

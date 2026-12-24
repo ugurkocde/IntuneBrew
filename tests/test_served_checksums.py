@@ -80,14 +80,14 @@ class ServedChecksumTests(unittest.TestCase):
 
     def test_withdrawn_casks_stay_out_of_publication(self):
         expected = set("""
-            acronis-true-image adguard adlock adobe-acrobat-reader adobe-digital-editions
-            adobe-dng-converter android-studio blurscreen ccleaner chronosync dingtalk dorico
-            garmin-express google-earth-pro gpg-suite insta360-studio jabra-direct karabiner-elements
+            acronis-true-image adguard adlock adobe-digital-editions
+            adobe-dng-converter android-studio ccleaner chronosync dingtalk dorico
+            garmin-express google-earth-pro gpg-suite insta360-studio karabiner-elements
             loupedeck macfuse omnissa-horizon-client oracle-jdk orka packages santa simplysign
             splashtop-business syncovery synology-drive teamviewer-host tenable-nessus-agent
             veracrypt virtualbox zulu zwift
         """.split())
-        self.assertEqual(len(expected), 35)
+        self.assertEqual(len(expected), 32)
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
         def withdrawn(urls):

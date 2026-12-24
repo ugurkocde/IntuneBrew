@@ -24,6 +24,16 @@ const CACHE_FILE = path.join(__dirname, '../data/bundle-id-cache.json');
 const OVERRIDES_FILE = path.join(__dirname, '../data/bundle-id-overrides.json');
 const TEMP_DIR = path.join(__dirname, '../temp');
 
+// These app keys belong to EXPECTED_IDS in publish_app_package.py.
+const REVIEWED_PKG_APPS = new Set([
+  'adobe_acrobat_reader',
+  'blurscreen',
+  'gpg_suite',
+  'jabra_direct',
+  'omnissa_horizon_client',
+  'simplysign_desktop',
+]);
+
 // How many days before we re-verify an app's bundle ID
 const RECHECK_DAYS = 90;
 
@@ -710,6 +720,11 @@ async function processApps() {
 
   for (const file of files) {
     const appKey = file.replace('.json', '');
+    // Only the package build can verify these IDs, even on a forced recheck.
+    if (REVIEWED_PKG_APPS.has(appKey)) {
+      skipped++;
+      continue;
+    }
     const filePath = path.join(APPS_DIR, file);
 
     try {

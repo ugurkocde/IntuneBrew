@@ -4,7 +4,7 @@
   "version": "26.003.22210",
   "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1352aede2feaff24449ba6aa337aecfafb2a7d2cd928092e0076b592b2cbdfdf/adobe_acrobat_reader_26.003.22210.pkg",
   "vendor_url": "https://ardownload2.adobe.com/pub/adobe/reader/mac/AcrobatDC/2600322210/AcroRdrDC_2600322210_MUI.dmg",
-  "bundleId": "com.adobe.ARMDCHelper",
+  "bundleId": "com.adobe.Reader",
   "homepage": "https://www.adobe.com/acrobat/pdf-reader.html",
   "homebrew_cask": "adobe-acrobat-reader",
   "fileName": "adobe_acrobat_reader_26.003.22210.pkg",

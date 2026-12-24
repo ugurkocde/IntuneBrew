@@ -2945,7 +2945,6 @@ def find_bundle_id(json_string):
 # Reviewed catalog withdrawals. Remove a token to resume normal collection.
 PKG_ONLY_DMG = "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 PKG_ONLY_DMG_VERSION = "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
-WRONG_BUNDLE_ID = "Our packaging uses a bundle ID that does not belong to the app."
 WRONG_BUNDLE_ID_VERSION = "Our packaging uses a bundle ID and version that do not belong to the app."
 NO_APP_OR_BUNDLE_ID = "Our packaging targets a bundle ID absent from the package, which installs no app."
 
@@ -2953,11 +2952,9 @@ WITHDRAWN_CASKS = {
     "acronis-true-image": PKG_ONLY_DMG,
     "adguard": PKG_ONLY_DMG_VERSION,
     "adlock": PKG_ONLY_DMG,
-    "adobe-acrobat-reader": WRONG_BUNDLE_ID,
     "adobe-digital-editions": PKG_ONLY_DMG,
     "adobe-dng-converter": PKG_ONLY_DMG_VERSION,
     "android-studio": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2.",
-    "blurscreen": WRONG_BUNDLE_ID,
     "ccleaner": PKG_ONLY_DMG_VERSION,
     "chronosync": PKG_ONLY_DMG + " The DMG also contains an uninstaller PKG that our packaging could select.",
     "dingtalk": PKG_ONLY_DMG,
@@ -2966,7 +2963,6 @@ WITHDRAWN_CASKS = {
     "google-earth-pro": PKG_ONLY_DMG_VERSION,
     "gpg-suite": WRONG_BUNDLE_ID_VERSION,
     "insta360-studio": "Our published package does not contain the app.",
-    "jabra-direct": WRONG_BUNDLE_ID,
     "karabiner-elements": PKG_ONLY_DMG,
     "loupedeck": PKG_ONLY_DMG,
     "macfuse": PKG_ONLY_DMG + " There is no app with a usable bundle ID or version for detection.",
