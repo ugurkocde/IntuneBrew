@@ -632,7 +632,6 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/proton-mail.json",
     "https://formulae.brew.sh/api/cask/proton-drive.json",
     "https://formulae.brew.sh/api/cask/cryptomator.json",
-    "https://formulae.brew.sh/api/cask/veracrypt.json",
     "https://formulae.brew.sh/api/cask/dockdoor.json",
     "https://formulae.brew.sh/api/cask/yaak.json",
     "https://formulae.brew.sh/api/cask/messenger.json",
@@ -1168,7 +1167,6 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/screaming-frog-seo-spider.json",
     "https://formulae.brew.sh/api/cask/scribus.json",
     "https://formulae.brew.sh/api/cask/session.json",
-    "https://formulae.brew.sh/api/cask/sf-symbols.json",
     "https://formulae.brew.sh/api/cask/shapr3d.json",
     "https://formulae.brew.sh/api/cask/shotcut.json",
     "https://formulae.brew.sh/api/cask/shureplus-motiv.json",
@@ -1178,7 +1176,6 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/smartsvn.json",
     "https://formulae.brew.sh/api/cask/sococo.json",
     "https://formulae.brew.sh/api/cask/sonic-visualiser.json",
-    "https://formulae.brew.sh/api/cask/sonobus.json",
     "https://formulae.brew.sh/api/cask/sound-control.json",
     "https://formulae.brew.sh/api/cask/soundanchor.json",
     "https://formulae.brew.sh/api/cask/spamsieve.json",
@@ -1293,6 +1290,9 @@ pkg_in_dmg_urls = [
     "https://formulae.brew.sh/api/cask/wireshark-app.json",
     "https://formulae.brew.sh/api/cask/sharefile.json",
     "https://formulae.brew.sh/api/cask/oracle-jdk.json",
+    "https://formulae.brew.sh/api/cask/sf-symbols.json",
+    "https://formulae.brew.sh/api/cask/sonobus.json",
+    "https://formulae.brew.sh/api/cask/veracrypt.json",
 ]
 
 # PKG in PKG URLs (some are ZIP files containing PKG that contains inner PKGs)
@@ -2390,6 +2390,27 @@ class CatalogVersionHold(RuntimeError):
     def __init__(self, code):
         self.code = code
         super().__init__("DMG release held: " + code)
+
+
+# Existing PKG-only DMGs awaiting review. Move or withdraw each one; never add entries.
+PKG_ONLY_DMG_BASELINE = frozenset({
+    "acronis-true-image", "adguard", "adlock", "adobe-digital-editions",
+    "adobe-dng-converter", "ccleaner", "chronosync", "dingtalk", "dorico",
+    "garmin-express", "google-earth-pro", "karabiner-elements", "loupedeck",
+    "macfuse", "packages", "santa", "splashtop-business", "syncovery",
+    "synology-drive", "teamviewer-host", "virtualbox", "zulu", "zwift",
+})
+
+
+def is_pkg_only_dmg(cask):
+    if not urlparse(cask.get("url", "")).path.lower().endswith(".dmg"):
+        return False
+    container = cask.get("container")
+    if isinstance(container, dict) and container.get("nested"):
+        return False
+    kinds = {key for artifact in cask.get("artifacts", []) if isinstance(artifact, dict)
+             for key in artifact}
+    return "pkg" in kinds and not kinds.intersection({"app", "suite"})
 
 
 # Hold these casks while Homebrew declares checksums that do not match the served DMGs.
@@ -4015,6 +4036,8 @@ def main():
             app_info = get_homebrew_app_info(url)
             cask_token = get_cask_token(url)
             raw_cask = cask_cache.get(url)
+            if cask_token not in PKG_ONLY_DMG_BASELINE and raw_cask and is_pkg_only_dmg(raw_cask):
+                raise CatalogVersionHold("PKG_ONLY_DMG")
             declared_sha = raw_cask.get("sha256") if raw_cask is not None else None
             if (isinstance(declared_sha, str)
                     and (cask_token, declared_sha.lower()) in PINNED_CASK_CHECKSUM_MISMATCHES):

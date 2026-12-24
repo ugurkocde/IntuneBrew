@@ -68,6 +68,63 @@ class ServedChecksumTests(unittest.TestCase):
     def report(self):
         return json.loads(Path("collection-report.json").read_text())
 
+    def test_pkg_only_dmg_sources_and_baseline(self):
+        for token in ("sf-symbols", "sonobus", "veracrypt"):
+            url = f"https://formulae.brew.sh/api/cask/{token}.json"
+            self.assertEqual(c.pkg_in_dmg_urls.count(url), 1)
+            for sources in (c.homebrew_cask_urls, c.app_urls, c.pkg_urls, c.pkg_in_pkg_urls):
+                self.assertNotIn(url, sources)
+        regular = set(map(c.get_cask_token, c.homebrew_cask_urls))
+        self.assertEqual(c.PKG_ONLY_DMG_BASELINE - regular, set())
+
+    def test_pkg_only_dmg_hold_precedes_download_and_write(self):
+        data = self.cask("future")
+        data["url"] = "https://example.test/Setup.DMG?download=1"
+        data["artifacts"] = [{"pkg": ["Setup.pkg"]}]
+        path = Path("Apps/future.json")
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                before = self.write_prior(data, version="1.0").read_bytes() if existing else None
+                with self.collector([data]) as download:
+                    c.main()
+                    download.assert_not_called()
+                self.assertEqual(self.report()["failures"], [
+                    {"cask": "future", "stage": "collection", "reason": "PKG_ONLY_DMG"}])
+                self.assertEqual(path.read_bytes() if path.exists() else None, before)
+
+    def test_regular_casks_outside_pkg_only_dmg_hold(self):
+        pkg = {"pkg": ["Setup.pkg"]}
+        app = {"app": ["Example.app"]}
+        for token, artifacts in (
+            ("ordinary", [app]), ("mixed", [app, pkg]), ("suite", [{"suite": ["Suite"]}, pkg]),
+            ("direct", [pkg]), ("chronosync", [pkg]), ("nested", [pkg]),
+            ("installer", [{"installer": [{"manual": "Setup.app"}]}]),
+        ):
+            with self.subTest(token=token):
+                data = self.cask(token)
+                data["artifacts"] = artifacts
+                if token == "direct":
+                    data["url"] = "https://example.test/Setup.pkg?file=Setup.dmg"
+                if token == "nested":
+                    data["container"] = {"nested": "Inner.dmg"}
+                path = self.write_prior(data, version="1.0")
+                with self.collector([data]):
+                    c.main()
+                self.assertEqual(self.report()["failures"], [])
+                self.assertEqual(json.loads(path.read_text())["version"], data["version"])
+
+    def test_existing_dmg_becomes_pkg_in_dmg_during_collection(self):
+        data = self.cask("sf-symbols")
+        data["name"] = ["SF Symbols"]
+        data["artifacts"] = [{"pkg": ["SFSymbols.pkg"]}]
+        path = self.write_prior(data)
+        with self.collector([], pkg_in_dmg=[data]):
+            c.main()
+        self.assertEqual(self.report()["failures"], [])
+        entry = json.loads(path.read_text())
+        self.assertEqual(entry["type"], "pkg_in_dmg")
+        self.assertEqual(entry["vendor_url"], data["url"])
+
     def test_new_and_changed_entries_match_or_keep_original_bytes(self):
         for kind in ("dmg", "pkg"):
             data = self.cask("direct")
