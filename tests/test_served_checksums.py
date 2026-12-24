@@ -69,12 +69,15 @@ class ServedChecksumTests(unittest.TestCase):
         return json.loads(Path("collection-report.json").read_text())
 
     def test_pkg_only_dmg_sources_and_baseline(self):
-        for token in ("sf-symbols", "sonobus", "veracrypt"):
+        for token in ("sf-symbols", "sonobus"):
             url = f"https://formulae.brew.sh/api/cask/{token}.json"
             self.assertEqual(c.pkg_in_dmg_urls.count(url), 1)
             for sources in (c.homebrew_cask_urls, c.app_urls, c.pkg_urls, c.pkg_in_pkg_urls):
                 self.assertNotIn(url, sources)
         regular = set(map(c.get_cask_token, c.homebrew_cask_urls))
+        self.assertEqual(len(c.PKG_ONLY_DMG_BASELINE), 24)
+        self.assertIn("veracrypt", c.PKG_ONLY_DMG_BASELINE)
+        self.assertNotIn("https://formulae.brew.sh/api/cask/veracrypt.json", c.pkg_in_dmg_urls)
         self.assertEqual(c.PKG_ONLY_DMG_BASELINE - regular, set())
 
     def test_pkg_only_dmg_hold_precedes_download_and_write(self):

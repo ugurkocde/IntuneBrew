@@ -632,6 +632,7 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/proton-mail.json",
     "https://formulae.brew.sh/api/cask/proton-drive.json",
     "https://formulae.brew.sh/api/cask/cryptomator.json",
+    "https://formulae.brew.sh/api/cask/veracrypt.json",
     "https://formulae.brew.sh/api/cask/dockdoor.json",
     "https://formulae.brew.sh/api/cask/yaak.json",
     "https://formulae.brew.sh/api/cask/messenger.json",
@@ -1292,7 +1293,6 @@ pkg_in_dmg_urls = [
     "https://formulae.brew.sh/api/cask/oracle-jdk.json",
     "https://formulae.brew.sh/api/cask/sf-symbols.json",
     "https://formulae.brew.sh/api/cask/sonobus.json",
-    "https://formulae.brew.sh/api/cask/veracrypt.json",
 ]
 
 # PKG in PKG URLs (some are ZIP files containing PKG that contains inner PKGs)
@@ -2393,12 +2393,13 @@ class CatalogVersionHold(RuntimeError):
 
 
 # Existing PKG-only DMGs awaiting review. Move or withdraw each one; never add entries.
+# VeraCrypt needs a package search that tolerates unreadable folders on the DMG.
 PKG_ONLY_DMG_BASELINE = frozenset({
     "acronis-true-image", "adguard", "adlock", "adobe-digital-editions",
     "adobe-dng-converter", "ccleaner", "chronosync", "dingtalk", "dorico",
     "garmin-express", "google-earth-pro", "karabiner-elements", "loupedeck",
     "macfuse", "packages", "santa", "splashtop-business", "syncovery",
-    "synology-drive", "teamviewer-host", "virtualbox", "zulu", "zwift",
+    "synology-drive", "teamviewer-host", "veracrypt", "virtualbox", "zulu", "zwift",
 })
 
 
