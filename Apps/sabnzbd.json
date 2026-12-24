@@ -11,5 +11,12 @@
   "sha": "464cf1f9e6ae857530647692cf70ba36f4e5edf8207a6a8d839445a8385ba064",
   "category": "Utilities",
   "publisher": "SABnzbd",
-  "previous_version": "5.2.0"
+  "previous_version": "5.2.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "464cf1f9e6ae857530647692cf70ba36f4e5edf8207a6a8d839445a8385ba064",
+    "url": "https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0/SABnzbd-5.2.0-macos.dmg",
+    "appName": "SABnzbd.app",
+    "bundleId": "org.sabnzbd.sabnzbd"
+  }
 }

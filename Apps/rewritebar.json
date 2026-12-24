@@ -1,17 +1,17 @@
 {
   "name": "RewriteBar",
   "description": "AI-powered writing assistant",
-  "version": "2.40.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/022c64e7466a59ab2b6e567dd7db9297394827faf27f764d2a43bbc2c5090972/rewritebar_2.40.0.pkg",
-  "vendor_url": "https://rewritebar.com/download/v2.40.0.zip",
+  "version": "2.41.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/85f17c7fa581dbfd25296caa53e43c79060f5b632afedac58227a1b48c654057/rewritebar_2.41.0.pkg",
+  "vendor_url": "https://rewritebar.com/download/v2.41.0.zip",
   "bundleId": "com.m91michel.rewritebar",
   "homepage": "https://rewritebar.com/",
-  "fileName": "rewritebar_2.40.0.pkg",
+  "fileName": "rewritebar_2.41.0.pkg",
   "type": "app",
-  "sha": "022c64e7466a59ab2b6e567dd7db9297394827faf27f764d2a43bbc2c5090972",
+  "sha": "85f17c7fa581dbfd25296caa53e43c79060f5b632afedac58227a1b48c654057",
   "category": "Productivity",
   "publisher": "RewriteBar",
   "previous_version": "2.40.0",
   "homebrew_cask": "rewritebar",
-  "vendor_sha256": "ef8729307fe430824b2db9378769d41f7d3c8e2081a8f6d10dad0a0ed67cee2d"
+  "vendor_sha256": "2b1f235f27e1bf220a64b1778a9f58969b84fca0b04e013c159365de0300b027"
 }

@@ -10,6 +10,13 @@
   "fileName": "tabtab.dmg",
   "category": "Productivity",
   "publisher": "TabTab",
-  "previous_version": "2.2.8",
+  "previous_version": "2.2.9",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "48e1dee0bdb1801787b6878c01eeb287235dbf8e41894c1f0ffc429317654b9e",
+    "url": "https://github.com/riccqi/TabTabApp/releases/download/prod/tabtab.dmg",
+    "appName": "TabTab.app",
+    "bundleId": "riccqi.TabTab"
+  },
   "sha": "48e1dee0bdb1801787b6878c01eeb287235dbf8e41894c1f0ffc429317654b9e"
 }

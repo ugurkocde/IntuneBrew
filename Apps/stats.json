@@ -12,5 +12,12 @@
   "changelog": "https://github.com/exelban/stats/releases",
   "category": "Utilities",
   "publisher": "exelban",
-  "previous_version": "3.1.5"
+  "previous_version": "3.1.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
+    "url": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
+    "appName": "Stats.app",
+    "bundleId": "eu.exelban.Stats"
+  }
 }

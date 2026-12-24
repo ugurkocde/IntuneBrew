@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "4b21f5d8ad6d6bd950adda82952e503d7fee7986897713be347225741ac87c03",
   "changelog": "https://pdfexpert.com/pem3/changelog",
-  "previous_version": "3.13.6",
+  "previous_version": "3.13.8",
   "category": "Productivity",
   "publisher": "Readdle Inc.",
   "homebrew_cask": "pdf-expert",

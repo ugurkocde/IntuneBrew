@@ -11,7 +11,7 @@
   "sha": "5c44ece5fc7785c559d025d88d583ab51eb4b398851d46294a9c8c4f26548897",
   "category": "Developer Tools",
   "publisher": "Oracle Corporation",
-  "previous_version": "26.10.0",
+  "previous_version": "26.10.0.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "5c44ece5fc7785c559d025d88d583ab51eb4b398851d46294a9c8c4f26548897",

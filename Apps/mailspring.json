@@ -1,17 +1,17 @@
 {
   "name": "Mailspring",
   "description": "Fork of Nylas Mail",
-  "version": "2.0.2",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/acc9f383b3b18c9ca8d26ef13103cb5b6a257c84d83f4ca33e9b849551e5c3e2/mailspring_2.0.2.pkg",
-  "vendor_url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/Mailspring-AppleSilicon.zip",
+  "version": "2.0.3",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/280b7cda0749844ec9f90d4f3b6c264ed50534b51ba63ad28dc7e2680a87e803/mailspring_2.0.3.pkg",
+  "vendor_url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.3/Mailspring-AppleSilicon.zip",
   "bundleId": "com.mailspring.mailspring",
   "homepage": "https://getmailspring.com/",
-  "fileName": "mailspring_2.0.2.pkg",
+  "fileName": "mailspring_2.0.3.pkg",
   "type": "app",
-  "sha": "acc9f383b3b18c9ca8d26ef13103cb5b6a257c84d83f4ca33e9b849551e5c3e2",
+  "sha": "280b7cda0749844ec9f90d4f3b6c264ed50534b51ba63ad28dc7e2680a87e803",
   "category": "Productivity",
   "publisher": "The Mailspring Team",
   "previous_version": "2.0.2",
   "homebrew_cask": "mailspring",
-  "vendor_sha256": "a3be125e6ee16fc11d2d6438ee5c8a5f05e1f214d6782a5b9db908a56258aa02"
+  "vendor_sha256": "faf15dbab115a46316cb989c40fc6812dfda5718db2518b8513bda043ebead22"
 }

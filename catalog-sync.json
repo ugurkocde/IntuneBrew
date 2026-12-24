@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-24T01:01:24.805203Z",
-  "lastFullSyncAt": "2026-12-24T01:01:24.805203Z",
+  "lastPublishedAt": "2026-12-24T12:30:58.884650Z",
+  "lastFullSyncAt": "2026-12-24T12:30:58.884650Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -11,10 +11,6 @@
     },
     {
       "app": "ableton_live_suite",
-      "stage": "collection"
-    },
-    {
-      "app": "android_studio",
       "stage": "collection"
     },
     {
@@ -82,10 +78,6 @@
       "stage": "collection"
     },
     {
-      "app": "icon_composer",
-      "stage": "collection"
-    },
-    {
       "app": "lark",
       "stage": "collection"
     },
@@ -99,14 +91,6 @@
     },
     {
       "app": "mozilla_firefox_developer_edition",
-      "stage": "collection"
-    },
-    {
-      "app": "openshot_video_editor",
-      "stage": "collection"
-    },
-    {
-      "app": "orca_slicer",
       "stage": "collection"
     },
     {
@@ -178,10 +162,10 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1163,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51472204658",
+  "appCount": 1162,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51581106151",
   "identityBackfill": {
-    "lastAttempted": "rustrover"
+    "lastAttempted": "proton-pass"
   },
   "checksumVerification": {
     "verified": {
@@ -310,8 +294,8 @@
         "date": "2026-12-19T00:43:30.859576Z"
       },
       "antigravity": {
-        "sha": "a24e54fa1ba4e6ec61171ce5f3c010fd94591726ea75ab610c136b10f611098d",
-        "date": "2026-12-24T00:33:05.737926Z"
+        "sha": "4f7a344fe4c299d7faa0ce40a95874750e1f63b36078d4d958b68453877b2acb",
+        "date": "2026-12-24T12:16:43.909325Z"
       },
       "antinote": {
         "sha": "c81e53c397f7ce3ce03a0059140df59899d4401c0afcac593de7be713e01af50",
@@ -1273,6 +1257,10 @@
         "sha": "b25e3bf3f2437acab7164e1979ec65d4b544acd0e3662bccc76edf6c74cfb905",
         "date": "2026-12-23T00:26:56.121572Z"
       },
+      "launchos": {
+        "sha": "7ef3df7c3524cd7690feaf2074bb3c344fa11a225cf86c49fa2fa4d4a8b350be",
+        "date": "2026-12-24T12:19:59.854148Z"
+      },
       "lens": {
         "sha": "153e9cb74bb2d4b9850292b793945ad714d9cb9d711e518c7cc6b07c6d10a6d9",
         "date": "2026-12-18T14:17:16.004476Z"
@@ -1316,6 +1304,30 @@
       "microsoft-edge": {
         "sha": "93d0ae8586f46f50a43940303a4d3f5a335a8248e355c4d771a30b16c92f149c",
         "date": "2026-12-19T00:27:36.135435Z"
+      },
+      "microsoft-excel": {
+        "sha": "f751857703c1d153aec07db73c8c413b514dac023f300fc9fbed5cd5ebb60811",
+        "date": "2026-12-24T12:21:25.138332Z"
+      },
+      "microsoft-office": {
+        "sha": "ce51ea8748611f1f1f1578bee9d05d66f0d01c08108e74b64843ec8c76bff6b0",
+        "date": "2026-12-24T12:13:52.549631Z"
+      },
+      "microsoft-office-businesspro": {
+        "sha": "c54740dbd624661c843812523db23ca2a8891cce26f0d44d5da6248342d00222",
+        "date": "2026-12-24T12:21:11.650913Z"
+      },
+      "microsoft-onenote": {
+        "sha": "bf8dc0533b4428df995bc133bc6f04af77d01737094dadd31e75f4d39bbc5ea7",
+        "date": "2026-12-24T12:21:28.769312Z"
+      },
+      "microsoft-powerpoint": {
+        "sha": "17b53a43ab24f8d0175a76ec7496ce1b3ec6029d331ec02986c0bb11c5510d13",
+        "date": "2026-12-24T12:21:35.571115Z"
+      },
+      "microsoft-word": {
+        "sha": "000b02e4ea30c7d13311e26ca21cde0def0629a793a8e520deb73519d37d6279",
+        "date": "2026-12-24T12:21:43.463750Z"
       },
       "milanote": {
         "sha": "62d4f02665ee587d1e55c6b4ee1830c6ca4954041b0b5320e4ae72cab0af9159",
@@ -1378,8 +1390,8 @@
         "date": "2026-12-23T00:27:47.240991Z"
       },
       "one-switch": {
-        "sha": "499cc6698868443a2751aa3aba9994f46b5b9823e6a9f91fe41f375dc6595302",
-        "date": "2026-12-24T00:23:13.353482Z"
+        "sha": "19b4104e987e0d29f9e6aec3f624427da5ccb77fa3b1f2e4569dfb617afbbe4b",
+        "date": "2026-12-24T12:20:30.231300Z"
       },
       "only-switch": {
         "sha": "2878e1297dc3955cce60c7cafca81430dfe8ca765c46c25d053633bca292ff37",
@@ -1444,6 +1456,10 @@
       "proton-pass": {
         "sha": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
         "date": "2026-12-20T00:36:28.674684Z"
+      },
+      "protopie": {
+        "sha": "2ec743a2d0c6cdc5f3e58b0ee696b56be74408ad205c4aa031c16876adf43853",
+        "date": "2026-12-24T12:20:36.747197Z"
       },
       "qgis": {
         "sha": "f975372b6330fa7449f7aa7661865ff55c8e59209a319e7ad64baa62d5a4d94b",
@@ -1567,7 +1583,7 @@
       }
     },
     "lastSwept": "kicad",
-    "verifiedCount": 79,
+    "verifiedCount": 12,
     "deferredCount": 0
   }
 }

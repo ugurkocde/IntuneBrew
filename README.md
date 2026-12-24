@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1162-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -705,63 +705,28 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-24T01:01:24.805203Z*
+*Last checked: 2026-12-24T12:30:58.884650Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| adguard | 2.20.5.2645 | 2.20.6.2652 |
-| akiflow | 2.88.5 | 2.88.9 |
-| amie | 261216.0.0 | 261223.1.0 |
-| android sdk commandline tools | 15859902 | 17093898 |
-| appflowy | 0.15.3 | 0.16.0 |
-| beeper | 4.3.448 | 4.3.462 |
-| betterdisplay | 5.4.1 | 5.4.2 |
-| boltai 2 | 3.2.1 | 3.2.2 |
-| camunda modeler | 5.54.0 | 5.55.0 |
-| chatgpt | 26.1218.42203 | 26.1218.51550 |
-| clion | 2026.3.2 | 2026.3.2.1 |
-| codex cli | 0.179.0 | 0.180.0 |
-| dorico | 6.2.31 | 6.2.51 |
-| fathom | 3.16.0 | 3.17.0 |
-| fellow | 5.7.37 | 5.7.40 |
-| google antigravity | 2.42.0 | 2.43.0 |
-| houdahspot | 6.9.1 | 7.0 |
-| http toolkit | 1.27.4 | 1.28.0 |
-| insta360 studio | 6.0.8 | 6.1.2 |
-| linphone | 6.2.5 | 6.2.6 |
-| markdown preview | 0.0.78 | 0.0.79 |
-| masscode | 6.5.0 | 6.5.1 |
-| milanote | 3.18.160 | 3.18.161 |
-| mongodb compass | 1.54.1 | 1.55.0 |
-| motrix | 2.7.1 | 2.7.2 |
-| mqttx | 1.13.3 | 1.14.1 |
-| multiviewer | 2.18.0 | 2.18.1 |
-| mysql workbench | 26.10.0 | 26.10.0.1 |
-| one switch | 1.35.4 | 2.0 |
-| openwork | 0.18.82 | 0.18.83 |
-| paseo | 0.22.3 | 0.22.4 |
-| pdf expert | 3.13.6 | 3.13.8 |
-| pingplotter | 5.28.2 | 5.28.3 |
-| pitch | 2.159.0-stable.1 | 2.159.0-stable.2 |
-| postman | 12.42.2 | 12.42.3 |
-| remnote | 1.30.18 | 1.30.24 |
-| reqable | 3.3.19 | 3.3.20 |
-| rubymine | 2026.3.2 | 2026.3.2.1 |
-| surge | 6.13.0 | 6.13.1 |
-| synology drive | 4.2.1 | 4.0.4 |
-| tableplus | 27.5.0 | 27.6.0 |
-| tabtab | 2.2.8 | 2.2.9 |
-| texshop | 6.00 | 6.01 |
-| thaw | 3.0.1 | 3.0.2 |
-| unsloth desktop | 0.1.940-beta | 0.1.941-beta |
-| vox | 3.8.1 | 3.8.2 |
-| wealthfolio | 3.14.0 | 3.14.1 |
-| weasis | 4.8.1 | 4.8.2 |
-| zen browser | 1.27.1b | 1.28b |
+| google antigravity | 2.43.0 | 2.43.1 |
+| launchos | 2.5.1 | 2.6.0 |
+| mailspring | 2.0.2 | 2.0.3 |
+| microsoft excel | 16.118.26121439 | 16.118.26121929 |
+| microsoft office | 16.118.26121439 | 16.118.26121929 |
+| microsoft office businesspro | 16.118.26121439 | 16.118.26121929 |
+| microsoft onenote | 16.118.26121439 | 16.118.26121929 |
+| microsoft powerpoint | 16.118.26121439 | 16.118.26121929 |
+| microsoft word | 16.118.26121439 | 16.118.26121929 |
+| one switch | 2.0 | 2.1 |
+| protopie | 9.0.0 | 10.7.0 |
+| qoder | 0.6.11 | 0.6.12 |
+| rewritebar | 2.40.0 | 2.41.0 |
 
-43 app updates could not be published. See [catalog sync status](catalog-sync.json).
+39 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1198,7 +1163,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/goland.png' width='32' height='32'> Goland | 2026.3.2 |
 | <img src='Logos/goodsync.png' width='32' height='32'> GoodSync | 12.11.11 |
 | <img src='Logos/google_ads_editor.png' width='32' height='32'> Google Ads Editor | 2.13 |
-| <img src='Logos/google_antigravity.png' width='32' height='32'> Google Antigravity | 2.43.0 |
+| <img src='Logos/google_antigravity.png' width='32' height='32'> Google Antigravity | 2.43.1 |
 | <img src='Logos/google_chrome.png' width='32' height='32'> Google Chrome | 159.0.8154.113 |
 | <img src='Logos/google_drive.png' width='32' height='32'> Google Drive | 135.0.1 |
 | <img src='Logos/google_earth_pro.png' width='32' height='32'> Google Earth Pro | 7.3.7.1463 |
@@ -1312,7 +1277,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/latest.png' width='32' height='32'> Latest | 0.11 |
 | <img src='Logos/launchbar.png' width='32' height='32'> LaunchBar | 6.24 |
 | <img src='Logos/launchcontrol.png' width='32' height='32'> LaunchControl | 2.13.1 |
-| <img src='Logos/launchos.png' width='32' height='32'> LaunchOS | 2.5.1 |
+| <img src='Logos/launchos.png' width='32' height='32'> LaunchOS | 2.6.0 |
 | <img src='Logos/lens.png' width='32' height='32'> Lens | 2026.12.180832-latest |
 | <img src='Logos/libreoffice.png' width='32' height='32'> LibreOffice | 26.8.4.1 |
 | <img src='Logos/librewolf.png' width='32' height='32'> LibreWolf | 162.0.1 |
@@ -1358,7 +1323,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/magicquit.png' width='32' height='32'> MagicQuit | 1.4 |
 | <img src='Logos/magnific_desktop.png' width='32' height='32'> Magnific Desktop | 2.0.9 |
 | <img src='Logos/mailmate.png' width='32' height='32'> MailMate | 5673 |
-| <img src='Logos/mailspring.png' width='32' height='32'> Mailspring | 2.0.2 |
+| <img src='Logos/mailspring.png' width='32' height='32'> Mailspring | 2.0.3 |
 | <img src='Logos/malwarebytes_for_mac.png' width='32' height='32'> Malwarebytes for Mac | 5.31.1.4442 |
 | <img src='Logos/mamp.png' width='32' height='32'> MAMP | 7.6 |
 | <img src='Logos/marginnote.png' width='32' height='32'> MarginNote | 5.0.4 |
@@ -1388,15 +1353,15 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/microsoft_azure_storage_explorer.png' width='32' height='32'> Microsoft Azure Storage Explorer | 1.48.0 |
 | <img src='Logos/microsoft_build_of_openjdk.png' width='32' height='32'> Microsoft Build of OpenJDK | 25.0.5.1-1 |
 | <img src='Logos/microsoft_edge.png' width='32' height='32'> Microsoft Edge | 159.0.4402.72 |
-| <img src='Logos/microsoft_excel.png' width='32' height='32'> Microsoft Excel | 16.118.26121439 |
-| <img src='Logos/microsoft_office.png' width='32' height='32'> Microsoft Office | 16.118.26121439 |
-| <img src='Logos/microsoft_office_businesspro.png' width='32' height='32'> Microsoft Office BusinessPro | 16.118.26121439 |
-| <img src='Logos/microsoft_onenote.png' width='32' height='32'> Microsoft OneNote | 16.118.26121439 |
+| <img src='Logos/microsoft_excel.png' width='32' height='32'> Microsoft Excel | 16.118.26121929 |
+| <img src='Logos/microsoft_office.png' width='32' height='32'> Microsoft Office | 16.118.26121929 |
+| <img src='Logos/microsoft_office_businesspro.png' width='32' height='32'> Microsoft Office BusinessPro | 16.118.26121929 |
+| <img src='Logos/microsoft_onenote.png' width='32' height='32'> Microsoft OneNote | 16.118.26121929 |
 | <img src='Logos/microsoft_outlook.png' width='32' height='32'> Microsoft Outlook | 16.118.26121439 |
-| <img src='Logos/microsoft_powerpoint.png' width='32' height='32'> Microsoft PowerPoint | 16.118.26121439 |
+| <img src='Logos/microsoft_powerpoint.png' width='32' height='32'> Microsoft PowerPoint | 16.118.26121929 |
 | <img src='Logos/microsoft_teams.png' width='32' height='32'> Microsoft Teams | 26334.2006.5488.1498 |
 | <img src='Logos/microsoft_visual_studio_code.png' width='32' height='32'> Microsoft Visual Studio Code | 1.151.1 |
-| <img src='Logos/microsoft_word.png' width='32' height='32'> Microsoft Word | 16.118.26121439 |
+| <img src='Logos/microsoft_word.png' width='32' height='32'> Microsoft Word | 16.118.26121929 |
 | <img src='Logos/middle.png' width='32' height='32'> Middle | 1.16 |
 | <img src='Logos/middleclick.png' width='32' height='32'> MiddleClick | 3.3.1 |
 | <img src='Logos/milanote.png' width='32' height='32'> Milanote | 3.18.161 |
@@ -1499,7 +1464,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/omnioutliner.png' width='32' height='32'> OmniOutliner | 6.4.1 |
 | <img src='Logos/omniplan.png' width='32' height='32'> OmniPlan | 4.11 |
 | <img src='Logos/omnissa_horizon_client.png' width='32' height='32'> Omnissa Horizon Client | 2609-8.20.1-49466562639 |
-| <img src='Logos/one_switch.png' width='32' height='32'> One Switch | 2.0 |
+| <img src='Logos/one_switch.png' width='32' height='32'> One Switch | 2.1 |
 | <img src='Logos/onedrive.png' width='32' height='32'> OneDrive | 26.228.1122.0003 |
 | <img src='Logos/onionshare.png' width='32' height='32'> OnionShare | 2.7.3 |
 | <img src='Logos/onlyoffice.png' width='32' height='32'> ONLYOFFICE | 10.0.0 |
@@ -1599,7 +1564,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/proton_mail_bridge.png' width='32' height='32'> Proton Mail Bridge | 3.27.3 |
 | <img src='Logos/proton_pass.png' width='32' height='32'> Proton Pass | 1.46.0 |
 | <img src='Logos/protonvpn.png' width='32' height='32'> ProtonVPN | 6.5.2 |
-| <img src='Logos/protopie.png' width='32' height='32'> ProtoPie | 9.0.0 |
+| <img src='Logos/protopie.png' width='32' height='32'> ProtoPie | 10.7.0 |
 | <img src='Logos/proxyman.png' width='32' height='32'> Proxyman | 26.7.0 |
 | <img src='Logos/prusaslicer.png' width='32' height='32'> PrusaSlicer | 2.9.7 |
 | <img src='Logos/ps_remote_play.png' width='32' height='32'> PS Remote Play | 9.5.1 |
@@ -1610,7 +1575,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/qgis_ltr.png' width='32' height='32'> QGIS LTR | 3.44.16 |
 | <img src='Logos/qlab.png' width='32' height='32'> QLab | 5.6.6 |
 | <img src='Logos/qobuz.png' width='32' height='32'> Qobuz | 8.3.0 |
-| <img src='Logos/qoder.png' width='32' height='32'> Qoder | 0.6.11 |
+| <img src='Logos/qoder.png' width='32' height='32'> Qoder | 0.6.12 |
 | <img src='Logos/qspace_pro.png' width='32' height='32'> QSpace Pro | 7.1.2 |
 | <img src='Logos/quarto.png' width='32' height='32'> quarto | 1.11.10 |
 | ❌ Quba-Viewer | 2.1.0 |
@@ -1648,7 +1613,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/retcon.png' width='32' height='32'> Retcon | 1.6.4 |
 | <img src='Logos/retroarch.png' width='32' height='32'> RetroArch | 1.22.2 |
 | <img src='Logos/retrobatch.png' width='32' height='32'> Retrobatch | 2.4.1 |
-| <img src='Logos/rewritebar.png' width='32' height='32'> RewriteBar | 2.40.0 |
+| <img src='Logos/rewritebar.png' width='32' height='32'> RewriteBar | 2.41.0 |
 | <img src='Logos/rhinoceros.png' width='32' height='32'> Rhinoceros | 8.20.25157.13002 |
 | <img src='Logos/rightfont.png' width='32' height='32'> RightFont | 2026.3 |
 | <img src='Logos/ringcentral.png' width='32' height='32'> RingCentral | 26.3.20 |

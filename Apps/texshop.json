@@ -11,7 +11,7 @@
   "sha": "2e9d9ded63f1dc8a340b14e90a5b31de12a78d40ef4e944b7953e201b7b42436",
   "category": "Productivity",
   "publisher": "The TeXShop Team",
-  "previous_version": "6.00",
+  "previous_version": "6.01",
   "homebrew_cask": "texshop",
   "vendor_sha256": "f5798c5b5e8ccf4eb84bb0f5988da58811e51c8faeaa1e06e8cf5226d23db2bd"
 }

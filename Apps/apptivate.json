@@ -14,5 +14,5 @@
   "publisher": "Apptivate",
   "homebrew_cask": "apptivate",
   "deprecated": true,
-  "deprecation_reason": "disabled in Homebrew: no_longer_meets_criteria"
+  "deprecation_reason": "cask removed from Homebrew"
 }

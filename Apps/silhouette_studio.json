@@ -11,5 +11,12 @@
   "sha": "67cd092dc653c7af19e145c4ace6af9f1fa820d98af16efd3df5e80ac01a56f9",
   "category": "Design",
   "publisher": "Silhouette America, Inc.",
-  "previous_version": "5.0.574.001"
+  "previous_version": "5.0.574.001",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "67cd092dc653c7af19e145c4ace6af9f1fa820d98af16efd3df5e80ac01a56f9",
+    "url": "https://d62nvtdcnsm38.cloudfront.net/files/softwares/ss/SS_V5.0.574.001_M6R.dmg",
+    "appName": "Silhouette Studio.app",
+    "bundleId": "com.silhouettesoftware.Silhouette-Studio"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "e7d638e06bb8b61b7fb776c33a336ff2fefcb092533789801200c33d5e645d40",
   "category": "Utilities",
   "publisher": "Superkey",
-  "previous_version": "1.71"
+  "previous_version": "1.71",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e7d638e06bb8b61b7fb776c33a336ff2fefcb092533789801200c33d5e645d40",
+    "url": "https://superkey.app/downloads/Superkey1.71.dmg",
+    "appName": "Superkey.app",
+    "bundleId": "com.knollsoft.Superkey"
+  }
 }

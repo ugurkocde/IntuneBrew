@@ -9,7 +9,7 @@
   "fileName": "beeper_4.3.462.pkg",
   "type": "app",
   "sha": "a2a2eb7ad37d97691f1b5ecc702ca99d669e6189907dde5ccf7c2ad980356262",
-  "previous_version": "4.3.448",
+  "previous_version": "4.3.462",
   "qa_info": {
     "qa_timestamp": "2025-05-16T13:21:44Z",
     "qa_result": "Installation successful and verified",

@@ -11,5 +11,12 @@
   "sha": "214b1cfb5f6f1f6ad183fcc8f89a994b567d55309ffb555f707440e4259b7319",
   "category": "Media",
   "publisher": "Centre for Digital Music (C4DM), Queen Mary University of London",
-  "previous_version": "5.2.3"
+  "previous_version": "5.2.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "214b1cfb5f6f1f6ad183fcc8f89a994b567d55309ffb555f707440e4259b7319",
+    "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.3/Sonic.Visualiser.5.2.3.dmg",
+    "appName": "Sonic Visualiser.app",
+    "bundleId": "org.sonicvisualiser.SonicVisualiser"
+  }
 }

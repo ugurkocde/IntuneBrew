@@ -10,9 +10,9 @@
   "type": "app",
   "category": "Developer Tools",
   "publisher": "Google LLC",
-  "previous_version": "15859902",
+  "previous_version": "17093898",
   "sha": "719fe070129404250f208d317a48bd5f1b311d08415b81f4eb6496935a0bd9c0",
   "homebrew_cask": "android-commandlinetools",
-  "vendor_sha256": "ad8b5eb52d4c3138caa7cc23533d6ac2fb2768276c4c2ccf903965e89a39bb9a",
-  "packageIdentifier": "com.google.android.commandlinetools"
+  "packageIdentifier": "com.google.android.commandlinetools",
+  "vendor_sha256": "ad8b5eb52d4c3138caa7cc23533d6ac2fb2768276c4c2ccf903965e89a39bb9a"
 }

@@ -11,5 +11,12 @@
   "sha": "931c46b49ee68ddf70cb84473153df68f7a5cedc7bca0bdb887fc4274b8da346",
   "category": "Design",
   "publisher": "Shapr3D Ltd.",
-  "previous_version": "26.231.0"
+  "previous_version": "26.231.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "931c46b49ee68ddf70cb84473153df68f7a5cedc7bca0bdb887fc4274b8da346",
+    "url": "https://download.shapr3d.com/mac/Shapr3D-26.231.0.12704.dmg",
+    "appName": "Shapr3D.app",
+    "bundleId": "com.shapr3d.shapr"
+  }
 }

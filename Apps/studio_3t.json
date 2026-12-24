@@ -11,5 +11,12 @@
   "sha": "da03d052b9b978869636389089d1ccc88af2b4a5fe2364173a865a5ebb9a4596",
   "category": "Developer Tools",
   "publisher": "3T Software Labs Ltd.",
-  "previous_version": "2026.17.0"
+  "previous_version": "2026.17.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "da03d052b9b978869636389089d1ccc88af2b4a5fe2364173a865a5ebb9a4596",
+    "url": "https://download.studio3t.com/studio-3t/mac-aarch64/2026.17.0/Studio-3T.dmg",
+    "appName": "Studio 3T.app",
+    "bundleId": "com.install4j.0526-4458-1435-8154.837"
+  }
 }

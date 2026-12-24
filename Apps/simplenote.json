@@ -11,5 +11,12 @@
   "sha": "d8d54c6a1b89eba8a7ff7c0ea2bafaff9d77c5bb49ac189b575c1d1f2337b8e0",
   "category": "Productivity",
   "publisher": "Automattic, Inc.",
-  "previous_version": "2.27.3"
+  "previous_version": "2.27.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d8d54c6a1b89eba8a7ff7c0ea2bafaff9d77c5bb49ac189b575c1d1f2337b8e0",
+    "url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.3/Simplenote-macOS-2.27.3.dmg",
+    "appName": "Simplenote.app",
+    "bundleId": "com.automattic.simplenote"
+  }
 }

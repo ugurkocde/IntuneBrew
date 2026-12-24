@@ -1,22 +1,15 @@
 {
   "name": "LaunchOS",
   "description": "Launchpad alternative",
-  "version": "2.5.1",
-  "url": "https://static.remixdesign.app/launchos/LaunchOS-2.5.1-546.dmg",
-  "vendor_url": "https://static.remixdesign.app/launchos/LaunchOS-2.5.1-546.dmg",
+  "version": "2.6.0",
+  "url": "https://static.remixdesign.app/launchos/LaunchOS-2.6.0-574.dmg",
+  "vendor_url": "https://static.remixdesign.app/launchos/LaunchOS-2.6.0-574.dmg",
   "bundleId": "app.remixdesign.LaunchOS",
   "homepage": "https://launchosapp.com/",
   "homebrew_cask": "launchos",
-  "fileName": "LaunchOS-2.5.1-546.dmg",
-  "sha": "fcf3f7b3403de65d758659a38b622f1cfbe692b9fb998eaf44a3b79eb2346633",
+  "fileName": "LaunchOS-2.6.0-574.dmg",
+  "sha": "7ef3df7c3524cd7690feaf2074bb3c344fa11a225cf86c49fa2fa4d4a8b350be",
   "category": "Utilities",
   "publisher": "LaunchOS",
-  "previous_version": "2.5.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "fcf3f7b3403de65d758659a38b622f1cfbe692b9fb998eaf44a3b79eb2346633",
-    "url": "https://static.remixdesign.app/launchos/LaunchOS-2.5.1-546.dmg",
-    "appName": "LaunchOS.app",
-    "bundleId": "app.remixdesign.LaunchOS"
-  }
+  "previous_version": "2.5.1"
 }

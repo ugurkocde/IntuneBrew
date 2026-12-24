@@ -11,7 +11,7 @@
   "sha": "e55b0285fcf4d19116748ecad67c99f5655eca66755228baf53f1d436c8dc2d2",
   "category": "Developer Tools",
   "publisher": "Paseo",
-  "previous_version": "0.22.3",
+  "previous_version": "0.22.4",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "e55b0285fcf4d19116748ecad67c99f5655eca66755228baf53f1d436c8dc2d2",
