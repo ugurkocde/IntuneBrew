@@ -20,5 +20,7 @@
   },
   "category": "Security",
   "publisher": "AdGuard Software Ltd.",
-  "previous_version": "2.20.6.2652"
+  "previous_version": "2.20.6.2652",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 }

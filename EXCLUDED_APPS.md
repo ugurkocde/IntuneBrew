@@ -15,11 +15,21 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Send to Kindle | Vendor download returns HTTP 403. |
 | Avast Secure Browser | Vendor installer returns HTTP 404. |
 | Android Studio | Temporarily withdrawn. Intune detection fails because the catalog version differs from the version in the app bundle. Historical metadata is retained. |
+| Acronis True Image, AdLock, Adobe Digital Editions, DingTalk, Karabiner Elements, Loupdeck, Packages, Santa, Splashtop Business, Syncovery, Tenable Nessus Agent, Oracle VirtualBox, Zwift | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. |
+| AdGuard, Adobe DNG Converter, Piriform CCleaner, Dorico, Google Earth Pro, Synology Drive, TeamViewer Host | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version. |
+| Adobe Acrobat Reader, BlurScreen, Jabra Direct | Temporarily withdrawn. Our packaging uses a bundle ID that does not belong to the app. |
+| Azul Zulu Java Standard Edition Development Kit | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The PKG installs no app. |
+| ChronoSync | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The DMG also contains an uninstaller PKG that our packaging could select. |
+| GPG Suite, Omnissa Horizon Client, SimplySign Desktop | Temporarily withdrawn. Our packaging uses a bundle ID and version that do not belong to the app. |
+| Garmin Express | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. Our packaging would select a background service for detection. |
+| Insta360 Studio | Temporarily withdrawn. Our published package does not contain the app. |
+| Oracle Java Standard Edition Development Kit, Orka CLI | Temporarily withdrawn. Our packaging targets a bundle ID absent from the package, which installs no app. |
+| VeraCrypt | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. A folder on the DMG also blocks packaging. |
+| macFUSE | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. There is no app with a usable bundle ID or version for detection. |
 | Contexts | Vendor installer fails TLS validation. |
 | jamovi | Vendor installer redirects to an HTML error page. |
 | BusyContacts | Published artifact contains AppleDouble metadata instead of a macOS installer. |
 | Postbox | Vendor installer host cannot be reached. |
 | Real VNC Viewer, CHIRP, Dynalist, fig, Nocturnal, Yubikey Manager, Swifty, Cleartext, Debookee, NotchNook | Homebrew casks were removed; historical records remain deprecated. |
 
-Re-enabling an app requires resolving its blocker, restoring its collector URL, clearing its exclusion flags, and validating its package before publication. No license agreement is accepted automatically.
-
+To re-enable an app, resolve its blocker and validate the package and detection metadata. For temporary withdrawals, remove the token from `WITHDRAWN_CASKS` so successful collection clears the deprecation flags. For other exclusions, restore any removed collector URL and clear applicable exclusion flags before publication. No license agreement is accepted automatically.

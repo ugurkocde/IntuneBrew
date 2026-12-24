@@ -12,5 +12,7 @@
   "changelog": "https://www.synology.com/en-us/releaseNote/SynologyDriveClient",
   "category": "Utilities",
   "publisher": "Synology Inc.",
-  "previous_version": "4.0.4"
+  "previous_version": "4.0.4",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 }

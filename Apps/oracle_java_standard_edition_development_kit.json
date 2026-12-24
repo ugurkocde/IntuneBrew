@@ -13,5 +13,7 @@
   "sha": "302029c8202061211bcc4e4fb5dc5d79aeb1cfd4c7841a1550471cb44a57326d",
   "category": "Developer Tools",
   "publisher": "Oracle Corporation",
-  "previous_version": "27.0.1.1"
+  "previous_version": "27.0.1.1",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging targets a bundle ID absent from the package, which installs no app."
 }

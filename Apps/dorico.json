@@ -11,5 +11,7 @@
   "sha": "064727755c684c3d4a0de314474ef2d2c9ac13fb74df0f6275b3c9b23bc7230f",
   "category": "Productivity",
   "publisher": "Steinberg Media Technologies GmbH",
-  "previous_version": "6.2.51"
+  "previous_version": "6.2.51",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 }

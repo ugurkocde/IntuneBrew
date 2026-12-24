@@ -11,5 +11,7 @@
   "sha": "a596f2e5cd43fd8e1a343a1e85869b9d72c4244206b511724455d02297d12290",
   "category": "Security",
   "publisher": "IDRIX",
-  "previous_version": "1.26.31"
+  "previous_version": "1.26.31",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. A folder on the DMG also blocks packaging."
 }

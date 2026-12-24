@@ -12,5 +12,7 @@
   "changelog": "https://github.com/google/santa/releases",
   "category": "Security",
   "publisher": "Google LLC",
-  "previous_version": "2026.11"
+  "previous_version": "2026.11",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 }

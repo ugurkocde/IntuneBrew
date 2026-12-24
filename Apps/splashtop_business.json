@@ -12,5 +12,7 @@
   "changelog": "https://support-splashtopbusiness.splashtop.com/hc/en-us/sections/11960106075419-Release-announcements-Business-app",
   "category": "Utilities",
   "publisher": "Splashtop, Inc.",
-  "previous_version": "3.8.6.0"
+  "previous_version": "3.8.6.0",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
 }

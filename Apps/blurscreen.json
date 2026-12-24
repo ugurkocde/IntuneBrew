@@ -22,5 +22,7 @@
   "sha": "2f1fc1a6796d1f3b10dcffeaf79804c75b8c53cba75282c2b11ceb101334d83e",
   "category": "Utilities",
   "publisher": "Unknown",
-  "previous_version": "1.0"
+  "previous_version": "1.0",
+  "deprecated": true,
+  "deprecation_reason": "Our packaging uses a bundle ID that does not belong to the app."
 }

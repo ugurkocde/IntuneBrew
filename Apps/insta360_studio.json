@@ -13,5 +13,7 @@
   "sha": "f928b92d258994c76c9fa693a10d9fe7219556daa7602bedfad0a37e682a21f7",
   "category": "Media",
   "publisher": "Insta360",
-  "previous_version": "6.1.2"
+  "previous_version": "6.1.2",
+  "deprecated": true,
+  "deprecation_reason": "Our published package does not contain the app."
 }
