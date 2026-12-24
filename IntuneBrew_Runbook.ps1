@@ -684,58 +684,139 @@ function Remove-IntuneAppAssignments {
 
     Write-Log "Removing assignments from old app (ID: $OldAppId)..." -Type "Info"
     $removedIds = [System.Collections.Generic.List[string]]::new()
+    $alreadyGone = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
 
-    function Remove-CopiedAssignments {
-        param([array]$Items)
+    # Graph returns dictionaries or custom objects. Compare nested settings by
+    # value, preserving array order but ignoring property order and annotations.
+    function ConvertTo-ComparableSettings {
+        param($Value)
 
-        foreach ($item in $Items) {
-            if ([string]::IsNullOrWhiteSpace($item.id)) {
-                $issues.Add('Cannot remove an assignment without an ID.')
-                continue
+        if ($Value -is [System.Collections.IList]) {
+            $entries = [object[]]::new($Value.Count)
+            for ($index = 0; $index -lt $Value.Count; $index++) {
+                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
             }
-            $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
-            try {
-                Invoke-MgGraphRequest -Method DELETE -Uri $uri -ErrorAction Stop | Out-Null
-                $removedIds.Add($item.id)
+            return ,$entries
+        }
+        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
+        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
+        else { return $Value }
+
+        $result = [ordered]@{}
+        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
+            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        }
+        return $result
+    }
+
+    function Get-AssignmentSnapshot {
+        param($Assignment)
+
+        $target = $Assignment.target
+        $filterType = $target.deviceAndAppManagementAssignmentFilterType
+        $filterId = $target.deviceAndAppManagementAssignmentFilterId
+        if ((!$filterType -or $filterType -eq 'none') -and
+            ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
+            $filterType = $null
+            $filterId = $null
+        }
+        # Only compare the assignment fields that determine its behavior.
+        $snapshot = [ordered]@{
+            intent = $Assignment.intent
+            targetType = $target.'@odata.type'
+            groupId = $target.groupId
+            filterType = $filterType
+            filterId = $filterId
+            settings = ConvertTo-ComparableSettings $Assignment.settings
+        }
+        return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
+    }
+
+    function Remove-CopiedAssignment {
+        param($Item)
+
+        if ([string]::IsNullOrWhiteSpace($item.id)) {
+            $issues.Add('Cannot remove an assignment without an ID.')
+            return
+        }
+        $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
+        # A PATCH can change the assignment without changing its ID. This
+        # check narrows the race but cannot prevent edits between GET and DELETE.
+        try {
+            $copied = Get-AssignmentSnapshot $item
+            $current = Invoke-MgGraphRequest -Method GET -Uri $uri -ErrorAction Stop
+            if ($current.id -ne $item.id) { throw 'Unexpected assignment ID in response.' }
+            if (![string]::Equals($copied, (Get-AssignmentSnapshot $current), [StringComparison]::Ordinal)) {
+                if ($item.target.'@odata.type' -eq $exclusionType -and $current.target.'@odata.type' -ne $exclusionType) {
+                    $noLongerExcluded.Add($item.id)
+                }
+                $issues.Add("Assignment $($item.id) changed after the copy and was not deleted.")
+                return
             }
-            catch {
-                $issues.Add("Could not remove assignment $($item.id). $($_.Exception.Message)")
+        }
+        catch {
+            if ($_.Exception.Response.StatusCode -eq 404 -or $_.Exception.StatusCode -eq 404 -or $_.Exception.ResponseStatusCode -eq 404) {
+                $alreadyGone.Add($item.id)
+                $issues.Add("Assignment $($item.id) was already removed from the old app. The new app still has the copy.")
             }
+            else {
+                $issues.Add("Could not verify assignment $($item.id). $($_.Exception.Message)")
+            }
+            return
+        }
+        try {
+            Invoke-MgGraphRequest -Method DELETE -Uri $uri -ErrorAction Stop | Out-Null
+            $removedIds.Add($item.id)
+        }
+        catch {
+            $issues.Add("Could not remove assignment $($item.id). $($_.Exception.Message)")
         }
     }
 
     $exclusionType = '#microsoft.graph.exclusionGroupAssignmentTarget'
     $inclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
     $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
-    Remove-CopiedAssignments -Items $inclusions
+    $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
+    foreach ($inclusion in $inclusions) { Remove-CopiedAssignment $inclusion }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
 
-    # Check even when no exclusions were copied. The old app can change between requests.
-    $live = $null
-    try {
-        $live = @(Get-IntuneAppAssignments -AppId $OldAppId)
-    }
-    catch {
-        $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
-    }
+    # Always check after inclusions, then repeat before each further exclusion.
+    # A failed read must leave the last confirmed counts intact.
+    $remaining = $null
+    $deletedExclusions = 0
+    $uncopiedCount = 0
+    do {
+        try {
+            $live = @(Get-IntuneAppAssignments -AppId $OldAppId)
+        }
+        catch {
+            $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
+            break
+        }
 
-    if ($null -ne $live) {
+        $remaining = $live
         $uncopied = @($live | Where-Object { [string]::IsNullOrWhiteSpace($_.id) -or $_.id -notin $AssignmentsToRemove.id })
-        if ($uncopied.Count) {
-            $issues.Add("$($uncopied.Count) assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current.")
-        }
+        $uncopiedCount = [Math]::Max($uncopiedCount, $uncopied.Count)
+        if (!$inclusionsRemoved) { break }
         $liveInclusions = @($live | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
-        if ($inclusionsRemoved -and !$liveInclusions.Count) {
-            Remove-CopiedAssignments -Items $exclusions
+        if ($liveInclusions.Count) {
+            $issues.Add('Intune still lists an inclusion on the old app. Exclusion cleanup stopped.')
+            break
         }
-        elseif ($inclusionsRemoved -and ($liveInclusions | Where-Object { $_.id -in $inclusions.id })) {
-            $issues.Add('Intune still lists a copied inclusion after deletion.')
-        }
-    }
+        if ($deletedExclusions -eq $exclusions.Count) { break }
 
-    if ($exclusions.Count -and (!$inclusionsRemoved -or $null -eq $live -or $liveInclusions.Count)) {
-        $issues.Add('Exclusions kept on the old app.')
+        $exclusion = $exclusions[$deletedExclusions]
+        Remove-CopiedAssignment $exclusion
+        if ($removedIds.Contains($exclusion.id) -or $alreadyGone.Contains($exclusion.id)) {
+            $remaining = @($live | Where-Object { $_.id -ne $exclusion.id })
+        }
+        if (!$removedIds.Contains($exclusion.id)) { break }
+        $deletedExclusions++
+    } while ($deletedExclusions -lt $exclusions.Count)
+
+    if ($uncopiedCount) {
+        $issues.Add("$uncopiedCount assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current.")
     }
     if ($removedIds.Count) {
         Write-Log "Intune accepted $($removedIds.Count) assignment deletion(s) on the old app." -Type "Info"
@@ -743,10 +824,21 @@ function Remove-IntuneAppAssignments {
     if ($issues.Count) {
         $script:assignmentWarnings += $AppName
         $status = "Review the old app ($OldAppId) in Intune."
-        if ($null -ne $live) {
-            $remaining = @($live | Where-Object { $_.id -notin $removedIds -or $_.target.'@odata.type' -ne $exclusionType }).Count
-            $status = if ($remaining -eq 1) { '1 assignment remains' } else { "$remaining assignments remain" }
+        if ($null -ne $remaining) {
+            $count = $remaining.Count
+            $status = if ($count -eq 1) { '1 assignment remains' } else { "$count assignments remain" }
             $status += " on the old app ($OldAppId). Review both apps in Intune."
+            if ($exclusions.Count -and ($count -or $deletedExclusions)) {
+                $kept = @($remaining | Where-Object {
+                    $_.target.'@odata.type' -eq $exclusionType -and $_.id -notin $noLongerExcluded
+                }).Count
+                if ($count) { $issues.Add("Exclusions kept: $kept, deleted: $deletedExclusions.") }
+                else { $issues.Add("Exclusions deleted: $deletedExclusions.") }
+                if ($deletedExclusions) { $issues.Add('Check whether the deleted exclusions need to be restored.') }
+            }
+        }
+        elseif ($exclusions.Count) {
+            $issues.Add("Skipped all $($exclusions.Count) copied exclusions. No exclusions were deleted.")
         }
         Write-Warning "${AppName}: $status $($issues -join ' ')"
     }
