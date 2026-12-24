@@ -28,7 +28,6 @@ const TEMP_DIR = path.join(__dirname, '../temp');
 const REVIEWED_PKG_APPS = new Set([
   'acronis_true_image',
   'adobe_acrobat_reader',
-  'adobe_digital_editions',
   'blurscreen',
   'dingtalk',
   'gpg_suite',

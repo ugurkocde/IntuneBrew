@@ -69,7 +69,7 @@ class ServedChecksumTests(unittest.TestCase):
         return json.loads(Path("collection-report.json").read_text())
 
     def test_pkg_only_dmg_sources(self):
-        for token in ("acronis-true-image", "adobe-digital-editions", "dingtalk", "karabiner-elements",
+        for token in ("acronis-true-image", "dingtalk", "karabiner-elements",
                       "loupedeck", "sf-symbols", "sonobus", "splashtop-business", "syncovery", "zwift"):
             url = f"https://formulae.brew.sh/api/cask/{token}.json"
             self.assertEqual(c.pkg_in_dmg_urls.count(url), 1)
@@ -81,12 +81,12 @@ class ServedChecksumTests(unittest.TestCase):
 
     def test_withdrawn_casks_stay_out_of_publication(self):
         expected = set("""
-            adguard adlock adobe-dng-converter android-studio ccleaner chronosync dorico
+            adguard adlock adobe-digital-editions adobe-dng-converter android-studio ccleaner chronosync dorico
             garmin-express google-earth-pro gpg-suite insta360-studio macfuse
             omnissa-horizon-client oracle-jdk orka packages santa simplysign
             synology-drive teamviewer-host tenable-nessus-agent veracrypt virtualbox zulu
         """.split())
-        self.assertEqual(len(expected), 24)
+        self.assertEqual(len(expected), 25)
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
         def withdrawn(urls):

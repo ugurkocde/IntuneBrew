@@ -1007,6 +1007,7 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/abbyy-finereader-pdf.json",
     "https://formulae.brew.sh/api/cask/activitywatch.json",
     "https://formulae.brew.sh/api/cask/adlock.json",
+    "https://formulae.brew.sh/api/cask/adobe-digital-editions.json",
     "https://formulae.brew.sh/api/cask/adobe-dng-converter.json",
     "https://formulae.brew.sh/api/cask/airserver.json",
     "https://formulae.brew.sh/api/cask/airtame.json",
@@ -1286,7 +1287,6 @@ pkg_in_dmg_urls = [
     "https://formulae.brew.sh/api/cask/sf-symbols.json",
     "https://formulae.brew.sh/api/cask/sonobus.json",
     "https://formulae.brew.sh/api/cask/acronis-true-image.json",
-    "https://formulae.brew.sh/api/cask/adobe-digital-editions.json",
     "https://formulae.brew.sh/api/cask/dingtalk.json",
     "https://formulae.brew.sh/api/cask/karabiner-elements.json",
     "https://formulae.brew.sh/api/cask/loupedeck.json",
@@ -2951,6 +2951,7 @@ NO_APP_OR_BUNDLE_ID = "Our packaging targets a bundle ID absent from the package
 WITHDRAWN_CASKS = {
     "adguard": PKG_ONLY_DMG_VERSION,
     "adlock": PKG_ONLY_DMG,
+    "adobe-digital-editions": "The installer refuses to run on Macs with Apple silicon and macOS 27 or later.",
     "adobe-dng-converter": PKG_ONLY_DMG_VERSION,
     "android-studio": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2.",
     "ccleaner": PKG_ONLY_DMG_VERSION,

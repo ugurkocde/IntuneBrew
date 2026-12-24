@@ -16,6 +16,7 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Avast Secure Browser | Vendor installer returns HTTP 404. |
 | Android Studio | Temporarily withdrawn. Intune detection fails because the catalog version differs from the version in the app bundle. Historical metadata is retained. |
 | AdLock, Packages, Tenable Nessus Agent, Oracle VirtualBox | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. |
+| Adobe Digital Editions | Temporarily withdrawn. The installer refuses to run on Macs with Apple silicon and macOS 27 or later. |
 | AdGuard, Adobe DNG Converter, Piriform CCleaner, Dorico, Google Earth Pro, Synology Drive, TeamViewer Host | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version. |
 | Azul Zulu Java Standard Edition Development Kit | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The PKG installs no app. |
 | ChronoSync | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The DMG also contains an uninstaller PKG that our packaging could select. |

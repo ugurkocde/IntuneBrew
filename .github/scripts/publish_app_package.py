@@ -19,7 +19,6 @@ PACKAGE_ROOT = 'https://intunebrew.blob.core.windows.net/pkg/'
 EXPECTED_IDS = {
     'acronis_true_image': 'com.acronis.CyberProtectHomeOffice',
     'adobe_acrobat_reader': 'com.adobe.Reader',
-    'adobe_digital_editions': 'com.adobe.adobedigitaleditions.app',
     'blurscreen': 'com.sanskar.blurscreen',
     'dingtalk': 'com.alibaba.DingTalkMac',
     'gpg_suite': 'org.gpgtools.gpgkeychain',

@@ -13,5 +13,5 @@
   "publisher": "Adobe Inc.",
   "previous_version": "4.5.12",
   "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "deprecation_reason": "The installer refuses to run on Macs with Apple silicon and macOS 27 or later."
 }
