@@ -2,14 +2,15 @@
   "name": "SF Symbols",
   "description": "Tool that provides consistent, highly configurable symbols for apps",
   "version": "27.3",
-  "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Symbols-27.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5cdc8d0859db0352661bbade6dc92d270df290f5f1eeb8f48ff603b5b7713630/sf_symbols_27.3.pkg",
   "vendor_url": "https://devimages-cdn.apple.com/design/resources/download/SF-Symbols-27.dmg",
-  "bundleId": "com.apple.pkg.SFSymbols",
+  "bundleId": "com.apple.SFSymbols",
   "homepage": "https://developer.apple.com/sf-symbols/",
   "homebrew_cask": "sf-symbols",
-  "fileName": "SF-Symbols-27.dmg",
+  "fileName": "sf_symbols_27.3.pkg",
+  "type": "pkg_in_dmg",
   "category": "Developer Tools",
   "publisher": "Apple Inc.",
-  "previous_version": "27.3",
-  "sha": "a126539eda2e8b6e49629711438d9f44a4ed4cd850544ce23ae28d741814ff13"
+  "sha": "5cdc8d0859db0352661bbade6dc92d270df290f5f1eeb8f48ff603b5b7713630",
+  "previous_version": "27.3"
 }

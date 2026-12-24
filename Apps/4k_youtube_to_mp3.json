@@ -11,5 +11,12 @@
   "sha": "5bd5f91d66afdca7dba030d8c621d7b3b8f277e1c03e6c2c64ff7fc98d605d3f",
   "category": "Media",
   "publisher": "4K Download",
-  "previous_version": "26.4"
+  "previous_version": "26.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5bd5f91d66afdca7dba030d8c621d7b3b8f277e1c03e6c2c64ff7fc98d605d3f",
+    "url": "https://dl.4kdownload.com/app/4kyoutubetomp3_26.4.2_arm64.dmg",
+    "appName": "4K YouTube to MP3.app",
+    "bundleId": "com.openmedia.4kyoutubetomp3"
+  }
 }

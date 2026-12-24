@@ -11,7 +11,7 @@
   "sha": "280b7cda0749844ec9f90d4f3b6c264ed50534b51ba63ad28dc7e2680a87e803",
   "category": "Productivity",
   "publisher": "The Mailspring Team",
-  "previous_version": "2.0.2",
+  "previous_version": "2.0.3",
   "homebrew_cask": "mailspring",
   "vendor_sha256": "faf15dbab115a46316cb989c40fc6812dfda5718db2518b8513bda043ebead22"
 }
