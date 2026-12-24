@@ -32,13 +32,15 @@ class VendorPackageTests(unittest.TestCase):
         self.payload = self.root / 'expanded'
         self.app('H.app', 'helper.id')
 
-    def app(self, name, identifier):
+    def app(self, name, identifier, version='1'):
         contents = self.payload / name / 'Contents'
         contents.mkdir(parents=True)
-        (contents / 'Info.plist').write_bytes(plistlib.dumps(
-            {'CFBundleIdentifier': identifier}, fmt=plistlib.FMT_BINARY))
+        info = {'CFBundleIdentifier': identifier}
+        if version is not None:
+            info['CFBundleShortVersionString'] = version
+        (contents / 'Info.plist').write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
 
-    def build(self, key, expected=None, expand=True, source="dmg"):
+    def build(self, key, expected=None, expand=True, source="dmg", error=None):
         # Exercise the actual publication and cleanup block twice under errexit.
         workflow = (ROOT / '.github/workflows/build-app-packages.yml').read_text()
         helpers = workflow[workflow.index('          extract_bundle_id_from_plist()'):
@@ -53,7 +55,7 @@ class VendorPackageTests(unittest.TestCase):
         else:
             start = workflow.rindex(extraction)
             end = workflow.index('\n                else\n', start)
-        original = b'{"url":"vendor","bundleId":"old.id"}'
+        original = b'{"url":"vendor","bundleId":"old.id","version":"1"}'
         path = self.root / 'Apps' / f'{key}.json'
         path.write_bytes(original)
         (path.parent / 'next.json').write_bytes(original)
@@ -108,10 +110,71 @@ class VendorPackageTests(unittest.TestCase):
             self.assertIn(key + '_1.pkg', uploads)
         else:
             self.assertEqual(path.read_bytes(), original)
-            self.assertIn('Cannot verify package bundle ID for ' + key, result.stderr)
+            self.assertIn(error or 'Cannot verify package bundle ID for ' + key, result.stderr)
             self.assertNotIn(key + '_1.pkg', uploads)
             self.assertEqual((self.root / 'failed').read_text().strip(), key)
             self.assertIn(key + ':', (self.root / 'errors').read_text())
+
+    def test_version_gate_before_upload(self):
+        manifest = self.root / 'Apps/blurscreen.json'
+        package = self.root / 'input.pkg'
+        package.touch()
+        for version in ('0', '2', '1.0', '1 ', None, '', 1, ['1'], '1\r\n::error::x##[warning]'):
+            with self.subTest(version=version):
+                original = b'{"version":"1","url":"vendor"}'
+                manifest.write_bytes(original)
+                shutil.rmtree(self.payload / 'Main.app', ignore_errors=True)
+                self.app('Main.app', EXPECTED_IDS['blurscreen'], version)
+                with patch.object(subprocess, 'run', side_effect=self.expand) as run:
+                    with self.assertRaises(publish_app_package.VerificationError) as error:
+                        publish_app_package.publish(package, manifest, '')
+                    run.assert_called_once()
+                message = str(error.exception)
+                self.assertIn('blurscreen', message)
+                self.assertIn('catalog', message)
+                self.assertIn('package', message)
+                self.assertEqual(len(message.splitlines()), 1)
+                self.assertNotIn('::', message)
+                self.assertNotIn('##[', message)
+                self.assertEqual(manifest.read_bytes(), original)
+
+    def expand(self, command, **kwargs):
+        self.assertEqual(command[0], 'pkgutil')
+        shutil.copytree(self.payload, command[-1])
+
+    def test_duplicate_id_requires_one_installed_app(self):
+        key = 'blurscreen'
+        for component, version in [('Copy', '1'), ('Main', '2')]:
+            self.app(f'{component}.pkg/Payload/Client.app', EXPECTED_IDS[key], version)
+        self.app('Main.pkg/Payload/Client.app/Contents/Other.app', EXPECTED_IDS[key])
+        with patch.object(subprocess, 'run', side_effect=self.expand):
+            for main, copy in [('/Applications', '/Library'), ('/Applications', '/Applications'),
+                               ('/Library', '/Library'), ('', '/Applications')]:
+                with self.subTest(main=main, copy=copy):
+                    for component, location in [('Main', main), ('Copy', copy)]:
+                        (self.payload / f'{component}.pkg/PackageInfo').write_text(
+                            f'<pkg-info install-location="{location}"/>')
+                    if main == '/Applications' and copy == '/Library':
+                        self.assertEqual(publish_app_package.verify(key, 'input.pkg'), '2')
+                    else:
+                        with self.assertRaises(publish_app_package.VerificationError):
+                            publish_app_package.verify(key, 'input.pkg')
+
+    def test_omnissa_ignores_optional_preview(self):
+        key = 'omnissa_horizon_client'
+        for name, version in [('Omnissa Horizon Client Next', '1.0'), ('Omnissa Horizon Client', '8.20.1')]:
+            self.app(f'{name}.pkg/Payload/{name}.app', EXPECTED_IDS[key], version)
+            (self.payload / f'{name}.pkg/PackageInfo').write_text(
+                '<pkg-info install-location="/Applications"/>')
+        with patch.object(subprocess, 'run', side_effect=self.expand):
+            self.assertEqual(publish_app_package.verify(key, 'input.pkg'), '8.20.1')
+            shutil.rmtree(self.payload / 'Omnissa Horizon Client.pkg')
+            with self.assertRaises(publish_app_package.VerificationError):
+                publish_app_package.verify(key, 'input.pkg')
+
+    def test_version_failure_continues_workflow(self):
+        self.app('BlurScreen.app', EXPECTED_IDS['blurscreen'], '2')
+        self.build('blurscreen', error='Cannot verify version for blurscreen: catalog "1", package "2"')
 
     def test_short_helper_loses_to_nested_component(self):
         self.app('Distribution.pkg/Keychain.pkg/Payload/GPG Keychain.app', 'org.gpgtools.gpgkeychain')
@@ -179,12 +242,23 @@ class VendorPackageTests(unittest.TestCase):
             executable.chmod(0o755)
         package = self.root / 'input.pkg'
         package.touch()
-        for key, status in [('blurscreen', 0), ('jabra_direct', 1)]:
+        manifest = self.root / 'Apps/blurscreen.json'
+        manifest.write_text('{"version":"2"}')
+        for key, extra, status in [('blurscreen', [], 0), ('jabra_direct', [], 1),
+                                   ('blurscreen', [manifest], 1)]:
             result = subprocess.run([sys.executable, SCRIPTS / 'publish_app_package.py',
-                                     '--verify-only', key, package], cwd=self.root, capture_output=True,
+                                     '--verify-only', key, package, *extra], cwd=self.root, capture_output=True,
                                     text=True, env=dict(os.environ, PATH=f'{self.root}:/bin:/usr/bin'))
             self.assertEqual(result.returncode, status, result.stderr)
-            self.assertIn(EXPECTED_IDS[key], result.stderr if status else result.stdout)
+            if extra:
+                self.assertIn('catalog', result.stderr)
+                self.assertIn('2', result.stderr)
+                self.assertIn('1', result.stderr)
+                self.assertEqual(manifest.read_text(), '{"version":"2"}')
+            else:
+                self.assertIn(EXPECTED_IDS[key], result.stderr if status else result.stdout)
+                if not status:
+                    self.assertIn('1', result.stdout)
             self.assertFalse((self.root / 'uploaded').exists())
 
     def test_force_recheck_cannot_replace_verified_id(self):
@@ -241,7 +315,7 @@ class VendorPackageTests(unittest.TestCase):
             for path in prior:
                 self.assertEqual(json.loads(path.read_text())['bundleId'], EXPECTED_IDS[path.stem])
 
-        self.app('BlurScreen.app', EXPECTED_IDS[rebuild])
+        self.app('BlurScreen.app', EXPECTED_IDS[rebuild], '2')
         uploads = []
 
         def run(command, **kwargs):
