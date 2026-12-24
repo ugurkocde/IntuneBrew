@@ -39,6 +39,7 @@ $script:ExpectedPreference = [string]$ErrorActionPreference
 $NonInteractive = $Scenario -like 'noninteractive*'
 $heldApps = if ($Scenario -in @('held', 'failure-held')) { @('Fake held app') } else { @() }
 $copyAssignments = $false
+if ($Scenario -in 'mixed', 'held') { $script:assignmentWarnings = @('Fixture app') }
 $updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed')
 $ScopeTagIds = @()
 $script:Calls = @(); $script:Finalized = @(); $script:LocalCleanup = @()
@@ -160,6 +161,9 @@ try {
         $receipt = Get-Content -LiteralPath (Join-Path $directory 'receipt.json') -Raw | ConvertFrom-Json
         $expected = if ($scenario -in @('success','optional-error','final-success','final-success-no-flag')) { 0 } elseif ($scenario -eq 'held') { 2 } else { 1 }
         if ($code -ne $expected) { throw "$scenario exit $code instead of $expected : $output" }
+        if ($scenario -in 'mixed', 'held' -and $output -notmatch 'assignment warnings for Fixture app') {
+            throw "$scenario lost the assignment summary before exiting."
+        }
         if ($receipt.Preference -ne $receipt.ExpectedPreference) { throw "$scenario changed caller error preference." }
         if ($receipt.LocalCleanup.Count -ne $receipt.FilesStarted) { throw "$scenario skipped finally cleanup." }
         if (@($receipt.Calls | Where-Object Uri -Match 'mobileApps//|contentVersions//|files//').Count) { throw "$scenario made a dependent request with an empty ID." }

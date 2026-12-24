@@ -58,6 +58,7 @@ $results = @($approved | ForEach-Object -Parallel {
     $directory = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrewBatch-' + [guid]::NewGuid())
     $started = [DateTime]::UtcNow
     $exitCode = 1
+    $assignmentWarning = $false
     try {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
         $invocation = Join-Path $directory 'invocation.json'
@@ -66,7 +67,10 @@ $results = @($approved | ForEach-Object -Parallel {
         @{ ScriptPath = $using:scriptPath; Parameters = $parameters; WorkingDirectory = $directory } |
             ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $invocation
         # Do not aggregate child output, which may contain tenant or credential details.
-        & $using:executable -NoProfile -NonInteractive -File $using:runner -InvocationPath $invocation *> $null
+        & $using:executable -NoProfile -NonInteractive -File $using:runner -InvocationPath $invocation 2>$null |
+            ForEach-Object {
+                if ($_ -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+            }
         $exitCode = $LASTEXITCODE
     }
     catch { $exitCode = 1 }
@@ -75,7 +79,7 @@ $results = @($approved | ForEach-Object -Parallel {
     }
     [PSCustomObject]@{
         Tenant = $tenant.Name
-        Status = $(if ($exitCode -eq 0) { 'Succeeded' } else { 'Failed' })
+        Status = $(if ($exitCode -ne 0) { 'Failed' } elseif ($assignmentWarning) { 'Assignment warning' } else { 'Succeeded' })
         ExitCode = $exitCode
         DurationSeconds = [math]::Round(([DateTime]::UtcNow - $started).TotalSeconds, 1)
     }
