@@ -1,0 +1,316 @@
+import ast
+import json
+import os
+from pathlib import Path
+import plistlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from unittest.mock import MagicMock, patch
+
+from test_collect_app_info import CountingSession, cask_response, collect_app_info, run_collector
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / '.github/scripts'
+sys.path.insert(0, str(SCRIPTS))
+import publish_app_package
+import publish_catalog
+import reuse_cached_package
+from publish_app_package import EXPECTED_IDS
+
+
+class VendorPackageTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        (self.root / 'Apps').mkdir()
+        (self.root / '.github').symlink_to(ROOT / '.github')
+        self.payload = self.root / 'expanded'
+        self.app('H.app', 'helper.id')
+
+    def app(self, name, identifier):
+        contents = self.payload / name / 'Contents'
+        contents.mkdir(parents=True)
+        (contents / 'Info.plist').write_bytes(plistlib.dumps(
+            {'CFBundleIdentifier': identifier}, fmt=plistlib.FMT_BINARY))
+
+    def build(self, key, expected=None, expand=True, source="dmg"):
+        # Exercise the actual publication and cleanup block twice under errexit.
+        workflow = (ROOT / '.github/workflows/build-app-packages.yml').read_text()
+        helpers = workflow[workflow.index('          extract_bundle_id_from_plist()'):
+                           workflow.index('          # A build cannot safely')]
+        extraction = '                  extracted_bundle_id=$(extract_bundle_id_from_pkg'
+        if source == 'dmg':
+            start = workflow.index('              pkg_in_dmg_error=""')
+            end = workflow.index('            else\n              # Download app\n', start)
+        elif source == 'outer':
+            start = workflow.index(extraction)
+            end = workflow.index('\n                else\n', start)
+        else:
+            start = workflow.rindex(extraction)
+            end = workflow.index('\n                else\n', start)
+        original = b'{"url":"vendor","bundleId":"old.id"}'
+        path = self.root / 'Apps' / f'{key}.json'
+        path.write_bytes(original)
+        (path.parent / 'next.json').write_bytes(original)
+        for command, body in {
+            'pkgutil': 'cp -R expanded "$3"' if expand else 'exit 1',
+            'plutil': 'echo helper.id',
+            'az': 'echo "$@" >> uploads',
+        }.items():
+            executable = self.root / command
+            executable.write_text('#!/bin/bash\n' + body + '\n')
+            executable.chmod(0o755)
+        script = helpers + """
+          WORKSPACE_DIR=$PWD
+          version=1
+          xar() { return 0; }
+          hdiutil() { echo "$@" >> mounts; }
+          delete_superseded_blobs() { :; }
+          for app_name in "$1" next; do
+            json_path="Apps/$app_name.json"
+            download_path="vendor-$app_name"
+            temp_dir="${app_name}_extracted"
+            case "$2" in
+              dmg)
+                mkdir "${download_path}_mount"
+                pkg_file="${download_path}_mount/input.pkg"
+                touch "$pkg_file" "$download_path.dmg" ;;
+              outer)
+                mkdir "$temp_dir"
+                touch "$download_path.pkg" "${app_name}_1.pkg" ;;
+              archive)
+                mkdir "$temp_dir"
+                touch "${app_name}_1.pkg" ;;
+            esac
+        """ + workflow[start:end] + """
+          done
+          echo "${FAILED_APPS[*]}" > failed
+          echo "${ERROR_LOG[*]}" > errors
+        """
+        env = dict(os.environ, PATH=f'{self.root}:{Path(sys.executable).parent}:{os.environ["PATH"]}')
+        result = subprocess.run(['bash', '-ec', script, 'test', key, source], cwd=self.root,
+                                env=env, check=True, capture_output=True, text=True)
+        if source == 'dmg':
+            self.assertEqual((self.root / 'mounts').read_text().count('detach'), 2)
+            self.assertFalse(list(self.root.glob('*_mount')))
+        self.assertFalse(list(self.root.glob('vendor-' + key + '.*')))
+        self.assertFalse((self.root / (key + '_extracted')).exists())
+        self.assertNotIn('Traceback', result.stderr)
+        uploads = (self.root / 'uploads').read_text()
+        self.assertIn('next_1.pkg', uploads)
+        if expected:
+            self.assertEqual(json.loads(path.read_text())['bundleId'], expected)
+            self.assertIn(key + '_1.pkg', uploads)
+        else:
+            self.assertEqual(path.read_bytes(), original)
+            self.assertIn('Cannot verify package bundle ID for ' + key, result.stderr)
+            self.assertNotIn(key + '_1.pkg', uploads)
+            self.assertEqual((self.root / 'failed').read_text().strip(), key)
+            self.assertIn(key + ':', (self.root / 'errors').read_text())
+
+    def test_short_helper_loses_to_nested_component(self):
+        self.app('Distribution.pkg/Keychain.pkg/Payload/GPG Keychain.app', 'org.gpgtools.gpgkeychain')
+        self.build('gpg_suite', 'org.gpgtools.gpgkeychain')
+
+    def test_component_installed_at_app_root(self):
+        self.app('Setup.pkg/Payload', 'com.jabra.directonline')
+        (self.payload / 'Setup.pkg/PackageInfo').write_text(
+            '<pkg-info install-location="/Applications/Jabra Direct.app"/>')
+        self.build('jabra_direct', 'com.jabra.directonline')
+
+    def test_missing_expected_app(self):
+        self.build('blurscreen')
+
+    def test_outer_pkg_failure(self):
+        self.build('blurscreen', source='outer')
+
+    def test_archive_failure(self):
+        self.build('simplysign_desktop', source='archive')
+
+    def test_expansion_failure(self):
+        self.build('adobe_acrobat_reader', expand=False)
+
+    def test_unlisted_still_uses_shortest_path(self):
+        self.app('Long Name.app', 'main.id')
+        self.build('unlisted', 'helper.id')
+
+    def test_cache_requires_matching_previous_and_collected_ids(self):
+        key = 'blurscreen'
+        filename = 'blurscreen_1.pkg'
+        good = dict(version='1', fileName=filename, sha='a' * 64, type='pkg_in_pkg',
+                    url=reuse_cached_package.PACKAGE_ROOT + filename, vendor_url='vendor',
+                    homebrew_cask=key, bundleId='com.sanskar.blurscreen')
+        bad = dict(good, bundleId='com.blurscreen')
+        select = reuse_cached_package.published_package_url
+        self.assertIsNone(select(bad, bad, key))
+        self.assertIsNone(select(bad, good, key))
+        self.assertIsNone(select(good, bad, key))
+        self.assertEqual(select(good, good, key), good['url'])
+
+    def test_bundle_updater_skips_exactly_the_reviewed_apps(self):
+        script = (SCRIPTS / 'update-bundle-ids.js').read_text()
+        keys = script.split('const REVIEWED_PKG_APPS = new Set(', 1)[1].split(');', 1)[0]
+        self.assertCountEqual(ast.literal_eval(keys), EXPECTED_IDS.keys())
+
+    def test_verify_only_never_uploads(self):
+        self.app('BlurScreen.app', 'com.sanskar.blurscreen')
+        for tool, body in [('pkgutil', 'cp -R expanded "$3"'), ('az', 'touch uploaded')]:
+            executable = self.root / tool
+            executable.write_text('#!/bin/bash\n' + body + '\n')
+            executable.chmod(0o755)
+        package = self.root / 'input.pkg'
+        package.touch()
+        for key, status in [('blurscreen', 0), ('jabra_direct', 1)]:
+            result = subprocess.run([sys.executable, SCRIPTS / 'publish_app_package.py',
+                                     '--verify-only', key, package], cwd=self.root, capture_output=True,
+                                    text=True, env=dict(os.environ, PATH=f'{self.root}:/bin:/usr/bin'))
+            self.assertEqual(result.returncode, status, result.stderr)
+            self.assertIn(EXPECTED_IDS[key], result.stderr if status else result.stdout)
+            self.assertFalse((self.root / 'uploaded').exists())
+
+    def test_force_recheck_cannot_replace_verified_id(self):
+        scripts = self.root / 'fixture/.github/scripts'
+        scripts.mkdir(parents=True)
+        shutil.copy(SCRIPTS / 'update-bundle-ids.js', scripts)
+        data = scripts.parent / 'data'
+        data.mkdir()
+        overrides = data / 'bundle-id-overrides.json'
+        overrides.write_text(json.dumps({'overrides': {'blurscreen': 'wrong.id'}}))
+        manifest = self.root / 'fixture/Apps/blurscreen.json'
+        manifest.parent.mkdir()
+        original = b'{"name":"BlurScreen","bundleId":"com.sanskar.blurscreen"}'
+        manifest.write_bytes(original)
+        subprocess.run(['node', scripts / 'update-bundle-ids.js'], check=True,
+                       env={'PATH': os.environ['PATH'], 'FORCE_RECHECK': 'true'}, stdout=subprocess.PIPE)
+        self.assertTrue((data / 'unknown-apps.json').exists())
+        self.assertEqual(manifest.read_bytes(), original)
+
+    def test_active_reviewed_entries_already_have_the_expected_id(self):
+        for key, expected in EXPECTED_IDS.items():
+            entry = json.loads((ROOT / 'Apps' / f'{key}.json').read_text())
+            if entry['homebrew_cask'] not in collect_app_info.WITHDRAWN_CASKS:
+                self.assertEqual(entry['bundleId'], expected, key)
+
+    def test_reenable_reuse_rebuild_and_failed_rebuild(self):
+        # Run one of each in the same snapshot so the failure must be isolated.
+        reuse, rebuild, fail = 'adobe_acrobat_reader', 'blurscreen', 'jabra_direct'
+        prior, responses = {}, {}
+        sources = {'pkg_in_pkg': [], 'pkg_in_dmg': []}
+        wrong = 'wrong.helper.id'
+        for key in (reuse, rebuild, fail):
+            path = Path('Apps', key + '.json')
+            entry = json.loads((ROOT / path).read_text())
+            token = entry['homebrew_cask']
+            entry.update(version='1', deprecated=True, deprecation_reason='withdrawn',
+                         fileName=key + '_1.pkg', sha='a' * 64,
+                         url=reuse_cached_package.PACKAGE_ROOT + key + '_1.pkg',
+                         vendor_url='https://example.test/' + key + '.dmg')
+            prior[path] = json.dumps(entry).encode()
+            (self.root / path).write_bytes(prior[path])
+            url = f'https://formulae.brew.sh/api/cask/{token}.json'
+            sources[entry['type']].append(url)
+            payload = dict(token=token, name=[entry['name']], desc='Fixture',
+                           version='1' if key == reuse else '2', homepage='https://example.test/',
+                           url=entry['vendor_url'], sha256='a' * 64,
+                           artifacts=[{'uninstall': [{'pkgutil': wrong}]}])
+            self.assertEqual(collect_app_info.find_bundle_id(json.dumps(payload)), wrong)
+            responses[url] = cask_response(payload)
+
+        def check_catalog():
+            for path in [*Path('Apps').glob('*.json'), *Path('.').glob('*.json')]:
+                self.assertNotIn(wrong, path.read_text(), path)
+            for path in prior:
+                self.assertEqual(json.loads(path.read_text())['bundleId'], EXPECTED_IDS[path.stem])
+
+        self.app('BlurScreen.app', EXPECTED_IDS[rebuild])
+        uploads = []
+
+        def run(command, **kwargs):
+            if command[0] == 'pkgutil':
+                shutil.copytree(self.payload, command[-1])
+            else:
+                self.assertEqual(command[0], 'az')
+                uploads.append(command[command.index('--file') + 1])
+            return subprocess.CompletedProcess(command, 0)
+
+        with run_collector(self.root, [], session=CountingSession(responses)), \
+                patch.object(collect_app_info, 'pkg_in_pkg_urls', sources['pkg_in_pkg']), \
+                patch.object(collect_app_info, 'pkg_in_dmg_urls', sources['pkg_in_dmg']), \
+                patch.object(publish_catalog, 'original', side_effect=prior.get):
+            collect_app_info.main()
+            check_catalog()
+            Path('README.md').touch()
+            workflow = (ROOT / '.github/workflows/build-app-packages.yml').read_text()
+            step = workflow.split('      - name: Create supported_apps.json\n', 1)[1]
+            script = step.split('        run: |\n', 1)[1].split('      - name:', 1)[0]
+            env = dict(os.environ, PATH=f'{Path(sys.executable).parent}:{os.environ["PATH"]}')
+            subprocess.run(['bash', '-ec', textwrap.dedent(script)], check=True, env=env,
+                           stdout=subprocess.PIPE)
+            index = Path('supported_apps.json')
+            self.assertCountEqual(json.loads(index.read_text()), [reuse, rebuild, fail])
+            check_catalog()
+            for path, original in prior.items():
+                current, previous = json.loads(path.read_text()), json.loads(original)
+                self.assertNotIn('deprecated', current)
+                self.assertNotIn('deprecation_reason', current)
+                cached = reuse_cached_package.published_package_url(current, previous, path.stem)
+                if path.stem == reuse:
+                    self.assertEqual(cached, previous['url'])
+                    session = MagicMock()
+                    session.get.return_value.__enter__.return_value.iter_content.return_value = [b'xar!' + bytes(24)]
+                    updated = reuse_cached_package.update_cached_package(current, previous, cached, session)
+                    path.write_text(json.dumps(updated))
+                else:
+                    self.assertIsNone(cached)
+                    self.assertEqual(current['version'], '2')
+                    package = Path(path.stem + '_2.pkg')
+                    package.write_bytes(b'xar!' + bytes(24))
+                    with patch.object(subprocess, 'run', side_effect=run):
+                        if path.stem == fail:
+                            with self.assertRaises(publish_app_package.VerificationError):
+                                publish_app_package.publish(package, path, wrong)
+                            Path('packaging-failed-apps.txt').write_text(fail + '\n')
+                        else:
+                            publish_app_package.publish(package, path, wrong)
+                check_catalog()
+            self.assertEqual(uploads, [rebuild + '_2.pkg'])
+            publish_catalog.publish()
+            check_catalog()
+            self.assertCountEqual(json.loads(index.read_text()), [reuse, rebuild])
+            failed = Path('Apps', fail + '.json')
+            self.assertEqual(failed.read_bytes(), prior[failed])
+            self.assertTrue(json.loads(failed.read_text())['deprecated'])
+            self.assertEqual(json.loads(Path('Apps', rebuild + '.json').read_text())['version'], '2')
+
+    def test_unreadable_plist_fails_even_with_a_match(self):
+        self.app('BlurScreen.app', 'com.sanskar.blurscreen')
+        (self.payload / 'H.app/Contents/Info.plist').write_bytes(b'broken')
+        self.build('blurscreen')
+
+    def test_malformed_xml_plist(self):
+        (self.payload / 'H.app/Contents/Info.plist').write_bytes(b'<?xml version="1.0"?><plist>')
+        self.build('omnissa_horizon_client')
+
+    def test_missing_pkgutil_reports_expected_id_without_upload(self):
+        manifest = self.root / 'Apps/blurscreen.json'
+        original = b'{"url":"vendor"}'
+        manifest.write_bytes(original)
+        package = self.root / 'unrelated.pkg'
+        package.touch()
+        az = self.root / 'az'
+        az.write_text('#!/bin/bash\necho upload > uploads\n')
+        az.chmod(0o755)
+        result = subprocess.run([sys.executable, SCRIPTS / 'publish_app_package.py',
+                                 package, manifest, 'com.sanskar.blurscreen'],
+                                cwd=self.root, env={'PATH': str(self.root), 'PYTHONDONTWRITEBYTECODE': '1'},
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr.strip(),
+                         'Cannot verify package bundle ID for blurscreen (expected com.sanskar.blurscreen).')
+        self.assertFalse((self.root / 'uploads').exists())
+        self.assertEqual(manifest.read_bytes(), original)

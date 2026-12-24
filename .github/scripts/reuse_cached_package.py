@@ -15,7 +15,7 @@ import requests
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'lib'))
 from font_payload import FONT_RECIPE
-from publish_app_package import PACKAGE_ROOT
+from publish_app_package import EXPECTED_IDS, PACKAGE_ROOT
 from request_sources import required_recipe, source_token
 
 
@@ -26,6 +26,9 @@ DRIFTED_LEGACY_PACKAGES = {'bettermouse_1.7.pkg', 'glyphs_4.2.pkg'}
 
 def published_package_url(manifest, previous, app_key):
     """Reuse only a package already bound to this version, source, and recipe."""
+    expected = EXPECTED_IDS.get(app_key)
+    if expected and (previous.get('bundleId') != expected or manifest.get('bundleId') != expected):
+        return None
     version = manifest.get('version')
     filename = f'{app_key}_{version}.pkg'
     sha = previous.get('sha', '')

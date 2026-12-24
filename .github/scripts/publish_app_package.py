@@ -3,15 +3,79 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import plistlib
 import subprocess
 import sys
 import tempfile
 from urllib.parse import quote
 from urllib.request import urlopen
+import xml.etree.ElementTree as ET
 
 
 PACKAGE_ROOT = 'https://intunebrew.blob.core.windows.net/pkg/'
+# Reviewed main apps. Keep the keys in sync with update-bundle-ids.js.
+EXPECTED_IDS = {
+    'adobe_acrobat_reader': 'com.adobe.Reader',
+    'blurscreen': 'com.sanskar.blurscreen',
+    'gpg_suite': 'org.gpgtools.gpgkeychain',
+    'jabra_direct': 'com.jabra.directonline',
+    'omnissa_horizon_client': 'com.omnissa.horizon.client.mac',
+    'simplysign_desktop': 'pl.ads.SimplySign-Desktop',
+}
+
+
+def raise_walk_error(error):
+    raise error
+
+
+def app_ids(root):
+    # --expand-full unpacks distribution components into <component>.pkg/Payload.
+    for directory, _, files in os.walk(root, onerror=raise_walk_error):
+        contents = Path(directory)
+        if contents.name != 'Contents' or 'Info.plist' not in files:
+            continue
+        bundle = contents.parent
+        if bundle.name == 'Payload':
+            # Some components (Jabra Direct) install Contents directly at an .app.
+            info = bundle.parent / 'PackageInfo'
+            if not info.is_file() or info.is_symlink():
+                continue
+            location = ET.parse(info).getroot().get('install-location', '')
+            if not location.rstrip('/').endswith('.app'):
+                continue
+        elif not bundle.name.endswith('.app'):
+            continue
+        plist = contents / 'Info.plist'
+        if plist.is_symlink():
+            raise ValueError('Unexpected Info.plist symlink')
+        with plist.open('rb') as stream:
+            yield plistlib.load(stream).get('CFBundleIdentifier')
+
+
+class VerificationError(ValueError):
+    """A reviewed package could not be verified."""
+
+
+def verify(app_key, package):
+    if app_key not in EXPECTED_IDS:
+        return ''
+    expected = EXPECTED_IDS[app_key]
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'expanded'
+            subprocess.run(['pkgutil', '--expand-full', package, root],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            # Finish reading every plist even if an earlier app matched.
+            if not expected or expected not in set(app_ids(root)):
+                raise ValueError('Missing expected application')
+    except Exception as error:
+        # Package tools and both plist parsers can fail in different ways.
+        raise VerificationError(
+            f'Cannot verify package bundle ID for {app_key} (expected {expected}).'
+        ) from error
+    return expected
 
 
 def checksum(stream, max_size=None):
@@ -28,6 +92,7 @@ def checksum(stream, max_size=None):
 def publish(package, manifest, bundle_id):
     original = manifest.read_bytes()
     data = json.loads(original)
+    bundle_id = verify(manifest.stem, package) or bundle_id
     with package.open('rb') as source:
         sha = checksum(source)
     blob = f'packages/{sha}/{package.name}'
@@ -63,12 +128,24 @@ def publish(package, manifest, bundle_id):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-only', metavar='APP_KEY',
+                        help='Check a reviewed package without uploading or updating a manifest')
     parser.add_argument('package', type=Path)
-    parser.add_argument('manifest', type=Path)
-    parser.add_argument('bundle_id')
+    parser.add_argument('manifest', type=Path, nargs='?')
+    parser.add_argument('bundle_id', nargs='?')
     args = parser.parse_args()
     try:
+        if args.verify_only is not None:
+            if args.manifest is not None or args.verify_only not in EXPECTED_IDS:
+                parser.error('--verify-only requires a reviewed app key and a package')
+            print(verify(args.verify_only, args.package))
+            return 0
+        if args.manifest is None or args.bundle_id is None:
+            parser.error('publication requires a package, manifest and bundle ID')
         print(f'Package uploaded: {publish(args.package, args.manifest, args.bundle_id)}')
+    except VerificationError as error:
+        print(error, file=sys.stderr)
+        return 1
     except (OSError, ValueError):
         print('Package upload or catalog entry update failed.', file=sys.stderr)
         return 1
