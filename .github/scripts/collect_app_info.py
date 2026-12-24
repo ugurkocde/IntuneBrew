@@ -2931,8 +2931,14 @@ def find_bundle_id(json_string):
 
     return None
 
+# Reviewed catalog withdrawals. Remove a token to resume normal collection.
+WITHDRAWN_CASKS = {
+    "android-studio": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2.",
+}
+
+
 class CaskUnavailableError(Exception):
-    """Raised when a Homebrew cask is deprecated or disabled upstream."""
+    """Raised for withdrawn catalog entries and unavailable Homebrew casks."""
     def __init__(self, reason, display_name=None, cask_token=None):
         identifier = display_name or cask_token or "unknown cask"
         super().__init__(f"{identifier}: {reason}")
@@ -3359,6 +3365,9 @@ def repackaged_vendor_sha256(data, vendor_url):
 
 def get_homebrew_app_info(json_url, needs_packaging=False, is_pkg_in_dmg=False, is_pkg_in_pkg=False, is_pkg=False):
     cask_token = get_cask_token(json_url)
+    # A cached fetch error must not turn a withdrawal into a failed update.
+    if '/api/cask/' in json_url and cask_token in WITHDRAWN_CASKS:
+        raise CaskUnavailableError(WITHDRAWN_CASKS[cask_token], cask_token=cask_token)
     if json_url in cask_cache:
         cached = cask_cache[json_url]
         if isinstance(cached, Exception):

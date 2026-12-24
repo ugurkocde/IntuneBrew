@@ -22,5 +22,7 @@
   },
   "category": "Developer Tools",
   "publisher": "Google LLC",
-  "previous_version": "2026.2.1.8"
+  "previous_version": "2026.2.1.8",
+  "deprecated": true,
+  "deprecation_reason": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2."
 }
