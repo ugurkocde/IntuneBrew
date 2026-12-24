@@ -727,7 +727,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | qoder | 0.6.11 | 0.6.12 |
 | rewritebar | 2.40.0 | 2.41.0 |
 
-39 app updates could not be published. See [catalog sync status](catalog-sync.json).
+35 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
