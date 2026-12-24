@@ -205,6 +205,7 @@ class PublicationTests(unittest.TestCase):
     def test_invalid_withdrawals_warn_and_keep_valid_entries(self, tokens):
         self.write('held', '1', deprecated=True)
         invalid = {'bad key\n::error::%0A': 'Private', 'space': ' Example', 'control': 'Ex\nample',
+                   'leading_bom': '\ufeffExample', 'trailing_bom': 'Example\ufeff',
                    'empty': '', 'missing': None, 'long': 'a' * 201, 'emoji': '😀' * 101, 'surrogate': '\ud800'}
         for key, name in invalid.items():
             Path(f'Apps/{key}.json').write_text(json.dumps(dict(homebrew_cask='bad', deprecated=True, name=name)))
@@ -225,8 +226,8 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual([row['app'] for row in entries], sorted(candidates)[:500])
         self.assertRegex(output.getvalue(), r'^::warning::.*500')
         with patch('sys.stdout', new_callable=io.StringIO) as output:
-            entries = publisher.withdrawn_apps({'A': 'One', 'a': 'Two', 'a' * 129: 'Long'})
-        self.assertEqual(entries, [{'app': 'A', 'name': 'One'}])
+            entries = publisher.withdrawn_apps({'App': 'One', 'aPP': 'Two', 'a' * 129: 'Long'})
+        self.assertEqual(entries, [{'app': 'App', 'name': 'One'}])
         self.assertEqual(output.getvalue().count('::warning::'), 2)
 
     def test_unreadable_withdrawals_only_omit_optional_field(self):
