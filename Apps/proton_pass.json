@@ -11,5 +11,12 @@
   "sha": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
   "category": "Security",
   "publisher": "Proton AG",
-  "previous_version": "1.46.0"
+  "previous_version": "1.46.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
+    "url": "https://proton.me/download/pass/macos/ProtonPass_1.46.0.dmg",
+    "appName": "Proton Pass.app",
+    "bundleId": "me.proton.pass.electron"
+  }
 }

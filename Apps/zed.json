@@ -12,5 +12,12 @@
   "changelog": "https://zed.dev/releases/stable",
   "category": "Developer Tools",
   "publisher": "Zed",
-  "previous_version": "1.33.0"
+  "previous_version": "1.33.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
+    "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+    "appName": "Zed.app",
+    "bundleId": "dev.zed.Zed"
+  }
 }

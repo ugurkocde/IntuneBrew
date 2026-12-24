@@ -1,22 +1,15 @@
 {
   "name": "Swish",
   "description": "Control windows and applications right from your trackpad",
-  "version": "1.13.3",
-  "url": "https://github.com/chrenn/swish-dl/releases/download/1.13.3/Swish.dmg",
-  "vendor_url": "https://github.com/chrenn/swish-dl/releases/download/1.13.3/Swish.dmg",
+  "version": "1.13.4",
+  "url": "https://github.com/chrenn/swish-dl/releases/download/1.13.4/Swish.dmg",
+  "vendor_url": "https://github.com/chrenn/swish-dl/releases/download/1.13.4/Swish.dmg",
   "bundleId": "co.highlyopinionated.swish",
   "homepage": "https://highlyopinionated.co/swish/",
   "homebrew_cask": "swish",
   "fileName": "Swish.dmg",
-  "sha": "8e968454db7617b6a293f3e0e551c214c5aa86f443bc669b3e1316114a18d52c",
+  "sha": "2534982bec5be88ff4cae10d56cb97b5d4be73e401de0afc9ac7b660e1b67440",
   "category": "Productivity",
   "publisher": "Highly Opinionated",
-  "previous_version": "1.13.3",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "8e968454db7617b6a293f3e0e551c214c5aa86f443bc669b3e1316114a18d52c",
-    "url": "https://github.com/chrenn/swish-dl/releases/download/1.13.3/Swish.dmg",
-    "appName": "Swish.app",
-    "bundleId": "co.highlyopinionated.swish"
-  }
+  "previous_version": "1.13.3"
 }

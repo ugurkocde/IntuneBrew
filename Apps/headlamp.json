@@ -11,5 +11,12 @@
   "sha": "21c663601f237140225c98decf75000c65992eadc47466a17d95f7666122dded",
   "category": "Developer Tools",
   "publisher": "Headlamp",
-  "previous_version": "0.47.0"
+  "previous_version": "0.47.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "21c663601f237140225c98decf75000c65992eadc47466a17d95f7666122dded",
+    "url": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.47.0/Headlamp-0.47.0-mac-arm64.dmg",
+    "appName": "Headlamp.app",
+    "bundleId": "com.microsoft.Headlamp"
+  }
 }

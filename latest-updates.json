@@ -1,89 +1,12 @@
 {
-  "lastChecked": "2026-12-24T17:44:48.810393Z",
+  "lastChecked": "2026-12-24T20:08:17.705942Z",
   "updates": [
     {
-      "appName": "amadine",
-      "previousVersion": "1.8.6",
-      "newVersion": "1.8.7",
-      "changelog": "https://amadine.com/release-notes/",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/amadine.png"
-    },
-    {
-      "appName": "dataflare",
-      "previousVersion": "3.2.6",
-      "newVersion": "3.2.9",
-      "changelog": "https://dataflare.app/changelog",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dataflare.png"
-    },
-    {
-      "appName": "drawio desktop",
-      "previousVersion": "33.0.6",
-      "newVersion": "33.0.9",
-      "changelog": "https://github.com/jgraph/drawio-desktop/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/drawio_desktop.png"
-    },
-    {
-      "appName": "hepta",
-      "previousVersion": "1.120.1",
-      "newVersion": "1.120.2",
+      "appName": "swish",
+      "previousVersion": "1.13.3",
+      "newVersion": "1.13.4",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/hepta.png"
-    },
-    {
-      "appName": "mission control plus",
-      "previousVersion": "1.32",
-      "newVersion": "1.33",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mission_control_plus.png"
-    },
-    {
-      "appName": "morgen",
-      "previousVersion": "4.7.0",
-      "newVersion": "4.7.1",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/morgen.png"
-    },
-    {
-      "appName": "mx power gadget",
-      "previousVersion": "1.6.5",
-      "newVersion": "1.6.6",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mx_power_gadget.png"
-    },
-    {
-      "appName": "openwhispr",
-      "previousVersion": "1.12.7",
-      "newVersion": "1.12.8",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/openwhispr.png"
-    },
-    {
-      "appName": "pitch",
-      "previousVersion": "2.159.0-stable.2",
-      "newVersion": "2.159.0-stable.3",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
-    },
-    {
-      "appName": "setapp",
-      "previousVersion": "4.0.5",
-      "newVersion": "4.0.6",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/setapp.png"
-    },
-    {
-      "appName": "tuple",
-      "previousVersion": "4.0.7",
-      "newVersion": "4.0.8",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tuple.png"
-    },
-    {
-      "appName": "unsloth desktop",
-      "previousVersion": "0.1.941-beta",
-      "newVersion": "0.1.942-beta",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/unsloth_desktop.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/swish.png"
     }
   ]
 }

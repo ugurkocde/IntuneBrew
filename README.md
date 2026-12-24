@@ -18,9 +18,9 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1131-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1138-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -709,26 +709,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-24T17:44:48.810393Z*
+*Last checked: 2026-12-24T20:08:17.705942Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| amadine | 1.8.6 | 1.8.7 |
-| dataflare | 3.2.6 | 3.2.9 |
-| drawio desktop | 33.0.6 | 33.0.9 |
-| hepta | 1.120.1 | 1.120.2 |
-| mission control plus | 1.32 | 1.33 |
-| morgen | 4.7.0 | 4.7.1 |
-| mx power gadget | 1.6.5 | 1.6.6 |
-| openwhispr | 1.12.7 | 1.12.8 |
-| pitch | 2.159.0-stable.2 | 2.159.0-stable.3 |
-| setapp | 4.0.5 | 4.0.6 |
-| tuple | 4.0.7 | 4.0.8 |
-| unsloth desktop | 0.1.941-beta | 0.1.942-beta |
+| swish | 1.13.3 | 1.13.4 |
 
-40 app updates could not be published. See [catalog sync status](catalog-sync.json).
+39 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -769,6 +759,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/ableton_live_lite.png' width='32' height='32'> Ableton Live Lite | 12.4.16 |
 | <img src='Logos/ableton_live_suite.png' width='32' height='32'> Ableton Live Suite | 12.4.16 |
 | <img src='Logos/acorn.png' width='32' height='32'> Acorn | 8.7.3 |
+| <img src='Logos/acronis_true_image.png' width='32' height='32'> Acronis True Image | 29.2 |
 | <img src='Logos/activedock.png' width='32' height='32'> ActiveDock | 2.884 |
 | <img src='Logos/activitywatch.png' width='32' height='32'> ActivityWatch | 0.14.5 |
 | <img src='Logos/actual.png' width='32' height='32'> Actual | 26.12.0 |
@@ -1011,6 +1002,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/dictionaries.png' width='32' height='32'> Dictionaries | 3.1 |
 | <img src='Logos/diffusion_bee.png' width='32' height='32'> Diffusion Bee | 2.5.3 |
 | <img src='Logos/digiexam.png' width='32' height='32'> digiexam | 26.4.7 |
+| <img src='Logos/dingtalk.png' width='32' height='32'> DingTalk | 9.0.18 |
 | <img src='Logos/discord.png' width='32' height='32'> Discord | 0.0.429 |
 | <img src='Logos/disk_drill.png' width='32' height='32'> Disk Drill | 6.3.2326 |
 | <img src='Logos/displaperture.png' width='32' height='32'> Displaperture | 3.0 |
@@ -1235,6 +1227,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/jumpshare.png' width='32' height='32'> Jumpshare | 3.6.0 |
 | <img src='Logos/kaleidoscope.png' width='32' height='32'> Kaleidoscope | 7.1.2 |
 | <img src='Logos/kap.png' width='32' height='32'> Kap | 3.6.0 |
+| <img src='Logos/karabiner_elements.png' width='32' height='32'> Karabiner Elements | 17.0.0 |
 | <img src='Logos/kdenlive.png' width='32' height='32'> Kdenlive | 26.12 |
 | <img src='Logos/keepassxc.png' width='32' height='32'> KeePassXC | 2.8.0 |
 | <img src='Logos/keeper_password_manager.png' width='32' height='32'> Keeper Password Manager | 18.7.0 |
@@ -1287,6 +1280,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/loop.png' width='32' height='32'> Loop | 1.4.2 |
 | <img src='Logos/loopback.png' width='32' height='32'> Loopback | 2.5.2 |
 | <img src='Logos/losslesscut.png' width='32' height='32'> LosslessCut | 3.70.2 |
+| <img src='Logos/loupdeck.png' width='32' height='32'> Loupdeck | 6.5.0.429 |
 | <img src='Logos/low_profile.png' width='32' height='32'> Low Profile | 5.0.0 |
 | <img src='Logos/ltspice.png' width='32' height='32'> LTspice | 26.2.1 |
 | <img src='Logos/lulu.png' width='32' height='32'> LuLu | 4.6.0 |
@@ -1684,6 +1678,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/soundsource.png' width='32' height='32'> SoundSource | 6.3.1 |
 | <img src='Logos/spamsieve.png' width='32' height='32'> SpamSieve | 3.3.3 |
 | <img src='Logos/spitfire_audio.png' width='32' height='32'> Spitfire Audio | 3.4.17 |
+| <img src='Logos/splashtop_business.png' width='32' height='32'> Splashtop Business | 3.8.6.0 |
 | <img src='Logos/splashtop_streamer.png' width='32' height='32'> Splashtop Streamer | 3.8.6.6 |
 | <img src='Logos/splice.png' width='32' height='32'> Splice | 5.5.1 |
 | <img src='Logos/spline.png' width='32' height='32'> Spline | 0.20.53 |
@@ -1733,9 +1728,10 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/swiftbar.png' width='32' height='32'> SwiftBar | 2.1.1 |
 | <img src='Logos/swiftdialog.png' width='32' height='32'> swiftDialog | 3.1.1 |
 | <img src='Logos/swinsian.png' width='32' height='32'> Swinsian | 3.1.0 |
-| <img src='Logos/swish.png' width='32' height='32'> Swish | 1.13.3 |
+| <img src='Logos/swish.png' width='32' height='32'> Swish | 1.13.4 |
 | <img src='Logos/sync.png' width='32' height='32'> Sync | 2.2.66.2 |
 | <img src='Logos/syncmate.png' width='32' height='32'> SyncMate | 8.11.604 |
+| <img src='Logos/syncovery.png' width='32' height='32'> Syncovery | 12.12.5 |
 | <img src='Logos/syntax_highlight.png' width='32' height='32'> Syntax Highlight | 2.1.32 |
 | <img src='Logos/systhist.png' width='32' height='32'> SystHist | 1.22 |
 | <img src='Logos/t3_code.png' width='32' height='32'> T3 Code | 0.1.17 |
@@ -1887,6 +1883,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/zoom.png' width='32' height='32'> Zoom | 7.3.0.93366 |
 | <img src='Logos/zotero.png' width='32' height='32'> Zotero | 11.0 |
 | <img src='Logos/zulip.png' width='32' height='32'> Zulip | 5.14.3 |
+| <img src='Logos/zwift.png' width='32' height='32'> Zwift | 1.3.0 |
 
 > [!NOTE]
 > Missing an app? Feel free to [request additional app support](https://github.com/ugurkocde/IntuneBrew/issues/new?labels=app-request) by creating an issue!

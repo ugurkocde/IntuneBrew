@@ -2,17 +2,16 @@
   "name": "Karabiner Elements",
   "description": "Keyboard customiser",
   "version": "17.0.0",
-  "url": "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v17.0.0/Karabiner-Elements-17.0.0.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f2e7a84e87f9422bf3d5bbbcbd5666309508bb1bf4e8d9138221cd0fcf713e93/karabiner_elements_17.0.0.pkg",
   "vendor_url": "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v17.0.0/Karabiner-Elements-17.0.0.dmg",
   "bundleId": "org.pqrs.Karabiner-Elements.Settings",
   "homepage": "https://karabiner-elements.pqrs.org/",
   "homebrew_cask": "karabiner-elements",
-  "fileName": "Karabiner-Elements-17.0.0.dmg",
-  "sha": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
+  "fileName": "karabiner_elements_17.0.0.pkg",
+  "type": "pkg_in_dmg",
+  "sha": "f2e7a84e87f9422bf3d5bbbcbd5666309508bb1bf4e8d9138221cd0fcf713e93",
   "changelog": "https://github.com/pqrs-org/Karabiner-Elements/releases",
   "category": "Utilities",
   "publisher": "pqrs.org",
-  "previous_version": "17.0.0",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "previous_version": "17.0.0"
 }

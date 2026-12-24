@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-24T17:44:48.810393Z",
-  "lastFullSyncAt": "2026-12-24T17:44:48.810393Z",
+  "lastPublishedAt": "2026-12-24T20:08:17.705942Z",
+  "lastFullSyncAt": "2026-12-24T20:08:17.705942Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -94,10 +94,6 @@
       "stage": "collection"
     },
     {
-      "app": "orca_slicer",
-      "stage": "collection"
-    },
-    {
       "app": "prusaslicer",
       "stage": "collection"
     },
@@ -166,10 +162,112 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1131,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51632763969",
+  "appCount": 1138,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51655488236",
+  "withdrawnApps": [
+    {
+      "app": "adguard",
+      "name": "AdGuard"
+    },
+    {
+      "app": "adlock",
+      "name": "AdLock"
+    },
+    {
+      "app": "adobe_digital_editions",
+      "name": "Adobe Digital Editions"
+    },
+    {
+      "app": "adobe_dng_converter",
+      "name": "Adobe DNG Converter"
+    },
+    {
+      "app": "android_studio",
+      "name": "Android Studio"
+    },
+    {
+      "app": "azul_zulu_java_standard_edition_development_kit",
+      "name": "Azul Zulu Java Standard Edition Development Kit"
+    },
+    {
+      "app": "chronosync",
+      "name": "ChronoSync"
+    },
+    {
+      "app": "dorico",
+      "name": "Dorico"
+    },
+    {
+      "app": "garmin_express",
+      "name": "Garmin Express"
+    },
+    {
+      "app": "google_earth_pro",
+      "name": "Google Earth Pro"
+    },
+    {
+      "app": "gpg_suite",
+      "name": "GPG Suite"
+    },
+    {
+      "app": "insta360_studio",
+      "name": "Insta360 Studio"
+    },
+    {
+      "app": "macfuse",
+      "name": "macFUSE"
+    },
+    {
+      "app": "omnissa_horizon_client",
+      "name": "Omnissa Horizon Client"
+    },
+    {
+      "app": "oracle_java_standard_edition_development_kit",
+      "name": "Oracle Java Standard Edition Development Kit"
+    },
+    {
+      "app": "oracle_virtualbox",
+      "name": "Oracle VirtualBox"
+    },
+    {
+      "app": "orka_cli",
+      "name": "Orka CLI"
+    },
+    {
+      "app": "packages",
+      "name": "Packages"
+    },
+    {
+      "app": "piriform_ccleaner",
+      "name": "Piriform CCleaner"
+    },
+    {
+      "app": "santa",
+      "name": "Santa"
+    },
+    {
+      "app": "simplysign_desktop",
+      "name": "SimplySign Desktop"
+    },
+    {
+      "app": "synology_drive",
+      "name": "Synology Drive"
+    },
+    {
+      "app": "teamviewer_host",
+      "name": "TeamViewer Host"
+    },
+    {
+      "app": "tenable_nessus_agent",
+      "name": "Tenable Nessus Agent"
+    },
+    {
+      "app": "veracrypt",
+      "name": "VeraCrypt"
+    }
+  ],
   "identityBackfill": {
-    "lastAttempted": "vuescan"
+    "lastAttempted": "companion"
   },
   "checksumVerification": {
     "verified": {
@@ -1489,6 +1587,10 @@
         "sha": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
         "date": "2026-12-21T00:28:55.264572Z"
       },
+      "swish": {
+        "sha": "2534982bec5be88ff4cae10d56cb97b5d4be73e401de0afc9ac7b660e1b67440",
+        "date": "2026-12-24T19:55:18.533083Z"
+      },
       "t3-code": {
         "sha": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
         "date": "2026-12-21T06:49:14.809518Z"
@@ -1551,7 +1653,7 @@
       }
     },
     "lastSwept": "kicad",
-    "verifiedCount": 2,
+    "verifiedCount": 3,
     "deferredCount": 0
   }
 }

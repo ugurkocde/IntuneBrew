@@ -22,5 +22,12 @@
   },
   "category": "Media",
   "publisher": "TechSmith Corporation",
-  "previous_version": "2027.0.3"
+  "previous_version": "2027.0.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "edec6254ab6c703c191a839207a92a71a8b96a40f28b9b5c28e0ee2a9eee2234",
+    "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.3/Camtasia.dmg",
+    "appName": "Camtasia.app",
+    "bundleId": "com.techsmith.camtasia"
+  }
 }

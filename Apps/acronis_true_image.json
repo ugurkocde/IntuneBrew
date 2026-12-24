@@ -2,13 +2,15 @@
   "name": "Acronis True Image",
   "description": "Full image backup and cloning software",
   "version": "29.2",
-  "url": "https://dl.acronis.com/u/AcronisTrueImage_42065.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b26edc0dc4633e050c411120f10b14cc3713ffedf2d84d7acd94d52c40c4b732/acronis_true_image_29.2.pkg",
   "vendor_url": "https://dl.acronis.com/u/AcronisTrueImage_42065.dmg",
   "bundleId": "com.acronis.CyberProtectHomeOffice",
   "homepage": "https://www.acronis.com/products/true-image/",
   "homebrew_cask": "acronis-true-image",
-  "fileName": "AcronisTrueImage_42065.dmg",
-  "sha": "0bee00e25cf777d2ff059fadae300699dc062adbc0b995819da17897104afffa",
+  "fileName": "acronis_true_image_29.2.pkg",
+  "vendor_sha256": "0bee00e25cf777d2ff059fadae300699dc062adbc0b995819da17897104afffa",
+  "type": "pkg_in_dmg",
+  "sha": "b26edc0dc4633e050c411120f10b14cc3713ffedf2d84d7acd94d52c40c4b732",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:15:49Z",
     "qa_result": "Installation successful and verified",
@@ -21,7 +23,5 @@
   },
   "category": "Utilities",
   "publisher": "Acronis International GmbH",
-  "previous_version": "29.2",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "previous_version": "29.2"
 }

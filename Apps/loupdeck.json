@@ -2,16 +2,16 @@
   "name": "Loupdeck",
   "description": "Software for Loupedeck consoles",
   "version": "6.5.0.429",
-  "url": "https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/3e5a2df634e5dee62a4765824809579a2eb2b4d8b5c790219e214bcfec492b56/loupdeck_6.5.0.429.pkg",
   "vendor_url": "https://support.loupedeck.com/hubfs/Knowledge%20Base/LD%20Software%20Downloads/6.5/LoupedeckInstaller_6.5.0.429.dmg",
   "bundleId": "com.loupedeck.loupedeckApp",
   "homepage": "https://loupedeck.com/",
   "homebrew_cask": "loupedeck",
-  "fileName": "LoupedeckInstaller_6.5.0.429.dmg",
-  "sha": "d9004c552e04ac16932eb6c7f3c06960f146ecc8931aa184f3e109975f7cc269",
+  "fileName": "loupdeck_6.5.0.429.pkg",
+  "vendor_sha256": "d9004c552e04ac16932eb6c7f3c06960f146ecc8931aa184f3e109975f7cc269",
+  "type": "pkg_in_dmg",
+  "sha": "3e5a2df634e5dee62a4765824809579a2eb2b4d8b5c790219e214bcfec492b56",
   "category": "Design",
   "publisher": "Loupedeck",
-  "previous_version": "6.5.0.429",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "previous_version": "6.5.0.429"
 }

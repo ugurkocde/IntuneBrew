@@ -2,17 +2,17 @@
   "name": "Splashtop Business",
   "description": "Remote access software",
   "version": "3.8.6.0",
-  "url": "https://d17kmd0va0f0mp.cloudfront.net/macclient/STB/Splashtop_Business_Mac_INSTALLER_v3.8.6.0.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fdf384c4fd0ce9b24a871c48ba51cffb81f191adf0f88dc27236e794fa887130/splashtop_business_3.8.6.0.pkg",
   "vendor_url": "https://d17kmd0va0f0mp.cloudfront.net/macclient/STB/Splashtop_Business_Mac_INSTALLER_v3.8.6.0.dmg",
   "bundleId": "com.splashtop.stb.macosx",
   "homepage": "https://www.splashtop.com/business",
   "homebrew_cask": "splashtop-business",
-  "fileName": "Splashtop_Business_Mac_INSTALLER_v3.8.6.0.dmg",
-  "sha": "580c25996ea6ad7a8592a8ca09fa5a1662359eb69c948dd27eb084eeefea6868",
+  "fileName": "splashtop_business_3.8.6.0.pkg",
+  "vendor_sha256": "580c25996ea6ad7a8592a8ca09fa5a1662359eb69c948dd27eb084eeefea6868",
+  "type": "pkg_in_dmg",
+  "sha": "fdf384c4fd0ce9b24a871c48ba51cffb81f191adf0f88dc27236e794fa887130",
   "changelog": "https://support-splashtopbusiness.splashtop.com/hc/en-us/sections/11960106075419-Release-announcements-Business-app",
   "category": "Utilities",
   "publisher": "Splashtop, Inc.",
-  "previous_version": "3.8.6.0",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "previous_version": "3.8.6.0"
 }

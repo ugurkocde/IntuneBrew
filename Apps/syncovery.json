@@ -2,16 +2,16 @@
   "name": "Syncovery",
   "description": "File synchronisation and backup software",
   "version": "12.12.5",
-  "url": "https://www.syncovery.com/release/SyncoveryMac12.12.5-Apple.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/627ed6f1acd7a52e41fa24e87c1a7b80c4ffa2d59af99b0e9a8cf74bf76905e1/syncovery_12.12.5.pkg",
   "vendor_url": "https://www.syncovery.com/release/SyncoveryMac12.12.5-Apple.dmg",
   "bundleId": "com.company.Syncovery",
   "homepage": "https://www.syncovery.com/",
   "homebrew_cask": "syncovery",
-  "fileName": "SyncoveryMac12.12.5-Apple.dmg",
-  "sha": "4cc4a6412bdeaecc5a1b9e142ecc1fd98d3fca20195ee61749779eebeb9ecb09",
+  "fileName": "syncovery_12.12.5.pkg",
+  "vendor_sha256": "4cc4a6412bdeaecc5a1b9e142ecc1fd98d3fca20195ee61749779eebeb9ecb09",
+  "type": "pkg_in_dmg",
+  "sha": "627ed6f1acd7a52e41fa24e87c1a7b80c4ffa2d59af99b0e9a8cf74bf76905e1",
   "category": "Utilities",
   "publisher": "Syncovery",
-  "previous_version": "12.12.5",
-  "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "previous_version": "12.12.5"
 }

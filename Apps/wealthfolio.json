@@ -11,5 +11,12 @@
   "sha": "0f9bfe55178b4f25a58ed71c481d8b87552a50fcb10a614ed3b5069cf61ef4f6",
   "category": "Productivity",
   "publisher": "Wealthfolio",
-  "previous_version": "3.14.1"
+  "previous_version": "3.14.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0f9bfe55178b4f25a58ed71c481d8b87552a50fcb10a614ed3b5069cf61ef4f6",
+    "url": "https://github.com/afadil/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_aarch64.dmg",
+    "appName": "Wealthfolio.app",
+    "bundleId": "com.teymz.wealthfolio"
+  }
 }
