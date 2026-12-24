@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github/scripts'))
 spec = importlib.util.spec_from_file_location('publish_catalog', Path(__file__).resolve().parents[1] / '.github/scripts/publish_catalog.py')
@@ -142,3 +144,98 @@ class PublicationTests(unittest.TestCase):
                 Path('collection-report.json').write_text(json.dumps({'failures': [], 'collisions': [], 'identityBackfill': progress}))
                 state, _ = publisher.publish(scope)
                 self.assertEqual(state['identityBackfill'], {'lastAttempted': 'old'})
+
+    def test_real_withdrawals_match_collector_and_published_catalog(self):
+        from collect_app_info import WITHDRAWN_CASKS
+
+        root = Path(__file__).resolve().parents[1]
+        supported = json.loads((root / 'supported_apps.json').read_text())
+        expected = []
+        tokens = []
+        for path in (root / 'Apps').glob('*.json'):
+            raw = path.read_bytes()
+            (Path('Apps') / path.name).write_bytes(raw)
+            data = json.loads(raw)
+            if data.get('homebrew_cask') in WITHDRAWN_CASKS:
+                tokens.append(data['homebrew_cask'])
+                expected.append({'app': path.stem, 'name': data['name']})
+                self.assertNotIn(path.stem, supported)
+        self.assertCountEqual(tokens, WITHDRAWN_CASKS.keys())
+        with patch.object(publisher, 'original', side_effect=Path.read_bytes):
+            state, _ = publisher.publish()
+        self.assertEqual(state['withdrawnApps'], sorted(expected, key=lambda row: row['app']))
+        published = json.loads(Path('supported_apps.json').read_text())
+        self.assertTrue(all(row['app'] not in published for row in expected))
+
+    @patch.object(publisher, 'withdrawn_tokens', return_value={'example'})
+    def test_withdrawals_rebuilt_in_each_scope(self, tokens):
+        path = Path('Apps/example_app.json')
+        data = dict(name='Example App', homebrew_cask='example', bundleId='com.example.app')
+        self.write('removed', '1', deprecated=True)
+        Path('Apps/formula.json').write_text(json.dumps(dict(name='Formula', homebrew_formula='example', deprecated=True)))
+        for scope in ('all', 'partial'):
+            with self.subTest(scope=scope):
+                path.write_text(json.dumps(dict(data, deprecated=True)))
+                publisher.publish(scope)
+                state = json.loads(Path('catalog-sync.json').read_text())
+                self.assertEqual(state['withdrawnApps'], [{'app': 'example_app', 'name': 'Example App'}])
+                path.write_text(json.dumps(data))
+                publisher.publish(scope)
+                self.assertEqual(json.loads(Path('catalog-sync.json').read_text())['withdrawnApps'], [])
+                self.assertIn('example_app', json.loads(Path('supported_apps.json').read_text()))
+
+    def test_withdrawals_leave_other_sync_fields_unchanged(self):
+        self.write('held', '1', deprecated=True)
+        previous = dict(lastFullSyncAt='old', lastSuccessfulSyncAt='older', status='degraded',
+                        failedApps=[{'app': 'prior', 'stage': 'collection'}],
+                        identityBackfill={'lastAttempted': 'cursor'}, checksumVerification={'verified': {}})
+        for scope in ('all', 'partial'):
+            Path('catalog-sync.json').write_text(json.dumps(previous))
+            with patch.object(publisher, 'withdrawn_tokens', return_value={'held'}), patch.dict(os.environ, GITHUB_RUN_ID='42'):
+                state, _ = publisher.publish(scope)
+            now = state['lastPublishedAt']
+            expected = dict(previous, schemaVersion=1, appCount=3, lastPublishedAt=now,
+                            runUrl='https://github.com/ugurkocde/IntuneBrew/actions/runs/42',
+                            withdrawnApps=[{'app': 'held', 'name': 'held'}])
+            if scope == 'all':
+                expected.update(lastFullSyncAt=now, lastSuccessfulSyncAt=now, status='healthy', failedApps=[])
+            self.assertEqual(state, expected)
+
+    @patch.object(publisher, 'withdrawn_tokens', return_value={'bad', 'held'})
+    def test_invalid_withdrawals_warn_and_keep_valid_entries(self, tokens):
+        self.write('held', '1', deprecated=True)
+        invalid = {'bad key\n::error::%0A': 'Private', 'space': ' Example', 'control': 'Ex\nample',
+                   'empty': '', 'missing': None, 'long': 'a' * 201, 'emoji': '😀' * 101, 'surrogate': '\ud800'}
+        for key, name in invalid.items():
+            Path(f'Apps/{key}.json').write_text(json.dumps(dict(homebrew_cask='bad', deprecated=True, name=name)))
+        with patch('sys.stdout', new_callable=io.StringIO) as output:
+            publisher.publish()
+        lines = output.getvalue().splitlines()
+        self.assertEqual(len(lines), len(invalid))
+        for line in lines:
+            self.assertRegex(line, r'^::warning::Skipping invalid or duplicate withdrawn app: [a-zA-Z0-9_.+-]+$')
+        self.assertIn('bad_key___error___0A', output.getvalue())
+        state = json.loads(Path('catalog-sync.json').read_text())
+        self.assertEqual(state['withdrawnApps'], [{'app': 'held', 'name': 'held'}])
+
+    def test_withdrawal_limits(self):
+        candidates = {str(i): 'A' for i in reversed(range(501))}
+        with patch('sys.stdout', new_callable=io.StringIO) as output:
+            entries = publisher.withdrawn_apps(candidates)
+        self.assertEqual([row['app'] for row in entries], sorted(candidates)[:500])
+        self.assertRegex(output.getvalue(), r'^::warning::.*500')
+        with patch('sys.stdout', new_callable=io.StringIO) as output:
+            entries = publisher.withdrawn_apps({'A': 'One', 'a': 'Two', 'a' * 129: 'Long'})
+        self.assertEqual(entries, [{'app': 'A', 'name': 'One'}])
+        self.assertEqual(output.getvalue().count('::warning::'), 2)
+
+    def test_unreadable_withdrawals_only_omit_optional_field(self):
+        Path('catalog-sync.json').write_text(json.dumps({'withdrawnApps': [{'app': 'old', 'name': 'Old'}]}))
+        for error in (OSError, SyntaxError, RuntimeError):
+            with patch.object(publisher, 'withdrawn_tokens', side_effect=error), patch('sys.stdout', new_callable=io.StringIO) as output:
+                publisher.publish('partial')
+            self.assertRegex(output.getvalue(), r'^::warning::.*WITHDRAWN_CASKS')
+            state = json.loads(Path('catalog-sync.json').read_text())
+            self.assertNotIn('withdrawnApps', state)
+            self.assertEqual(state['appCount'], 3)
+            self.assertIn('healthy', json.loads(Path('supported_apps.json').read_text()))
