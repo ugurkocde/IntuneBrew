@@ -4,7 +4,7 @@
   "version": "12.12.5",
   "url": "https://www.syncovery.com/release/SyncoveryMac12.12.5-Apple.dmg",
   "vendor_url": "https://www.syncovery.com/release/SyncoveryMac12.12.5-Apple.dmg",
-  "bundleId": "com.superflexible.Syncovery",
+  "bundleId": "com.company.Syncovery",
   "homepage": "https://www.syncovery.com/",
   "homebrew_cask": "syncovery",
   "fileName": "SyncoveryMac12.12.5-Apple.dmg",

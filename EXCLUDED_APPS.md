@@ -15,7 +15,8 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Send to Kindle | Vendor download returns HTTP 403. |
 | Avast Secure Browser | Vendor installer returns HTTP 404. |
 | Android Studio | Temporarily withdrawn. Intune detection fails because the catalog version differs from the version in the app bundle. Historical metadata is retained. |
-| Acronis True Image, AdLock, Adobe Digital Editions, DingTalk, Karabiner Elements, Loupdeck, Packages, Santa, Splashtop Business, Syncovery, Tenable Nessus Agent, Oracle VirtualBox, Zwift | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. |
+| AdLock, Packages, Tenable Nessus Agent, Oracle VirtualBox | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. |
+| Adobe Digital Editions | Temporarily withdrawn. The installer refuses to run on Macs with Apple silicon and macOS 27 or later. |
 | AdGuard, Adobe DNG Converter, Piriform CCleaner, Dorico, Google Earth Pro, Synology Drive, TeamViewer Host | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version. |
 | Azul Zulu Java Standard Edition Development Kit | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The PKG installs no app. |
 | ChronoSync | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The DMG also contains an uninstaller PKG that our packaging could select. |
@@ -23,6 +24,7 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Garmin Express | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. Our packaging would select a background service for detection. |
 | Insta360 Studio | Temporarily withdrawn. Our published package does not contain the app. |
 | Oracle Java Standard Edition Development Kit, Orka CLI | Temporarily withdrawn. Our packaging targets a bundle ID absent from the package, which installs no app. |
+| Santa | Temporarily withdrawn. The installer can delay moving the app to its final place, so Intune may not detect it after the installation. |
 | VeraCrypt | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. A folder on the DMG also blocks packaging. |
 | macFUSE | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. There is no app with a usable bundle ID or version for detection. |
 | Contexts | Vendor installer fails TLS validation. |

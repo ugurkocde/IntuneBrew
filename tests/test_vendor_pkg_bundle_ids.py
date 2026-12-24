@@ -123,6 +123,20 @@ class VendorPackageTests(unittest.TestCase):
             '<pkg-info install-location="/Applications/Jabra Direct.app"/>')
         self.build('jabra_direct', 'com.jabra.directonline')
 
+    def test_component_installed_below_app_root_is_not_an_app(self):
+        self.app('Setup.pkg/Payload', 'com.jabra.directonline')
+        (self.payload / 'Setup.pkg/PackageInfo').write_text(
+            '<pkg-info install-location="/Applications/Jabra Direct.app/Contents/Resources"/>')
+        self.build('jabra_direct')
+
+    def test_invalid_nested_plist_after_matching_app_blocks_publication(self):
+        # os.walk visits the matching Contents before descending into Helpers.
+        self.app('Main.app', EXPECTED_IDS['blurscreen'])
+        helper = self.payload / 'Main.app/Contents/Helpers/Bad.app/Contents'
+        helper.mkdir(parents=True)
+        (helper / 'Info.plist').write_bytes(b'invalid plist')
+        self.build('blurscreen')
+
     def test_missing_expected_app(self):
         self.build('blurscreen')
 

@@ -17,12 +17,19 @@ import xml.etree.ElementTree as ET
 PACKAGE_ROOT = 'https://intunebrew.blob.core.windows.net/pkg/'
 # Reviewed main apps. Keep the keys in sync with update-bundle-ids.js.
 EXPECTED_IDS = {
+    'acronis_true_image': 'com.acronis.CyberProtectHomeOffice',
     'adobe_acrobat_reader': 'com.adobe.Reader',
     'blurscreen': 'com.sanskar.blurscreen',
+    'dingtalk': 'com.alibaba.DingTalkMac',
     'gpg_suite': 'org.gpgtools.gpgkeychain',
     'jabra_direct': 'com.jabra.directonline',
+    'karabiner_elements': 'org.pqrs.Karabiner-Elements.Settings',
+    'loupdeck': 'com.loupedeck.loupedeckApp',
     'omnissa_horizon_client': 'com.omnissa.horizon.client.mac',
     'simplysign_desktop': 'pl.ads.SimplySign-Desktop',
+    'splashtop_business': 'com.splashtop.stb.macosx',
+    'syncovery': 'com.company.Syncovery',
+    'zwift': 'com.zwift.ZwiftLauncher',
 }
 
 

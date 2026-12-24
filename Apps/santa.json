@@ -14,5 +14,5 @@
   "publisher": "Google LLC",
   "previous_version": "2026.11",
   "deprecated": true,
-  "deprecation_reason": "Our packaging treats a PKG installer in a DMG as a drag-and-drop app."
+  "deprecation_reason": "The installer can delay moving the app to its final place, so Intune may not detect it after the installation."
 }
