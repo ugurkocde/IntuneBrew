@@ -115,7 +115,7 @@ foreach ($sendFirstChunk in @($false, $true)) {
 }
 if ($ExtractedFunctionDirectory) { Write-Host 'Windows PowerShell CVE parity, decorated-version holds and stalled reads passed.'; exit 0 }
 foreach ($name in @('ConvertTo-RunbookSecurityConfig', 'Invoke-CveDataRequest', 'Get-RunbookCveAssessment', 'New-RunbookAppCandidate',
-        'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Is-NewerVersion', 'Get-IntuneApps', 'Get-AllMacOsApps',
+        'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Is-NewerVersion', 'Get-IntuneApps', 'Get-IntuneAppCollection', 'Get-AllMacOsApps',
         'Select-LatestAppRecord', 'Convert-VersionToSortable')) { Import-RunbookFunction $name }
 $rb = $sources['IntuneBrew_Runbook.ps1']
 if ($rb.IndexOf('$securityConfig = ConvertTo-RunbookSecurityConfig') -gt $rb.IndexOf('Connect-MgGraph')) { throw 'Security config validated after Graph authentication.' }

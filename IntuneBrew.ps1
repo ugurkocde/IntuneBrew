@@ -61,6 +61,7 @@ Version 0.3.7: Fix Parse Errors
 
 .PARAMETER CopyAssignments
  When used with -UpdateAll or when updating apps interactively, this switch indicates that assignments from the existing app version should be copied to the new version. If omitted, assignments will not be copied automatically (interactive mode will still prompt).
+ Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
  Example: IntuneBrew -UpdateAll -CopyAssignments
 
 .PARAMETER PreInstallScriptPath
@@ -93,6 +94,7 @@ Version 0.3.7: Fix Parse Errors
 
 .PARAMETER PreserveAssignments
  Automatically preserves assignments from the old version when updating apps.
+ Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
  Example: IntuneBrew -UpdateAll -PreserveAssignments
 
 .PARAMETER BulkUpload
@@ -980,143 +982,100 @@ function Add-IntuneAppLogo {
 }
 # Function to get assignments for a specific Intune app
 function Get-IntuneAppAssignment {
-    param (
-        [string]$AppId
-    )
+    param([string]$AppId)
 
-    if ([string]::IsNullOrEmpty($AppId)) {
-        Write-Host "Error: App ID is required to fetch assignments." -ForegroundColor Red
-        return $null
-    }
-
-    Write-Host "`n🔍 Fetching assignments for existing app (ID: $AppId)..." -ForegroundColor Yellow
-    $assignmentsUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$AppId/assignments"
-    
-    try {
-        # Use Invoke-MgGraphRequest for consistency and authentication handling
-        $response = Invoke-MgGraphRequest -Method GET -Uri $assignmentsUri
-        
-        # The response directly contains the assignments array in the 'value' property
-        if ($null -ne $response.value -and $response.value.Count -gt 0) {
-            Write-Host "✅  Found $($response.value.Count) assignment(s)." -ForegroundColor Green
-            return $response.value
+    if ([string]::IsNullOrWhiteSpace($AppId)) { throw 'Missing source app ID.' }
+    $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$AppId/assignments"
+    # Pages can overlap. Never copy or count an ID twice, or choose between
+    # conflicting versions of the same assignment during a paged read.
+    $seen = @{}
+    $items = foreach ($item in (Get-IntuneAppCollection -Uri $uri).value) {
+        if (![string]::IsNullOrWhiteSpace($item.id)) {
+            if ($seen.ContainsKey($item.id)) {
+                if ((ConvertTo-Json -InputObject $seen[$item.id] -Depth 100 -Compress) -cne
+                    (ConvertTo-Json -InputObject $item -Depth 100 -Compress)) {
+                    throw "Conflicting versions of assignment $($item.id) in Graph response."
+                }
+                continue
+            }
+            $seen[$item.id] = $item
         }
-        else {
-            Write-Host "ℹ️  No assignments found for the existing app." -ForegroundColor Gray
-            return @() # Return an empty array if no assignments
-        }
+        $item
     }
-    catch {
-        Write-Host "❌  Error fetching assignments for App ID ${AppId}: $($_.Exception.Message)" -ForegroundColor Red
-        # Consider returning specific error info or re-throwing if needed
-        return $null # Indicate error
-    }
+    return $items
 }
 
-# Function to apply assignments to a specific Intune app
 function Set-IntuneAppAssignment {
     param (
         [string]$NewAppId,
-        [array]$Assignments
+        [array]$Assignments,
+        [string]$AppType,
+        [string]$AppName = $NewAppId
     )
 
-    if ([string]::IsNullOrEmpty($NewAppId)) {
-        Write-Host "Error: New App ID is required to set assignments." -ForegroundColor Red
-        return
-    }
-
-    # Check if $Assignments is null or empty before proceeding
-    if ($null -eq $Assignments -or $Assignments.Count -eq 0) {
-        Write-Host "ℹ️ No assignments to apply." -ForegroundColor Gray
-        return
-    }
-
-    Write-Host "`n🎯 Applying assignments to new app (ID: $NewAppId)..." -ForegroundColor Yellow
-    $assignmentsUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assignments"
-    $appliedCount = 0
-    $failedCount = 0
-
-    foreach ($assignment in $Assignments) {
-        # Construct the body for the new assignment
-        $targetObject = $null
-        $originalTargetType = $assignment.target.'@odata.type'
-
-        # Determine the target type and construct the target object accordingly
-        if ($assignment.target.groupId) {
-            $targetObject = @{
-                "@odata.type" = "#microsoft.graph.groupAssignmentTarget"
-                groupId       = $assignment.target.groupId
+    try {
+        if ([string]::IsNullOrWhiteSpace($NewAppId) -or !$Assignments.Count) {
+            throw 'Missing destination app ID or assignments.'
+        }
+        $exclusions = @()
+        $inclusions = @()
+        foreach ($assignment in $Assignments) {
+            $source = $assignment.target
+            $type = $source.'@odata.type'
+            $target = @{ '@odata.type' = $type }
+            $description = "Assignment $($assignment.id) ($($assignment.intent))"
+            if ($type -cin '#microsoft.graph.groupAssignmentTarget', '#microsoft.graph.exclusionGroupAssignmentTarget') {
+                if ([string]::IsNullOrWhiteSpace($source.groupId)) { throw "$description has no group ID for $type." }
+                $target.groupId = $source.groupId
             }
-        }
-        elseif ($originalTargetType -match 'allLicensedUsersAssignmentTarget') {
-            $targetObject = @{
-                "@odata.type" = "#microsoft.graph.allLicensedUsersAssignmentTarget"
+            elseif ($type -cnotin '#microsoft.graph.allLicensedUsersAssignmentTarget', '#microsoft.graph.allDevicesAssignmentTarget') {
+                throw "$description has an unsupported or missing target type '$type'."
             }
-        }
-        elseif ($originalTargetType -match 'allDevicesAssignmentTarget') {
-            $targetObject = @{
-                "@odata.type" = "#microsoft.graph.allDevicesAssignmentTarget"
+
+            $filterType = $source.deviceAndAppManagementAssignmentFilterType
+            $filterId = $source.deviceAndAppManagementAssignmentFilterId
+            if ($filterType -in 'include', 'exclude' -and ![string]::IsNullOrWhiteSpace($filterId)) {
+                $target.deviceAndAppManagementAssignmentFilterType = $filterType
+                $target.deviceAndAppManagementAssignmentFilterId = $filterId
             }
-        }
-        else {
-            Write-Host "⚠️ Warning: Unsupported assignment target type '$originalTargetType' found. Skipping this assignment." -ForegroundColor Yellow
-            continue # Skip to the next assignment
+            elseif ($filterType -ne 'none' -and ($filterType -or $filterId)) {
+                throw "$description has an invalid or incomplete filter '$filterType'."
+            }
+            if ($AppType -eq 'macOSPkgApp' -and $assignment.intent -eq 'uninstall') {
+                throw "$description cannot be copied because PKG apps do not support Uninstall."
+            }
+
+            $item = @{
+                '@odata.type' = '#microsoft.graph.mobileAppAssignment'
+                intent = $assignment.intent
+                target = $target
+            }
+            # Preserve the original settings type. Let Graph reject incompatible settings
+            # instead of guessing a PKG/DMG conversion or retrying without settings.
+            if ($null -ne $assignment.settings) { $item.settings = $assignment.settings }
+            if ($type -eq '#microsoft.graph.exclusionGroupAssignmentTarget') { $exclusions += $item }
+            else { $inclusions += $item }
         }
 
-        # Build the main assignment body
-        $assignmentBody = @{
-            "@odata.type" = "#microsoft.graph.mobileAppAssignment" # Explicitly set the assignment type
-            target        = $targetObject # Use the constructed target object
-        }
-
-        # Add intent (mandatory)
-        $assignmentBody.intent = $assignment.intent
-
-        # Conditionally add optional settings if they exist in the source assignment
-        if ($assignment.PSObject.Properties.Name -contains 'settings' -and $null -ne $assignment.settings) {
-            $assignmentBody.settings = $assignment.settings
-        }
-        # 'source' is usually determined by Intune and not needed for POST
-        # 'sourceId' is read-only and should not be included
-
-        $assignmentJson = $assignmentBody | ConvertTo-Json -Depth 5 -Compress
-
-        try {
-            $targetDescription = if ($assignment.target.groupId) { "group ID: $($assignment.target.groupId)" } elseif ($assignment.target.'@odata.type') { $assignment.target.'@odata.type' } else { "unknown target" }
-            Write-Host "   • Applying assignment for target $targetDescription" -ForegroundColor Gray
-            # Use Invoke-MgGraphRequest for consistency
-            Invoke-MgGraphRequest -Method POST -Uri $assignmentsUri -Body $assignmentJson -ErrorAction Stop | Out-Null
-            $appliedCount++
-        }
-        catch {
-            $failedCount++
-            Write-Host "❌ Error applying assignment for target $targetDescription : $_" -ForegroundColor Red
-            # Log the failed assignment body for debugging if needed
-            # Write-Host "Failed assignment body: $assignmentJson" -ForegroundColor DarkGray
-        }
+        # assign replaces the entire list on the newly created app. Submit the full
+        # scope together so no inclusion is published separately from its exclusions.
+        $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
+        $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
+        Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
+        return $true
     }
-    
-    Write-Host "---------------------------------------------------" -ForegroundColor Yellow
-    if ($appliedCount -gt 0) {
-        Write-Host "✅ Successfully applied $appliedCount assignment(s)." -ForegroundColor Green
+    catch {
+        Write-Warning "${AppName}: Could not copy the full set of $($Assignments.Count) assignments. $($_.Exception.Message) Old assignments kept. The next run will not retry because the new version is current. Review both apps and set assignments manually in Intune."
+        return $false
     }
-    if ($failedCount -gt 0) {
-        Write-Host "❌ Failed to apply $failedCount assignment(s)." -ForegroundColor Red
-    }
-    # (Function definition removed from here)
-
-
-    if ($appliedCount -eq 0 -and $failedCount -eq 0) {
-        Write-Host "ℹ️ No assignments were processed." -ForegroundColor Gray # Should not happen if $Assignments was not empty initially
-    }
-    Write-Host "---------------------------------------------------" -ForegroundColor Yellow
 }
 
 # Function to remove assignments from a specific Intune app
 function Remove-IntuneAppAssignment {
     param (
         [string]$OldAppId,
-        [array]$AssignmentsToRemove
+        [array]$AssignmentsToRemove,
+        [string]$AppName = $OldAppId
     )
 
     if ([string]::IsNullOrEmpty($OldAppId)) {
@@ -1130,47 +1089,228 @@ function Remove-IntuneAppAssignment {
     }
 
     Write-Host "`n🗑️ Removing assignments from old app (ID: $OldAppId)..." -ForegroundColor Yellow
-    $removedCount = 0
-    $failedCount = 0
+    $removedIds = [System.Collections.Generic.List[string]]::new()
+    $alreadyGone = [System.Collections.Generic.List[string]]::new()
+    $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
+    $issues = [System.Collections.Generic.List[string]]::new()
 
-    foreach ($assignment in $AssignmentsToRemove) {
-        # Each assignment fetched earlier has its own ID
-        $assignmentId = $assignment.id
-        if ([string]::IsNullOrEmpty($assignmentId)) {
-            Write-Host "⚠️ Warning: Assignment found without an ID. Cannot remove." -ForegroundColor Yellow
-            continue
+    # Graph returns dictionaries or custom objects. Compare nested settings by
+    # value, preserving array order but ignoring property order and annotations.
+    function ConvertTo-ComparableSettings {
+        param($Value)
+
+        if ($Value -is [System.Collections.IList]) {
+            $entries = [object[]]::new($Value.Count)
+            for ($index = 0; $index -lt $Value.Count; $index++) {
+                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
+            }
+            return ,$entries
         }
+        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
+        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
+        else { return $Value }
 
-        $removeUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$assignmentId"
-    
-        # Determine target description for logging
-        $targetDescription = "assignment ID: $assignmentId"
-        if ($assignment.target.groupId) { $targetDescription = "group ID: $($assignment.target.groupId)" }
-        elseif ($assignment.target.'@odata.type' -match 'allLicensedUsersAssignmentTarget') { $targetDescription = "All Users" }
-        elseif ($assignment.target.'@odata.type' -match 'allDevicesAssignmentTarget') { $targetDescription = "All Devices" }
+        $result = [ordered]@{}
+        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
+            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        }
+        return $result
+    }
 
+    function Get-AssignmentSnapshot {
+        param($Assignment)
+
+        $target = $Assignment.target
+        $filterType = $target.deviceAndAppManagementAssignmentFilterType
+        $filterId = $target.deviceAndAppManagementAssignmentFilterId
+        if ((!$filterType -or $filterType -eq 'none') -and
+            ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
+            $filterType = $null
+            $filterId = $null
+        }
+        # Only compare the assignment fields that determine its behavior.
+        $snapshot = [ordered]@{
+            intent = $Assignment.intent
+            targetType = $target.'@odata.type'
+            groupId = $target.groupId
+            filterType = $filterType
+            filterId = $filterId
+            settingsType = $Assignment.settings.'@odata.type'
+            settings = ConvertTo-ComparableSettings $Assignment.settings
+        }
+        return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
+    }
+
+    function Test-CopiedAssignment {
+        param($Item)
+
+        if ([string]::IsNullOrWhiteSpace($item.id)) {
+            $issues.Add('Cannot remove an assignment without an ID.')
+            return $false
+        }
+        $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
+        # A PATCH can change the assignment without changing its ID. This
+        # check narrows the race but cannot prevent edits between GET and DELETE.
         try {
-            Write-Host "   • Removing assignment for target $targetDescription" -ForegroundColor Gray
-            Invoke-MgGraphRequest -Method DELETE -Uri $removeUri -ErrorAction Stop | Out-Null
-            $removedCount++
+            $copied = Get-AssignmentSnapshot $item
+            $current = Invoke-MgGraphRequest -Method GET -Uri $uri -ErrorAction Stop
+            if ($current.id -ne $item.id) { throw 'Unexpected assignment ID in response.' }
+            if (![string]::Equals($copied, (Get-AssignmentSnapshot $current), [StringComparison]::Ordinal)) {
+                if ($item.target.'@odata.type' -eq $exclusionType -and $current.target.'@odata.type' -ne $exclusionType) {
+                    $noLongerExcluded.Add($item.id)
+                }
+                $issues.Add("Assignment $($item.id) changed after the copy and was not deleted.")
+                return $false
+            }
         }
         catch {
-            $failedCount++
-            Write-Host "❌ Error removing assignment for target $targetDescription : $_" -ForegroundColor Red
+            if ($_.Exception.Response.StatusCode -eq 404 -or $_.Exception.StatusCode -eq 404 -or $_.Exception.ResponseStatusCode -eq 404) {
+                $alreadyGone.Add($item.id)
+                $issues.Add("Assignment $($item.id) was already removed from the old app. The new app still has the copy.")
+            }
+            else {
+                $issues.Add("Could not verify assignment $($item.id). $($_.Exception.Message)")
+            }
+            return $false
+        }
+        return $true
+    }
+
+    function Remove-VerifiedAssignment {
+        param($Item)
+
+        $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
+        try {
+            Invoke-MgGraphRequest -Method DELETE -Uri $uri -ErrorAction Stop | Out-Null
+            $removedIds.Add($item.id)
+        }
+        catch {
+            $code = $_.Exception.Response.StatusCode
+            if (!$code) { $code = $_.Exception.StatusCode }
+            if (!$code) { $code = $_.Exception.ResponseStatusCode }
+            if ($code -and [int]$code -ge 400 -and [int]$code -lt 500 -and [int]$code -notin 404, 408) {
+                $issues.Add("Could not remove assignment $($item.id). $($_.Exception.Message)")
+            }
+            else {
+                $uncertainDeletes.Add($item.id)
+                $issues.Add("DELETE response uncertain for assignment $($item.id). $($_.Exception.Message)")
+            }
         }
     }
 
-    Write-Host "---------------------------------------------------" -ForegroundColor Yellow
-    if ($removedCount -gt 0) {
-        Write-Host "✅ Successfully removed $removedCount assignment(s) from old app." -ForegroundColor Green
+    $exclusionType = '#microsoft.graph.exclusionGroupAssignmentTarget'
+    $inclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
+    $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
+    $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
+    foreach ($inclusion in $inclusions) {
+        if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
     }
-    if ($failedCount -gt 0) {
-        Write-Host "❌ Failed to remove $failedCount assignment(s) from old app." -ForegroundColor Red
+    $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
+
+    # Check after inclusions even if no exclusions were copied. For each
+    # exclusion, follow its individual check with a fresh list before DELETE.
+    # A failed read must leave the last confirmed counts intact.
+    $remaining = $null
+    $exclusion = $null
+    $deletedExclusions = 0
+    $uncopiedCount = 0
+    do {
+        try {
+            $live = @(Get-IntuneAppAssignment -AppId $OldAppId)
+        }
+        catch {
+            $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
+            break
+        }
+
+        $remaining = $live
+        $uncopied = @($live | Where-Object { [string]::IsNullOrWhiteSpace($_.id) -or $_.id -notin $AssignmentsToRemove.id })
+        $uncopiedCount = [Math]::Max($uncopiedCount, $uncopied.Count)
+        if (!$inclusionsRemoved) { break }
+        $liveInclusions = @($live | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
+        if ($liveInclusions.Count) {
+            $issues.Add('Intune still lists an inclusion on the old app. Exclusion cleanup stopped.')
+            break
+        }
+        if ($null -ne $exclusion) {
+            $listed = $live | Where-Object { $_.id -eq $exclusion.id }
+            if (!$listed) {
+                $issues.Add("Assignment $($exclusion.id) was already removed from the old app. The new app still has the copy.")
+                break
+            }
+            if (![string]::Equals((Get-AssignmentSnapshot $exclusion), (Get-AssignmentSnapshot $listed), [StringComparison]::Ordinal)) {
+                $issues.Add("Assignment $($exclusion.id) changed after the copy and was not deleted.")
+                break
+            }
+            Remove-VerifiedAssignment $exclusion
+            if (!$removedIds.Contains($exclusion.id)) { break }
+            $deletedExclusions++
+            $remaining = @($live | Where-Object { $_.id -ne $exclusion.id })
+        }
+
+        if ($deletedExclusions -eq $exclusions.Count) { break }
+        $exclusion = $exclusions[$deletedExclusions]
+        if (!(Test-CopiedAssignment $exclusion)) {
+            if ($alreadyGone.Contains($exclusion.id)) {
+                $remaining = @($remaining | Where-Object { $_.id -ne $exclusion.id })
+            }
+            break
+        }
+    } while ($true)
+
+    # The mandatory read after inclusions already checks their DELETE results.
+    # An exclusion DELETE happens after that read and needs its own check.
+    if ($uncertainDeletes.Count -and $inclusionsRemoved) {
+        try {
+            $remaining = @(Get-IntuneAppAssignment -AppId $OldAppId)
+        }
+        catch {
+            $remaining = $null
+            $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
+        }
     }
-    if ($removedCount -eq 0 -and $failedCount -eq 0) {
-        Write-Host "ℹ️ No assignments were processed for removal." -ForegroundColor Gray
+    foreach ($id in $uncertainDeletes) {
+        if ($null -eq $remaining) { $issues.Add("Assignment ${id}: state unknown.") }
+        elseif ($id -in $remaining.id) { $issues.Add("Assignment ${id}: still present.") }
+        else {
+            $issues.Add("Assignment ${id}: confirmed absent.")
+            if ($id -in $exclusions.id) { $deletedExclusions++ }
+        }
     }
-    Write-Host "---------------------------------------------------" -ForegroundColor Yellow
+
+    if ($uncopiedCount) {
+        $issues.Add("$uncopiedCount assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current.")
+    }
+    if ($removedIds.Count) {
+        Write-Host "Intune accepted $($removedIds.Count) assignment deletion(s) on the old app." -ForegroundColor Green
+    }
+    if ($issues.Count) {
+        $script:assignmentWarnings += $AppName
+        $status = "Review the old app ($OldAppId) in Intune."
+        if ($null -ne $remaining) {
+            $count = $remaining.Count
+            $status = if ($count -eq 1) { '1 assignment remains' } else { "$count assignments remain" }
+            $status += " on the old app ($OldAppId). Review both apps in Intune."
+            if ($exclusions.Count -and ($count -or $deletedExclusions)) {
+                $kept = @($remaining | Where-Object {
+                    $_.target.'@odata.type' -eq $exclusionType -and $_.id -notin $noLongerExcluded
+                }).Count
+                if ($count) { $issues.Add("Exclusions kept: $kept, deleted: $deletedExclusions.") }
+                else { $issues.Add("Exclusions deleted: $deletedExclusions.") }
+                if ($deletedExclusions) { $issues.Add('Check whether the deleted exclusions need to be restored.') }
+            }
+        }
+        elseif ($uncertainDeletes.Count -and $inclusionsRemoved) {
+            $issues.Add('Exclusion cleanup stopped. Check which exclusions need to be restored.')
+        }
+        elseif ($exclusions.Count -eq 1) {
+            $issues.Add('Skipped the copied exclusion. No exclusions were deleted.')
+        }
+        elseif ($exclusions.Count) {
+            $issues.Add("Skipped all $($exclusions.Count) copied exclusions. No exclusions were deleted.")
+        }
+        Write-Warning "${AppName}: $status $($issues -join ' ')"
+    }
 }
 
 
@@ -2172,12 +2312,15 @@ function Format-TimeSpanForSummary {
 
 # Graph may return an empty page with a nextLink; always follow it.
 function Get-IntuneAppCollection {
-    param([string]$Filter)
-    $uri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=' + [Uri]::EscapeDataString($Filter)
+    param([string]$Filter, [string]$Uri)
+    if (!$Uri) {
+        $Uri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=' + [Uri]::EscapeDataString($Filter)
+    }
     $items = @()
     while ($uri) {
         if (-not $uri.StartsWith('https://graph.microsoft.com/beta/')) { throw 'Unexpected Graph paging URL.' }
-        $page = Invoke-MgGraphRequest -Uri $uri -Method Get
+        $page = Invoke-MgGraphRequest -Uri $uri -Method Get -ErrorAction Stop
+        if ($page.value -isnot [System.Collections.IList]) { throw 'Invalid Graph collection page.' }
         $items += @($page.value)
         $uri = $page.'@odata.nextLink'
     }
@@ -2765,6 +2908,9 @@ $copyAssignments = ($CopyAssignments.IsPresent -or $PreserveAssignments.IsPresen
 
 # Define variables needed for assignment checking/copying regardless of mode
 $updatableApps = @($appsToUpload | Where-Object { $_.IntuneVersion -ne 'Not in Intune' -and (Test-NewerVersion $_.GitHubVersion $_.IntuneVersion) })
+$script:assignmentWarnings = @()
+$overviewWarnings = @()
+$sharedAssignmentSources = @{}
 $fetchedAssignments = @{} # Hashtable to store fetched assignments [AppID -> AssignmentsArray]
 $assignmentsFound = $false # Flag to track if any assignments were found
 
@@ -2775,20 +2921,26 @@ if (($Upload -or $UpdateAll) -and $copyAssignments -and $updatableApps.Length -g
     Write-Host "      Checking Assignments for Apps:" -ForegroundColor Cyan
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
     foreach ($updApp in $updatableApps) {
-        $assignments = Get-IntuneAppAssignment -AppId $updApp.IntuneAppId
+        try {
+            $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
+        }
+        catch {
+            Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying proceeds, the script will read assignments again after upload."
+            continue
+        }
+        $fetchedAssignments[$updApp.IntuneAppId] = $assignments
         if ($null -ne $assignments -and $assignments.Count -gt 0) {
-            $fetchedAssignments[$updApp.IntuneAppId] = $assignments
             # $assignmentsFound = $true # Not needed for non-interactive prompt logic
             # Display summary for this app
             $assignmentSummaries = @()
             foreach ($assignment in $assignments) {
-                $rawTargetType = $assignment.target.'@odata.type'.Replace("#microsoft.graph.", "")
+                $rawTargetType = ([string]$assignment.target.'@odata.type').Replace("#microsoft.graph.", "")
                 $groupId = $assignment.target.groupId
                 $displayType = ""
                 $targetDetail = ""
                 switch ($rawTargetType) {
-                    "groupAssignmentTarget" {
-                        $displayType = "Group"
+                    { $_ -in "groupAssignmentTarget", "exclusionGroupAssignmentTarget" } {
+                        $displayType = if ($_ -eq "exclusionGroupAssignmentTarget") { "Excluded Group" } else { "Group" }
                         if ($groupId) {
                             try {
                                 $groupUri = "https://graph.microsoft.com/v1.0/groups/$groupId`?`$select=displayName"
@@ -2838,20 +2990,27 @@ if (-not $Upload -and -not $UpdateAll) {
         Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
         foreach ($updApp in $updatableApps) {
             # Use Get-IntuneAppAssignment and populate $fetchedAssignments and $assignmentsFound
-            $assignments = Get-IntuneAppAssignment -AppId $updApp.IntuneAppId
+            try {
+                $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
+            }
+            catch {
+                if (!$updateExistingIntuneApp) { $overviewWarnings += $updApp.Name }
+                Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying proceeds, the script will read assignments again after upload."
+                continue
+            }
+            $fetchedAssignments[$updApp.IntuneAppId] = $assignments
             if ($null -ne $assignments -and $assignments.Count -gt 0) {
-                $fetchedAssignments[$updApp.IntuneAppId] = $assignments
                 $assignmentsFound = $true # Set flag HERE for interactive prompt check
                 # Display summary (same logic as above)
                 $assignmentSummaries = @()
                 foreach ($assignment in $assignments) {
-                    $rawTargetType = $assignment.target.'@odata.type'.Replace("#microsoft.graph.", "")
+                    $rawTargetType = ([string]$assignment.target.'@odata.type').Replace("#microsoft.graph.", "")
                     $groupId = $assignment.target.groupId
                     $displayType = ""
                     $targetDetail = ""
                     switch ($rawTargetType) {
-                        "groupAssignmentTarget" {
-                            $displayType = "Group"
+                        { $_ -in "groupAssignmentTarget", "exclusionGroupAssignmentTarget" } {
+                            $displayType = if ($_ -eq "exclusionGroupAssignmentTarget") { "Excluded Group" } else { "Group" }
                             if ($groupId) {
                                 try {
                                     $groupUri = "https://graph.microsoft.com/v1.0/groups/$groupId`?`$select=displayName"
@@ -2951,8 +3110,25 @@ if (-not $UpdateAll -and -not $LocalFile -and -not $Upload) {
     }
 }
 
+# Only the final upload selection matters. Multiple catalog entries can
+# resolve to the same old app, so there is no unambiguous destination.
+if ($copyAssignments) {
+    $sources = $appsToUpload | Where-Object { $_.IntuneAppId } | Group-Object IntuneAppId
+    foreach ($source in $sources) {
+        if ($source.Count -lt 2) { continue }
+        $sharedAssignmentSources[$source.Name] = $true
+        $names = @($source.Group | ForEach-Object { $_.Name })
+        $script:assignmentWarnings += $names
+        Write-Warning "$($names -join ', ') share the same old app ($($source.Name)). Assignments will not be copied or removed. Set assignments manually in Intune. The next run will not retry for versions that are already current."
+    }
+}
+elseif ($overviewWarnings.Count) {
+    # Interactive users can opt into copying after the preview. Only report
+    # unresolved preview failures here if there will be no second read.
+    $script:assignmentWarnings += $overviewWarnings
+}
+
 # Main script for uploading only newer apps
-$existingAssignments = $null # Initialize variable to store assignments for updates
 $updateSummaries = @() # Initialize array to store update summary details
 $uploadFailures = @()
 
@@ -2971,13 +3147,10 @@ foreach ($app in $appsToUpload) {
     $appInfo = $app.Manifest
     if ($null -eq $appInfo) { throw "The selected app has no assessed manifest." }
 
-    # Check if this is an update and fetch existing assignments
-    $existingAssignments = $null # Reset for each app
-    # Fetch assignments only if the flag is set and it's an update
-    # Retrieve pre-fetched assignments if the flag is set and it's an update
-    if ($copyAssignments -and $app.IntuneAppId -and $fetchedAssignments.ContainsKey($app.IntuneAppId)) {
-        $existingAssignments = $fetchedAssignments[$app.IntuneAppId]
-    }
+    # Check if this is an update and fetch existing assignments only after upload.
+    # Keep the preview solely to report changes since the overview.
+    $overview = $null
+    if ($copyAssignments -and $app.IntuneAppId) { $overview = $fetchedAssignments[$app.IntuneAppId] }
 
     Write-Host "`n📦 Processing: $($app.FormattedName)" -ForegroundColor Cyan
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
@@ -3269,11 +3442,51 @@ foreach ($app in $appsToUpload) {
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
     $uploadStage = 'finalized'
 
-    # Apply assignments if the flag is set and assignments were successfully fetched
-    if ($copyAssignments -and $null -ne $existingAssignments) {
-        Set-IntuneAppAssignment -NewAppId $intuneAppId -Assignments $existingAssignments
-        # Now remove assignments from the old app version
-        Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments
+    if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
+        # The overview can be stale by the time the upload finishes.
+        $existingAssignments = $null
+        try {
+            $existingAssignments = @(Get-IntuneAppAssignment -AppId $app.IntuneAppId)
+        }
+        catch {
+            $script:assignmentWarnings += $appDisplayName
+            Write-Warning "${appDisplayName}: Could not read current assignments. $($_.Exception.Message) Nothing copied or removed. The next run will not retry because the new version is current. Set assignments manually in Intune."
+        }
+        if ($null -ne $existingAssignments) {
+            if ($null -eq $overview) {
+                Write-Host "${appDisplayName}: Read assignments again after upload." -ForegroundColor Cyan
+            }
+            elseif ($existingAssignments.Count -and (ConvertTo-Json -InputObject $overview -Depth 100 -Compress) -cne (ConvertTo-Json -InputObject $existingAssignments -Depth 100 -Compress)) {
+                Write-Host "${appDisplayName}: Assignments changed since the overview. Using current assignments." -ForegroundColor Cyan
+            }
+            if (!$existingAssignments.Count -and ($null -eq $overview -or $overview.Count)) {
+                $script:assignmentWarnings += $appDisplayName
+                $reason = if ($null -eq $overview) {
+                    'Could not verify the starting assignments because the overview was unavailable. The old app has none now.'
+                }
+                else {
+                    "The old app had $($overview.Count) assignments at the start and has none now."
+                }
+                Write-Warning "${appDisplayName}: $reason Nothing was copied. Set assignments manually in Intune. The next run will not retry because the new version is current."
+            }
+            elseif (!$existingAssignments.Count) {
+                Write-Host "${appDisplayName}: No assignments to copy." -ForegroundColor Cyan
+            }
+            elseif (Set-IntuneAppAssignment -NewAppId $intuneAppId -Assignments $existingAssignments -AppType $appType -AppName $appDisplayName) {
+                $count = $existingAssignments.Count
+                $label = if ($count -eq 1) { 'assignment' } else { 'assignments' }
+                $details = @()
+                if ($existingAssignments.target.deviceAndAppManagementAssignmentFilterType -match '^(include|exclude)$') { $details += 'filters' }
+                if ($existingAssignments.target.'@odata.type' -contains '#microsoft.graph.exclusionGroupAssignmentTarget') { $details += 'exclusions' }
+                $message = "Copied $count $label to $appDisplayName"
+                if ($details.Count) { $message += " including $($details -join ' and ')" }
+                Write-Host "$message." -ForegroundColor Green
+                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName
+            }
+            else {
+                $script:assignmentWarnings += $appDisplayName
+            }
+        }
     }
     
     Add-IntuneAppLogo -appId $intuneAppId -appName $appDisplayName -appType $appType -localLogoPath $logoPath
@@ -3329,9 +3542,6 @@ foreach ($app in $appsToUpload) {
         Duration   = $duration
     }
 
-    # Reset assignments variable for the next iteration
-    $existingAssignments = $null
-
     Write-Host "`n✨ Successfully processed $($appInfo.name)" -ForegroundColor Cyan
     Write-Host "🔗 Intune Portal URL: https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/$($intuneAppId)" -ForegroundColor Cyan
 
@@ -3371,6 +3581,9 @@ if ($updateSummaries.Count -gt 0) {
     Write-Host "---------------------------------------------------" -ForegroundColor Yellow
 }
 
+if ($script:assignmentWarnings.Count) {
+    Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Set missing assignments manually in Intune. The next run will not retry for versions that are already current."
+}
 if ($uploadFailures.Count) {
     Write-Host "`n❌ $($uploadFailures.Count) app uploads failed: $($uploadFailures -join ', '). Successful uploads are listed above." -ForegroundColor Red
     Disconnect-MgGraph > $null 2>&1
@@ -3382,6 +3595,8 @@ if ($heldApps.Count) {
     Write-Host "$($heldApps.Count) app updates held by security policy; other selected updates completed." -ForegroundColor Yellow
     exit 2
 }
-Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green
+if (!$script:assignmentWarnings.Count) {
+    Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green
+}
 Disconnect-MgGraph > $null 2>&1
 Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green

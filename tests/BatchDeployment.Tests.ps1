@@ -13,6 +13,7 @@ $config = Get-Content $ConfigFile -Raw | ConvertFrom-Json
 [IO.File]::Open('exclusive.lock', [IO.FileMode]::CreateNew).Dispose()
 Start-Sleep -Milliseconds 100
 Write-Output 'sensitive child output must not be aggregated'
+if ($ConfigFile -like '*tenant 3.json') { Write-Warning 'Completed with assignment warnings for sensitive child data. Check assignments in Intune.' }
 exit $config.testExitCode
 '@ | Set-Content $stub
     $tenants = @(1..3 | ForEach-Object {
@@ -36,7 +37,11 @@ exit $LASTEXITCODE
     if ($LASTEXITCODE -ne 1) { throw 'A partial batch did not fail.' }
     if ($output -match 'sensitive child|test-only') { throw 'Child output or secrets escaped.' }
     $result = Get-Content $summary -Raw | ConvertFrom-Json
-    if ($result.tenants.Count -ne 3 -or @($result.tenants | Where-Object Status -eq 'Succeeded').Count -ne 2) { throw ('Incorrect per-tenant results: ' + ($result | ConvertTo-Json -Depth 5)) }
+    if ($result.tenants.Count -ne 3 -or @($result.tenants | Where-Object Status -eq 'Succeeded').Count -ne 1) { throw ('Incorrect per-tenant results: ' + ($result | ConvertTo-Json -Depth 5)) }
+    $warning = $result.tenants | Where-Object Tenant -eq 'Tenant 3'
+    if ($warning.Status -ne 'Assignment warning' -or $warning.ExitCode -ne 0) { throw 'Missing assignment warning in tenant result.' }
+    if ((Get-Content $summary -Raw) -match 'sensitive child') { throw 'Private child output leaked into summary.' }
+    if ($output -notmatch 'Tenant 3\s+Assignment warning') { throw "Missing assignment warning in table: $output" }
     if (($result.tenants | Where-Object Tenant -eq 'Tenant 2').ExitCode -ne 7) { throw 'Child failure code was lost.' }
     $config = Get-Content (Join-Path $root 'tenant 2.json') -Raw | ConvertFrom-Json
     $config.testExitCode = 0
