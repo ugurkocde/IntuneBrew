@@ -1,22 +1,15 @@
 {
   "name": "Plexamp",
   "description": "Music player focusing on visuals",
-  "version": "4.75.1",
-  "url": "https://plexamp.plex.tv/desktop/Plexamp-4.75.1-aarch64.dmg",
-  "vendor_url": "https://plexamp.plex.tv/desktop/Plexamp-4.75.1-aarch64.dmg",
+  "version": "5.0.1",
+  "url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.1-aarch64.dmg",
+  "vendor_url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.1-aarch64.dmg",
   "bundleId": "tv.plex.plexamp",
   "homepage": "https://plexamp.com/",
   "homebrew_cask": "plexamp",
-  "fileName": "Plexamp-4.75.1-aarch64.dmg",
-  "sha": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
+  "fileName": "Plexamp-5.0.1-aarch64.dmg",
+  "sha": "d85e55ea2d3081b76c890b74b11bd5d275476129344ccc58ae5f500c037ca3b6",
   "category": "Media",
   "publisher": "Plex, Inc.",
-  "previous_version": "4.75.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
-    "url": "https://plexamp.plex.tv/desktop/Plexamp-4.75.1-aarch64.dmg",
-    "appName": "Plexamp.app",
-    "bundleId": "tv.plex.plexamp"
-  }
+  "previous_version": "4.75.1"
 }

@@ -11,5 +11,12 @@
   "sha": "5f7b5c07b3959bc93ae64add792ef5a654862c955853f14aa83f5bdef9d8ff4b",
   "category": "Utilities",
   "publisher": "CMTrace Open",
-  "previous_version": "1.6.4"
+  "previous_version": "1.6.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5f7b5c07b3959bc93ae64add792ef5a654862c955853f14aa83f5bdef9d8ff4b",
+    "url": "https://github.com/adamgell/cmtraceopen/releases/download/v1.6.4/CMTrace.Open_1.6.4_aarch64.dmg",
+    "appName": "CMTrace Open.app",
+    "bundleId": "com.cmtrace.open"
+  }
 }

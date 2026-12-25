@@ -12,5 +12,12 @@
   "changelog": "https://www.jetbrains.com/toolbox-app/whatsnew/",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "3.10.2.90612"
+  "previous_version": "3.10.2.90612",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "0d72a7ff4fb1055da7e44e0f0540b8f31fd5e06c7a96d93a4f91a1fbcddccd43",
+    "url": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.dmg",
+    "appName": "JetBrains Toolbox.app",
+    "bundleId": "com.jetbrains.toolbox"
+  }
 }

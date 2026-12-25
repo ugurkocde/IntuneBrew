@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-25T02:34:32.240953Z",
-  "lastFullSyncAt": "2026-12-25T02:34:32.240953Z",
+  "lastPublishedAt": "2026-12-25T22:29:06.740247Z",
+  "lastFullSyncAt": "2026-12-25T22:29:06.740247Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -42,10 +42,6 @@
       "stage": "bundle ID validation"
     },
     {
-      "app": "mural",
-      "stage": "collection"
-    },
-    {
       "app": "roon",
       "stage": "collection"
     },
@@ -67,7 +63,7 @@
     }
   ],
   "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51708396832",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51855527539",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -507,7 +503,7 @@
     }
   ],
   "identityBackfill": {
-    "lastAttempted": "calibre"
+    "lastAttempted": "reqable"
   },
   "checksumVerification": {
     "verified": {
@@ -1716,8 +1712,8 @@
         "date": "2026-12-24T12:20:30.231300Z"
       },
       "only-switch": {
-        "sha": "2878e1297dc3955cce60c7cafca81430dfe8ca765c46c25d053633bca292ff37",
-        "date": "2026-12-20T00:32:17.021760Z"
+        "sha": "77d4dfc4da90cfeee698956446b2a21ab5faa12cd7327965752a586a384fe1e8",
+        "date": "2026-12-25T22:15:16.513344Z"
       },
       "opencode-desktop": {
         "sha": "b2a4ae8edd7df5692b5a5550aed2f7fd7307be54ec7cff7daf91d3514c3afdb6",
@@ -1744,8 +1740,8 @@
         "date": "2026-12-23T00:28:17.052807Z"
       },
       "orbstack": {
-        "sha": "4b18a9b956be7630e0044c593ccaea744351578ce31f7ae51dcc51d1ee91343c",
-        "date": "2026-12-25T02:21:34.972839Z"
+        "sha": "1180974169df185c8af93ced8eb50cd934657dd3c26c00d141bf1d6c12db2303",
+        "date": "2026-12-25T22:15:21.227881Z"
       },
       "pale-moon": {
         "sha": "e334bb174a93fb9abd16d04225504c0da785075fee18d49acf8ad9869c7912e7",
@@ -1760,12 +1756,12 @@
         "date": "2026-12-23T00:28:21.391685Z"
       },
       "pitch": {
-        "sha": "b7aeb63651295e3af909a97a38ff9f7a80e499d9fd159a715dfc9761d9c327f7",
-        "date": "2026-12-24T16:08:39.688667Z"
+        "sha": "c59b1fdf09c9872343682fbe1dfd9892407cadb61bcdefe9f0a34983503294b5",
+        "date": "2026-12-25T22:15:28.533014Z"
       },
       "plexamp": {
-        "sha": "d5ee5b5517a28a481df2331f28ad497fa808302beb6879f651ab72c738570420",
-        "date": "2026-12-18T14:17:51.567638Z"
+        "sha": "d85e55ea2d3081b76c890b74b11bd5d275476129344ccc58ae5f500c037ca3b6",
+        "date": "2026-12-25T22:15:29.000071Z"
       },
       "preform": {
         "sha": "e5823b37f6ad99bd872868b091ac363343392b7b09b0e166111e1a16a4c5d6c9",
@@ -1891,6 +1887,10 @@
         "sha": "67e89d0280cec11a9ff38f037e8f54af4d8cd88c2b75476b4ac6db3670dadcfe",
         "date": "2026-12-24T00:45:27.137630Z"
       },
+      "webcatalog": {
+        "sha": "4f0acaac4d3379f620b53122e1957ab8b7fffa52c17188710b0ea132c7010da9",
+        "date": "2026-12-25T22:16:45.341085Z"
+      },
       "wireshark-app": {
         "sha": "9f2eb88e41793003f82b72774d0bfaa5626a37b0a740175722559d054cc2e53b",
         "date": "2026-12-24T15:03:48.244320Z"
@@ -1909,7 +1909,7 @@
       }
     },
     "lastSwept": "mellel",
-    "verifiedCount": 3,
+    "verifiedCount": 7,
     "deferredCount": 0
   }
 }

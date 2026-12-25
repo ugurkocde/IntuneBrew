@@ -1,23 +1,16 @@
 {
   "name": "OrbStack",
   "description": "Replacement for Docker Desktop",
-  "version": "2.3.0",
-  "url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.0_25366_arm64.dmg",
-  "vendor_url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.0_25366_arm64.dmg",
+  "version": "2.3.1",
+  "url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25406_arm64.dmg",
+  "vendor_url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25406_arm64.dmg",
   "bundleId": "dev.kdrag0n.MacVirt",
   "homepage": "https://orbstack.dev/",
   "homebrew_cask": "orbstack",
-  "fileName": "OrbStack_v2.3.0_25366_arm64.dmg",
-  "sha": "4b18a9b956be7630e0044c593ccaea744351578ce31f7ae51dcc51d1ee91343c",
+  "fileName": "OrbStack_v2.3.1_25406_arm64.dmg",
+  "sha": "1180974169df185c8af93ced8eb50cd934657dd3c26c00d141bf1d6c12db2303",
   "changelog": "https://docs.orbstack.dev/changelog",
   "category": "Developer Tools",
   "publisher": "OrbStack",
-  "previous_version": "2.2.5",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "4b18a9b956be7630e0044c593ccaea744351578ce31f7ae51dcc51d1ee91343c",
-    "url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.0_25366_arm64.dmg",
-    "appName": "OrbStack.app",
-    "bundleId": "dev.kdrag0n.MacVirt"
-  }
+  "previous_version": "2.3.0"
 }

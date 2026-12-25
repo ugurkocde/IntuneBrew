@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -712,15 +712,26 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-25T02:34:32.240953Z*
+*Last checked: 2026-12-25T22:29:06.740247Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| orbstack | 2.2.5 | 2.3.0 |
+| nomachine | 9.8.2 | 10.3.10 |
+| ocenaudio | 3.22.4 | 3.22.5 |
+| ok json | 3.1.4 | 3.2 |
+| ollama | 0.40.25 | 0.40.26 |
+| onlyswitch | 3.9.2 | 3.10.0 |
+| orbstack | 2.3.0 | 2.3.1 |
+| pitch | 2.159.0-stable.3 | 2.159.0-stable.4 |
+| plexamp | 4.75.1 | 5.0.1 |
+| updf | 3.1.0 | 3.1.1 |
+| webcatalog | 85.4.1 | 85.5.0 |
+| workflowy | 4.3.2612201844 | 4.3.2612241227 |
 
-15 app updates could not be published. See [catalog sync status](catalog-sync.json).
+14 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1359,7 +1370,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/nextpad.png' width='32' height='32'> Nextpad++ | 1.1.4 |
 | <img src='Logos/nightfall.png' width='32' height='32'> Nightfall | 3.1.0 |
 | <img src='Logos/nitro_pdf_pro.png' width='32' height='32'> Nitro PDF Pro | 26.5 |
-| <img src='Logos/nomachine.png' width='32' height='32'> NoMachine | 9.8.2 |
+| <img src='Logos/nomachine.png' width='32' height='32'> NoMachine | 10.3.10 |
 | <img src='Logos/nordlayer.png' width='32' height='32'> NordLayer | 3.14.1 |
 | <img src='Logos/nordlocker.png' width='32' height='32'> NordLocker | 4.26.1 |
 | <img src='Logos/nordpass.png' width='32' height='32'> NordPass | 7.14.7 |
@@ -1381,11 +1392,11 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/nvidia_geforce_now.png' width='32' height='32'> NVIDIA GeForce NOW | 2.0.91.121 |
 | <img src='Logos/obs.png' width='32' height='32'> OBS | 33.0.3 |
 | <img src='Logos/obsidian.png' width='32' height='32'> Obsidian | 1.16.2 |
-| <img src='Logos/ocenaudio.png' width='32' height='32'> ocenaudio | 3.22.4 |
-| <img src='Logos/ok_json.png' width='32' height='32'> OK JSON | 3.1.4 |
+| <img src='Logos/ocenaudio.png' width='32' height='32'> ocenaudio | 3.22.5 |
+| <img src='Logos/ok_json.png' width='32' height='32'> OK JSON | 3.2 |
 | <img src='Logos/okta_advanced_server_access.png' width='32' height='32'> Okta Advanced Server Access | 1.118.1 |
 | <img src='Logos/okta_verify.png' width='32' height='32'> Okta Verify | 9.76.1 |
-| <img src='Logos/ollama.png' width='32' height='32'> Ollama | 0.40.25 |
+| <img src='Logos/ollama.png' width='32' height='32'> Ollama | 0.40.26 |
 | <img src='Logos/omnidisksweeper.png' width='32' height='32'> OmniDiskSweeper | 1.16 |
 | <img src='Logos/omnifocus.png' width='32' height='32'> OmniFocus | 4.10.3 |
 | <img src='Logos/omnigraffle.png' width='32' height='32'> OmniGraffle | 7.26.1 |
@@ -1395,7 +1406,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/onedrive.png' width='32' height='32'> OneDrive | 26.228.1122.0003 |
 | <img src='Logos/onionshare.png' width='32' height='32'> OnionShare | 2.7.3 |
 | <img src='Logos/onlyoffice.png' width='32' height='32'> ONLYOFFICE | 10.0.0 |
-| <img src='Logos/onlyswitch.png' width='32' height='32'> OnlySwitch | 3.9.2 |
+| <img src='Logos/onlyswitch.png' width='32' height='32'> OnlySwitch | 3.10.0 |
 | <img src='Logos/onyx.png' width='32' height='32'> OnyX | 5.1.4 |
 | <img src='Logos/openaudible.png' width='32' height='32'> OpenAudible | 5.4.0 |
 | <img src='Logos/openboard.png' width='32' height='32'> OpenBoard | 1.7.7 |
@@ -1410,7 +1421,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/opera.png' width='32' height='32'> Opera | 142.0 |
 | <img src='Logos/opera_gx.png' width='32' height='32'> Opera GX | 142.0 |
 | <img src='Logos/optimus_player.png' width='32' height='32'> Optimus Player | 1.5 |
-| <img src='Logos/orbstack.png' width='32' height='32'> OrbStack | 2.3.0 |
+| <img src='Logos/orbstack.png' width='32' height='32'> OrbStack | 2.3.1 |
 | <img src='Logos/orion_browser.png' width='32' height='32'> Orion Browser | 1.1.6 |
 | <img src='Logos/osquery.png' width='32' height='32'> osquery | 5.24.1 |
 | <img src='Logos/outline.png' width='32' height='32'> Outline | 1.12.0 |
@@ -1448,12 +1459,12 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/pika.png' width='32' height='32'> Pika | 2.1.1 |
 | <img src='Logos/pingplotter.png' width='32' height='32'> PingPlotter | 5.28.3 |
 | <img src='Logos/piphero.png' width='32' height='32'> PiPHero | 1.2.0 |
-| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.159.0-stable.3 |
+| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.159.0-stable.4 |
 | <img src='Logos/pixelsnap.png' width='32' height='32'> PixelSnap | 2.6.5 |
 | <img src='Logos/plex.png' width='32' height='32'> Plex | 1.115.0.426 |
 | <img src='Logos/plex_htpc.png' width='32' height='32'> Plex HTPC | 1.71.1.346 |
 | <img src='Logos/plex_media_server.png' width='32' height='32'> Plex Media Server | 1.43.6.11212 |
-| <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 4.75.1 |
+| <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 5.0.1 |
 | <img src='Logos/plezy.png' width='32' height='32'> Plezy | 2.26.0 |
 | <img src='Logos/plistedit_pro.png' width='32' height='32'> PlistEdit Pro | 1.10.0 |
 | <img src='Logos/podman_desktop.png' width='32' height='32'> Podman Desktop | 1.31.0 |
@@ -1724,7 +1735,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/unnaturalscrollwheels.png' width='32' height='32'> UnnaturalScrollWheels | 1.4.2 |
 | <img src='Logos/unraid_usb_creator.png' width='32' height='32'> Unraid USB Creator | v2.0.11.1-unraid.1 |
 | <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.942-beta |
-| <img src='Logos/updf.png' width='32' height='32'> UPDF | 3.1.0 |
+| <img src='Logos/updf.png' width='32' height='32'> UPDF | 3.1.1 |
 | <img src='Logos/upscayl.png' width='32' height='32'> Upscayl | 2.15.0 |
 | <img src='Logos/utm.png' width='32' height='32'> UTM | 5.0.9 |
 | ❌ Vagrant | 2.4.9 |
@@ -1754,7 +1765,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | ❌ Wazuh Agent | 4.14.11 |
 | <img src='Logos/wealthfolio.png' width='32' height='32'> Wealthfolio | 3.14.1 |
 | <img src='Logos/weasis.png' width='32' height='32'> Weasis | 4.8.2 |
-| <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 85.4.1 |
+| <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 85.5.0 |
 | <img src='Logos/webex.png' width='32' height='32'> Webex | 46.12.0.36362 |
 | <img src='Logos/webstorm.png' width='32' height='32'> WebStorm | 2026.3.2 |
 | <img src='Logos/wezterm.png' width='32' height='32'> WezTerm | 20240203-110809 |
@@ -1774,7 +1785,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/witch.png' width='32' height='32'> Witch | 4.7.1 |
 | <img src='Logos/wondershare_filmora.png' width='32' height='32'> Wondershare Filmora | 13.0.25 |
 | <img src='Logos/wordservice.png' width='32' height='32'> WordService | 2.8.3 |
-| <img src='Logos/workflowy.png' width='32' height='32'> WorkFlowy | 4.3.2612201844 |
+| <img src='Logos/workflowy.png' width='32' height='32'> WorkFlowy | 4.3.2612241227 |
 | <img src='Logos/workspaces.png' width='32' height='32'> Workspaces | 2.3.1 |
 | <img src='Logos/xattred.png' width='32' height='32'> xattred | 1.7 |
 | <img src='Logos/xca.png' width='32' height='32'> XCA | 2.9.0 |

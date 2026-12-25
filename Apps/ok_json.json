@@ -1,7 +1,7 @@
 {
   "name": "OK JSON",
   "description": "Scriptable JSON formatter and editor",
-  "version": "3.1.4",
+  "version": "3.2",
   "url": "https://okjson.app/download/okjson-latest.dmg",
   "vendor_url": "https://okjson.app/download/okjson-latest.dmg",
   "bundleId": "net.shinystone.OKJSON",
@@ -11,12 +11,5 @@
   "category": "Developer Tools",
   "publisher": "OK JSON",
   "previous_version": "3.1.4",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "9d1b4c9eedecaf7806ff1d52c021195a85c5358a4fa418265e655e2e68f59d22",
-    "url": "https://okjson.app/download/okjson-latest.dmg",
-    "appName": "OK JSON.app",
-    "bundleId": "net.shinystone.OKJSON"
-  },
-  "sha": "9d1b4c9eedecaf7806ff1d52c021195a85c5358a4fa418265e655e2e68f59d22"
+  "sha": "9c62a7f108cecaf74f6295588dfff509a042d240e2d524619a03a6016bd20ebd"
 }

@@ -1,7 +1,7 @@
 {
   "name": "UPDF",
   "description": "PDF editor",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "url": "https://download.updf.com/updf/basic/mac/apple/updf-mac-full.dmg",
   "vendor_url": "https://download.updf.com/updf/basic/mac/apple/updf-mac-full.dmg",
   "bundleId": "com.superace.updf.mac",
@@ -11,5 +11,5 @@
   "category": "Productivity",
   "publisher": "UPDF",
   "previous_version": "3.1.0",
-  "sha": "3ec5330390be17a171e86f2f4be4dbe0af5a787591398c936c7f873cd56942bd"
+  "sha": "bacc7b9a053bd796cae09d8eb88ce57676c045c3e82eb7dc1a483334df0e0d4e"
 }

@@ -11,5 +11,12 @@
   "sha": "2575d17f204be48b06d9f812b02f912fb4fd93f96ef4debd97e2bbbecfbfe486",
   "category": "Developer Tools",
   "publisher": "Camunda Services GmbH",
-  "previous_version": "5.55.0"
+  "previous_version": "5.55.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2575d17f204be48b06d9f812b02f912fb4fd93f96ef4debd97e2bbbecfbfe486",
+    "url": "https://downloads.camunda.cloud/release/camunda-modeler/5.55.0/camunda-modeler-5.55.0-mac-arm64.dmg",
+    "appName": "Camunda Modeler.app",
+    "bundleId": "com.camunda.CamundaModeler"
+  }
 }

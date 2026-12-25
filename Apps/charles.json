@@ -11,5 +11,12 @@
   "sha": "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d",
   "category": "Developer Tools",
   "publisher": "XK72 Pty Ltd",
-  "previous_version": "5.2.4"
+  "previous_version": "5.2.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e8a6a54b60fdd9fd8b60adae8007487edd98bcdb51c90e97d07694ff84a29e8d",
+    "url": "https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4.dmg",
+    "appName": "Charles.app",
+    "bundleId": "com.xk72.Charles"
+  }
 }

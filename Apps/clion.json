@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2.1"
+  "previous_version": "2026.3.2.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d434f90249c8e5f1b807e98861880a214bb0a6cdbe53f84d27d2b1e8a5303ac4",
+    "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg",
+    "appName": "CLion.app",
+    "bundleId": "com.jetbrains.CLion"
+  }
 }

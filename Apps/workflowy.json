@@ -1,17 +1,17 @@
 {
   "name": "WorkFlowy",
   "description": "Notetaking tool",
-  "version": "4.3.2612201844",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/df17fe553ba64970828e53cf84d08ef3579558cbff72deda14ac1ec051191db8/workflowy_4.3.2612201844.pkg",
-  "vendor_url": "https://github.com/workflowy/desktop/releases/download/v4.3.2612201844/WorkFlowy.zip",
+  "version": "4.3.2612241227",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab/workflowy_4.3.2612241227.pkg",
+  "vendor_url": "https://github.com/workflowy/desktop/releases/download/v4.3.2612241227/WorkFlowy.zip",
   "bundleId": "com.workflowy.desktop",
   "homepage": "https://workflowy.com/downloads/mac/",
-  "fileName": "workflowy_4.3.2612201844.pkg",
+  "fileName": "workflowy_4.3.2612241227.pkg",
   "type": "app",
-  "sha": "df17fe553ba64970828e53cf84d08ef3579558cbff72deda14ac1ec051191db8",
+  "sha": "4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab",
   "category": "Productivity",
   "publisher": "WorkFlowy, Inc.",
   "previous_version": "4.3.2612201844",
   "homebrew_cask": "workflowy",
-  "vendor_sha256": "607fdeee4bd78f4690ef216a1ee71975e3651fdaec36a19e5d2aec9d67def076"
+  "vendor_sha256": "f3c4165def7eed2cd0f0cec7b0015a9331524f511eab0cda174d7c75d1cc0753"
 }
