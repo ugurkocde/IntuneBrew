@@ -1642,6 +1642,7 @@ function Get-TenantMacAppNames {
     try {
         while (-not [string]::IsNullOrEmpty($uri)) {
             $response = Invoke-MgGraphRequest -Uri $uri -Method Get
+            if ($response.value -isnot [System.Collections.IList]) { throw 'Invalid Graph collection page.' }
             foreach ($app in $response.value) {
                 if (-not [string]::IsNullOrWhiteSpace($app.displayName)) {
                     [void]$names.Add($app.displayName)
@@ -1660,6 +1661,16 @@ function Get-TenantMacAppNames {
 try {
     # Fetch the supported apps JSON
     $supportedApps = Invoke-RestMethod -Uri $supportedAppsUrl -Method Get
+    if ($UpdateAll) {
+        # Local overrides must not hide a failed catalogue fetch.
+        $appsRoot = "$gitHubRespositoryRawUrl/main/Apps/"
+        if ($supportedApps -isnot [System.Management.Automation.PSCustomObject] -or
+            -not $supportedApps.PSObject.Properties.Where({
+                $_.Value -is [string] -and $_.Value.StartsWith($appsRoot, [StringComparison]::Ordinal)
+            }, 'First')) {
+            throw "The supported apps catalogue is empty or invalid."
+        }
+    }
     
     if ($script:ExplicitLocalAppInfo) {
         $supportedApps | Add-Member -MemberType NoteProperty -Name 'intunebrew_local_upload' -Value 'local-upload://selected' -Force
@@ -1722,10 +1733,6 @@ try {
             Write-Host "(Falling back to full catalogue scan)" -ForegroundColor Yellow
             $githubJsonUrls = $supportedApps.PSObject.Properties.Value
         }
-        elseif ($tenantAppNames.Count -eq 0) {
-            Write-Host "No IntuneBrew-managed macOS apps found in Intune. Nothing to update." -ForegroundColor Yellow
-            $githubJsonUrls = @()
-        }
         else {
             # Build a normalized index of the catalogue (compact key -> JSON url), then map each
             # existing Intune app back to its catalogue entry. This limits the version check to
@@ -1761,6 +1768,18 @@ try {
                         [void]$matchedUrls.Add($url)
                     }
                 }
+            }
+
+            if ($matchedUrls.Count -eq 0) {
+                if ($tenantAppNames.Count -eq 0) {
+                    Write-Host "No macOS apps found in Intune. Nothing to update." -ForegroundColor Green
+                }
+                else {
+                    Write-Host "Found $($tenantAppNames.Count) macOS app(s) in Intune; none match the catalogue by name. Nothing to update." -ForegroundColor Yellow
+                    Write-Host "If you use a name prefix or suffix, give -AppNamePrefix or -AppNameSuffix." -ForegroundColor Yellow
+                }
+                Disconnect-MgGraph > $null 2>&1
+                exit 0
             }
 
             $githubJsonUrls = $matchedUrls.ToArray()
