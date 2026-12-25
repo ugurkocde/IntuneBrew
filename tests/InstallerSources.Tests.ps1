@@ -12,10 +12,15 @@ try {
 function Connect-MgGraph {}
 function Disconnect-MgGraph {}
 function Get-MgContext {
-    @{ TenantId = '73c3d6c6-b990-44c9-b919-dfcaf9626d89'; Scopes = @('DeviceManagementApps.ReadWrite.All','Group.Read.All') }
+    @{ TenantId = '11111111-1111-1111-1111-111111111111'; Scopes = @('DeviceManagementApps.ReadWrite.All','Group.Read.All') }
 }
 function Invoke-MgGraphRequest {
-    param($Method, $Uri)
+    param($Method, $Uri, $Body)
+    if ($Uri -like '*/files') {
+        $request = $Body | ConvertFrom-Json
+        if ($request.size -ne 8 -or $request.sizeEncrypted -ne 64) { Write-Host 'Invalid upload sizes' }
+        if ($request.name -ceq 'fixture[1].pkg') { Write-Host 'Bracket request' }
+    }
     if ($Uri -like '*/files' -and $env:FIXTURE_CASE -eq 'uploadFailure') { throw 'Fixture upload rejected' }
     if ($Uri -like '*/commit') { $script:committed = $true; return }
     if ($Uri -like '*/files/fixture') {
@@ -77,27 +82,64 @@ if ((Get-Module Microsoft.Graph.Authentication).Path -ne $expected -or
 function Start-Sleep {}
 function Invoke-RestMethod { [pscustomobject]@{} }
 function Invoke-WebRequest {
-    param($Uri, $Method, $OutFile)
-    if ($Method -eq 'Put') { return }
+    param($Uri, $Method, $OutFile, $Body)
+    if ($Method -eq 'Put') {
+        if ($Uri -like '*comp=block&*') {
+            if ($fileSize -ne 64 -or [Convert]::ToBase64String($Body) -cne [Convert]::ToBase64String([IO.File]::ReadAllBytes($filepath))) {
+                throw 'Incomplete upload'
+            }
+            Write-Host "Complete block in $([IO.Path]::GetDirectoryName($filepath))"
+        }
+        return
+    }
     if ($Uri -eq 'https://127.0.0.1/installer') {
         [IO.File]::WriteAllText($OutFile, 'original')
-        if ($env:FIXTURE_CASE -in 'rename','uploadFailure') { & (Join-Path $PSScriptRoot 'foreign.ps1') $OutFile }
+        $leaf = [IO.Path]::GetFileName($OutFile)
+        if ($leaf -eq 'link.pkg') { $null = [IO.File]::CreateSymbolicLink("$OutFile.bin", $env:FIXTURE_ORIGINAL) }
+        elseif ($leaf -eq 'foreign.pkg') { [IO.File]::WriteAllText("$OutFile.bin", 'keep') }
+        elseif ($env:FIXTURE_CASE -in 'rename','uploadFailure') {
+            & (Join-Path $PSScriptRoot 'foreign.ps1') $OutFile
+        }
         return
     }
     throw 'Offline fixture'
 }
-& $Source -Upload fixture -NonInteractive -ConfigFile (Join-Path $PSScriptRoot 'config.json') -LocalJsonDirectory (Join-Path $PSScriptRoot 'manifests')
+$options = @{ NonInteractive = $true; ConfigFile = Join-Path $PSScriptRoot 'config.json'; LocalJsonDirectory = Join-Path $PSScriptRoot 'manifests' }
+if ($env:FIXTURE_CASE -eq 'missing') {
+    foreach ($hashCase in 'correct','wrong') {
+        $result = & $Source -Upload $hashCase @options 6>&1 | Out-String
+        if ($LASTEXITCODE -ne 1 -or $result -notmatch 'Processing: Fixture' -or $result -notmatch 'local installer.*file://' -or
+            $result -match 'App created successfully' -or [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($env:FIXTURE_ORIGINAL)) -cne 'original' -or
+            (Get-ChildItem -Force -Filter 'IntuneBrew-*') -or (Get-ChildItem -Filter '*.bin')) {
+            Write-Host "Unexpected result for raw path with $hashCase hash. $result"
+            exit 2
+        }
+    }
+}
+if ($env:FIXTURE_CASE -eq 'uploadFailure') {
+    foreach ($kind in 'link','foreign') {
+        & $Source -Upload $kind,fixture @options
+        Write-Host "$kind exit $LASTEXITCODE"
+    }
+}
+& $Source -Upload fixture @options
 exit $LASTEXITCODE
 '@ | Set-Content $driver
-    @{ tenantId = '73c3d6c6-b990-44c9-b919-dfcaf9626d89'; appId = 'fixture'; clientSecret = 'fixture' } | ConvertTo-Json | Set-Content config.json
+    @{ tenantId = '11111111-1111-1111-1111-111111111111'; appId = 'fixture'; clientSecret = 'fixture' } | ConvertTo-Json | Set-Content config.json
     $installer = Join-Path $root 'fixture.pkg'
     $fileUri = [uri]::new($installer, [UriKind]::Absolute).AbsoluteUri
     $start = [Diagnostics.ProcessStartInfo]::new()
     $start.FileName = [Environment]::ProcessPath
+    $start.Environment['FIXTURE_ORIGINAL'] = $installer
     $start.UseShellExecute = $false
     $start.RedirectStandardOutput = $start.RedirectStandardError = $true
     $start.Environment['PSModulePath'] = (Join-Path $root 'modules') + [IO.Path]::PathSeparator + (Join-Path $PSHOME 'Modules')
     foreach ($arg in '-NoProfile','-NonInteractive','-File',$driver,$source) { $start.ArgumentList.Add($arg) }
+    function Get-FixtureSnapshot {
+        foreach ($entry in Get-ChildItem -LiteralPath $root -Force -Recurse -File | Sort-Object FullName) {
+            $entry.FullName + (Get-FileHash -LiteralPath $entry.FullName).Hash
+        }
+    }
     foreach ($cwd in $root, $other) {
         foreach ($case in 'correct','wrong','missing','file','https','uploadFailure','rename') {
             if ($cwd -eq $other -and $case -in 'https','uploadFailure','rename') { continue }
@@ -105,14 +147,30 @@ exit $LASTEXITCODE
             $sha = (Get-FileHash -LiteralPath $installer).Hash
             $manifest = @{ name = 'Fixture'; bundleId = 'test.fixture'; version = '1.0'; fileName = 'fixture.pkg'; url = $installer; sha = $sha }
             if ($case -eq 'wrong') { $manifest.sha = '0' * 64 }
+            if ($case -in 'correct','wrong') {
+                $manifest | ConvertTo-Json | Set-Content (Join-Path $manifests "$case.json")
+                continue
+            }
             if ($case -eq 'missing') { $manifest.Remove('sha') }
             if ($case -eq 'file') { $manifest.url = $fileUri -replace '^file:', 'FILE:' }
             if ($case -in 'https','uploadFailure','rename') { $manifest.url = 'https://127.0.0.1/installer' }
             if ($case -eq 'rename') { $manifest.name = 'Fixture/Test'; $manifest.fileName = 'download' }
+            if ($case -in 'https','file') { $manifest.fileName = 'fixture[1].pkg' }
+            if ($case -eq 'uploadFailure') {
+                foreach ($kind in 'link','foreign') {
+                    $extra = $manifest.Clone()
+                    $extra.name = $kind
+                    $extra.bundleId = "test.$kind"
+                    $extra.fileName = "$kind.pkg"
+                    $extra | ConvertTo-Json | Set-Content (Join-Path $manifests "$kind.json")
+                }
+            }
             $manifest | ConvertTo-Json | Set-Content (Join-Path $manifests 'fixture.json')
-            Set-Location $cwd
-            $start.WorkingDirectory = $cwd
+            $working = if ($case -eq 'https') { [IO.Directory]::CreateDirectory((Join-Path $cwd 'we[i]rd')).FullName } else { $cwd }
+            Set-Location -LiteralPath $working
+            $start.WorkingDirectory = $working
             $start.Environment['FIXTURE_CASE'] = $case
+            if ($case -eq 'uploadFailure') { $before = Get-FixtureSnapshot }
             $child = [Diagnostics.Process]::Start($start)
             try {
                 $stdout = $child.StandardOutput.ReadToEndAsync()
@@ -124,16 +182,37 @@ exit $LASTEXITCODE
             }
             finally { $child.Dispose() }
             $intact = [IO.File]::Exists($installer) -and (Get-FileHash -LiteralPath $installer).Hash -eq $sha
+            if ($case -eq 'uploadFailure') {
+                if ([regex]::Matches($log, 'Processing: Fixture').Count -ne 1) { $failures += 'Continued after noninteractive failure' }
+                foreach ($kind in 'link','foreign') {
+                    $bins = @(Get-ChildItem -Directory -Filter 'IntuneBrew-*' | Get-ChildItem -Filter "$kind.pkg.bin")
+                    if ($bins.Count -ne 1 -or $log -notmatch "$kind exit 1" -or
+                        $log -notmatch "Upload failed for $kind .*Cannot create encrypted installer .*$kind\.pkg\.bin" -or
+                        @($bins[0].Directory.GetFileSystemInfos()).Count -ne 1 -or
+                        ($kind -eq 'link' -and $bins[0].LinkTarget -cne $installer) -or
+                        ($kind -eq 'foreign' -and [IO.File]::ReadAllText($bins[0].FullName) -cne 'keep')) {
+                        $failures += "Existing $kind was not protected"
+                    }
+                    foreach ($bin in $bins) { Remove-Item -LiteralPath $bin.DirectoryName -Recurse -Force }
+                }
+            }
+            if ($log -match 'Invalid upload sizes') { $failures += "Incorrect request sizes for $case" }
+            if ($case -in 'https','file' -and ($log -notmatch 'Complete block in ([^\r\n]+)' -or [IO.Directory]::Exists($Matches[1]))) {
+                $failures += "Upload missing or staging directory leaked for $case"
+            }
             $accepted = $code -eq 0 -and $log -match 'All operations completed successfully'
             $refused = $code -eq 1 -and $log -match 'local installer.*file://' -and $log -notmatch 'App created successfully'
             $ok = switch ($case) {
                 'uploadFailure' { $code -eq 1 -and $log -match 'Fixture upload rejected' }
                 'rename' { $accepted -and $log -match 'Fixture-Test.dmg' }
-                'https' { $accepted }
-                'file' { $accepted }
+                'https' { $accepted -and $log -match 'Bracket request' }
+                'file' { $accepted -and $log -match 'Bracket request' }
                 default { $refused }
             }
             if ($case -in 'rename','uploadFailure') { Assert-ForeignItems $case $log }
+            if ($case -eq 'uploadFailure' -and (Compare-Object $before (Get-FixtureSnapshot) -CaseSensitive)) {
+                $failures += 'Fixture files changed outside staging'
+            }
             if ($timedOut -or $log -notmatch 'Processing: Fixture' -or !$intact -or !$ok -or
                 (Get-ChildItem -Force -Filter 'IntuneBrew-*') -or (Get-ChildItem -Filter '*.bin')) {
                 $location = if ($cwd -eq $root) { 'installer folder' } else { 'other folder' }
@@ -148,7 +227,7 @@ exit $LASTEXITCODE
 
     $tokens = $errors = $null
     $ast = [Management.Automation.Language.Parser]::ParseFile($source, [ref]$tokens, [ref]$errors)
-    foreach ($name in 'New-InstallerFile','Get-AppFile','Remove-LocalAppFile','Get-DownloadedAppFile','Get-LocalAppFile','New-LocalUploadInfo') {
+    foreach ($name in 'EncryptFile','New-InstallerFile','Get-AppFile','Remove-LocalAppFile','Get-DownloadedAppFile','Get-LocalAppFile','New-LocalUploadInfo') {
         $definition = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true)
         if (!$definition) { continue }
         # Replace static .NET factories only in the isolated function under test.
@@ -208,6 +287,14 @@ exit $LASTEXITCODE
             [IO.File]::WriteAllText($path, 'original')
             if ($attempt -eq 4) { throw 'Third attempt failed' }
         }
+        $client | Add-Member ScriptMethod Dispose {}
+        $client | Add-Member ScriptMethod OpenRead {
+            param($address)
+            $script:calls++
+            $script:temporaryDirectory = Split-Path $tempFile
+            if ($attempt -eq 4) { throw 'Third attempt failed' }
+            return [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes('original'))
+        }
         return $client
     }
     foreach ($bad in '',$null,'  ','./fixture.pkg','C:\fixture.pkg','\\server\share\fixture.pkg','http://127.0.0.1','ftp://127.0.0.1','data:,abc','https://'," $url"," $fileUri") {
@@ -223,8 +310,18 @@ exit $LASTEXITCODE
     }
     $copy = Get-AppFile 'FILE://./fixture.pkg' 'fixture.pkg' $sha $root
     Remove-LocalAppFile $copy
+    [IO.File]::WriteAllText("$installer.bin", 'keep')
+    try { EncryptFile $installer | Out-Null; $failures += 'Encrypted over an existing file' } catch {}
+    if ([IO.File]::ReadAllText("$installer.bin") -cne 'keep') { $failures += 'Existing encryption target changed' }
+    [IO.File]::Delete("$installer.bin")
+    $copy = Get-AppFile $url 'fixture.pkg' $sha
+    [IO.File]::Delete($copy)
+    try { EncryptFile $copy $copy | Out-Null; $failures += 'Encrypted missing source' } catch {}
+    Remove-LocalAppFile $copy
+    if ([IO.Directory]::Exists((Split-Path $copy))) { $failures += 'Incomplete encrypted file leaked' }
     $copy = Get-AppFile 'FILE://./fixture.pkg' 'fixture.pkg' $sha $root
     $localDir = Split-Path $copy
+    $null = EncryptFile $copy $copy
     [IO.File]::Delete("$copy.bin")
     $null = [IO.File]::CreateSymbolicLink("$copy.bin", $installer)
     Remove-LocalAppFile $copy 3> local-warning.txt
@@ -267,6 +364,7 @@ exit $LASTEXITCODE
         $fileExtension = '.pkg'
         try {
             Invoke-Expression $rename.Extent.Text
+            $null = EncryptFile $appFilePath $localInstallerCopy
             $names = @(Get-ChildItem -LiteralPath $folder -Force -Name)
             $tracked = $script:LocalInstallerDirectories[$localInstallerCopy]
             if ($names.Count -ne 2 -or $names -cnotcontains 'Download.pkg' -or $names -cnotcontains 'Download.pkg.bin' -or
@@ -287,6 +385,7 @@ exit $LASTEXITCODE
     }
     $copy = Get-AppFile $url 'fixture.pkg' $sha
     $folder = Split-Path $copy
+    $null = EncryptFile $copy $copy
     $target = Join-Path $root 'link-target'
     [IO.Directory]::Move($folder, $target)
     $null = [IO.Directory]::CreateSymbolicLink($folder, $target)
@@ -329,7 +428,7 @@ exit $LASTEXITCODE
                 (Get-FileHash -LiteralPath $copy).Hash -ne $sha -or $calls -ne [Math]::Min(2,$attempt)) {
                 $failures += "Unexpected download on attempt $attempt"
             }
-            [IO.File]::WriteAllText("$copy.bin", 'encrypted')
+            $null = EncryptFile $copy $copy
             Remove-LocalAppFile $copy
         } catch { $message = "$_" }
         if (($attempt -le 3 -and $message) -or ($attempt -eq 4 -and $message -notmatch 'Third attempt failed')) {
@@ -373,8 +472,13 @@ exit $LASTEXITCODE
     foreach ($collision in 'fixture.pkg.bin','header.pkg') {
         $attempt = if ($collision -eq 'header.pkg') { 3 } else { 1 }
         $rejected = $false
-        try { $copy = Get-AppFile $url 'fixture.pkg' $sha; Remove-LocalAppFile $copy }
+        $copy = $null
+        try {
+            $copy = Get-AppFile $url 'fixture.pkg' $sha
+            $null = EncryptFile $copy $copy
+        }
         catch { $rejected = $true }
+        finally { Remove-LocalAppFile $copy }
         $folder = Split-Path $occupied
         if (!$rejected -or ![IO.File]::Exists($occupied) -or [IO.File]::ReadAllText($occupied) -cne 'keep' -or
             @(Get-ChildItem -LiteralPath $folder -Force).Count -ne 1) { $failures += "Collision with $collision" }

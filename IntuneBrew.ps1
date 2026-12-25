@@ -656,7 +656,7 @@ else {
 Import-Module Microsoft.Graph.Authentication
 
 # Encrypts app file using AES encryption for Intune upload
-function EncryptFile($sourceFile) {
+function EncryptFile($sourceFile, $installerCopy) {
     function GenerateKey() {
         $aesSp = [System.Security.Cryptography.AesCryptoServiceProvider]::new()
         $aesSp.GenerateKey()
@@ -671,26 +671,34 @@ function EncryptFile($sourceFile) {
     $hmac.Key = GenerateKey
     $hashLength = $hmac.HashSize / 8
 
-    $sourceStream = [System.IO.File]::OpenRead($sourceFile)
-    $sourceSha256 = $sha256.ComputeHash($sourceStream)
-    $sourceStream.Seek(0, "Begin") | Out-Null
-    $targetStream = [System.IO.File]::Open($targetFile, "Create")
+    try { $targetStream = [IO.File]::Open($targetFile, 'CreateNew') }
+    catch [IO.IOException], [UnauthorizedAccessException] {
+        throw "Cannot create encrypted installer '$targetFile': $($_.Exception.Message)"
+    }
+    $sourceStream = $cryptoStream = $null
+    try {
+        if ($installerCopy) { $script:LocalInstallerDirectories[$installerCopy][$targetFile] = $true }
+        $sourceStream = [IO.File]::OpenRead($sourceFile)
+        $sourceSha256 = $sha256.ComputeHash($sourceStream)
+        $sourceStream.Seek(0, "Begin") | Out-Null
 
-    $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
-    $targetStream.Write($aes.IV, 0, $aes.IV.Length)
-    $transform = $aes.CreateEncryptor()
-    $cryptoStream = [System.Security.Cryptography.CryptoStream]::new($targetStream, $transform, "Write")
-    $sourceStream.CopyTo($cryptoStream)
-    $cryptoStream.FlushFinalBlock()
+        $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
+        $targetStream.Write($aes.IV, 0, $aes.IV.Length)
+        $transform = $aes.CreateEncryptor()
+        $cryptoStream = [System.Security.Cryptography.CryptoStream]::new($targetStream, $transform, "Write")
+        $sourceStream.CopyTo($cryptoStream)
+        $cryptoStream.FlushFinalBlock()
 
-    $targetStream.Seek($hashLength, "Begin") | Out-Null
-    $mac = $hmac.ComputeHash($targetStream)
-    $targetStream.Seek(0, "Begin") | Out-Null
-    $targetStream.Write($mac, 0, $mac.Length)
-
-    $targetStream.Close()
-    $cryptoStream.Close()
-    $sourceStream.Close()
+        $targetStream.Seek($hashLength, "Begin") | Out-Null
+        $mac = $hmac.ComputeHash($targetStream)
+        $targetStream.Seek(0, "Begin") | Out-Null
+        $targetStream.Write($mac, 0, $mac.Length)
+    }
+    finally {
+        if ($sourceStream) { $sourceStream.Dispose() }
+        try { if ($cryptoStream) { $cryptoStream.Dispose() } }
+        finally { $targetStream.Dispose() }
+    }
 
     return [PSCustomObject][ordered]@{
         encryptionKey        = [System.Convert]::ToBase64String($aes.Key)
@@ -734,7 +742,7 @@ function Request-RenewedSasUri {
 
 function UploadFileToAzureStorage($sasUri, $filepath) {
     $blockSize = 8 * 1024 * 1024  # 8 MB block size
-    $fileSize = (Get-Item $filepath).Length
+    $fileSize = (Get-Item -LiteralPath $filepath).Length
     $totalBlocks = [Math]::Ceiling($fileSize / $blockSize)
 
     $maxRetries = 3
@@ -1430,8 +1438,8 @@ if ($LocalFile) {
     
     Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
     $encryptedFilePath = "$localFilePath.bin"
-    if (Test-Path $encryptedFilePath) {
-        Remove-Item $encryptedFilePath -Force
+    if (Test-Path -LiteralPath $encryptedFilePath) {
+        Remove-Item -LiteralPath $encryptedFilePath -Force
     }
     $fileEncryptionInfo = EncryptFile $localFilePath
     Write-Host "✅ Encryption complete" -ForegroundColor Green
@@ -1440,8 +1448,8 @@ if ($LocalFile) {
     $fileContent = @{
         "@odata.type" = "#microsoft.graph.mobileAppContentFile"
         name          = $fileName
-        size          = (Get-Item $localFilePath).Length
-        sizeEncrypted = (Get-Item "$localFilePath.bin").Length
+        size          = (Get-Item -LiteralPath $localFilePath).Length
+        sizeEncrypted = (Get-Item -LiteralPath "$localFilePath.bin").Length
         isDependency  = $false
     }
     
@@ -1499,8 +1507,8 @@ if ($LocalFile) {
     }
     
     Write-Host "`n🧹 Cleaning up temporary files..." -ForegroundColor Yellow
-    if (Test-Path "$localFilePath.bin") {
-        Remove-Item "$localFilePath.bin" -Force
+    if (Test-Path -LiteralPath "$localFilePath.bin") {
+        Remove-Item -LiteralPath "$localFilePath.bin" -Force
     }
     Write-Host "✅ Cleanup complete" -ForegroundColor Green
     
@@ -1985,12 +1993,14 @@ function Get-LocalAppFile {
     $registered = $false
     $null = New-Item -ItemType Directory -Path $directory -ErrorAction Stop
     try {
-        # Reserve both names before copying or encrypting.
-        foreach ($path in $destination, "$destination.bin") {
-            [IO.File]::Open($path, 'CreateNew').Dispose()
-            $files[$path] = $true
+        $copy = [IO.File]::Open($destination, 'CreateNew')
+        try {
+            $files[$destination] = $true
+            $inputFile = [IO.File]::OpenRead($item.FullName)
+            try { $inputFile.CopyTo($copy) }
+            finally { $inputFile.Dispose() }
         }
-        [IO.File]::Copy($item.FullName, $destination, $true)
+        finally { $copy.Dispose() }
         if ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ne $ExpectedHash) {
             throw 'Local installer SHA256 does not match the manifest.'
         }
@@ -2139,13 +2149,13 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
         throw 'The installer filename must be a basename.'
     }
 
-    $directory = Join-Path $PWD ('IntuneBrew-' + [guid]::NewGuid())
+    if ($PWD.Provider.Name -ne 'FileSystem') { throw 'Downloads require a filesystem directory.' }
+    $directory = Join-Path $PWD.ProviderPath ('IntuneBrew-' + [guid]::NewGuid())
     $files = [hashtable]::new([StringComparer]::Ordinal)
     $registered = $false
     $null = New-Item -ItemType Directory -Path $directory -ErrorAction Stop
     try {
         $path = Get-DownloadedAppFile $url $sanitizedFileName $expectedHash $directory $files
-        New-InstallerFile $files "$path.bin"
         if (!$script:LocalInstallerDirectories) { $script:LocalInstallerDirectories = @{} }
         $script:LocalInstallerDirectories[$path] = $files
         $registered = $true
@@ -2159,6 +2169,13 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
 function Get-DownloadedAppFile($url, $sanitizedFileName, $expectedHash, $directory, $files) {
     $outputPath = Join-Path $directory $sanitizedFileName
     New-InstallerFile $files $outputPath
+    function Assert-DownloadPath {
+        if ((Get-Item -LiteralPath $directory -Force -ErrorAction Stop).LinkType -or
+            (Get-Item -LiteralPath $outputPath -Force -ErrorAction Stop).LinkType) {
+            throw [Security.SecurityException]::new('The download path is a link.')
+        }
+    }
+    Assert-DownloadPath
 
     # Handle redirects explicitly for URLs that might use special redirects
     try {
@@ -2182,6 +2199,7 @@ function Get-DownloadedAppFile($url, $sanitizedFileName, $expectedHash, $directo
                     throw [Security.SecurityException]::new('Installer redirects must use HTTP or HTTPS.')
                 }
                 Write-Host "Following redirect to: $redirectUrl" -ForegroundColor Gray
+                Assert-DownloadPath
                 Invoke-WebRequest -Uri $target -OutFile $outputPath
             }
             else {
@@ -2252,9 +2270,18 @@ function Get-DownloadedAppFile($url, $sanitizedFileName, $expectedHash, $directo
             $tempFile = Join-Path $directory ([IO.Path]::GetRandomFileName())
             
             try {
-                New-InstallerFile $files $tempFile
                 $webClient = New-Object System.Net.WebClient
-                $webClient.DownloadFile($url, $tempFile)
+                try {
+                    $tempStream = [IO.File]::Open($tempFile, 'CreateNew')
+                    try {
+                        $files[$tempFile] = $true
+                        $download = $webClient.OpenRead($url)
+                        try { $download.CopyTo($tempStream) }
+                        finally { $download.Dispose() }
+                    }
+                    finally { $tempStream.Dispose() }
+                }
+                finally { $webClient.Dispose() }
                 
                 # Check if the file was downloaded successfully
                 if (Test-Path -LiteralPath $tempFile) {
@@ -3278,7 +3305,6 @@ foreach ($app in $appsToUpload) {
         Write-Host "Renaming file to use app name: $properFileName" -ForegroundColor Yellow
         if ($newFilePath -cne $appFilePath) {
             $files = $script:LocalInstallerDirectories[$localInstallerCopy]
-            Remove-LocalAppFile -Path $localInstallerCopy -FileOnly "$appFilePath.bin"
             if ($newFilePath -eq $appFilePath) {
                 # Use a distinct intermediate name on case-insensitive volumes.
                 $intermediate = Join-Path ([IO.Path]::GetDirectoryName($appFilePath)) ([IO.Path]::GetRandomFileName())
@@ -3290,7 +3316,6 @@ foreach ($app in $appsToUpload) {
             [IO.File]::Move($appFilePath, $newFilePath)
             $files.Remove($appFilePath)
             $files[$newFilePath] = $true
-            New-InstallerFile $files "$newFilePath.bin"
         }
         $appFilePath = $newFilePath
     }
@@ -3387,15 +3412,15 @@ foreach ($app in $appsToUpload) {
         Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
 
         Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
-        $fileEncryptionInfo = EncryptFile $appFilePath
+        $fileEncryptionInfo = EncryptFile $appFilePath $localInstallerCopy
         Write-Host "✅ Encryption complete" -ForegroundColor Green
 
         Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
         $fileContent = @{
             "@odata.type" = "#microsoft.graph.mobileAppContentFile"
             name          = [System.IO.Path]::GetFileName($appFilePath)
-            size          = (Get-Item $appFilePath).Length
-            sizeEncrypted = (Get-Item "$appFilePath.bin").Length
+            size          = (Get-Item -LiteralPath $appFilePath).Length
+            sizeEncrypted = (Get-Item -LiteralPath "$appFilePath.bin").Length
             isDependency  = $false
         }
 
