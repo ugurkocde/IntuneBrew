@@ -368,16 +368,8 @@ function Get-FormattedAppName {
         [string]$Suffix
     )
 
-    # Trim incoming components so stray whitespace (e.g. "Slack ") does not
-    # silently break Intune lookups, group assignments, or logo URL resolution.
-    $formattedName = if ($null -ne $BaseName) { $BaseName.Trim() } else { '' }
-    if (-not [string]::IsNullOrEmpty($Prefix)) {
-        $formattedName = $Prefix.Trim() + $formattedName
-    }
-    if (-not [string]::IsNullOrEmpty($Suffix)) {
-        $formattedName = $formattedName + $Suffix.Trim()
-    }
-    return $formattedName.Trim()
+    # Keep internal separators and trim the outer edges of the complete name.
+    return ($Prefix + $BaseName.Trim() + $Suffix).Trim()
 }
 
 # Function to validate JSON configuration file
@@ -2464,20 +2456,63 @@ function Get-IntuneApp {
             continue
         }
 
+        if ($appInfo.name -isnot [string] -or [string]::IsNullOrWhiteSpace($appInfo.name)) {
+            $message = "Invalid app name in '$jsonUrl'. Expected a non-empty string."
+            if ($NonInteractive -or $DryRun) { throw $message }
+            Write-Host "[$currentApp/$totalApps] $message Skipping." -ForegroundColor Yellow
+            continue
+        }
+
         $securityImpact = $null
         $originalAppName = $appInfo.name
         $formattedAppName = Get-FormattedAppName -BaseName $originalAppName -Prefix $AppNamePrefix -Suffix $AppNameSuffix
-        # We'll modify the output format but keep the check logic the same
-        
-        # Fetch Intune app info
-        $escapedAppName = $formattedAppName.Replace("'", "''")
-        $intuneFilter = "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$escapedAppName'"
+        # Older builds trimmed each component separately.
+        $legacyName = ([string]$AppNamePrefix).Trim() + $originalAppName.Trim() + ([string]$AppNameSuffix).Trim()
+        $installerFilter = "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))"
+        $vppFilter = "(isof('microsoft.graph.macOsVppApp'))"
 
         try {
-            $response = Get-IntuneAppCollection -Filter $intuneFilter
-            if ($response.value.Count -gt 0) {
+            $escapedName = $formattedAppName.Replace("'", "''")
+            $candidates = (Get-IntuneAppCollection -Filter "$installerFilter and displayName eq '$escapedName'").value
+            $vppApps = @()
+            if (!$candidates.Count) {
+                $vppApps = (Get-IntuneAppCollection -Filter "$vppFilter and displayName eq '$escapedName'").value
+            }
+
+            $useLegacyName = $false
+            if ($legacyName -ne $formattedAppName) {
+                $escapedLegacyName = $legacyName.Replace("'", "''")
+                $ignored = $false
+                foreach ($typeFilter in $installerFilter, $vppFilter) {
+                    if ($typeFilter -eq $vppFilter -and $candidates.Count) { break }
+                    $legacyApps = (Get-IntuneAppCollection -Filter "$typeFilter and displayName eq '$escapedLegacyName'").value
+                    # A squeezed name can belong to a different product (Open Lens vs OpenLens).
+                    $verified = @($legacyApps | Where-Object {
+                        $bundle = $_.primaryBundleId
+                        if ([string]::IsNullOrWhiteSpace($bundle)) { $bundle = $_.bundleId }
+                        $bundle -is [string] -and ![string]::IsNullOrWhiteSpace($bundle) -and
+                            $appInfo.bundleId -is [string] -and $bundle -eq $appInfo.bundleId
+                    })
+                    if ($verified.Count -lt $legacyApps.Count) { $ignored = $true }
+                    if (!$verified.Count) { continue }
+
+                    if ($candidates.Count -or $vppApps.Count) {
+                        Write-Host "Using '$formattedAppName'. Leaving '$legacyName' unchanged." -ForegroundColor Yellow
+                    }
+                    else {
+                        $useLegacyName = $true
+                        Write-Host "Found '$legacyName' as a fallback for '$formattedAppName'." -ForegroundColor Yellow
+                        if ($typeFilter -eq $vppFilter) { $vppApps = $verified } else { $candidates = $verified }
+                    }
+                    break
+                }
+                if ($ignored) {
+                    Write-Host "Ignoring '$legacyName' records with a missing or different bundle ID." -ForegroundColor Yellow
+                }
+            }
+            if ($candidates.Count -gt 0) {
                 # Find the latest version among potentially multiple entries
-                $latestAppEntry = Select-LatestAppRecord $response.value
+                $latestAppEntry = Select-LatestAppRecord $candidates
                 
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
                 $intuneAppId = $latestAppEntry.id # Get the ID of the latest version
@@ -2516,18 +2551,14 @@ function Get-IntuneApp {
                     Name          = $originalAppName
                     FormattedName = $formattedAppName
                     IntuneVersion = $intuneVersion
+                    KeepExistingName = $useLegacyName
                     IntuneAppId   = $intuneAppId # Add the ID here
                     SecurityHeld  = [bool]$securityImpact.Held
                     GitHubVersion = $githubVersion
                 }
             }
             else {
-                # Before treating the app as missing, check whether it is managed through
-                # Apple VPP, so a duplicate PKG/DMG entry is not offered next to it (Issue #204)
-                $vppFilter = "(isof('microsoft.graph.macOsVppApp')) and displayName eq '$escapedAppName'"
-                $vppResponse = Get-IntuneAppCollection -Filter $vppFilter
-
-                if ($vppResponse.value.Count -gt 0) {
+                if ($vppApps.Count -gt 0) {
                     Write-Host "[$currentApp/$totalApps] 🍎 $formattedAppName" -NoNewline -ForegroundColor Cyan
                     Write-Host ": Managed via Apple VPP - skipping" -ForegroundColor Cyan
                     $intuneApps += [PSCustomObject]@{
@@ -3438,6 +3469,10 @@ foreach ($app in $appsToUpload) {
         Write-Host "⚠️ Warning: Pre-install and post-install scripts are only supported for PKG apps. Scripts will be ignored for $appDisplayName." -ForegroundColor Yellow
     }
 
+    # Updating content in place should not rename a legacy app.
+    if ($updateExistingIntuneApp -and $app.KeepExistingName -and !$appWasCreatedThisRun) {
+        $updateData.Remove('displayName')
+    }
     Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $appInfo
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
     $uploadStage = 'finalized'
