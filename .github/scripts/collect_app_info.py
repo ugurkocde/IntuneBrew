@@ -28,7 +28,8 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse, unquote, parse_qs, urlencode, urljoin
 import xml.etree.ElementTree as ET
-from request_sources import source_token, FORMULA_RECIPES, FORMULA_NAMES, FORMULA_PUBLISHERS, CASK_NAMES
+from request_sources import (excluded_app, is_excluded, source_token, FORMULA_RECIPES,
+                             FORMULA_NAMES, FORMULA_PUBLISHERS, CASK_NAMES)
 from version_relation import (BundleObservation, InspectionRefusal, PriorEntry, ReconcileInput,
                               CATALOG_CONSUMER_CAPABILITIES, plan, reconcile,
                               numeric_suffix_relationship, SignedBundleObservation,
@@ -881,7 +882,6 @@ homebrew_cask_urls = [
     "https://formulae.brew.sh/api/cask/simplenote.json",
     "https://formulae.brew.sh/api/cask/skype.json",
     "https://formulae.brew.sh/api/cask/stremio.json",
-    "https://formulae.brew.sh/api/cask/superduper.json",
     "https://formulae.brew.sh/api/cask/surfshark.json",
     "https://formulae.brew.sh/api/cask/tableplus.json",
     "https://formulae.brew.sh/api/cask/topnotch.json",
@@ -3637,7 +3637,7 @@ def update_readme_apps(apps_list):
         with open(app_json, 'r') as f:
             try:
                 data = json.load(f)
-                if data.get('deprecated'):
+                if data.get('deprecated') or excluded_app(app_json.stem, data):
                     continue
                 display_name = data['name']
                 # Convert display name to filename format
@@ -4039,6 +4039,26 @@ def main():
     
     supported_apps = []
     apps_info = []
+
+    # Filter both cask and formula URLs before prefetch and all processing loops.
+    for urls in (app_urls, homebrew_cask_urls, pkg_in_pkg_urls, pkg_urls, pkg_in_dmg_urls):
+        urls[:] = [url for url in urls if not is_excluded(get_cask_token(url))]
+
+    # Shell scrapers can overwrite both the app record and the supported index.
+    active_scrapers = []
+    for source in custom_scrapers:
+        if isinstance(source, str):
+            token = Path(source).stem
+            if token in WITHDRAWN_CASKS:
+                continue
+        elif isinstance(source, DirectVendorDmgApp):
+            token = source.slug
+            if is_excluded(source.name):
+                continue
+        else:
+            token = get_cask_token(GOOGLE_CHROME_CASK_URL)
+        if not is_excluded(token):
+            active_scrapers.append(source)
 
     prefetch_cask_data(
         app_urls + homebrew_cask_urls + pkg_in_pkg_urls + pkg_urls + pkg_in_dmg_urls
@@ -4466,9 +4486,6 @@ def main():
             collection_failures.append({"cask": get_cask_token(url), "stage": "collection"})
             print(f"Error processing PKG in DMG app {url}: {str(e)}")
 
-    # Shell scrapers can overwrite both the app record and the supported index.
-    active_scrapers = [s for s in custom_scrapers
-                       if not isinstance(s, str) or Path(s).stem not in WITHDRAWN_CASKS]
     for scraper in active_scrapers:
         if scraper is collect_google_chrome:
             try:

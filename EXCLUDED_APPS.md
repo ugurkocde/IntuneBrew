@@ -44,5 +44,6 @@ The following apps are intentionally excluded from collection, packaging, and th
 | BusyContacts | Published artifact contains AppleDouble metadata instead of a macOS installer. |
 | Postbox | Vendor installer host cannot be reached. |
 | Real VNC Viewer, CHIRP, Dynalist, fig, Nocturnal, Yubikey Manager, Swifty, Cleartext, Debookee, NotchNook | Homebrew casks were removed; historical records remain deprecated. |
+| SuperDuper! | Excluded from catalog at owner request. |
 
-To re-enable an app, resolve its blocker and validate the package and detection metadata. For temporary withdrawals, remove the token from `WITHDRAWN_CASKS` so successful collection clears the deprecation flags. For the retired rhino, cncnet and qlvideo casks, also restore a working source. For other exclusions, restore any removed collector URL and clear applicable exclusion flags before publication. No license agreement is accepted automatically.
+To re-enable an app, resolve its blocker and validate the package and detection metadata. For temporary withdrawals, remove the token from `WITHDRAWN_CASKS` so successful collection clears the deprecation flags. For the retired rhino, cncnet and qlvideo casks, also restore a working source. For other exclusions, restore any removed collector URL and clear applicable exclusion flags before publication. Apps excluded at owner request are listed in `EXCLUDED_CASKS` in `.github/scripts/request_sources.py` and stay excluded. No license agreement is accepted automatically.

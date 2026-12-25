@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1054-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -1636,7 +1636,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/sublime_text.png' width='32' height='32'> Sublime Text | 4215 |
 | <img src='Logos/sunsama.png' width='32' height='32'> Sunsama | 3.5.28 |
 | <img src='Logos/supercollider.png' width='32' height='32'> SuperCollider | 3.14.1 |
-| <img src='Logos/superduper.png' width='32' height='32'> SuperDuper! | 4.0.12 |
 | <img src='Logos/superhuman.png' width='32' height='32'> Superhuman | 1045.0.13 |
 | <img src='Logos/superkey.png' width='32' height='32'> Superkey | 1.71 |
 | <img src='Logos/superlist.png' width='32' height='32'> Superlist | 1.60.0 |

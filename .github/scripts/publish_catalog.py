@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urlparse
-from request_sources import source_token, fulfilled_recipe
+from request_sources import excluded_app, is_excluded, source_token, fulfilled_recipe
 
 REPACKAGED = {"app", "pkg_in_dmg", "pkg_in_pkg"}
 
@@ -22,11 +22,16 @@ def original(path):
 
 
 def restore(path):
+    """Return False if the previous record is excluded from publication."""
     previous = original(path)
+    if is_excluded(path.stem) or (previous and excluded_app(path.stem, json.loads(previous))):
+        path.unlink(missing_ok=True)
+        return False
     if previous is None:
         path.unlink(missing_ok=True)
     else:
         path.write_bytes(previous)
+    return True
 
 
 def valid_bundle_id(data):
@@ -118,16 +123,25 @@ def publish(scope="all"):
     for item in report["collisions"]:
         failures[Path(item["file_path"]).name] = "identity collision"
         failed_casks.update([item["existing_cask"], item["incoming_cask"]])
+    failed_casks = {token for token in failed_casks if not is_excluded(token)}
+    removed = set()
     for path in Path("Apps").glob("*.json"):
-        if source_token(load(path, {})) in failed_casks:
+        data = {} if is_excluded(path.stem) else load(path, {})
+        if excluded_app(path.stem, data):
+            path.unlink()
+            removed.add(path.stem)
+        elif source_token(data) in failed_casks:
             failures[path.name] = "collection"
     packaging = Path("packaging-failed-apps.txt")
     if packaging.exists():
         for name in packaging.read_text().splitlines():
             if name.strip():
                 failures[Path(name).name + ".json"] = "packaging"
-    for name in failures:
-        restore(Path("Apps") / name)
+    for name in list(failures):
+        path = Path("Apps") / name
+        if path.stem in removed or not restore(path):
+            removed.add(path.stem)
+            del failures[name]
 
     try:
         tokens = withdrawn_tokens()
@@ -145,7 +159,10 @@ def publish(scope="all"):
                       "package validation" if not valid_package(data) else None)
         if validation:
             failures[path.name] = validation
-            restore(path)
+            if not restore(path):
+                removed.add(path.stem)
+                del failures[path.name]
+                continue
             if not path.exists():
                 continue
             data = load(path, {})
@@ -179,13 +196,16 @@ def publish(scope="all"):
     failed = [{"app": name.removesuffix(".json"), "stage": stage} for name, stage in sorted(failures.items())]
     full = scope == "all"
     # A scoped app addition must not refresh the age or health of a full sync.
+    if not full:
+        failed_previous = [item for item in previous.get("failedApps", [])
+                           if not is_excluded(item["app"].removeprefix("cask:")) and item["app"] not in removed]
     state = {
         "schemaVersion": 1,
         "lastPublishedAt": now,
         "lastFullSyncAt": now if full else previous.get("lastFullSyncAt"),
         "lastSuccessfulSyncAt": now if full and not failed else previous.get("lastSuccessfulSyncAt"),
         "status": ("degraded" if failed else "healthy") if full else previous.get("status", "unknown"),
-        "failedApps": failed if full else previous.get("failedApps", []),
+        "failedApps": failed if full else failed_previous,
         "appCount": len(apps),
         "runUrl": f"https://github.com/ugurkocde/IntuneBrew/actions/runs/{os.environ['GITHUB_RUN_ID']}" if os.environ.get("GITHUB_RUN_ID") else None,
     }
@@ -207,7 +227,13 @@ def publish(scope="all"):
     Path("catalog-sync.json").write_text(json.dumps(state, indent=2) + "\n")
     # Preserve the last change list on a quiet scan, but record a genuine check.
     old_feed = load(Path("latest-updates.json"), {"updates": []})
-    feed = {"lastChecked": state["lastFullSyncAt"], "updates": updates or old_feed.get("updates", [])}
+
+    def omitted(name):
+        return is_excluded(name) or name.replace(" ", "_") in removed
+
+    feed = {"lastChecked": state["lastFullSyncAt"], "updates": updates or [
+        item for item in old_feed.get("updates", []) if not omitted(item["appName"])
+    ]}
     Path("latest-updates.json").write_text(json.dumps(feed, indent=2) + "\n")
     readme = Path("README.md")
     if readme.exists():
@@ -218,6 +244,15 @@ def publish(scope="all"):
         if failed:
             section += f"\n{len(failed)} app updates could not be published. See [catalog sync status](catalog-sync.json).\n"
         readme_text = re.sub(r"Apps_Available-\d+-", f"Apps_Available-{len(apps)}-", readme.read_text())
+
+        # A scoped build may retain the old supported applications table.
+        def keep_row(line):
+            if not line.startswith("|"):
+                return True
+            cell = line.split("|", 2)[1]
+            return not omitted(re.sub(r"^\s*(?:<img [^>]+>|❌)\s*", "", cell).strip())
+
+        readme_text = "".join(line for line in readme_text.splitlines(keepends=True) if keep_row(line))
         readme.write_text(re.sub(r"## 🔄 Latest Updates.*?(?=## ✨ Features)", section + "\n", readme_text, flags=re.S))
     summary = f"Catalog published: {len(apps)} apps, {len(updates)} new versions, {len(failed)} retained failures.\n"
     summary += "\n".join(f"- {item['app']}: {item['stage']} (previous entry retained or new entry omitted)" for item in failed)
