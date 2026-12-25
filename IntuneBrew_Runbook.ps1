@@ -348,6 +348,7 @@ function EncryptFile($sourceFile) {
     $macValue = $null
     $macKey = $null
 
+    $encryptionCompleted = $false
     try {
         $sha256 = [System.Security.Cryptography.SHA256]::Create()
         $aes = [System.Security.Cryptography.Aes]::Create()
@@ -359,7 +360,8 @@ function EncryptFile($sourceFile) {
         $sourceStream = [System.IO.File]::OpenRead($sourceFile)
         $sourceSha256 = $sha256.ComputeHash($sourceStream)
         $sourceStream.Seek(0, "Begin") | Out-Null
-        $targetStream = [System.IO.File]::Open($targetFile, "Create")
+        $targetStream = [System.IO.File]::Open($targetFile, "CreateNew")
+        $appFiles[$targetFile] = $true
 
         $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
         $targetStream.Write($aes.IV, 0, $aes.IV.Length)
@@ -379,16 +381,18 @@ function EncryptFile($sourceFile) {
         $initializationVector = [System.Convert]::ToBase64String($aes.IV)
         $macValue = [System.Convert]::ToBase64String($mac)
         $macKey = [System.Convert]::ToBase64String($hmac.Key)
+        $encryptionCompleted = $true
     }
     finally {
-        # Dispose all resources in reverse order of creation
-        if ($cryptoStream) { $cryptoStream.Dispose() }
-        if ($targetStream) { $targetStream.Dispose() }
-        if ($sourceStream) { $sourceStream.Dispose() }
-        if ($transform) { $transform.Dispose() }
-        if ($hmac) { $hmac.Dispose() }
-        if ($aes) { $aes.Dispose() }
-        if ($sha256) { $sha256.Dispose() }
+        # A failed final flush must not leave the source and target handles open.
+        $disposeError = $null
+        foreach ($resource in $cryptoStream, $targetStream, $sourceStream, $transform, $hmac, $aes, $sha256) {
+            if ($null -eq $resource) { continue }
+            try { $resource.Dispose() }
+            catch { if (!$disposeError) { $disposeError = $_ } }
+        }
+        # Preserve any error already propagating from encryption.
+        if ($encryptionCompleted -and $disposeError) { throw $disposeError }
     }
 
     return [PSCustomObject][ordered]@{
@@ -458,11 +462,11 @@ function Request-RenewedSasUri {
 function UploadFileToAzureStorage($sasUri, $filepath) {
     try {
         Write-Log "Starting file upload to Azure Storage"
-        $fileSize = [Math]::Round((Get-Item $filepath).Length / 1MB, 2)
+        $fileSize = [Math]::Round((Get-Item -LiteralPath $filepath).Length / 1MB, 2)
         Write-Log "File size: $fileSize MB"
 
         $blockSize = 8 * 1024 * 1024  # 8 MB block size
-        $fileSize = (Get-Item $filepath).Length
+        $fileSize = (Get-Item -LiteralPath $filepath).Length
         $totalBlocks = [Math]::Ceiling($fileSize / $blockSize)
 
         $maxRetries = 3
@@ -929,7 +933,8 @@ function Add-IntuneAppLogo {
         [string]$appId,
         [string]$appName,
         [string]$appType,
-        [string]$localLogoPath = $null
+        [string]$localLogoPath = $null,
+        [string]$workingDirectory
     )
 
     Write-Log "Adding app logo..." -Type "Info"
@@ -937,7 +942,7 @@ function Add-IntuneAppLogo {
     try {
         $tempLogoPath = $null
 
-        if ($localLogoPath -and (Test-Path $localLogoPath)) {
+        if ($localLogoPath -and (Test-Path -LiteralPath $localLogoPath)) {
             # Use the provided local logo file
             $tempLogoPath = $localLogoPath
             Write-Log "Using local logo file: $localLogoPath" -Type "Info"
@@ -949,9 +954,10 @@ function Add-IntuneAppLogo {
             Write-Log "Downloading logo from: $logoUrl" -Type "Info"
             
             # Download the logo
-            $tempLogoPath = Join-Path $PWD "temp_logo.png"
+            $tempLogoPath = Join-Path $workingDirectory "temp_logo.png"
             try {
-                Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath
+                New-AppDownload $tempLogoPath
+                Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath -ErrorAction Stop
             }
             catch {
                 Write-Log "⚠️ Could not download logo from repository. Error: $_" -Type "Warning"
@@ -959,7 +965,7 @@ function Add-IntuneAppLogo {
             }
         }
 
-        if (-not $tempLogoPath -or -not (Test-Path $tempLogoPath)) {
+        if (-not $tempLogoPath -or -not (Test-Path -LiteralPath $tempLogoPath)) {
             Write-Log "⚠️ No valid logo file available" -Type "Warning"
             return
         }
@@ -983,11 +989,6 @@ function Add-IntuneAppLogo {
 
         Invoke-MgGraphRequest -Method PATCH -Uri $logoUri -Body ($updateBody | ConvertTo-Json -Depth 10) -ErrorAction Stop
         Write-Log "✅ Logo added successfully" -Type "Info"
-
-        # Cleanup
-        if (Test-Path $tempLogoPath) {
-            Remove-Item $tempLogoPath -Force
-        }
     }
     catch {
         Write-Log "⚠️ Warning: Could not add app logo. Error: $_" -Type "Warning"
@@ -1050,8 +1051,18 @@ function Get-GitHubAppInfo {
 }
 
 # Downloads app installer file with progress indication
-function Download-AppFile($url, $fileName, $expectedHash) {
-    $outputPath = Join-Path $PWD $fileName
+function Download-AppFile($url, $fileName, $expectedHash, $workingDirectory) {
+    # Flatten catalog names such as Eclipse C/C++, but reject paths and traversal.
+    if ($fileName -isnot [string] -or $fileName -match '(^|/)\.{0,2}(/|$)') {
+        throw 'The installer filename must be a basename.'
+    }
+    $leaf = $fileName.Replace('/', '-')
+    if ([string]::IsNullOrWhiteSpace($leaf) -or $leaf -match '[\\*?"<>|\x00-\x1f]|[. ]$' -or
+        $leaf.Contains('::') -or ([IO.Path]::DirectorySeparatorChar -eq '\' -and
+            ($leaf.Contains(':') -or $leaf -match '^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)'))) {
+        throw 'The installer filename must be a basename.'
+    }
+    $outputPath = [IO.Path]::Combine($workingDirectory, $leaf)
     
     # Get file size before downloading
     try {
@@ -1064,7 +1075,8 @@ function Download-AppFile($url, $fileName, $expectedHash) {
     }
     
     $ProgressPreference = 'SilentlyContinue'
-    Invoke-WebRequest -Uri $url -OutFile $outputPath
+    New-AppDownload $outputPath
+    Invoke-WebRequest -Uri $url -OutFile $outputPath -ErrorAction Stop
 
     Write-Log "✅ Download complete" -Type "Verbose"
     
@@ -1074,7 +1086,6 @@ function Download-AppFile($url, $fileName, $expectedHash) {
     # Validate expected hash format
     if ([string]::IsNullOrWhiteSpace($expectedHash)) {
         Write-Log "❌ Error: No SHA256 hash provided in the app manifest" -Type "Verbose"
-        Remove-Item $outputPath -Force
         throw "SHA256 hash validation failed - No hash provided in app manifest"
     }
     
@@ -1083,7 +1094,7 @@ function Download-AppFile($url, $fileName, $expectedHash) {
     Write-Log "   " -Type "Verbose"
     Write-Log "   • Expected hash: $expectedHash" -Type "Verbose"
     Write-Log "   • Calculating file hash..." -Type "Verbose"
-    $fileHash = Get-FileHash -Path $outputPath -Algorithm SHA256
+    $fileHash = Get-FileHash -LiteralPath $outputPath -Algorithm SHA256
     Write-Log "   • Actual hash: $($fileHash.Hash)" -Type "Verbose"
     
     # Case-insensitive comparison of the hashes
@@ -1098,7 +1109,6 @@ function Download-AppFile($url, $fileName, $expectedHash) {
     }
     else {
         Write-Log "`n❌ Security check failed - File integrity validation error!" -Type "Verbose"
-        Remove-Item $outputPath -Force
         Write-Log "`n" -Type "Verbose"
         throw "Security validation failed - SHA256 hash of the downloaded file does not match the expected value"
     }
@@ -1852,10 +1862,58 @@ if ($copyAssignments) {
 
 # Main script for uploading only newer apps
 $uploadFailures = @()
+$runDirectory = $null
+$pendingDirectories = @{}
+$remainingApps = @($appsToUpload).Count
+
+function New-AppDownload($path) {
+    # Reserve the name before the download can truncate an existing file.
+    $stream = [IO.File]::Open($path, 'CreateNew')
+    $appFiles[$path] = $true
+    $stream.Dispose()
+}
+
+function Remove-AppFile($files, $path) {
+    if (!$files.ContainsKey($path)) { return }
+    $item = [IO.FileInfo]::new($path)
+    if ($item.Exists -and !($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        Remove-Item -LiteralPath $path -Force -ErrorAction Stop
+    }
+    $files.Remove($path)
+}
+
+function Remove-PendingAppDirectories {
+    param([string[]]$Directories = @($pendingDirectories.Keys), [switch]$FinalAttempt)
+    foreach ($directory in $Directories) {
+        $files = $pendingDirectories[$directory]
+        $failure = $null
+        foreach ($path in @($files.Keys)) {
+            try { Remove-AppFile $files $path }
+            catch { $failure = $_ }
+        }
+        if (!$failure) {
+            try {
+                [IO.Directory]::Delete($directory)
+                $pendingDirectories.Remove($directory)
+            }
+            catch { $failure = $_ }
+        }
+        if ($failure -and $FinalAttempt) {
+            Write-Log "Warning: Could not remove $directory. Remaining items were left in place. Error: $failure" -Type "Warning"
+        }
+    }
+}
+
+# Keep the error boundary inside foreach so a reporting error under Continue
+# cannot skip the rest of the apps.
 foreach ($app in $appsToUpload) {
+    $remainingApps--
+    $appHandled = $false
+    $appDirectory = $null
     try {
         # Clear memory before processing each app to prevent Azure sandbox suspension (Issue #45)
         Clear-MemoryAggressively
+        Remove-PendingAppDirectories
 
         Write-Log "Processing application: $($app.Name)"
         Write-Log "Current version in Intune: $($app.IntuneVersion)"
@@ -1873,17 +1931,6 @@ foreach ($app in $appsToUpload) {
         # Keep the preview solely to report changes since the overview.
         $overview = $null
         if ($copyAssignments -and $app.IntuneAppId) { $overview = $fetchedAssignments[$app.IntuneAppId] }
-
-        # Clean up any existing temporary files before starting new download
-        Get-ChildItem -Path $PWD -File | Where-Object { $_.Name -match '\.dmg$|\.pkg$|\.bin$' } | ForEach-Object {
-            try {
-                Remove-Item $_.FullName -Force -ErrorAction Stop
-                Write-Log "Cleaned up temporary file: $($_.Name)"
-            }
-            catch {
-                Write-Log "Warning: Could not remove temporary file $($_.Name): $_" -Type "Warning"
-            }
-        }
 
         # Force garbage collection before starting new app
         [System.GC]::Collect()
@@ -1912,7 +1959,13 @@ foreach ($app in $appsToUpload) {
             throw "Error: Not enough space to process $($appInfo.name). Required: $([math]::Round($requiredSpace/1GB, 2))GB, Available: $([math]::Round($availableSpace/1GB, 2))GB"
         }
 
-        $appFilePath = Download-AppFile $appInfo.url $appInfo.fileName $appInfo.sha
+        # Register only directories we created. Never reuse an existing job's folder.
+        if (!$runDirectory) {
+            $runDirectory = (New-Item -ItemType Directory -Path (Join-Path $PWD ('IntuneBrew-' + [guid]::NewGuid())) -ErrorAction Stop).FullName
+        }
+        $appDirectory = (New-Item -ItemType Directory -Path (Join-Path $runDirectory ([guid]::NewGuid().ToString())) -ErrorAction Stop).FullName
+        $appFiles = @{}
+        $appFilePath = Download-AppFile $appInfo.url $appInfo.fileName $appInfo.sha $appDirectory
 
         Write-Log "Application Details:"
         Write-Log "• Display Name: $($appInfo.name)"
@@ -1992,26 +2045,21 @@ foreach ($app in $appsToUpload) {
         Write-Log "Content version created (ID: $($contentVersion.id))"
 
         Write-Log "🔐 Encrypting application file..."
-        $encryptedFilePath = "$appFilePath.bin"
-        if (Test-Path $encryptedFilePath) {
-            Remove-Item $encryptedFilePath -Force
-        }
-
         # Store original file size before encryption (needed later for content file entry)
-        $originalFileSize = (Get-Item $appFilePath).Length
+        $originalFileSize = (Get-Item -LiteralPath $appFilePath).Length
         $originalFileName = [System.IO.Path]::GetFileName($appFilePath)
 
         $fileEncryptionInfo = EncryptFile $appFilePath
         Write-Log "File encryption complete"
 
         # Store encrypted file size
-        $encryptedFileSize = (Get-Item "$appFilePath.bin").Length
+        $encryptedFileSize = (Get-Item -LiteralPath "$appFilePath.bin").Length
 
         # Delete original file immediately after encryption to free disk space and memory (Issue #45)
         # The encrypted .bin file is all we need for upload
-        if (Test-Path $appFilePath) {
+        if (Test-Path -LiteralPath $appFilePath) {
             try {
-                Remove-Item $appFilePath -Force -ErrorAction Stop
+                Remove-AppFile $appFiles $appFilePath
                 Write-Log "Original file removed to free resources"
             }
             catch {
@@ -2158,20 +2206,20 @@ foreach ($app in $appsToUpload) {
             }
         }
 
-        Add-IntuneAppLogo -appId $intuneAppId -appName $appDisplayName -appType $appType
+        Add-IntuneAppLogo -appId $intuneAppId -appName $appDisplayName -appType $appType -workingDirectory $appDirectory
 
         Write-Log "🧹 Cleaning up temporary files..."
-        if (Test-Path $appFilePath) {
+        if (Test-Path -LiteralPath $appFilePath) {
             try {
                 [System.GC]::Collect()
                 [System.GC]::WaitForPendingFinalizers()
-                Remove-Item $appFilePath -Force -ErrorAction Stop
+                Remove-AppFile $appFiles $appFilePath
             }
             catch {
                 Write-Log "Warning: Could not remove $appFilePath. Error: $_" -Type "Warning"
             }
         }
-        if (Test-Path "$appFilePath.bin") {
+        if (Test-Path -LiteralPath "$appFilePath.bin") {
             $maxAttempts = 3
             $attempt = 0
             $success = $false
@@ -2181,7 +2229,7 @@ foreach ($app in $appsToUpload) {
                     [System.GC]::Collect()
                     [System.GC]::WaitForPendingFinalizers()
                     Start-Sleep -Seconds 2  # Give processes time to release handles
-                    Remove-Item "$appFilePath.bin" -Force -ErrorAction Stop
+                    Remove-AppFile $appFiles "$appFilePath.bin"
                     $success = $true
                 }
                 catch {
@@ -2201,12 +2249,33 @@ foreach ($app in $appsToUpload) {
         Write-Log "Successfully processed $($appInfo.name)"
         Write-Log "App is now available in Intune Portal: https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/$($intuneAppId)"
         Write-Log " " -Type "Info"
+        $appHandled = $true
     }
     catch {
         $uploadFailures += $app.Name
         Write-Log "Critical error processing $($app.Name): $_" -Type "Error"
         Write-Log "Moving to next application..." -Type "Info"
+        $appHandled = $true
         continue
+    }
+    finally {
+        if ($appDirectory) {
+            [System.GC]::Collect()
+            [System.GC]::WaitForPendingFinalizers()
+            $pendingDirectories[$appDirectory] = $appFiles
+            Remove-PendingAppDirectories -Directories $appDirectory
+        }
+        # An error escaping the app handler may terminate the run immediately.
+        if ($runDirectory -and (!$appHandled -or $remainingApps -eq 0)) {
+            Remove-PendingAppDirectories -FinalAttempt
+            if (!$pendingDirectories.Count) {
+                # Delete only an empty parent. Never sweep unknown children.
+                try { [IO.Directory]::Delete($runDirectory) }
+                catch { Write-Log "Warning: Could not remove $runDirectory. Error: $_" -Type "Warning" }
+            }
+            $runDirectory = $null
+            $pendingDirectories = @{}
+        }
     }
 }
 
