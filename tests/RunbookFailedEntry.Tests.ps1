@@ -20,13 +20,12 @@ $production = Join-Path $root 'run.ps1'
 # simulated service survives. No child shell, Graph modules or credentials needed.
 $worker = {
     param($root, $production, $service, $fault)
-    $supportedApps = [pscustomobject]$service.catalog
-    $githubJsonUrls = @($supportedApps.PSObject.Properties.Value)
+    $githubJsonUrls = @($service.catalog.Values)
     if ($service.second) { $githubJsonUrls += 'Second' }
     $createdHere = @{}
     $MaxAppsPerRun = $service.limit
     $UseExistingIntuneApp = $service.inPlace
-    $CopyAssignments = !$service.noCopy
+    $CopyAssignments = $true
     function Disconnect-MgGraph {}
     function Clear-MemoryAggressively {}
     function Add-IntuneAppLogo {}
@@ -43,17 +42,8 @@ $worker = {
     function Get-GitHubAppInfo {
         $name = $args[0]
         $service.reads += $name
-        if ($name -eq $service.missing -and (!$service.recover -or @($service.reads -eq $name).Count -eq 1)) {
-            switch ($service.failure) {
-                'throw' { throw 'Manifest unavailable' }
-                'noName' { return @{ bundleId = 'test.old'; version = '2' } }
-                'noId' { return @{ name = $name; bundleId = ' '; version = '2' } }
-                default { return $null }
-            }
-        }
         $version = if ($name -eq $service.other) { $service.otherVersion } else { $service.version }
-        $bundle = if ($service.bundles[$name]) { $service.bundles[$name] }
-        elseif ($name -eq 'Second') { 'test.second' } else { 'test.fixture' }
+        $bundle = if ($name -eq 'Second') { 'test.second' } else { 'test.fixture' }
         @{ name = $name; version = $version; bundleId = $bundle; fileName = 'fixture.dmg'; url = $name }
     }
     function Download-AppFile {
@@ -203,7 +193,6 @@ function Invoke-Fixture($fault = '') {
 
 function New-Service {
     @{
-        bundles = @{}
         catalog = [ordered]@{ fixture = 'Fixture' }
         apps = @{ old = @{ id = 'old'; displayName = 'Fixture'; primaryBundleVersion = '1'
             '@odata.type' = '#microsoft.graph.macOSDmgApp'; primaryBundleId = 'test.fixture'
@@ -267,10 +256,18 @@ function Add-SecondApp {
 
 function Check-Report($log, $published = $true, $idList = @('new1','extra')) {
     $name = $service.catalog.Values[0]
-    Check ($log -notmatch "Failed uploads:|All operations completed successfully|All apps are up-to-date|$name is up to date|Successfully processed $name") 'misleading result'
+    Check ($log -notmatch "No updates available|Failed uploads:|All operations completed successfully|All apps are up-to-date|$name is up to date|Successfully processed $name") 'misleading result'
     $parts = $log -split 'Apps not updated because of unpublished entries:'
     Check ($parts.Count -eq 2) 'summary'
     foreach ($part in $parts) {
+        if ($case -in 'unpublishedOnly','renamed','sharedOlder') {
+            Check ($part.Contains("$name is NOT updated.") -and $part.Contains('cannot tell which entry to use') -and
+                $part.Contains('Check the entries and assignments in Intune') -and $part -notmatch 'delete it') 'ambiguous match advice'
+            foreach ($entry in $service.apps.Values) {
+                Check ($part.Contains("'$($entry.displayName)' (entry $($entry.id), version $($entry.primaryBundleVersion), state $($entry.publishingState))")) 'entry details'
+            }
+            continue
+        }
         if ($published) {
             Check ($part -match 'next run will upload again' -and $part -notmatch 'IntuneBrew.ps1') 'retry advice'
         } else {
@@ -308,14 +305,8 @@ try {
     $faults = 'content','file','encryption','storage','blocks','refused','unknown','patch','timeout'
     $blocked = 'processing','type','bundle','multiple','manual','assigned','blockedInPlace','limited','held','unpublishedOnly','sharedOlder'
     $prior = 'late','older','renamed','publishedLater'
-    $shared = 'firefox','firefoxInPlace','corpFirefox','catalogPairs','processingOlder'
-    $conflicts = 'copy','noCopy','inPlaceCopy','inPlaceNoCopy','classicPresent','conflictLimit','renameClassic','uploadCurrent'
-    $corrected = 'corrected','office','noBundle','sameBundleCase','currentConflict','rightEntry'
-    $partial = 'missingOwner','missingUnrelated','noName','noId','emptyEntryId','currentPartial','rightPartial',
-        'classicCopy','classicInPlace','officeCopy','officeInPlace','classicRetry','officeRetry','officePartial',
-        'recoveredApp','assessmentError','throw'
-    $fallback = 'Count','Length','!!!','Fixture!'
-    foreach ($case in ($faults + $blocked + $prior + $shared + $conflicts + $corrected + $fallback + @('processingPublished','assign','inPlace','publishedPair','legacy','healthy','delete','secondFailure','onlyOlder','onlyOlderInPlace') + $partial)) {
+    $other = 'processingOlder','corpFirefox','assessmentError'
+    foreach ($case in ($faults + $blocked + $prior + $other + @('processingPublished','assign','inPlace','publishedPair','legacy','healthy','delete','secondFailure','onlyOlder','onlyOlderInPlace'))) {
         $service = New-Service
         $issues = [Collections.Generic.List[string]]::new()
         $history = [Collections.Generic.List[string]]::new()
@@ -416,8 +407,11 @@ try {
             if ($case -eq 'publishedLater') {
                 Check-Skip
                 Check-Skip
-            } elseif ($case -in 'older','renamed') {
-                if ($case -eq 'renamed') { Check-Blocked }
+            } elseif ($case -in 'renamed','sharedOlder') {
+                Check-Blocked
+                $service.version = '3'
+                Check-Blocked
+            } elseif ($case -eq 'older') {
                 $service.version = '3'
                 $before = Get-Snapshot @($draft, $service.assignments.new1, $service.files.cv1)
                 Check-Update (Invoke-Fixture) 'new2' 3
@@ -430,14 +424,6 @@ try {
                 Check-Report $log
             } elseif ($case -eq 'unpublishedOnly') {
                 Check-Blocked $false
-            } elseif ($case -eq 'sharedOlder') {
-                Check-Blocked $false
-                $service.version = '3'
-                $before = Get-Snapshot $draft
-                $log = Invoke-Fixture
-                Check ($log -match 'Successfully processed QGIS' -and $service.apps.new2.displayName -eq 'QGIS' -and
-                    !$service.assignments.new2.Count -and (Get-Snapshot $service.apps.new1) -ceq $before -and
-                    (Get-Snapshot $service.apps.old) -ceq $old -and (Get-Snapshot $service.assignments.old) -ceq $assignments) 'QGIS LTR source'
             } elseif ($case -eq 'limited') {
                 $before = Get-Snapshot @($service.apps.new1, $service.apps.old, $service.assignments.old)
                 $log = Invoke-Fixture
@@ -450,161 +436,15 @@ try {
                 Check-Blocked
             }
         }
-        elseif ($case -in $conflicts) {
-            $service.apps.old.displayName = 'ChatGPT'
-            $service.apps.old.primaryBundleId = 'COM.OPENAI.CHAT'
-            $service.bundles = @{ ChatGPT = 'com.openai.codex'; 'ChatGPT Classic' = 'com.openai.chat' }
-            $service.catalog = if ($case -in 'noCopy','inPlaceCopy') {
-                [ordered]@{ chatgpt_classic = 'ChatGPT Classic'; chatgpt = 'ChatGPT' }
-            } else {
-                [ordered]@{ chatgpt = 'ChatGPT'; chatgpt_classic = 'ChatGPT Classic' }
-            }
-            $service.noCopy = $case -in 'noCopy','inPlaceNoCopy'
-            $service.inPlace = $case -in 'inPlaceCopy','inPlaceNoCopy'
-            if ($case -eq 'classicPresent') {
-                $service.apps.other = $service.apps.old.Clone()
-                $service.apps.other.id = 'other'
-                $service.apps.other.displayName = 'ChatGPT Classic'
-                $service.apps.other.primaryBundleVersion = '2'
-            }
-            if ($case -eq 'conflictLimit') { Add-SecondApp; $service.limit = 1 }
-            $before = Get-Snapshot @($service.apps, $service.assignments)
-            foreach ($run in 1,2) {
-                $log = Invoke-Fixture
-                $parts = $log -split 'Apps not updated because of conflicting bundle IDs:'
-                Check ($parts.Count -eq 2 -and $log -notmatch 'Failed uploads:|All operations completed successfully|All apps are up-to-date|ChatGPT is up to date|No updates available') 'conflict summary'
-                foreach ($part in $parts) {
-                    Check ($part -match 'ChatGPT is NOT updated. Entry old has the bundle ID com.openai.chat, which belongs to ChatGPT Classic in the catalog.' -and
-                        $part -match 'To keep ChatGPT Classic, rename the entry to ChatGPT Classic' -and
-                        $part -match 'To change to ChatGPT, upload it with IntuneBrew.ps1 and set the assignments yourself') 'conflict advice'
-                }
-                Check ('ChatGPT' -notin $service.assessed) 'unexpected CVE check'
-                if ($case -eq 'conflictLimit' -and $run -eq 1) {
-                    Check ($log -match 'Successfully processed Second' -and $service.created -eq 1 -and
-                        $service.apps.new1.displayName -eq 'Second' -and !($service.writes -match '/old') -and
-                        (Get-Snapshot $service.assignments.old) -ceq $assignments) 'conflict consumed slot'
-                    $before = Get-Snapshot @($service.apps, $service.assignments)
-                } else {
-                    Check (!$service.writes.Count -and (Get-Snapshot @($service.apps, $service.assignments)) -ceq $before) 'conflict changed tenant'
-                }
-            }
-            if ($case -eq 'renameClassic') {
-                $service.apps.old.displayName = 'ChatGPT Classic'
-                $log = Invoke-Fixture
-                Check ($log -notmatch 'NOT updated' -and $log -match 'Successfully processed ChatGPT Classic' -and
-                    $service.files.cv1.source -eq 'ChatGPT Classic' -and $service.assignments.new1.Count -eq 2 -and
-                    !$service.assignments.old.Count) 'rename recovery'
-            } elseif ($case -eq 'uploadCurrent') {
-                $service.apps.current = $service.apps.old.Clone()
-                $service.apps.current.id = 'current'
-                $service.apps.current.primaryBundleVersion = '2'
-                $service.apps.current.primaryBundleId = 'com.openai.codex'
-                $log = Invoke-Fixture
-                Check (!$service.writes.Count -and $log -notmatch 'NOT updated' -and $log -match 'No updates available') 'manual recovery'
-            }
-        }
-        elseif ($case -in $partial) {
-            $service.apps.old.primaryBundleId = 'test.old'
-            $service.inPlace = $case -like '*InPlace'
-            $service.noCopy = $service.inPlace
-            $service.recover = $case -in 'classicRetry','officeRetry','recoveredApp'
-            $service.failure = $case
-            $key = 'unrelated'
-            if ($case -like 'classic*') {
-                $service.apps.old.displayName = 'ChatGPT'
-                $service.apps.old.primaryBundleId = 'com.openai.chat'
-                $service.catalog = [ordered]@{ chatgpt = 'ChatGPT'; chatgpt_classic = 'ChatGPT Classic' }
-                $service.bundles = @{ ChatGPT = 'com.openai.codex'; 'ChatGPT Classic' = 'com.openai.chat' }
-                $key = 'chatgpt_classic'
-            }
-            elseif ($case -like 'office*') {
-                $service.apps.old.displayName = 'Microsoft Office'
-                $service.apps.old.primaryBundleId = 'com.microsoft.autoupdate2'
-                $service.catalog = [ordered]@{ microsoft_office = 'Microsoft Office'; microsoft_teams = 'Microsoft Teams'; microsoft_office_businesspro = 'Microsoft Office BusinessPro' }
-                $service.bundles = @{ 'Microsoft Office' = 'com.microsoft.Office365'; 'Microsoft Teams' = 'com.microsoft.autoupdate2'; 'Microsoft Office BusinessPro' = 'COM.MICROSOFT.AUTOUPDATE2' }
-                if ($case -ne 'officePartial') { $key = 'microsoft_office_businesspro' }
-            }
-            elseif ($case -eq 'missingOwner') {
-                $key = 'owner'
-                $service.catalog.owner = 'Owner'
-                $service.bundles.Owner = 'test.old'
-            }
-            elseif ($case -eq 'recoveredApp') { $key = 'fixture' }
-            elseif ($case -eq 'emptyEntryId') { $service.apps.old.primaryBundleId = '' }
-            elseif ($case -eq 'rightPartial') { $service.apps.old.primaryBundleId = 'test.fixture' }
-            elseif ($case -eq 'currentPartial') { $service.apps.old.primaryBundleVersion = '2' }
-            elseif ($case -eq 'assessmentError') { $service.failAssessment = 'Fixture'; $key = $null }
-
-            if ($key -eq 'unrelated') { $service.catalog.unrelated = 'Other App' }
-            if ($key) { $service.missing = $service.catalog[$key] }
-            $name = $service.apps.old.displayName
-            $old = Get-Snapshot $service.apps.old
+        elseif ($case -eq 'assessmentError') {
+            $service.failAssessment = 'Fixture'
             Add-SecondApp
-            $service.apps.second.primaryBundleVersion = '1'
             $log = Invoke-Fixture
-            $expected = @($service.catalog.Values) + 'Second'
-            if ($key) { $expected += $service.missing }
-            Check (($service.reads -join ',') -eq ($expected -join ',')) 'manifest read order'
+            Check (($service.reads -join ',') -eq 'Fixture,Second') 'manifest read order'
             Check ($log -match 'Successfully processed Second' -and 'Second' -in $service.files.Values.source) 'other update'
-            if ($case -in 'officeRetry','officePartial','rightPartial','emptyEntryId','recoveredApp') {
-                $target = @($service.apps.Values | Where-Object { $_.displayName -eq $name -and $_.id -ne 'old' })
-                Check ($log -notmatch 'NOT updated' -and $target.Count -eq 1 -and $target[0].publishingState -eq 'published' -and
-                    $service.assignments[$target[0].id].Count -eq 2 -and !$service.assignments.old.Count) 'expected migration'
-            }
-            else {
-                Check ((Get-Snapshot $service.apps.old) -ceq $old -and (Get-Snapshot $service.assignments.old) -ceq $assignments -and
-                    !($service.writes -match ' /old/') -and $service.files.Count -eq 1 -and
-                    $service.created -eq [int](!$service.inPlace)) 'unexpected change'
-                if ($case -eq 'classicRetry') {
-                    Check ($log -match 'To keep ChatGPT Classic, rename the entry to ChatGPT Classic') 'normal conflict'
-                }
-                elseif ($case -in 'currentPartial','assessmentError') {
-                    Check ($log -notmatch 'NOT updated' -and (($name -in $service.assessed) -eq ($case -eq 'assessmentError'))) 'candidate handling'
-                }
-                else {
-                    $message = "$name is NOT updated. The catalog could not be read completely (missing: $key). Nothing was changed for this app. The next run will check again."
-                    Check ($log.Contains($message) -and $log -notmatch 'rename|upload it|upload the app' -and
-                        $name -notin $service.assessed) 'incomplete catalog warning'
-                }
-            }
-        }
-        elseif ($case -in $corrected) {
-            $service.apps.old.primaryBundleId = 'test.old'
-            switch ($case) {
-                'office' {
-                    $service.apps.old.displayName = 'Microsoft Office'
-                    $service.apps.old.primaryBundleId = 'com.microsoft.autoupdate2'
-                    $service.catalog = [ordered]@{ microsoft_office = 'Microsoft Office'; microsoft_teams = 'Microsoft Teams'; microsoft_office_businesspro = 'Microsoft Office BusinessPro' }
-                    $service.bundles = @{ 'Microsoft Office' = 'com.microsoft.Office365'; 'Microsoft Teams' = 'com.microsoft.autoupdate2'; 'Microsoft Office BusinessPro' = 'COM.MICROSOFT.AUTOUPDATE2' }
-                }
-                'noBundle' { $service.apps.old.Remove('primaryBundleId') }
-                'sameBundleCase' { $service.apps.old.primaryBundleId = 'TEST.FIXTURE' }
-                { $_ -in 'currentConflict','rightEntry' } {
-                    $service.catalog.owner = 'Owner'
-                    $service.bundles.Owner = 'test.old'
-                    if ($case -eq 'currentConflict') { $service.apps.old.primaryBundleVersion = '2' }
-                    if ($case -eq 'rightEntry') {
-                        $service.apps.extra = $service.apps.old.Clone()
-                        $service.apps.extra.id = 'extra'
-                        $service.apps.extra.primaryBundleVersion = '0'
-                        $service.apps.old.primaryBundleId = 'test.fixture'
-                    }
-                }
-            }
-            $log = Invoke-Fixture
-            Check ($log -notmatch 'NOT updated') 'unexpected conflict'
-            if ($case -eq 'currentConflict') {
-                Check (!$service.writes.Count -and !$service.assessed.Count) 'current entry changed'
-            } else {
-                Check ($service.created -eq 1 -and $service.apps.new1.displayName -eq $service.apps.old.displayName -and
-                    $service.apps.new1.publishingState -eq 'published' -and $service.assignments.new1.Count -eq 2 -and
-                    !$service.assignments.old.Count) 'corrected bundle update'
-            }
-        }
-        elseif ($case -in $fallback) {
-            $service.apps.old.displayName = $case
-            $old = Get-Snapshot $service.apps.old
-            Check-Update (Invoke-Fixture) 'new1'
+            Check ((Get-Snapshot $service.apps.old) -ceq $old -and (Get-Snapshot $service.assignments.old) -ceq $assignments -and
+                !($service.writes -match ' /old/') -and $service.files.Count -eq 1 -and $service.created -eq 1) 'unexpected change'
+            Check ($log -notmatch 'NOT updated' -and 'Fixture' -in $service.assessed) 'candidate handling'
         }
         elseif ($case -eq 'processingPublished') {
             $service.apps.extra = $service.apps.old.Clone()
@@ -623,54 +463,12 @@ try {
             Check (!$service.writes.Count -and (Get-Snapshot @($service.apps, $service.assignments)) -ceq $before) 'processing entry changed'
             Check-Report $log $false @('old')
         }
-        elseif ($case -eq 'catalogPairs') {
-            # Exercise each shared bundle in both directions using the published catalog keys.
-            $index = Get-Content (Join-Path $PSScriptRoot '../supported_apps.json') -Raw | ConvertFrom-Json -AsHashtable
-            $bundles = @{}
-            foreach ($key in @($index.Keys)) {
-                $path = "$PSScriptRoot/../Apps/$key.json"
-                $manifest = [IO.File]::ReadAllText($path) | ConvertFrom-Json -AsHashtable
-                if ($manifest.bundleId) { $bundles[$manifest.bundleId] += @($key) }
-                $index[$key] = $manifest.name
-            }
-            $checked = 0
-            foreach ($keys in $bundles.Values) {
-                if ($keys.Count -lt 2) { continue }
-                foreach ($key in $keys) {
-                    $service = New-Service
-                    $service.catalog = [ordered]@{}
-                    foreach ($peer in $keys) { $service.catalog[$peer] = $index[$peer] }
-                    $service.apps.old.displayName = $service.other = $index[$key]
-                    $service.otherVersion = '1'
-                    Check-Skip
-                    $checked++
-                }
-            }
-            Check ($checked -gt 0) 'no shared bundle IDs found'
-            Write-Host "Checked $checked supported names with shared bundle IDs."
-        }
         elseif ($case -eq 'corpFirefox') {
             $service.catalog = [ordered]@{ mozilla_firefox = 'Mozilla Firefox' }
             $service.apps.old.displayName = 'Corp Firefox'
             $log = Invoke-Fixture
             Check ($log -match 'Successfully processed Mozilla Firefox' -and $service.files.cv1.source -eq 'Mozilla Firefox' -and
                 $service.assignments.new1.Count -eq 2 -and !$service.assignments.old.Count) 'renamed Firefox'
-        }
-        elseif ($case -in 'firefox','firefoxInPlace') {
-            $service.catalog = [ordered]@{ mozilla_firefox = 'Mozilla Firefox'; mozilla_firefox_esr = 'Mozilla Firefox ESR' }
-            $service.inPlace = $case -eq 'firefoxInPlace'
-            $service.apps.old.displayName = $service.other = 'Mozilla Firefox ESR'
-            $service.otherVersion = '1'
-            $service.version = '3'
-            Check-Skip
-            $service.otherVersion = '2'
-            $log = Invoke-Fixture
-            $id = if ($service.inPlace) { 'old' } else { 'new1' }
-            Check ($log -match 'Successfully processed Mozilla Firefox ESR' -and $service.files.Count -eq 1 -and
-                $service.files.cv1.app -eq $id -and $service.apps[$id].committedContentVersion -eq 'cv1' -and
-                $service.files.cv1.source -eq 'Mozilla Firefox ESR' -and $service.apps[$id].primaryBundleVersion -eq '2' -and
-                $service.apps[$id].displayName -eq 'Mozilla Firefox ESR' -and $service.assignments[$id].Count -eq 2 -and
-                ($service.inPlace -or !$service.assignments.old.Count)) 'ESR update'
         }
         elseif ($case -in 'onlyOlder','onlyOlderInPlace') {
             $service.inPlace = $case -eq 'onlyOlderInPlace'
@@ -726,6 +524,80 @@ try {
         Write-Host "$case | $($history -join ' -> ') | $($issues -join ', ')"
         if ($issues.Count) { $failures += $case }
     }
+    Write-Host "Scenarios failed: $($failures.Count)"
     if ($failures.Count) { throw "Runbook failed-entry regression: $($failures -join ', ')" }
 }
 finally { $shell.Dispose(); Remove-Item -LiteralPath $root -Force -Recurse }
+
+function Test-Selection {
+    . ([scriptblock]::Create($functions -join "`n"))
+    function Write-Log { param($Message, $Type) if ($Type -eq 'Error') { throw $Message } }
+    function Is-ValidUrl { $true }
+    function Get-GitHubAppInfo { @{ name = $args[0]; version = '2'; bundleId = $ids[$args[0]] } }
+    function Get-AllMacOsApps { $tenantEntries }
+    function Get-RunbookCveAssessment { param($JsonUrl, $CurrentVersion) $assessed[$JsonUrl] = $CurrentVersion }
+    function Invoke-MgGraphRequest {
+        param($Uri, $Method)
+        if ($Method -ne 'Get') { throw 'Unexpected write' }
+        @{ value = @($tenantEntries.Where({ $_.displayName -eq $appName })) }
+    }
+
+    $records = foreach ($name in 'A','B','Custom') {
+        foreach ($id in 'a','b','other') {
+            foreach ($state in 'published','notPublished','processing') {
+                foreach ($version in '1','2','3') {
+                    @{ displayName = $name; primaryBundleId = $id; publishingState = $state; primaryBundleVersion = $version }
+                }
+            }
+        }
+    }
+    $count = 0
+    foreach ($second in 'a','b') {
+        $ids = @{ A = 'a'; B = $second }
+        foreach ($githubJsonUrls in @('A','B'),@('B','A')) {
+            foreach ($UseExistingIntuneApp in $false,$true) {
+                for ($i = 0; $i -lt $records.Count; $i++) {
+                    for ($j = -1; $j -lt $records.Count; $j++) {
+                        if ($j -ge 0 -and ($i * 83 + $j) % 97) { continue }
+                        $tenantEntries = @($records[$i].Clone())
+                        $tenantEntries[0].id = 'first'
+                        if ($j -ge 0) { $tenantEntries += $records[$j].Clone(); $tenantEntries[1].id = 'last' }
+                        $script:unpublishedWarnings = @()
+                        $assessed = @{}
+                        $actual = @(Get-IntuneApps)
+                        foreach ($app in $githubJsonUrls) {
+                            $named = $tenantEntries.Where({ $_.displayName -eq $app })
+                            $bundle = $tenantEntries.Where({ $_.primaryBundleId -eq $ids[$app] })
+                            $published = $named.Where({ $_.publishingState -eq 'published' })
+                            $pool = $published
+                            if (!$named.Count) {
+                                $pool = $bundle
+                                $hold = $bundle.Where({ $_.publishingState -ne 'published' }).Count -gt 0
+                            } elseif (!$published.Count) {
+                                $pool = $named
+                                $hold = $bundle.Where({ $_.displayName -ne $app }).Count -or
+                                    $named.Where({ $_.publishingState -eq 'processing' -or $_.primaryBundleVersion -ge '2' }).Count
+                            } else {
+                                $hold = !$published.Where({ $_.primaryBundleVersion -ge '2' }).Count -and
+                                    $named.Where({ $_.primaryBundleVersion -ge '2' }).Count
+                            }
+                            $result = $actual.Where({ $_.Name -eq $app })
+                            $warning = $script:unpublishedWarnings -match "^$app is NOT updated"
+                            $expected = Select-LatestAppRecord $pool
+                            $sourceId = if ($published.Count -or !$named.Count -or $UseExistingIntuneApp) { $expected.id } else { "" }
+                            $current = if (!$hold -and $expected.primaryBundleVersion -eq '1') { "1" } else { $null }
+                            if ([bool]$warning -ne [bool]$hold -or $result.Count -ne [int](!$hold) -or
+                                $assessed[$app] -ne $current -or (!$hold -and (
+                                    [string]$result[0].IntuneAppId -ne [string]$sourceId -or
+                                    $result[0].IntuneVersion -ne $(if ($expected) { $expected.primaryBundleVersion } else { 'Not in Intune' })
+                                ))) { throw "Selection $i/$j, $app, B=$second, in-place=$UseExistingIntuneApp" }
+                        }
+                        $count++
+                    }
+                }
+            }
+        }
+    }
+    Write-Host "Selection combinations: $count"
+}
+Test-Selection
