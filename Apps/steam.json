@@ -12,5 +12,7 @@
   "changelog": "https://store.steampowered.com/news/",
   "category": "Other",
   "publisher": "Valve Corporation",
-  "previous_version": "6.1"
+  "previous_version": "6.1",
+  "deprecated": true,
+  "deprecation_reason": "The published file is not a disk image."
 }

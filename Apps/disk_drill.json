@@ -18,5 +18,7 @@
     "appName": "Disk Drill.app",
     "bundleId": "com.cleverfiles.DiskDrill"
   },
-  "sha": "d3a5de37c84d36a92f2f6cd1239d9fb3a4355e36cee5889132bb1ab4093a7471"
+  "sha": "d3a5de37c84d36a92f2f6cd1239d9fb3a4355e36cee5889132bb1ab4093a7471",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -148,6 +148,10 @@ class PublicationTests(unittest.TestCase):
     def test_real_withdrawals_match_collector_and_published_catalog(self):
         from collect_app_info import WITHDRAWN_CASKS
 
+        # Publish only the real catalog, without the synthetic setUp records.
+        for fixture in Path('Apps').glob('*.json'):
+            fixture.unlink()
+
         root = Path(__file__).resolve().parents[1]
         supported = json.loads((root / 'supported_apps.json').read_text())
         expected = []
@@ -156,8 +160,9 @@ class PublicationTests(unittest.TestCase):
             raw = path.read_bytes()
             (Path('Apps') / path.name).write_bytes(raw)
             data = json.loads(raw)
-            if data.get('homebrew_cask') in WITHDRAWN_CASKS:
-                tokens.append(data['homebrew_cask'])
+            token = data.get('homebrew_cask') or data.get('custom_source')
+            if token in WITHDRAWN_CASKS:
+                tokens.append(token)
                 expected.append({'app': path.stem, 'name': data['name']})
                 self.assertNotIn(path.stem, supported)
         self.assertCountEqual(tokens, WITHDRAWN_CASKS.keys())
@@ -166,6 +171,7 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(state['withdrawnApps'], sorted(expected, key=lambda row: row['app']))
         published = json.loads(Path('supported_apps.json').read_text())
         self.assertTrue(all(row['app'] not in published for row in expected))
+        self.assertEqual(published, supported)
 
     @patch.object(publisher, 'withdrawn_tokens', return_value={'example'})
     def test_withdrawals_rebuilt_in_each_scope(self, tokens):

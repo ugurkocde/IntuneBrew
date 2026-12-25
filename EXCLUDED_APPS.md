@@ -27,10 +27,22 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Santa | Temporarily withdrawn. The installer can delay moving the app to its final place, so Intune may not detect it after the installation. |
 | VeraCrypt | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. A folder on the DMG also blocks packaging. |
 | macFUSE | Temporarily withdrawn. Our packaging treats a PKG installer in a DMG as a drag-and-drop app. There is no app with a usable bundle ID or version for detection. |
+| 4K Slideshow Maker, 4K Stogram, 4K Video Downloader, 4K Video to MP3, ABBYY FineReader PDF, Ableton Live Lite, Ableton Live Suite, Android File Transfer | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Axure RP, Binary Ninja, Bitrix24, Boom 3D, Brave, CapCut, DataGraph, Defold | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Disk Drill, DOSBox, Eclipse Installer, Eudic, FileMaker Pro, Floorp browser, Fontlab, Free Download Manager | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Google Ads Editor, Google Web Designer, Guilded, Hopper Disassembler, Hoppscotch, Keybase, Kodi, Lark | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Meld for macOS, Mozilla Firefox Developer Edition, muCommander, Opal Composer, PrusaSlicer, Qobuz, Raspberry Pi Imager, REAPER | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Resilio Sync, Rhinoceros, RoboForm, Royal TSX, Screaming Frog SEO Spider, ShurePlus MOTIV, SigmaOS, SiliconMotion InstantView | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Sonos S2, Stoplight Studio, TeamViewer QuickSupport, Trae, Ungoogled Chromium, Waterfox, WeChat for Mac, XMind | Temporarily withdrawn. Intune detection fails because the catalog version differs from the app version in the published file. |
+| Android NDK, Calmly Writer, CloudCompare, CnCNet: Classic Command & Conquer, Eclipse IDE for Java and DSL Developers, Eclipse IDE for Java EE Developers, Eclipse IDE for PHP Developers, Eclipse Modeling Tools | Temporarily withdrawn. The catalog bundle ID does not belong to the app in the published file. |
+| Jellyfin, KiCad, Kobo, Nektony MacCleaner Pro, Oka Unarchiver, OpenShot Video Editor, Orca Slicer, QuickLook Video | Temporarily withdrawn. The catalog bundle ID does not belong to the app in the published file. |
+| SketchUp, SoundAnchor, Starface | Temporarily withdrawn. The catalog bundle ID does not belong to the app in the published file. |
+| Adobe Creative Cloud, Amazon Music, Backblaze, Box Tools, HMA! VPN, OpenWebStart, SmartBear SoapUI | Temporarily withdrawn. The published file contains an installer but no copy of the app itself. |
+| Claude Code, Steam | Temporarily withdrawn. The published file is not a disk image. |
 | Contexts | Vendor installer fails TLS validation. |
 | jamovi | Vendor installer redirects to an HTML error page. |
 | BusyContacts | Published artifact contains AppleDouble metadata instead of a macOS installer. |
 | Postbox | Vendor installer host cannot be reached. |
 | Real VNC Viewer, CHIRP, Dynalist, fig, Nocturnal, Yubikey Manager, Swifty, Cleartext, Debookee, NotchNook | Homebrew casks were removed; historical records remain deprecated. |
 
-To re-enable an app, resolve its blocker and validate the package and detection metadata. For temporary withdrawals, remove the token from `WITHDRAWN_CASKS` so successful collection clears the deprecation flags. For other exclusions, restore any removed collector URL and clear applicable exclusion flags before publication. No license agreement is accepted automatically.
+To re-enable an app, resolve its blocker and validate the package and detection metadata. For temporary withdrawals, remove the token from `WITHDRAWN_CASKS` so successful collection clears the deprecation flags. For the retired rhino, cncnet and qlvideo casks, also restore a working source. For other exclusions, restore any removed collector URL and clear applicable exclusion flags before publication. No license agreement is accepted automatically.

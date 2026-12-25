@@ -19,5 +19,7 @@
     "appName": "Axure RP 11.app",
     "bundleId": "com.axure.AxureRP11",
     "buildOnlyVersion": "11.0.0.4150"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

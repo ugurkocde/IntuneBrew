@@ -10,5 +10,8 @@
   "sha": "222e3f831ce42ba47a32e96564d44221fd466d35089ebdcb0378492c6be40b10",
   "category": "Utilities",
   "publisher": "CnCNet",
-  "previous_version": "2.1"
+  "previous_version": "2.1",
+  "homebrew_cask": "cncnet",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

@@ -11,5 +11,7 @@
   "sha": "490f16a203f2196e64d562750bd815d1bb3e1ba5a206dcebfd32ecc882dfd554",
   "category": "Utilities",
   "publisher": "Daniel Girardeau-Montaut",
-  "previous_version": "2.13.2"
+  "previous_version": "2.13.2",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

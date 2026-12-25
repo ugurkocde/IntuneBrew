@@ -22,5 +22,7 @@
   },
   "category": "Media",
   "publisher": "ByteDance Pte. Ltd.",
-  "previous_version": "9.5.0.4590"
+  "previous_version": "9.5.0.4590",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

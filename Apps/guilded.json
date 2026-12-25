@@ -18,5 +18,7 @@
     "url": "https://www.guilded.gg/AppBuilds/mac/Guilded-1.0.9329126-release.dmg",
     "appName": "Guilded.app",
     "bundleId": "com.electron.guilded"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

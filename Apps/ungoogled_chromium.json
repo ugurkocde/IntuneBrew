@@ -18,5 +18,7 @@
     "url": "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/157.0.8103.78-1.1/ungoogled-chromium_157.0.8103.78-1.1_arm64-macos.dmg",
     "appName": "Chromium.app",
     "bundleId": "io.ungoogled-software.ungoogled-chromium"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

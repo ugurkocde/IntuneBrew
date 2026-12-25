@@ -11,5 +11,7 @@
   "sha": "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af2280",
   "category": "Design",
   "publisher": "Adobe Inc.",
-  "previous_version": "6.11.1.1.9"
+  "previous_version": "6.11.1.1.9",
+  "deprecated": true,
+  "deprecation_reason": "The published file contains an installer but no copy of the app itself."
 }

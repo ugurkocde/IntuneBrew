@@ -87,6 +87,23 @@ class ServedChecksumTests(unittest.TestCase):
             synology-drive teamviewer-host tenable-nessus-agent veracrypt virtualbox zulu
         """.split())
         self.assertEqual(len(expected), 25)
+        additions = set("""
+            4k-slideshow-maker 4k-stogram 4k-video-downloader 4k-video-to-mp3 abbyy-finereader-pdf
+            ableton-live-lite ableton-live-suite adobe-creative-cloud amazon-music android-file-transfer
+            android-ndk axure-rp backblaze binary-ninja-free bitrix24 boom-3d box-tools brave-browser
+            calmly-writer capcut claude-code cloudcompare cncnet datagraph defold disk-drill dosbox eclipse-dsl
+            eclipse-installer eclipse-jee eclipse-modeling eclipse-php eudic filemaker-pro
+            firefox@developer-edition floorp fontlab free-download-manager google-ads-editor google-web-designer
+            guilded hma-vpn hopper-disassembler hoppscotch instantview jellyfin keybase kicad kobo kodi lark
+            maccleaner-pro meld mucommander oka-unarchiver opal-composer openshot-video-editor openwebstart
+            orcaslicer prusaslicer qlvideo qobuz raspberry-pi-imager reaper resilio-sync rhino roboform
+            royal-tsx screaming-frog-seo-spider shureplus-motiv sigmaos sketchup soapui sonos soundanchor
+            starface steam stoplight-studio teamviewer-quicksupport trae ungoogled-chromium waterfox wechat
+            xmind
+        """.split())
+        self.assertEqual(len(additions), 84)
+        self.assertTrue(expected.isdisjoint(additions))
+        expected.update(additions)
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
         def withdrawn(urls):
@@ -95,7 +112,8 @@ class ServedChecksumTests(unittest.TestCase):
         regular = withdrawn(c.homebrew_cask_urls)
         dmg = withdrawn(c.pkg_in_dmg_urls)
         pkg = withdrawn(c.pkg_in_pkg_urls)
-        self.assertCountEqual([data["token"] for data in regular + dmg + pkg], expected)
+        self.assertCountEqual([data["token"] for data in regular + dmg + pkg],
+                              expected - {"rhino", "cncnet", "qlvideo", "starface"})
         paths = {data["token"]: self.write_prior(data) for data in regular + dmg + pkg}
         self.write_prior(self.cask("healthy"))
         for _ in range(2):
@@ -109,6 +127,74 @@ class ServedChecksumTests(unittest.TestCase):
                 self.assertEqual(data["deprecation_reason"], c.WITHDRAWN_CASKS[token])
             publish_catalog.publish()
             self.assertEqual(list(json.loads(Path("supported_apps.json").read_text())), ["healthy"])
+
+    def test_measured_withdrawals_survive_scheduled_collection(self):
+        root = Path(__file__).resolve().parents[1]
+        reasons = {}
+        for key in """
+            4k_slideshow_maker 4k_stogram 4k_video_downloader 4k_video_to_mp3 abbyy_finereader_pdf
+            ableton_live_lite ableton_live_suite android_file_transfer axure_rp binary_ninja bitrix24 boom_3d
+            brave capcut datagraph defold disk_drill dosbox eclipse_installer eudic filemaker_pro floorp_browser
+            fontlab free_download_manager google_ads_editor google_web_designer guilded hopper_disassembler
+            hoppscotch keybase kodi lark meld_for_macos mozilla_firefox_developer_edition mucommander
+            opal_composer prusaslicer qobuz raspberry_pi_imager reaper resilio_sync rhinoceros roboform
+            royal_tsx screaming_frog_seo_spider shureplus_motiv sigmaos siliconmotion_instantview sonos_s2
+            stoplight_studio teamviewer_quicksupport trae ungoogled_chromium waterfox wechat_for_mac xmind
+        """.split():
+            reasons[key] = c.WRONG_APP_VERSION
+        for key in """
+            android_ndk calmly_writer cloudcompare cncnet_classic_command__conquer
+            eclipse_ide_for_java_and_dsl_developers eclipse_ide_for_java_ee_developers
+            eclipse_ide_for_php_developers eclipse_modeling_tools jellyfin kicad kobo nektony_maccleaner_pro
+            oka_unarchiver openshot_video_editor orca_slicer quicklook_video sketchup soundanchor starface
+        """.split():
+            reasons[key] = c.WRONG_BUNDLE_ID
+        for key in """
+            adobe_creative_cloud amazon_music backblaze box_tools hma_vpn openwebstart smartbear_soapui
+        """.split():
+            reasons[key] = c.INSTALLER_ONLY
+        for key in """
+            claude_code steam
+        """.split():
+            reasons[key] = c.NOT_DISK_IMAGE
+        self.assertEqual(len(reasons), 84)
+        tokens = set()
+        for key, reason in reasons.items():
+            path = Path("Apps", key + ".json")
+            path.write_bytes((root / path).read_bytes())
+            data = json.loads(path.read_text())
+            self.assertTrue(data["deprecated"], key)
+            self.assertEqual(data["deprecation_reason"], reason, key)
+            token = data.get("homebrew_cask") or data["custom_source"]
+            self.assertEqual(c.WITHDRAWN_CASKS[token], reason, key)
+            tokens.add(token)
+            if token not in {"rhino", "cncnet", "qlvideo", "starface"}:
+                # The first collection must withdraw an active or previously held record.
+                del data["deprecated"], data["deprecation_reason"]
+                path.write_text(json.dumps(data, indent=2))
+        self.assertEqual(len(tokens), 84)
+        self.assertTrue({"rhino", "cncnet", "qlvideo", "starface"} <= tokens)
+        regular = [self.cask(c.get_cask_token(url)) for url in c.homebrew_cask_urls
+                   if c.get_cask_token(url) in tokens]
+        self.assertEqual(len(regular), 80)
+        starface = ".github/scripts/scrapers/starface.sh"
+        self.assertIn(starface, c.custom_scrapers)
+        self.write_prior(self.cask("healthy"))
+        for _ in range(2):
+            with (self.collector(regular, event="schedule") as download,
+                  patch.object(c, "custom_scrapers", [starface]),
+                  patch.object(c.subprocess, "run") as run):
+                c.main()
+                run.assert_not_called()
+                download.assert_not_called()
+            self.assertEqual(self.report()["failures"], [])
+            state, _ = publish_catalog.publish()
+            self.assertEqual(state["failedApps"], [])
+            self.assertCountEqual([row["app"] for row in state["withdrawnApps"]], reasons.keys())
+            self.assertEqual(list(json.loads(Path("supported_apps.json").read_text())), ["healthy"])
+            for key in reasons:
+                path = Path("Apps", key + ".json")
+                self.assertEqual(path.read_bytes(), (root / path).read_bytes(), key)
 
     def test_reenabled_pkg_only_dmg_is_held(self):
         data = self.cask("chronosync")

@@ -18,5 +18,7 @@
     "url": "https://dl.4kdownload.com/app/4kslideshowmaker_2.0.1.dmg",
     "appName": "4K Slideshow Maker.app",
     "bundleId": "com.openmedia.4kslideshowmaker"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

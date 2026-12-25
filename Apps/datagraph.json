@@ -18,5 +18,7 @@
     "appName": "DataGraph.app",
     "bundleId": "com.visualdatatools.datagraph"
   },
-  "sha": "780e900a245673570e191aa2f84d7ad860c83bb61adfd79de2a6d62826f8ac1f"
+  "sha": "780e900a245673570e191aa2f84d7ad860c83bb61adfd79de2a6d62826f8ac1f",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

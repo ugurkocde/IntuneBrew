@@ -18,5 +18,7 @@
     "url": "https://github.com/raspberrypi/rpi-imager/releases/download/v2.0.12/rpi-imager-v2.0.12.dmg",
     "appName": "Raspberry Pi Imager.app",
     "bundleId": "com.raspberrypi.rpi-imager"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -18,5 +18,7 @@
     "url": "https://gitlab.com/api/v4/projects/51547804/packages/generic/meld_macos/3.22.3+105/Meld-3.22.3+105_arm64.dmg",
     "appName": "Meld.app",
     "bundleId": "org.gnome.Meld"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

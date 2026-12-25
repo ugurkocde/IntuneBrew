@@ -11,5 +11,7 @@
   "category": "Productivity",
   "publisher": "Box, Inc.",
   "previous_version": "4.33",
-  "sha": "6edc291fea06144301b629be82b920747cd47e14e734c4aab9dac0f94568864b"
+  "sha": "6edc291fea06144301b629be82b920747cd47e14e734c4aab9dac0f94568864b",
+  "deprecated": true,
+  "deprecation_reason": "The published file contains an installer but no copy of the app itself."
 }

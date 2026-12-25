@@ -18,5 +18,7 @@
     "url": "https://www.siliconmotion.com/downloads/macOS_InstantView_V3.24R0004.dmg",
     "appName": "macOS InstantView.app",
     "bundleId": "com.SMI-Inc.InstantView"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -18,5 +18,7 @@
     "url": "https://mirrors.kodi.tv/releases/osx/arm64/kodi-21.3-Omega-arm64.dmg",
     "appName": "Kodi.app",
     "bundleId": "org.xbmc.kodi"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

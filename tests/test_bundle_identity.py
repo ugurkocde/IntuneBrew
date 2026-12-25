@@ -458,6 +458,9 @@ class ScopedIdentityPublicationTests(unittest.TestCase):
                 self.assertEqual(c.requested_identity_tokens(), set())
 
     def test_requested_cask_is_inspected_before_budget_and_survives_scoped_publication_twice(self):
+        # Exercise scoped inspection with the fixture cask re-enabled.
+        self.enterContext(patch.dict(c.WITHDRAWN_CASKS))
+        c.WITHDRAWN_CASKS.pop('raspberry-pi-imager', None)
         import contextlib
         import importlib
         import os

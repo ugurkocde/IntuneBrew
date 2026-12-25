@@ -11,5 +11,7 @@
   "sha": "1d4ee0a26649559b257616255f1efbfbf4094ebd3fe493bb72cf7a5a6a8ec742",
   "category": "Design",
   "publisher": "KiCad Project",
-  "previous_version": "10.0.9"
+  "previous_version": "10.0.9",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

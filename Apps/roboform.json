@@ -11,5 +11,7 @@
   "category": "Security",
   "publisher": "Siber Systems, Inc.",
   "previous_version": "9.9.5",
-  "sha": "4af7cd8be961e2843a5f2cdaff137a44183348133f9c59c852b40012c93c610e"
+  "sha": "4af7cd8be961e2843a5f2cdaff137a44183348133f9c59c852b40012c93c610e",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

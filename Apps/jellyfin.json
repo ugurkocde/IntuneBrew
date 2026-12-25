@@ -12,5 +12,7 @@
   "changelog": "https://github.com/jellyfin/jellyfin/releases",
   "category": "Media",
   "publisher": "The Jellyfin Project",
-  "previous_version": "12.4"
+  "previous_version": "12.4",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

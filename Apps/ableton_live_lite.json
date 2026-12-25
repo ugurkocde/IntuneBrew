@@ -11,5 +11,7 @@
   "sha": "cb1defb32b8c8cff28e7c56cc15b675fb7b033fe43270f6776d5ea311902ee27",
   "category": "Media",
   "publisher": "Ableton",
-  "previous_version": "12.4.16"
+  "previous_version": "12.4.16",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

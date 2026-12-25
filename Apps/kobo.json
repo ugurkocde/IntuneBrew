@@ -11,5 +11,7 @@
   "category": "Media",
   "publisher": "Rakuten Kobo",
   "previous_version": "latest",
-  "sha": "a37fea6c84ba218a85e00dd141143df6dd01dfcd665453ec99b0c29e4f6ecd92"
+  "sha": "a37fea6c84ba218a85e00dd141143df6dd01dfcd665453ec99b0c29e4f6ecd92",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

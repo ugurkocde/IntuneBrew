@@ -18,5 +18,7 @@
     "url": "https://github.com/mucommander/mucommander/releases/download/1.6.2-1/muCommander-1.6.2-1-aarch64.dmg",
     "appName": "muCommander.app",
     "bundleId": "com.mucommander.muCommander"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -2947,32 +2947,120 @@ PKG_ONLY_DMG = "Our packaging treats a PKG installer in a DMG as a drag-and-drop
 PKG_ONLY_DMG_VERSION = "Our packaging treats a PKG installer in a DMG as a drag-and-drop app. The catalog version also differs from the app version."
 WRONG_BUNDLE_ID_VERSION = "Our packaging uses a bundle ID and version that do not belong to the app."
 NO_APP_OR_BUNDLE_ID = "Our packaging targets a bundle ID absent from the package, which installs no app."
+WRONG_APP_VERSION = "Intune detection fails because the catalog version differs from the app version in the published file."
+WRONG_BUNDLE_ID = "The catalog bundle ID does not belong to the app in the published file."
+INSTALLER_ONLY = "The published file contains an installer but no copy of the app itself."
+NOT_DISK_IMAGE = "The published file is not a disk image."
 
 WITHDRAWN_CASKS = {
+    "4k-slideshow-maker": WRONG_APP_VERSION,
+    "4k-stogram": WRONG_APP_VERSION,
+    "4k-video-downloader": WRONG_APP_VERSION,
+    "4k-video-to-mp3": WRONG_APP_VERSION,
+    "abbyy-finereader-pdf": WRONG_APP_VERSION,
+    "ableton-live-lite": WRONG_APP_VERSION,
+    "ableton-live-suite": WRONG_APP_VERSION,
     "adguard": PKG_ONLY_DMG_VERSION,
     "adlock": PKG_ONLY_DMG,
+    "adobe-creative-cloud": INSTALLER_ONLY,
     "adobe-digital-editions": "The installer refuses to run on Macs with Apple silicon and macOS 27 or later.",
     "adobe-dng-converter": PKG_ONLY_DMG_VERSION,
+    "amazon-music": INSTALLER_ONLY,
+    "android-file-transfer": WRONG_APP_VERSION,
+    "android-ndk": WRONG_BUNDLE_ID,
     "android-studio": "Intune DMG detection fails because catalog version 2026.2.1.8 differs from bundle version 2026.2.",
+    "axure-rp": WRONG_APP_VERSION,
+    "backblaze": INSTALLER_ONLY,
+    "binary-ninja-free": WRONG_APP_VERSION,
+    "bitrix24": WRONG_APP_VERSION,
+    "boom-3d": WRONG_APP_VERSION,
+    "box-tools": INSTALLER_ONLY,
+    "brave-browser": WRONG_APP_VERSION,
+    "calmly-writer": WRONG_BUNDLE_ID,
+    "capcut": WRONG_APP_VERSION,
     "ccleaner": PKG_ONLY_DMG_VERSION,
     "chronosync": PKG_ONLY_DMG + " The DMG also contains an uninstaller PKG that our packaging could select.",
+    "claude-code": NOT_DISK_IMAGE,
+    "cloudcompare": WRONG_BUNDLE_ID,
+    "cncnet": WRONG_BUNDLE_ID,
+    "datagraph": WRONG_APP_VERSION,
+    "defold": WRONG_APP_VERSION,
+    "disk-drill": WRONG_APP_VERSION,
     "dorico": PKG_ONLY_DMG_VERSION,
+    "dosbox": WRONG_APP_VERSION,
+    "eclipse-dsl": WRONG_BUNDLE_ID,
+    "eclipse-installer": WRONG_APP_VERSION,
+    "eclipse-jee": WRONG_BUNDLE_ID,
+    "eclipse-modeling": WRONG_BUNDLE_ID,
+    "eclipse-php": WRONG_BUNDLE_ID,
+    "eudic": WRONG_APP_VERSION,
+    "filemaker-pro": WRONG_APP_VERSION,
+    "firefox@developer-edition": WRONG_APP_VERSION,
+    "floorp": WRONG_APP_VERSION,
+    "fontlab": WRONG_APP_VERSION,
+    "free-download-manager": WRONG_APP_VERSION,
     "garmin-express": PKG_ONLY_DMG + " Our packaging would select a background service for detection.",
+    "google-ads-editor": WRONG_APP_VERSION,
     "google-earth-pro": PKG_ONLY_DMG_VERSION,
+    "google-web-designer": WRONG_APP_VERSION,
     "gpg-suite": WRONG_BUNDLE_ID_VERSION,
+    "guilded": WRONG_APP_VERSION,
+    "hma-vpn": INSTALLER_ONLY,
+    "hopper-disassembler": WRONG_APP_VERSION,
+    "hoppscotch": WRONG_APP_VERSION,
     "insta360-studio": "Our published package does not contain the app.",
+    "instantview": WRONG_APP_VERSION,
+    "jellyfin": WRONG_BUNDLE_ID,
+    "keybase": WRONG_APP_VERSION,
+    "kicad": WRONG_BUNDLE_ID,
+    "kobo": WRONG_BUNDLE_ID,
+    "kodi": WRONG_APP_VERSION,
+    "lark": WRONG_APP_VERSION,
+    "maccleaner-pro": WRONG_BUNDLE_ID,
     "macfuse": PKG_ONLY_DMG + " There is no app with a usable bundle ID or version for detection.",
+    "meld": WRONG_APP_VERSION,
+    "mucommander": WRONG_APP_VERSION,
+    "oka-unarchiver": WRONG_BUNDLE_ID,
     "omnissa-horizon-client": WRONG_BUNDLE_ID_VERSION,
+    "opal-composer": WRONG_APP_VERSION,
+    "openshot-video-editor": WRONG_BUNDLE_ID,
+    "openwebstart": INSTALLER_ONLY,
     "oracle-jdk": NO_APP_OR_BUNDLE_ID,
+    "orcaslicer": WRONG_BUNDLE_ID,
     "orka": NO_APP_OR_BUNDLE_ID,
     "packages": PKG_ONLY_DMG,
+    "prusaslicer": WRONG_APP_VERSION,
+    "qlvideo": WRONG_BUNDLE_ID,
+    "qobuz": WRONG_APP_VERSION,
+    "raspberry-pi-imager": WRONG_APP_VERSION,
+    "reaper": WRONG_APP_VERSION,
+    "resilio-sync": WRONG_APP_VERSION,
+    "rhino": WRONG_APP_VERSION,
+    "roboform": WRONG_APP_VERSION,
+    "royal-tsx": WRONG_APP_VERSION,
     "santa": "The installer can delay moving the app to its final place, so Intune may not detect it after the installation.",
+    "screaming-frog-seo-spider": WRONG_APP_VERSION,
+    "shureplus-motiv": WRONG_APP_VERSION,
+    "sigmaos": WRONG_APP_VERSION,
     "simplysign": WRONG_BUNDLE_ID_VERSION,
+    "sketchup": WRONG_BUNDLE_ID,
+    "soapui": INSTALLER_ONLY,
+    "sonos": WRONG_APP_VERSION,
+    "soundanchor": WRONG_BUNDLE_ID,
+    "starface": WRONG_BUNDLE_ID,
+    "steam": NOT_DISK_IMAGE,
+    "stoplight-studio": WRONG_APP_VERSION,
     "synology-drive": PKG_ONLY_DMG_VERSION,
     "teamviewer-host": PKG_ONLY_DMG_VERSION,
+    "teamviewer-quicksupport": WRONG_APP_VERSION,
     "tenable-nessus-agent": PKG_ONLY_DMG,
+    "trae": WRONG_APP_VERSION,
+    "ungoogled-chromium": WRONG_APP_VERSION,
     "veracrypt": PKG_ONLY_DMG + " A folder on the DMG also blocks packaging.",
     "virtualbox": PKG_ONLY_DMG,
+    "waterfox": WRONG_APP_VERSION,
+    "wechat": WRONG_APP_VERSION,
+    "xmind": WRONG_APP_VERSION,
     "zulu": PKG_ONLY_DMG + " The PKG installs no app.",
 }
 
@@ -4378,8 +4466,10 @@ def main():
             collection_failures.append({"cask": get_cask_token(url), "stage": "collection"})
             print(f"Error processing PKG in DMG app {url}: {str(e)}")
 
-    # Run custom scrapers and direct-vendor collectors.
-    for scraper in custom_scrapers:
+    # Shell scrapers can overwrite both the app record and the supported index.
+    active_scrapers = [s for s in custom_scrapers
+                       if not isinstance(s, str) or Path(s).stem not in WITHDRAWN_CASKS]
+    for scraper in active_scrapers:
         if scraper is collect_google_chrome:
             try:
                 app_data = collect_google_chrome(apps_folder=apps_folder)
@@ -4413,7 +4503,7 @@ def main():
 
     # After custom scrapers run, calculate hashes for direct downloads
     print("\n📊 Checking custom scraper outputs for missing hashes...")
-    for scraper in custom_scrapers:
+    for scraper in active_scrapers:
         if not isinstance(scraper, str):
             continue
         json_file = os.path.join(apps_folder, os.path.basename(scraper).replace('.sh', '.json'))

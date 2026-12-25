@@ -18,5 +18,7 @@
     "url": "https://content-files.shure.com/Software/shure_plus_motiv_desktop/1-5-4/MOTIV-Desktop-macOS-1.5.4.dmg",
     "appName": "ShurePlus MOTIV.app",
     "bundleId": "com.shure.motiv.desktop"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -11,5 +11,7 @@
   "sha": "f66f3cc9879bdbc829a813a7e7890c62b163a28606b17742aa93426630cc7c64",
   "category": "Utilities",
   "publisher": "SoftFever",
-  "previous_version": "2.5.4"
+  "previous_version": "2.5.4",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

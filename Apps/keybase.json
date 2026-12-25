@@ -19,5 +19,7 @@
     "appName": "Keybase.app",
     "bundleId": "keybase.Electron"
   },
-  "sha": "0a71652de53f04886251879bb51a548c9584d10aec759b228991b34548b7d738"
+  "sha": "0a71652de53f04886251879bb51a548c9584d10aec759b228991b34548b7d738",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

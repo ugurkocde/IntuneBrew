@@ -150,7 +150,7 @@ def publish(scope="all"):
                 continue
             data = load(path, {})
         if data.get("deprecated") or not valid_bundle_id(data) or not valid_package(data):
-            token = data.get("homebrew_cask")
+            token = data.get("homebrew_cask") or data.get("custom_source")
             if tokens and isinstance(token, str) and token in tokens:
                 withdrawn[path.stem] = data.get("name")
             continue

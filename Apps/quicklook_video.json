@@ -10,5 +10,8 @@
   "sha": "f6cc25404868245cfaaf3189f7c4aac227e2298b7b034d44f75985fecee5921a",
   "category": "Media",
   "publisher": "Marginal",
-  "previous_version": "3.05"
+  "previous_version": "3.05",
+  "homebrew_cask": "qlvideo",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

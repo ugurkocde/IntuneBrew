@@ -18,5 +18,7 @@
     "url": "https://dl.4kdownload.com/app/4kvideotomp3_3.0.1.dmg",
     "appName": "4K Video to MP3.app",
     "bundleId": "com.openmedia.4kvideotomp3"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

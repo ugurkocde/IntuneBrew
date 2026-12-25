@@ -18,5 +18,7 @@
     "url": "https://fontlab.s3.amazonaws.com/fontlab-8/8950/FontLab-8-Mac-Install-8950.dmg",
     "appName": "FontLab 8.app",
     "bundleId": "com.fontlab.fontlab8"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

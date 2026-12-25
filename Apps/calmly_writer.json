@@ -22,5 +22,7 @@
   },
   "category": "Productivity",
   "publisher": "Calmly Writer",
-  "previous_version": "2.0.66"
+  "previous_version": "2.0.66",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }
