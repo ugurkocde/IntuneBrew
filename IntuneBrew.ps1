@@ -139,7 +139,7 @@ Version 0.3.7: Fix Parse Errors
 
 #>
 param(
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 0)]
     [string[]]$Upload,
     
     [Parameter(Mandatory = $false)]
@@ -160,31 +160,31 @@ param(
     [Parameter(Mandatory = $false)]
     [switch]$CopyAssignments,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 1)]
     [string]$PreInstallScriptPath,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 2)]
     [string]$PostInstallScriptPath,
 
     [Parameter(Mandatory = $false)]
     [switch]$UseExistingIntuneApp,
 
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 3)]
     [string]$ConfigFile,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 4)]
     [string]$AppNamePrefix,
 
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 5)]
     [string]$AppNameSuffix,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 6)]
     [string]$Search,
     
     [Parameter(Mandatory = $false)]
     [switch]$PreserveAssignments,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 7)]
     [string]$BulkUpload,
     
     [Parameter(Mandatory = $false)]
@@ -193,7 +193,7 @@ param(
     [Parameter(Mandatory = $false)]
     [switch]$IgnoreVersionDetection,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 8)]
     [string]$LocalJsonDirectory,
 
     [Parameter(Mandatory = $false)]
