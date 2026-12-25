@@ -1525,6 +1525,11 @@ function Get-AllMacOsApps {
 
 function Get-IntuneApps {
     $intuneApps = @()
+    $isPublished = {
+        if ($_ -is [System.Collections.IDictionary]) { $hasState = $_.Contains('publishingState') }
+        else { $hasState = $null -ne $_.PSObject.Properties['publishingState'] }
+        !$hasState -or $_.publishingState -eq 'published'
+    }
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
 
@@ -1554,12 +1559,55 @@ function Get-IntuneApps {
 
         try {
             $response = Invoke-MgGraphRequest -Uri $intuneQueryUri -Method Get
-            if ($response.value.Count -gt 0) {
-                # Find the latest version among potentially multiple entries
-                $latestAppEntry = Select-LatestAppRecord $response.value
+            $named = @()
+            if ($response.value.Count) { $named = @($response.value) }
+            $published = @($named | Where-Object $isPublished)
+            $bundleMatches = @()
+            if (!$published.Count -and $appInfo.bundleId) {
+                $bundleMatches = @(Get-AllMacOsApps | Where-Object {
+                    $_.primaryBundleId -eq $appInfo.bundleId -and $_.id -notin $named.id
+                })
+            }
 
+            # A bundle ID alone cannot identify the intended app when a draft is involved.
+            if ($bundleMatches.Count -and ($named.Count -or @($bundleMatches | Where-Object $isPublished).Count -lt $bundleMatches.Count)) {
+                $reason = if ($named.Count) { "Other entries have the same bundle ID '$($appInfo.bundleId)'." }
+                          else { "Found a match by bundle ID '$($appInfo.bundleId)' only." }
+                $entries = $named + $bundleMatches
+                $details = foreach ($entry in $entries) {
+                    $state = if ($entry.publishingState) { $entry.publishingState } else { 'unknown' }
+                    "'$($entry.displayName)' (entry $($entry.id), version $($entry.primaryBundleVersion), state $state)"
+                }
+                $script:unpublishedWarnings += "$appName is NOT updated. An entry is unpublished. $reason Entries: $($details -join ', '). The Runbook cannot tell which entry to use. Check the entries and assignments in Intune. Wait for any uploads to finish and verify the intended app before making changes."
+                continue
+            }
+
+            if ($named.Count -gt 0) {
+                $candidates = if ($published.Count) { $published } else { $named }
+                $latestAppEntry = Select-LatestAppRecord $candidates
+                if (!$published.Count -or (Is-NewerVersion $appInfo.version $latestAppEntry.primaryBundleVersion)) {
+                    $blocking = @($named | Where-Object {
+                        $_.id -notin $published.id -and (
+                            (!$published.Count -and $_.publishingState -eq 'processing') -or
+                            !(Is-NewerVersion $appInfo.version $_.primaryBundleVersion)
+                        )
+                    })
+                    if ($blocking.Count) {
+                        foreach ($entry in $blocking) {
+                            $message = "$appName is NOT updated. Version $($entry.primaryBundleVersion), entry $($entry.id), state $($entry.publishingState)."
+                            if ($entry.publishingState -eq 'processing') { $message += " Please wait for the next run first." }
+                            if (!$published.Count) { $message += " No published entry was found. The Runbook only updates apps that are already in Intune." }
+                            $message += " Check the entry in Intune. If no other upload of this app is running and the entry is not needed, delete it"
+                            if ($published.Count) { $message += ". The next run will upload again." }
+                            else { $message += " and upload the app again with IntuneBrew.ps1." }
+                            $script:unpublishedWarnings += $message
+                        }
+                        continue
+                    }
+                }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
                 $intuneAppId = $latestAppEntry.id # Get the ID of the latest version
+                if (!$published.Count -and !$UseExistingIntuneApp) { $intuneAppId = $null }
                 $githubVersion = $appInfo.version
 
                 # Check if GitHub version is newer
@@ -1578,11 +1626,6 @@ function Get-IntuneApps {
             else {
                 # Fall back to matching by bundle id so apps that were renamed in Intune
                 # or uploaded with a name prefix are still detected (Issue #217)
-                $bundleMatches = @()
-                if ($appInfo.bundleId) {
-                    $bundleMatches = @(Get-AllMacOsApps | Where-Object { $_.primaryBundleId -eq $appInfo.bundleId })
-                }
-
                 if ($bundleMatches.Count -gt 0) {
                     $latestAppEntry = Select-LatestAppRecord $bundleMatches
                     $intuneVersion = $latestAppEntry.primaryBundleVersion
@@ -1715,7 +1758,16 @@ function Is-NewerVersion($githubVersion, $intuneVersion) {
 
 # Retrieve Intune app versions
 Write-Log "Fetching current Intune app versions..."
+$script:unpublishedWarnings = @()
 $intuneAppVersions = Get-IntuneApps
+foreach ($message in $script:unpublishedWarnings) { Write-Log $message -Type "Warning" }
+
+function Write-SkippedUpdateSummary {
+    if ($script:unpublishedWarnings.Count) {
+        Write-Log "Apps not updated because of unpublished entries:" -Type "Warning"
+        foreach ($message in $script:unpublishedWarnings) { Write-Log $message -Type "Warning" }
+    }
+}
 
 # Show the overview table using Write-Log
 Write-Log "----------------------------------------"
@@ -1727,7 +1779,8 @@ $updatesAvailable = $intuneAppVersions | Where-Object {
 }
 
 if ($updatesAvailable.Count -eq 0) {
-    Write-Log "No updates available for any installed applications."
+    if ($script:unpublishedWarnings.Count) { Write-SkippedUpdateSummary }
+    else { Write-Log "No updates available for any installed applications." }
     Write-Log "Exiting..."
     Disconnect-MgGraph > $null 2>&1
     exit 0
@@ -1760,7 +1813,8 @@ $appsToUpload = @($intuneAppVersions | Where-Object {
 })
 
 if ($appsToUpload.Count -eq 0) {
-    Write-Log "`nAll apps are up-to-date. No uploads necessary." -Type "Info"
+    if ($script:unpublishedWarnings.Count) { Write-SkippedUpdateSummary }
+    else { Write-Log "`nAll apps are up-to-date. No uploads necessary." -Type "Info" }
     Disconnect-MgGraph > $null 2>&1
     Write-Log "Disconnected from Microsoft Graph." -Type "Info"
     exit 0
@@ -1796,6 +1850,7 @@ $assignmentsFound = $false # Flag to track if any assignments were found
 if ($copyAssignments -and $updatableApps.Length -gt 0) {
     Write-Log "`nChecking assignments for apps to be updated..." -Type "Info"
     foreach ($updApp in $updatableApps) {
+        if (!$updApp.IntuneAppId) { continue }
         try {
             $assignments = @(Get-IntuneAppAssignments -AppId $updApp.IntuneAppId)
         }
@@ -1909,6 +1964,8 @@ function Remove-PendingAppDirectories {
 foreach ($app in $appsToUpload) {
     $remainingApps--
     $appHandled = $false
+    $createdAppId = $null
+    $safeToDelete = $true
     $appDirectory = $null
     try {
         # Clear memory before processing each app to prevent Azure sandbox suspension (Issue #45)
@@ -2036,6 +2093,7 @@ foreach ($app in $appsToUpload) {
             $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
             $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($newAppPayload | ConvertTo-Json -Depth 10) -ErrorAction Stop
             $intuneAppId = $newApp.id
+            $createdAppId = $newApp.id
             Write-Log "App created successfully (ID: $intuneAppId)"
         }
 
@@ -2113,6 +2171,8 @@ foreach ($app in $appsToUpload) {
             fileEncryptionInfo = $fileEncryptionInfo
         }
         $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
+        # Once a commit is sent, only an explicit final refusal permits cleanup.
+        $safeToDelete = $false
         Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
 
         $retryCount = 0
@@ -2122,6 +2182,7 @@ foreach ($app in $appsToUpload) {
             $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
             $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
             if ($fileStatus.uploadState -in "commitFileFailed", "commitFileTimedOut") {
+                if ($fileStatus.uploadState -eq "commitFileFailed" -and $retryCount -eq ($maxRetries - 1)) { break }
                 $commitResponse = Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
                 $retryCount++
             }
@@ -2131,6 +2192,7 @@ foreach ($app in $appsToUpload) {
             Write-Log "✅ File committed successfully" -Type "Info"
         }
         else {
+            $safeToDelete = $fileStatus.uploadState -eq "commitFileFailed"
             Write-Log "Failed to commit file after $maxRetries attempts." -Type "Error"
             throw "Failed to commit file after $maxRetries attempts for $($app.Name)"
         }
@@ -2254,6 +2316,18 @@ foreach ($app in $appsToUpload) {
     catch {
         $uploadFailures += $app.Name
         Write-Log "Critical error processing $($app.Name): $_" -Type "Error"
+        if ($createdAppId -and !$UseExistingIntuneApp -and $safeToDelete) {
+            try {
+                Invoke-MgGraphRequest -Method DELETE -Uri "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$createdAppId" -ErrorAction Stop
+                Write-Log "Deleted incomplete entry $createdAppId for $($app.Name)."
+            }
+            catch {
+                Write-Log "Failed to delete entry $createdAppId for $($app.Name). The entry may still be in Intune. $_" -Type "Warning"
+            }
+        }
+        elseif ($createdAppId -and !$UseExistingIntuneApp) {
+            Write-Log "Kept entry $createdAppId for $($app.Name) (version $($app.GitHubVersion)). Intune may already have accepted the file. The next run checks this entry." -Type "Warning"
+        }
         Write-Log "Moving to next application..." -Type "Info"
         $appHandled = $true
         continue
@@ -2285,7 +2359,8 @@ if ($script:assignmentWarnings.Count) {
 if ($uploadFailures.Count) {
     Write-Log "Failed uploads: $($uploadFailures -join ', ')." -Type "Error"
 }
-elseif (!$script:assignmentWarnings.Count) {
+if ($script:unpublishedWarnings.Count) { Write-SkippedUpdateSummary }
+elseif (!$uploadFailures.Count -and !$script:assignmentWarnings.Count) {
     Write-Log "All operations completed successfully!"
 }
 Write-Log "Disconnecting from Microsoft Graph"
