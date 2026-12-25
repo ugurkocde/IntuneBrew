@@ -36,6 +36,12 @@ def response(status=200, kind='application/octet-stream', body=BODY):
 
 
 class EclipseTests(unittest.TestCase):
+    def setUp(self):
+        # Exercise mirror validation after these casks are re-enabled.
+        self.enterContext(patch.dict(C.WITHDRAWN_CASKS))
+        for token in ("eclipse-jee", "eclipse-modeling"):
+            C.WITHDRAWN_CASKS.pop(token, None)
+
     def tearDown(self):
         C.cask_cache.clear()
         self.assertEqual(signal.getitimer(signal.ITIMER_REAL), (0, 0))

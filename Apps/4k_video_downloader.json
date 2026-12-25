@@ -18,5 +18,7 @@
     "url": "https://dl.4kdownload.com/app/4kvideodownloader_4.33.5_x64.dmg",
     "appName": "4K Video Downloader.app",
     "bundleId": "com.openmedia.4kvideodownloader"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -18,5 +18,7 @@
     "url": "https://download.screamingfrog.co.uk/products/seo-spider/ScreamingFrogSEOSpider-25.2-aarch64.dmg",
     "appName": "Screaming Frog SEO Spider.app",
     "bundleId": "uk.co.screamingfrog.seo.spider"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

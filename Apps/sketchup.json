@@ -11,5 +11,7 @@
   "sha": "b014e2286ce7198dfc470c8da3ff67c691bffff2c4ae4c1bdbea3c0081fa5c2c",
   "category": "Design",
   "publisher": "Trimble Inc.",
-  "previous_version": "2027.0.300.211"
+  "previous_version": "2027.0.300.211",
+  "deprecated": true,
+  "deprecation_reason": "The catalog bundle ID does not belong to the app in the published file."
 }

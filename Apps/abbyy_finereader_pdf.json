@@ -18,5 +18,7 @@
     "appName": "ABBYY FineReader PDF.app",
     "bundleId": "com.abbyy.FineReader"
   },
-  "sha": "f837b1213f105f539c7d8d248351297dcba78eb77e65a1c3f2ac82b6ddac66d8"
+  "sha": "f837b1213f105f539c7d8d248351297dcba78eb77e65a1c3f2ac82b6ddac66d8",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

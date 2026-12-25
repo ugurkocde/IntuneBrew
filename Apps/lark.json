@@ -18,5 +18,7 @@
     "url": "https://sf16-sg.larksuitecdn.com/obj/lark-version-sg/6abb37f8/Lark-darwin_arm64-8.6.18-signed.dmg",
     "appName": "LarkSuite.app",
     "bundleId": "com.larksuite.larkApp"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

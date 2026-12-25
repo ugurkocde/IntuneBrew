@@ -18,5 +18,7 @@
     "appName": "Free Download Manager.app",
     "bundleId": "org.freedownloadmanager.fdm6"
   },
-  "sha": "fdfd221db0abb2fec3f455e4ba2744be1357d859cd0f0a1510e8e7c47e9fdf3f"
+  "sha": "fdfd221db0abb2fec3f455e4ba2744be1357d859cd0f0a1510e8e7c47e9fdf3f",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

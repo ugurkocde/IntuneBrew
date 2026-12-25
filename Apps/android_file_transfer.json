@@ -18,5 +18,7 @@
     "url": "https://dl.google.com/dl/androidjumper/mtp/5071136/androidfiletransfer.dmg",
     "appName": "Android File Transfer.app",
     "bundleId": "com.google.android.mtpviewer"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

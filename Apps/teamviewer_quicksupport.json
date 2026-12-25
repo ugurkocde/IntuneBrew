@@ -12,5 +12,7 @@
   "category": "Utilities",
   "publisher": "TeamViewer GmbH",
   "previous_version": "15",
-  "sha": "bdb539ae6e07f5effa7f7d352f04af562fbdcf1729df2d570093a5f4178ac711"
+  "sha": "bdb539ae6e07f5effa7f7d352f04af562fbdcf1729df2d570093a5f4178ac711",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

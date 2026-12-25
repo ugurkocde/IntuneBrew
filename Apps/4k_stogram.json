@@ -18,5 +18,7 @@
     "url": "https://dl.4kdownload.com/app/4kstogram_4.9.0_arm64.dmg",
     "appName": "4K Stogram.app",
     "bundleId": "com.openmedia.4kstogram"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

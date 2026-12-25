@@ -11,5 +11,7 @@
   "category": "Developer Tools",
   "publisher": "Defold Foundation",
   "previous_version": "1.14.0",
-  "sha": "baf9befea2032042d52b1fbb3576bba19944bca1fb1e5d5b24119f9f196625b5"
+  "sha": "baf9befea2032042d52b1fbb3576bba19944bca1fb1e5d5b24119f9f196625b5",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -18,5 +18,7 @@
     "appName": "Boom 3D.app",
     "bundleId": "com.globaldelight.Boom3D"
   },
-  "sha": "dcdcf70fb9b302d6d87f90021e06e7c8415d7c846ef61323c08519e850dc351b"
+  "sha": "dcdcf70fb9b302d6d87f90021e06e7c8415d7c846ef61323c08519e850dc351b",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

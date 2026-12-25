@@ -18,5 +18,7 @@
     "url": "https://cdn1.waterfox.net/waterfox/releases/6.7.9/Darwin_x86_64-aarch64/Waterfox%206.7.9.dmg",
     "appName": "Waterfox.app",
     "bundleId": "net.waterfox.waterfox"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

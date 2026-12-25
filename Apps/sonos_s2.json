@@ -18,5 +18,7 @@
     "url": "https://update-software.sonos.com/software/vHbjDs9q4X/Sonos_90.0-82050.dmg",
     "appName": "Sonos.app",
     "bundleId": "com.sonos.macController2"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

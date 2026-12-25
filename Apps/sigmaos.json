@@ -18,5 +18,7 @@
     "url": "https://releases.sigmaos.com/SigmaOS-1.19.0.4.dmg",
     "appName": "SigmaOS.app",
     "bundleId": "com.sigmaos.sigmaos.macos"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

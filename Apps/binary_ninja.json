@@ -28,5 +28,7 @@
     "appName": "Binary Ninja.app",
     "bundleId": "com.vector35.binaryninja"
   },
-  "sha": "178fee323f9806b30eefc82e71d850a78b2acd462b790ab549c121c59ea25eea"
+  "sha": "178fee323f9806b30eefc82e71d850a78b2acd462b790ab549c121c59ea25eea",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

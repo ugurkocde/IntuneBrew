@@ -18,5 +18,7 @@
     "url": "https://royaltsx-v6.royalapps.com/updates/royaltsx_6.4.5.1000.dmg",
     "appName": "Royal TSX.app",
     "bundleId": "com.lemonmojo.RoyalTSX.App"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

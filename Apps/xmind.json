@@ -12,5 +12,7 @@
   "changelog": "https://xmind.app/desktop/release-notes/",
   "category": "Productivity",
   "publisher": "XMind Ltd.",
-  "previous_version": "26.05.01107-202609082317"
+  "previous_version": "26.05.01107-202609082317",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

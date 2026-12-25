@@ -18,5 +18,7 @@
     "url": "https://desktop.qobuz.com/releases/darwin/arm64/bigsur/8.3.0-b028/Qobuz.dmg",
     "appName": "Qobuz.app",
     "bundleId": "com.qobuz.desktop"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -18,5 +18,7 @@
     "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.21.2/floorp-macOS-universal.dmg",
     "appName": "Floorp.app",
     "bundleId": "app.floorp.Floorp"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

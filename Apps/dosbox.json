@@ -28,5 +28,7 @@
     "url": "https://downloads.sourceforge.net/dosbox/dosbox/0.74-3/DOSBox-0.74-3-3.dmg",
     "appName": "dosbox.app",
     "bundleId": "com.dosbox.dosbox"
-  }
+  },
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }
