@@ -1,26 +1,12 @@
 {
-  "lastChecked": "2026-12-25T01:00:47.515563Z",
+  "lastChecked": "2026-12-25T02:34:32.240953Z",
   "updates": [
     {
-      "appName": "beekeeper studio",
-      "previousVersion": "6.3.6",
-      "newVersion": "6.3.7",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/beekeeper_studio.png"
-    },
-    {
-      "appName": "claude",
-      "previousVersion": "19.56994.1",
-      "newVersion": "20.3155.1",
-      "changelog": "https://docs.anthropic.com/en/release-notes/claude-apps",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/claude.png"
-    },
-    {
-      "appName": "jetbrains toolbox",
-      "previousVersion": "3.10.1.90348",
-      "newVersion": "3.10.2.90612",
-      "changelog": "https://www.jetbrains.com/toolbox-app/whatsnew/",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/jetbrains_toolbox.png"
+      "appName": "orbstack",
+      "previousVersion": "2.2.5",
+      "newVersion": "2.3.0",
+      "changelog": "https://docs.orbstack.dev/changelog",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/orbstack.png"
     }
   ]
 }

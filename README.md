@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1054-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -711,17 +711,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-25T01:00:47.515563Z*
+*Last checked: 2026-12-25T02:34:32.240953Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| beekeeper studio | 6.3.6 | 6.3.7 |
-| claude | 19.56994.1 | 20.3155.1 |
-| jetbrains toolbox | 3.10.1.90348 | 3.10.2.90612 |
+| orbstack | 2.2.5 | 2.3.0 |
 
-40 app updates could not be published. See [catalog sync status](catalog-sync.json).
+15 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1411,7 +1410,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/opera.png' width='32' height='32'> Opera | 142.0 |
 | <img src='Logos/opera_gx.png' width='32' height='32'> Opera GX | 142.0 |
 | <img src='Logos/optimus_player.png' width='32' height='32'> Optimus Player | 1.5 |
-| <img src='Logos/orbstack.png' width='32' height='32'> OrbStack | 2.2.5 |
+| <img src='Logos/orbstack.png' width='32' height='32'> OrbStack | 2.3.0 |
 | <img src='Logos/orion_browser.png' width='32' height='32'> Orion Browser | 1.1.6 |
 | <img src='Logos/osquery.png' width='32' height='32'> osquery | 5.24.1 |
 | <img src='Logos/outline.png' width='32' height='32'> Outline | 1.12.0 |

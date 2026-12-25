@@ -11,5 +11,12 @@
   "sha": "a0e8841df4861e2250cac5fd602850339420a302d852906840af3a2efd6d8299",
   "category": "Productivity",
   "publisher": "Morgen",
-  "previous_version": "4.7.1"
+  "previous_version": "4.7.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "a0e8841df4861e2250cac5fd602850339420a302d852906840af3a2efd6d8299",
+    "url": "https://download.todesktop.com/210203cqcj00tw1/Morgen%204.7.1%20-%20Build%20261224e672ppsl7-arm64.dmg",
+    "appName": "Morgen.app",
+    "bundleId": "com.todesktop.210203cqcj00tw1"
+  }
 }

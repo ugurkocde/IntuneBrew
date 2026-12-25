@@ -11,5 +11,12 @@
   "sha": "f975372b6330fa7449f7aa7661865ff55c8e59209a319e7ad64baa62d5a4d94b",
   "category": "Productivity",
   "publisher": "QGIS.org",
-  "previous_version": "4.4.1"
+  "previous_version": "4.4.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f975372b6330fa7449f7aa7661865ff55c8e59209a319e7ad64baa62d5a4d94b",
+    "url": "https://download.qgis.org/downloads/macos/pr/qgis_pr_final-4_4_1.dmg",
+    "appName": "QGIS-final-4_4_1.app",
+    "bundleId": "org.qgis.qgis3"
+  }
 }

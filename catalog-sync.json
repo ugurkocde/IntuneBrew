@@ -1,32 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-25T01:00:47.515563Z",
-  "lastFullSyncAt": "2026-12-25T01:00:47.515563Z",
+  "lastPublishedAt": "2026-12-25T02:34:32.240953Z",
+  "lastFullSyncAt": "2026-12-25T02:34:32.240953Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
-    {
-      "app": "ableton_live_lite",
-      "stage": "collection"
-    },
-    {
-      "app": "ableton_live_suite",
-      "stage": "collection"
-    },
     {
       "app": "azure_cli",
       "stage": "packaging"
     },
     {
       "app": "bambu_studio",
-      "stage": "collection"
-    },
-    {
-      "app": "brave",
-      "stage": "collection"
-    },
-    {
-      "app": "capcut",
       "stage": "collection"
     },
     {
@@ -38,23 +22,7 @@
       "stage": "packaging"
     },
     {
-      "app": "defold",
-      "stage": "collection"
-    },
-    {
-      "app": "eclipse_installer",
-      "stage": "collection"
-    },
-    {
       "app": "expandrive",
-      "stage": "collection"
-    },
-    {
-      "app": "filemaker_pro",
-      "stage": "collection"
-    },
-    {
-      "app": "floorp_browser",
       "stage": "collection"
     },
     {
@@ -62,28 +30,8 @@
       "stage": "collection"
     },
     {
-      "app": "google_ads_editor",
-      "stage": "collection"
-    },
-    {
       "app": "grok_build",
       "stage": "bundle ID validation"
-    },
-    {
-      "app": "hopper_disassembler",
-      "stage": "collection"
-    },
-    {
-      "app": "hoppscotch",
-      "stage": "collection"
-    },
-    {
-      "app": "lark",
-      "stage": "collection"
-    },
-    {
-      "app": "mediainfo",
-      "stage": "collection"
     },
     {
       "app": "meetingbar",
@@ -94,31 +42,7 @@
       "stage": "bundle ID validation"
     },
     {
-      "app": "mozilla_firefox_developer_edition",
-      "stage": "collection"
-    },
-    {
-      "app": "prusaslicer",
-      "stage": "collection"
-    },
-    {
-      "app": "qobuz",
-      "stage": "collection"
-    },
-    {
-      "app": "raspberry_pi_imager",
-      "stage": "collection"
-    },
-    {
-      "app": "reaper",
-      "stage": "collection"
-    },
-    {
-      "app": "resilio_sync",
-      "stage": "collection"
-    },
-    {
-      "app": "roboform",
+      "app": "mural",
       "stage": "collection"
     },
     {
@@ -126,19 +50,7 @@
       "stage": "collection"
     },
     {
-      "app": "royal_tsx",
-      "stage": "collection"
-    },
-    {
       "app": "shottr",
-      "stage": "collection"
-    },
-    {
-      "app": "trae",
-      "stage": "collection"
-    },
-    {
-      "app": "ungoogled_chromium",
       "stage": "collection"
     },
     {
@@ -146,29 +58,45 @@
       "stage": "collection"
     },
     {
-      "app": "waterfox",
-      "stage": "collection"
-    },
-    {
       "app": "wazuh_agent",
       "stage": "scraper"
     },
     {
-      "app": "wechat_for_mac",
-      "stage": "collection"
-    },
-    {
       "app": "whispering",
-      "stage": "collection"
-    },
-    {
-      "app": "xmind",
       "stage": "collection"
     }
   ],
-  "appCount": 1138,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51693248704",
+  "appCount": 1054,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51708396832",
   "withdrawnApps": [
+    {
+      "app": "4k_slideshow_maker",
+      "name": "4K Slideshow Maker"
+    },
+    {
+      "app": "4k_stogram",
+      "name": "4K Stogram"
+    },
+    {
+      "app": "4k_video_downloader",
+      "name": "4K Video Downloader"
+    },
+    {
+      "app": "4k_video_to_mp3",
+      "name": "4K Video to MP3"
+    },
+    {
+      "app": "abbyy_finereader_pdf",
+      "name": "ABBYY FineReader PDF"
+    },
+    {
+      "app": "ableton_live_lite",
+      "name": "Ableton Live Lite"
+    },
+    {
+      "app": "ableton_live_suite",
+      "name": "Ableton Live Suite"
+    },
     {
       "app": "adguard",
       "name": "AdGuard"
@@ -176,6 +104,10 @@
     {
       "app": "adlock",
       "name": "AdLock"
+    },
+    {
+      "app": "adobe_creative_cloud",
+      "name": "Adobe Creative Cloud"
     },
     {
       "app": "adobe_digital_editions",
@@ -186,44 +118,240 @@
       "name": "Adobe DNG Converter"
     },
     {
+      "app": "amazon_music",
+      "name": "Amazon Music"
+    },
+    {
+      "app": "android_file_transfer",
+      "name": "Android File Transfer"
+    },
+    {
+      "app": "android_ndk",
+      "name": "Android NDK"
+    },
+    {
       "app": "android_studio",
       "name": "Android Studio"
+    },
+    {
+      "app": "axure_rp",
+      "name": "Axure RP"
     },
     {
       "app": "azul_zulu_java_standard_edition_development_kit",
       "name": "Azul Zulu Java Standard Edition Development Kit"
     },
     {
+      "app": "backblaze",
+      "name": "Backblaze"
+    },
+    {
+      "app": "binary_ninja",
+      "name": "Binary Ninja"
+    },
+    {
+      "app": "bitrix24",
+      "name": "Bitrix24"
+    },
+    {
+      "app": "boom_3d",
+      "name": "Boom 3D"
+    },
+    {
+      "app": "box_tools",
+      "name": "Box Tools"
+    },
+    {
+      "app": "brave",
+      "name": "Brave"
+    },
+    {
+      "app": "calmly_writer",
+      "name": "Calmly Writer"
+    },
+    {
+      "app": "capcut",
+      "name": "CapCut"
+    },
+    {
       "app": "chronosync",
       "name": "ChronoSync"
+    },
+    {
+      "app": "claude_code",
+      "name": "Claude Code"
+    },
+    {
+      "app": "cloudcompare",
+      "name": "CloudCompare"
+    },
+    {
+      "app": "cncnet_classic_command__conquer",
+      "name": "CnCNet: Classic Command & Conquer"
+    },
+    {
+      "app": "datagraph",
+      "name": "DataGraph"
+    },
+    {
+      "app": "defold",
+      "name": "Defold"
+    },
+    {
+      "app": "disk_drill",
+      "name": "Disk Drill"
     },
     {
       "app": "dorico",
       "name": "Dorico"
     },
     {
+      "app": "dosbox",
+      "name": "DOSBox"
+    },
+    {
+      "app": "eclipse_ide_for_java_and_dsl_developers",
+      "name": "Eclipse IDE for Java and DSL Developers"
+    },
+    {
+      "app": "eclipse_ide_for_java_ee_developers",
+      "name": "Eclipse IDE for Java EE Developers"
+    },
+    {
+      "app": "eclipse_ide_for_php_developers",
+      "name": "Eclipse IDE for PHP Developers"
+    },
+    {
+      "app": "eclipse_installer",
+      "name": "Eclipse Installer"
+    },
+    {
+      "app": "eclipse_modeling_tools",
+      "name": "Eclipse Modeling Tools"
+    },
+    {
+      "app": "eudic",
+      "name": "Eudic"
+    },
+    {
+      "app": "filemaker_pro",
+      "name": "FileMaker Pro"
+    },
+    {
+      "app": "floorp_browser",
+      "name": "Floorp browser"
+    },
+    {
+      "app": "fontlab",
+      "name": "Fontlab"
+    },
+    {
+      "app": "free_download_manager",
+      "name": "Free Download Manager"
+    },
+    {
       "app": "garmin_express",
       "name": "Garmin Express"
+    },
+    {
+      "app": "google_ads_editor",
+      "name": "Google Ads Editor"
     },
     {
       "app": "google_earth_pro",
       "name": "Google Earth Pro"
     },
     {
+      "app": "google_web_designer",
+      "name": "Google Web Designer"
+    },
+    {
       "app": "gpg_suite",
       "name": "GPG Suite"
+    },
+    {
+      "app": "guilded",
+      "name": "Guilded"
+    },
+    {
+      "app": "hma_vpn",
+      "name": "HMA! VPN"
+    },
+    {
+      "app": "hopper_disassembler",
+      "name": "Hopper Disassembler"
+    },
+    {
+      "app": "hoppscotch",
+      "name": "Hoppscotch"
     },
     {
       "app": "insta360_studio",
       "name": "Insta360 Studio"
     },
     {
+      "app": "jellyfin",
+      "name": "Jellyfin"
+    },
+    {
+      "app": "keybase",
+      "name": "Keybase"
+    },
+    {
+      "app": "kicad",
+      "name": "KiCad"
+    },
+    {
+      "app": "kobo",
+      "name": "Kobo"
+    },
+    {
+      "app": "kodi",
+      "name": "Kodi"
+    },
+    {
+      "app": "lark",
+      "name": "Lark"
+    },
+    {
       "app": "macfuse",
       "name": "macFUSE"
     },
     {
+      "app": "meld_for_macos",
+      "name": "Meld for macOS"
+    },
+    {
+      "app": "mozilla_firefox_developer_edition",
+      "name": "Mozilla Firefox Developer Edition"
+    },
+    {
+      "app": "mucommander",
+      "name": "muCommander"
+    },
+    {
+      "app": "nektony_maccleaner_pro",
+      "name": "Nektony MacCleaner Pro"
+    },
+    {
+      "app": "oka_unarchiver",
+      "name": "Oka Unarchiver"
+    },
+    {
       "app": "omnissa_horizon_client",
       "name": "Omnissa Horizon Client"
+    },
+    {
+      "app": "opal_composer",
+      "name": "Opal Composer"
+    },
+    {
+      "app": "openshot_video_editor",
+      "name": "OpenShot Video Editor"
+    },
+    {
+      "app": "openwebstart",
+      "name": "OpenWebStart"
     },
     {
       "app": "oracle_java_standard_edition_development_kit",
@@ -232,6 +360,10 @@
     {
       "app": "oracle_virtualbox",
       "name": "Oracle VirtualBox"
+    },
+    {
+      "app": "orca_slicer",
+      "name": "Orca Slicer"
     },
     {
       "app": "orka_cli",
@@ -246,12 +378,92 @@
       "name": "Piriform CCleaner"
     },
     {
+      "app": "prusaslicer",
+      "name": "PrusaSlicer"
+    },
+    {
+      "app": "qobuz",
+      "name": "Qobuz"
+    },
+    {
+      "app": "quicklook_video",
+      "name": "QuickLook Video"
+    },
+    {
+      "app": "raspberry_pi_imager",
+      "name": "Raspberry Pi Imager"
+    },
+    {
+      "app": "reaper",
+      "name": "REAPER"
+    },
+    {
+      "app": "resilio_sync",
+      "name": "Resilio Sync"
+    },
+    {
+      "app": "rhinoceros",
+      "name": "Rhinoceros"
+    },
+    {
+      "app": "roboform",
+      "name": "RoboForm"
+    },
+    {
+      "app": "royal_tsx",
+      "name": "Royal TSX"
+    },
+    {
       "app": "santa",
       "name": "Santa"
     },
     {
+      "app": "screaming_frog_seo_spider",
+      "name": "Screaming Frog SEO Spider"
+    },
+    {
+      "app": "shureplus_motiv",
+      "name": "ShurePlus MOTIV"
+    },
+    {
+      "app": "sigmaos",
+      "name": "SigmaOS"
+    },
+    {
+      "app": "siliconmotion_instantview",
+      "name": "SiliconMotion InstantView"
+    },
+    {
       "app": "simplysign_desktop",
       "name": "SimplySign Desktop"
+    },
+    {
+      "app": "sketchup",
+      "name": "SketchUp"
+    },
+    {
+      "app": "smartbear_soapui",
+      "name": "SmartBear SoapUI"
+    },
+    {
+      "app": "sonos_s2",
+      "name": "Sonos S2"
+    },
+    {
+      "app": "soundanchor",
+      "name": "SoundAnchor"
+    },
+    {
+      "app": "starface",
+      "name": "Starface"
+    },
+    {
+      "app": "steam",
+      "name": "Steam"
+    },
+    {
+      "app": "stoplight_studio",
+      "name": "Stoplight Studio"
     },
     {
       "app": "synology_drive",
@@ -262,38 +474,46 @@
       "name": "TeamViewer Host"
     },
     {
+      "app": "teamviewer_quicksupport",
+      "name": "TeamViewer QuickSupport"
+    },
+    {
       "app": "tenable_nessus_agent",
       "name": "Tenable Nessus Agent"
     },
     {
+      "app": "trae",
+      "name": "Trae"
+    },
+    {
+      "app": "ungoogled_chromium",
+      "name": "Ungoogled Chromium"
+    },
+    {
       "app": "veracrypt",
       "name": "VeraCrypt"
+    },
+    {
+      "app": "waterfox",
+      "name": "Waterfox"
+    },
+    {
+      "app": "wechat_for_mac",
+      "name": "WeChat for Mac"
+    },
+    {
+      "app": "xmind",
+      "name": "XMind"
     }
   ],
   "identityBackfill": {
-    "lastAttempted": "mockoon"
+    "lastAttempted": "calibre"
   },
   "checksumVerification": {
     "verified": {
       "010-editor": {
         "sha": "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a",
         "date": "2026-12-19T00:40:00.465868Z"
-      },
-      "4k-slideshow-maker": {
-        "sha": "4761cf9ebfde489f5aef14a2f6f28064111f0729d15246a97fb06fcde8666e67",
-        "date": "2026-12-19T00:40:01.611589Z"
-      },
-      "4k-stogram": {
-        "sha": "4aa6ff10b55fd46b9eda84ea83cc5e026c9ee376b93bdf7ce832bdc561deb2e3",
-        "date": "2026-12-19T00:40:02.389739Z"
-      },
-      "4k-video-downloader": {
-        "sha": "e16993ebb60f18612fa2444c8b60d95745f14d6fca226a00c5d10eee1fb8d78a",
-        "date": "2026-12-19T00:40:05.776167Z"
-      },
-      "4k-video-to-mp3": {
-        "sha": "3a9b4b9920a712e3e356ea09ca770b8d59c88926ae7a63bd530a2d9682a24a8b",
-        "date": "2026-12-19T00:40:05.957883Z"
       },
       "4k-youtube-to-mp3": {
         "sha": "5bd5f91d66afdca7dba030d8c621d7b3b8f277e1c03e6c2c64ff7fc98d605d3f",
@@ -314,10 +534,6 @@
       "adium": {
         "sha": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
         "date": "2026-12-19T00:41:02.042657Z"
-      },
-      "adobe-creative-cloud": {
-        "sha": "b863dd8bedf952e8bea7b4dbf7c8414aa81e8c5dfe17d154e0fec97f17af2280",
-        "date": "2026-12-19T00:41:15.855482Z"
       },
       "advanced-renamer": {
         "sha": "9206d176272cb72d48a5201a279dde98e6dfbd301d4746c0c5ec3f363cfb91a5",
@@ -362,18 +578,6 @@
       "amazon-chime": {
         "sha": "6db57a44e3db098f46f4ecfb5aa04e0a6e5e8f5fabd609a6fa15d3d89081f234",
         "date": "2026-12-19T00:43:11.646381Z"
-      },
-      "amazon-music": {
-        "sha": "4b89cfaeab9ad5d8b06b5b350d0fc5a409b47dffcaadf9b3ddc21cb56207881f",
-        "date": "2026-12-19T00:43:13.855842Z"
-      },
-      "android-file-transfer": {
-        "sha": "b9249399a351e8146358ff1ddb546c68a63134b780be795ae64e0a4c2258bc61",
-        "date": "2026-12-19T00:43:14.211261Z"
-      },
-      "android-ndk": {
-        "sha": "285f6c877b0bdd3986b4549a0157f9ffcb653cecdf107837c19c8af1ceff37da",
-        "date": "2026-12-19T00:43:27.086194Z"
       },
       "anki": {
         "sha": "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0",
@@ -442,14 +646,6 @@
       "audirvana": {
         "sha": "c1adb7d7efdd67f72ffc0a8819cc5b579ffe32363d0e502e1e7264f79c5792e7",
         "date": "2026-12-20T00:45:16.422593Z"
-      },
-      "axure-rp": {
-        "sha": "5a9e2a9f9c782dcdd6836ff5a1a379a84f9d63e87f14b75d31bb03f148722357",
-        "date": "2026-12-20T00:45:17.149208Z"
-      },
-      "backblaze": {
-        "sha": "49f22e2ec057ba011dab1e53d4fc70f0c6ecc8b9275436b22590ccb165be0d85",
-        "date": "2026-12-20T00:45:19.530861Z"
       },
       "background-music": {
         "sha": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
@@ -591,10 +787,6 @@
         "sha": "dce19872ab6e441aa87544fe184110f60a01a2f653edacc423d24e4707278098",
         "date": "2026-12-20T00:48:02.191560Z"
       },
-      "calmly-writer": {
-        "sha": "68d4901681e4eb908ed34db32ae529bf93cccf1c52e0313482eaa91132006428",
-        "date": "2026-12-20T00:48:03.168855Z"
-      },
       "camtasia": {
         "sha": "edec6254ab6c703c191a839207a92a71a8b96a40f28b9b5c28e0ee2a9eee2234",
         "date": "2026-12-20T00:48:08.545965Z"
@@ -643,10 +835,6 @@
         "sha": "8a35b1ac2043d655f1f0342dc3548e2e083b5fda794726a3d0ac14186b9ed14b",
         "date": "2026-12-21T00:39:37.145235Z"
       },
-      "claude-code": {
-        "sha": "366bea1a9845844a54b928f99fb746a1c1924c3eaceac684b9f601e7a65d5148",
-        "date": "2026-12-21T00:39:38.607543Z"
-      },
       "cleanclip": {
         "sha": "a5e4d694dbd97a1b5371e88bef148dc4e31311bf1f05fdda7693285bdafb088b",
         "date": "2026-12-21T00:39:38.894508Z"
@@ -682,10 +870,6 @@
       "clop": {
         "sha": "806e0ac94f26a8d2103e6b48f11c63b406d4052ce92766e0f640a3e245dbc908",
         "date": "2026-12-23T00:43:04.317946Z"
-      },
-      "cloudcompare": {
-        "sha": "490f16a203f2196e64d562750bd815d1bb3e1ba5a206dcebfd32ecc882dfd554",
-        "date": "2026-12-21T00:40:31.982379Z"
       },
       "cloudflare-warp": {
         "sha": "6e5a3b00be447d5cf64c44ca967fcc522638e07405f38d86814c39eb0056e02d",
@@ -835,10 +1019,6 @@
         "sha": "8b264953a84cafb123db157412b1901a7c09b6fbeb8ab9d8cf7755f1b07b0c6b",
         "date": "2026-12-22T00:26:55.668465Z"
       },
-      "dosbox": {
-        "sha": "83493d149318cb7bfe5d68d98d1cd10b003db2f0519374bf06de285dc0bb2768",
-        "date": "2026-12-22T00:37:47.795342Z"
-      },
       "dotnet-sdk": {
         "sha": "62fb0bbd124526b0cf0310ca91cf0a6654ad7bc35e21a7a94060e28a12b56ca7",
         "date": "2026-12-22T00:37:51.680046Z"
@@ -899,10 +1079,6 @@
         "sha": "a54580b0a36298f0131c04a46b77ff92b9f44f9caf9de2917c12c6463eb01579",
         "date": "2026-12-22T00:38:47.651608Z"
       },
-      "eclipse-dsl": {
-        "sha": "a13e1161ec1a1e37ada6c3ea4b1f2da40b1fc8f1398a79291422e089a2a27ea9",
-        "date": "2026-12-22T00:38:58.381579Z"
-      },
       "eclipse-ide": {
         "sha": "0b1d22be634606b57fa92841abff09ef5ad260b443d2664ba0ef6b6f55ff42f2",
         "date": "2026-12-22T00:39:10.052616Z"
@@ -910,18 +1086,6 @@
       "eclipse-java": {
         "sha": "e797246289b8a4941389dec5f29f25fb56de1462e76c24e73cd694407ccfe158",
         "date": "2026-12-22T00:39:16.440551Z"
-      },
-      "eclipse-jee": {
-        "sha": "36ae108cacfafc51e5be99092f820cd74fb7dcb5f87ce0832a187497476194ac",
-        "date": "2026-12-22T00:39:16.440658Z"
-      },
-      "eclipse-modeling": {
-        "sha": "5b9033219efdf4cdcba346fd212ffc57e165363038ed76dc455291518509948d",
-        "date": "2026-12-22T00:39:16.441167Z"
-      },
-      "eclipse-php": {
-        "sha": "128d9022ba614a3379b6c957e3e4332adc1e906bfb6d2b2f22807a8af5b51bd8",
-        "date": "2026-12-22T00:39:26.488908Z"
       },
       "eclipse-rcp": {
         "sha": "d319dd18e828733e0fe892013ac9cb3789c54c04d3111dae4454e8c2d15a2402",
@@ -1047,10 +1211,6 @@
         "sha": "8d8d95086a5dd44c5263d2c87a942873b79a2ae334be530c0ab110d901b8e41f",
         "date": "2026-12-23T00:45:35.970096Z"
       },
-      "fontlab": {
-        "sha": "7891000fb57e699ed9067905efeee3b09a0e421b857234b12eafe65d06a46562",
-        "date": "2026-12-23T00:45:38.336239Z"
-      },
       "fork": {
         "sha": "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571",
         "date": "2026-12-23T00:45:38.735120Z"
@@ -1142,10 +1302,6 @@
       "granola": {
         "sha": "6ac60dd0db618af9c2ebe2bf49590125f9d3aebdf04cd907d3d906f0aa9a9845",
         "date": "2026-12-23T00:23:55.220521Z"
-      },
-      "guilded": {
-        "sha": "9bc9cf6eba9db14351be4be5cf1f3f1f8f233671645cf5ffa93628d854fc70e6",
-        "date": "2026-12-23T00:47:02.979899Z"
       },
       "handbrake-app": {
         "sha": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
@@ -1239,10 +1395,6 @@
         "sha": "5e8b28bac1b038185ca3da80b53771c9d81d62f97a8ae073280358013129fc62",
         "date": "2026-12-24T00:47:03.716742Z"
       },
-      "instantview": {
-        "sha": "968cd5ca428ad5e754425c3134acbf1b230a8ec41a5de47d5d5a1abbbd81c218",
-        "date": "2026-12-24T00:47:17.162010Z"
-      },
       "intellidock": {
         "sha": "592ce456ddf29f3464c3dcdc530d86be92cadc72afd471d968f0f6fd07125e94",
         "date": "2026-12-24T00:47:17.655775Z"
@@ -1270,10 +1422,6 @@
       "jasp": {
         "sha": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
         "date": "2026-12-24T00:48:14.829425Z"
-      },
-      "jellyfin": {
-        "sha": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
-        "date": "2026-12-24T00:48:16.065454Z"
       },
       "jetbrains-toolbox": {
         "sha": "0d72a7ff4fb1055da7e44e0f0540b8f31fd5e06c7a96d93a4f91a1fbcddccd43",
@@ -1315,10 +1463,6 @@
         "sha": "11bf9c73606df8d3fa7a781e1348258a39801f55b674564f57739ad5c21476f5",
         "date": "2026-12-24T00:48:32.579046Z"
       },
-      "kicad": {
-        "sha": "1d4ee0a26649559b257616255f1efbfbf4094ebd3fe493bb72cf7a5a6a8ec742",
-        "date": "2026-12-24T00:48:43.539030Z"
-      },
       "kiro": {
         "sha": "b1e0686edd3bda3ef867b1f91ae021a5a675554a35b40dc6c815c306afff3c50",
         "date": "2026-12-25T00:33:45.836643Z"
@@ -1326,10 +1470,6 @@
       "kitty": {
         "sha": "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e",
         "date": "2026-12-25T00:33:46.684685Z"
-      },
-      "kodi": {
-        "sha": "4ae19c4d20f41e81c8889302874179c5b8bf1d86bbb3c61b6a7e0d0f2e6cbf22",
-        "date": "2026-12-25T00:33:52.352704Z"
       },
       "krisp": {
         "sha": "d48f1547e153daffc866f719111ef3a0a5b30c547cdb45da219e989fb88392d3",
@@ -1431,10 +1571,6 @@
         "sha": "93dedebb249e12250c798738d50599b60a14d1adcc60a2cf0714ef2d6c1ec2e9",
         "date": "2026-12-25T00:47:13.962316Z"
       },
-      "maccleaner-pro": {
-        "sha": "8c8f0d6c81330a6df8255551c38eaf7c3c3952b73ef3e92f3f3ab5ece945bcfe",
-        "date": "2026-12-25T00:47:15.529163Z"
-      },
       "macdown-3000": {
         "sha": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
         "date": "2026-12-25T00:47:16.115505Z"
@@ -1482,10 +1618,6 @@
       "mega": {
         "sha": "ffefdaf157598e477411650c60528f82aaf36446136344ac61ba5fbfa0f612ab",
         "date": "2026-12-25T00:51:48.196069Z"
-      },
-      "meld": {
-        "sha": "aea65bbe21842e9c2e72c547df996858abbe05b2610c583f5121215556009527",
-        "date": "2026-12-25T00:51:48.745180Z"
       },
       "mellel": {
         "sha": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
@@ -1610,6 +1742,10 @@
       "opera-gx": {
         "sha": "e28cc2ccbe8dc66efd812fb793222517c56989f68c53ab6edd232890f7cf5fc0",
         "date": "2026-12-23T00:28:17.052807Z"
+      },
+      "orbstack": {
+        "sha": "4b18a9b956be7630e0044c593ccaea744351578ce31f7ae51dcc51d1ee91343c",
+        "date": "2026-12-25T02:21:34.972839Z"
       },
       "pale-moon": {
         "sha": "e334bb174a93fb9abd16d04225504c0da785075fee18d49acf8ad9869c7912e7",
@@ -1773,7 +1909,7 @@
       }
     },
     "lastSwept": "mellel",
-    "verifiedCount": 47,
+    "verifiedCount": 3,
     "deferredCount": 0
   }
 }

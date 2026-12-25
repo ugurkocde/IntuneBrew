@@ -11,5 +11,12 @@
   "sha": "b3231e0540dd23928fa2c58e4e8df20ff34eaa28aefc39ad38b55ec9603c99cc",
   "category": "Utilities",
   "publisher": "Motrix Team",
-  "previous_version": "2.7.2"
+  "previous_version": "2.7.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b3231e0540dd23928fa2c58e4e8df20ff34eaa28aefc39ad38b55ec9603c99cc",
+    "url": "https://github.com/agalwood/Motrix/releases/download/v2.7.2/Motrix-2.7.2-arm64.dmg",
+    "appName": "Motrix.app",
+    "bundleId": "app.motrix.native"
+  }
 }

@@ -11,5 +11,12 @@
   "sha": "246cd4661a645277bafa7b4cefd31435eb369212a80723857216d5a55826b16e",
   "category": "Developer Tools",
   "publisher": "EMQ Technologies",
-  "previous_version": "1.14.1"
+  "previous_version": "1.14.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "246cd4661a645277bafa7b4cefd31435eb369212a80723857216d5a55826b16e",
+    "url": "https://github.com/emqx/MQTTX/releases/download/v1.14.1/MQTTX-1.14.1-arm64.dmg",
+    "appName": "MQTTX.app",
+    "bundleId": "com.electron.mqttx"
+  }
 }
