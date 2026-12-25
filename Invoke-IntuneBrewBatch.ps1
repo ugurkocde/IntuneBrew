@@ -59,6 +59,7 @@ $results = @($approved | ForEach-Object -Parallel {
     $started = [DateTime]::UtcNow
     $exitCode = 1
     $assignmentWarning = $false
+    $process = $null
     try {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
         $invocation = Join-Path $directory 'invocation.json'
@@ -66,15 +67,44 @@ $results = @($approved | ForEach-Object -Parallel {
         $parameters.ConfigFile = $tenant.ConfigFile
         @{ ScriptPath = $using:scriptPath; Parameters = $parameters; WorkingDirectory = $directory } |
             ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $invocation
-        # Do not aggregate child output, which may contain tenant or credential details.
-        & $using:executable -NoProfile -NonInteractive -File $using:runner -InvocationPath $invocation 2>$null |
-            ForEach-Object {
-                if ($_ -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
-            }
-        $exitCode = $LASTEXITCODE
+        $start = [Diagnostics.ProcessStartInfo]::new($using:executable)
+        $start.UseShellExecute = $false
+        $folder = (Get-Location -PSProvider FileSystem).ProviderPath
+        if ([IO.Directory]::Exists($folder)) { $start.WorkingDirectory = $folder }
+        foreach ($argument in '-NoProfile', '-NonInteractive', '-File', $using:runner, '-InvocationPath', $invocation) {
+            $start.ArgumentList.Add($argument)
+        }
+        # Undocumented workaround for shared startup profile crashes in parallel children
+        # (PowerShell/PowerShell#26528, dotnet/runtime#121977). Disable multicore JIT only in the child.
+        $start.Environment['DOTNET_MultiCoreJitMinNumCpus'] = '65535'
+        $start.RedirectStandardOutput = $true
+        $start.StandardOutputEncoding = [Console]::OutputEncoding
+        $start.RedirectStandardError = $true
+        $process = [Diagnostics.Process]::Start($start)
+        # Drain both pipes concurrently without retaining private output. Poll so pipeline stop runs finally.
+        $discard = $process.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)
+        while ($true) {
+            $read = $process.StandardOutput.ReadLineAsync()
+            while (-not $read.Wait(100)) {}
+            $line = $read.Result
+            if ($null -eq $line) { break }
+            if ($line -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+        }
+        while (-not $discard.Wait(100)) {}
+        while (-not $process.WaitForExit(100)) {}
+        $exitCode = $process.ExitCode
+        # A child can exit zero before it even starts the runner.
+        if ($exitCode -eq 0 -and -not [IO.File]::Exists((Join-Path $directory '.intunebrew-tenant-complete'))) {
+            $exitCode = 1
+        }
     }
     catch { $exitCode = 1 }
     finally {
+        if ($process) {
+            try { if (-not $process.HasExited) { $process.Kill() } }
+            catch [InvalidOperationException] {} # Exited between the check and Kill.
+            finally { $process.Dispose() }
+        }
         if (Test-Path -LiteralPath $directory) { Remove-Item -LiteralPath $directory -Recurse -Force -ErrorAction SilentlyContinue }
     }
     [PSCustomObject]@{

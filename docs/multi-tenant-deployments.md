@@ -25,6 +25,8 @@ Each tenant runs in a separate PowerShell process with a separate working direct
 
 The command writes `intunebrew-batch-summary.json` (or `-SummaryPath`) containing friendly tenant names, success/failure, exit codes, and duration. Exit code 1 means at least one tenant failed; other tenants still finish. No automatic retries occur because deployment may have partially completed. Check the affected tenant before retrying. Child output is suppressed to keep credentials and tenant details out of aggregate logs; run IntuneBrew directly with the affected configuration for diagnostics. A failed batch is not rolled back across tenants.
 
+A tenant counts as successful only when IntuneBrew runs to completion and returns zero. On macOS and Linux, exit codes 139 or 134 usually indicate that PowerShell itself crashed, so check the affected tenant in Intune before running the deployment again.
+
 Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
 
 If a tenant shows `Assignment warning`, check its app assignments manually in Intune because rerunning the batch does not repeat the copy for an app that is already current.

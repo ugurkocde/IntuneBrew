@@ -8,6 +8,13 @@ try {
     $parameters = $invocation.Parameters
     $global:LASTEXITCODE = 0
     & $invocation.ScriptPath @parameters
-    exit $LASTEXITCODE
+    $exitCode = $LASTEXITCODE
+    try {
+        [IO.File]::WriteAllText((Join-Path $invocation.WorkingDirectory '.intunebrew-tenant-complete'), '')
+    }
+    catch {
+        if ($exitCode -eq 0) { exit 1 }
+    }
+    exit $exitCode
 }
 catch { exit 1 }
