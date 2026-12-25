@@ -5,10 +5,31 @@ if ($ShardIndex -ge $ShardCount) { throw 'Invalid parity shard.' }
 # Committed-only parity is intentional: dirty full or compact feeds must never pass unnoticed.
 $dirty = @(& git -C $root status --porcelain --untracked-files=all -- CVE/ CVE-Holds/ IntuneBrew.ps1 IntuneBrew_Runbook.ps1)
 if ($LASTEXITCODE -ne 0 -or $dirty.Count -ne 0) { throw 'Commit or revert full/compact CVE feed edits before parity testing.' }
-$allFiles = @(Get-ChildItem (Join-Path $root 'CVE/*.json') | Sort-Object Name)
+$allFiles = @(Get-ChildItem (Join-Path $root 'CVE/*.json'))
 if ($allFiles.Count -lt 126) { throw 'The current all-app CVE parity corpus unexpectedly shrank.' }
-$selected = @(); for ($index = 0; $index -lt $allFiles.Count; $index++) {
-    if (($index % $ShardCount) -eq $ShardIndex) { $selected += $allFiles[$index] }
+$selected = $allFiles
+if ($ShardCount -eq 2) {
+    # Compact blob sizes approximate record counts and ignore checkout newline conversion.
+    $sizes = [Collections.Generic.Dictionary[string,long]]::new([StringComparer]::Ordinal)
+    foreach ($line in (& git -C $root ls-tree -l HEAD CVE-Holds/)) {
+        if ($line -cmatch '^\d+ blob [0-9a-f]+ +(\d+)\tCVE-Holds/(.+\.json)$') {
+            $sizes.Add($Matches[2], [long]$Matches[1])
+        }
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot read tracked compact feed sizes.' }
+    # Stable size sort preserves ordinal filename order for ties.
+    [Array]::Sort([string[]]$allFiles.Name, $allFiles, [StringComparer]::Ordinal)
+    foreach ($file in $allFiles) {
+        if (-not $sizes.ContainsKey($file.Name)) { throw 'Missing tracked compact feed size.' }
+    }
+    $loads = @(0L, 0L)
+    $assigned = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($file in ($allFiles | Sort-Object { $sizes[$_.Name] } -Descending -Stable)) {
+        $shard = [int]($loads[0] -gt $loads[1])
+        $loads[$shard] += $sizes[$file.Name]
+        if ($shard -eq $ShardIndex) { [void]$assigned.Add($file.Name) }
+    }
+    $selected = @($allFiles.Where({ $assigned.Contains($_.Name) }))
 }
 
 # Provenance describes published Git blob bytes. A Windows text checkout can use CRLF instead.
@@ -38,13 +59,14 @@ function Get-TrackedCveBytes([string]$Path) {
 $tokens = $null; $errors = $null
 $evaluatorSource = [Text.UTF8Encoding]::new($false, $true).GetString((Get-TrackedCveBytes 'IntuneBrew.ps1'))
 $ast = [Management.Automation.Language.Parser]::ParseInput($evaluatorSource, [ref]$tokens, [ref]$errors)
+$functions = $ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] }, $true)
 foreach ($name in 'Compare-VersionSegments','Get-CveComparableVersion','ConvertTo-CveDataset','Test-CveVersionAffected','Get-CveUpdateImpact') {
-    $definitions = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true))
+    $definitions = @($functions.Where({ $_.Name -eq $name }))
     if ($definitions.Count -ne 1) { throw 'Missing evaluator.' }
     . ([scriptblock]::Create($definitions[0].Extent.Text))
 }
 # This cache is confined to this corpus process. Other regression suites import uncached helpers.
-function Assert-CveMemoPurity($Ast) {
+function Assert-CveMemoPurity($Functions) {
     $pins = @{
         'Compare-VersionSegments' = '02710ef504f97fa8e50e86fa5f92e1edff3fc61d8a4bad579eb629f247b9cdf9'
         'Get-CveComparableVersion' = 'ff1a1281a38fa4255c2fdb2e1a9e8172b06cb21d82594249504204eef170a681'
@@ -52,7 +74,7 @@ function Assert-CveMemoPurity($Ast) {
         'Test-CveVersionAffected' = '791f49c38d644a893a29ac8513c6cde497aa67b2f807e6ff1615d31b7b061443'
     }
     foreach ($name in $pins.Keys) {
-        $definitions = @($Ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true))
+        $definitions = @($functions.Where({ $_.Name -eq $name }))
         if ($definitions.Count -ne 1) { throw 'Memoized helper identity changed; review purity again.' }
         $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($definitions[0].Extent.Text))).ToLowerInvariant()
         if ($digest -cne $pins[$name]) { throw 'Memoized helper changed; review purity again.' }
@@ -66,7 +88,7 @@ function Assert-CveMemoPurity($Ast) {
         }
     }
 }
-Assert-CveMemoPurity $ast
+Assert-CveMemoPurity $functions
 $script:originalCveAffected = ${function:Test-CveVersionAffected}
 $script:originalCveImpact = ${function:Get-CveUpdateImpact}
 $script:cveMemo = [Collections.Generic.Dictionary[object, object]]::new([Collections.Generic.ReferenceEqualityComparer]::Instance)
@@ -165,11 +187,12 @@ try {
     }
 }
 finally { $script:originalCveAffected = $originalHelper; $script:cveMemo.Clear() }
-$definition = @($ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Test-CveVersionAffected' }, $true))[0]
+$definition = @($functions.Where({ $_.Name -eq 'Test-CveVersionAffected' }))[0]
 $changed = $definition.Extent.Text.Replace('return $null', 'return $true')
 $changedSource = $evaluatorSource.Replace($definition.Extent.Text, $changed)
 $changedAst = [Management.Automation.Language.Parser]::ParseInput($changedSource, [ref]$tokens, [ref]$errors)
-$refused = $false; try { Assert-CveMemoPurity $changedAst } catch { $refused = $_.Exception.Message -ceq 'Memoized helper changed; review purity again.' }
+$changedFunctions = $changedAst.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] }, $true)
+$refused = $false; try { Assert-CveMemoPurity $changedFunctions } catch { $refused = $_.Exception.Message -ceq 'Memoized helper changed; review purity again.' }
 if (-not $refused) { throw 'Changed helper purity pin passed.' }
 
 $count = 0; $apps = 0
@@ -195,8 +218,8 @@ foreach ($file in $selected) {
     foreach ($pair in $pairs) {
         foreach ($level in 'Medium','High','Critical') {
             foreach ($ignore in $false,$true) {
-                $left = Get-CveUpdateImpact $pair[0] $pair[1] @($full.vulnerabilities) -HoldLevel $level -IgnoreHold:$ignore
-                $right = Get-CveUpdateImpact $pair[0] $pair[1] @($small.vulnerabilities) -HoldLevel $level -IgnoreHold:$ignore
+                $left = Get-CveUpdateImpact $pair[0] $pair[1] $full.vulnerabilities -HoldLevel $level -IgnoreHold:$ignore
+                $right = Get-CveUpdateImpact $pair[0] $pair[1] $small.vulnerabilities -HoldLevel $level -IgnoreHold:$ignore
                 if ((Get-ImpactSignature $left) -cne (Get-ImpactSignature $right)) { throw ('Compact evaluator mismatch: ' + $file.Name) }
                 $count++
             }
