@@ -61,6 +61,7 @@ Version 0.3.7: Fix Parse Errors
 
 .PARAMETER CopyAssignments
  When used with -UpdateAll or when updating apps interactively, this switch indicates that assignments from the existing app version should be copied to the new version. If omitted, assignments will not be copied automatically (interactive mode will still prompt).
+ Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
  Example: IntuneBrew -UpdateAll -CopyAssignments
 
 .PARAMETER PreInstallScriptPath
@@ -93,6 +94,7 @@ Version 0.3.7: Fix Parse Errors
 
 .PARAMETER PreserveAssignments
  Automatically preserves assignments from the old version when updating apps.
+ Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
  Example: IntuneBrew -UpdateAll -PreserveAssignments
 
 .PARAMETER BulkUpload
@@ -984,7 +986,23 @@ function Get-IntuneAppAssignment {
 
     if ([string]::IsNullOrWhiteSpace($AppId)) { throw 'Missing source app ID.' }
     $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$AppId/assignments"
-    return (Get-IntuneAppCollection -Uri $uri).value
+    # Pages can overlap. Never copy or count an ID twice, or choose between
+    # conflicting versions of the same assignment during a paged read.
+    $seen = @{}
+    $items = foreach ($item in (Get-IntuneAppCollection -Uri $uri).value) {
+        if (![string]::IsNullOrWhiteSpace($item.id)) {
+            if ($seen.ContainsKey($item.id)) {
+                if ((ConvertTo-Json -InputObject $seen[$item.id] -Depth 100 -Compress) -cne
+                    (ConvertTo-Json -InputObject $item -Depth 100 -Compress)) {
+                    throw "Conflicting versions of assignment $($item.id) in Graph response."
+                }
+                continue
+            }
+            $seen[$item.id] = $item
+        }
+        $item
+    }
+    return $items
 }
 
 function Set-IntuneAppAssignment {
@@ -1073,6 +1091,7 @@ function Remove-IntuneAppAssignment {
     Write-Host "`n🗑️ Removing assignments from old app (ID: $OldAppId)..." -ForegroundColor Yellow
     $removedIds = [System.Collections.Generic.List[string]]::new()
     $alreadyGone = [System.Collections.Generic.List[string]]::new()
+    $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
 
     # Graph returns dictionaries or custom objects. Compare nested settings by
@@ -1116,17 +1135,18 @@ function Remove-IntuneAppAssignment {
             groupId = $target.groupId
             filterType = $filterType
             filterId = $filterId
+            settingsType = $Assignment.settings.'@odata.type'
             settings = ConvertTo-ComparableSettings $Assignment.settings
         }
         return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
     }
 
-    function Remove-CopiedAssignment {
+    function Test-CopiedAssignment {
         param($Item)
 
         if ([string]::IsNullOrWhiteSpace($item.id)) {
             $issues.Add('Cannot remove an assignment without an ID.')
-            return
+            return $false
         }
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
         # A PATCH can change the assignment without changing its ID. This
@@ -1140,7 +1160,7 @@ function Remove-IntuneAppAssignment {
                     $noLongerExcluded.Add($item.id)
                 }
                 $issues.Add("Assignment $($item.id) changed after the copy and was not deleted.")
-                return
+                return $false
             }
         }
         catch {
@@ -1151,14 +1171,30 @@ function Remove-IntuneAppAssignment {
             else {
                 $issues.Add("Could not verify assignment $($item.id). $($_.Exception.Message)")
             }
-            return
+            return $false
         }
+        return $true
+    }
+
+    function Remove-VerifiedAssignment {
+        param($Item)
+
+        $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$OldAppId/assignments/$($item.id)"
         try {
             Invoke-MgGraphRequest -Method DELETE -Uri $uri -ErrorAction Stop | Out-Null
             $removedIds.Add($item.id)
         }
         catch {
-            $issues.Add("Could not remove assignment $($item.id). $($_.Exception.Message)")
+            $code = $_.Exception.Response.StatusCode
+            if (!$code) { $code = $_.Exception.StatusCode }
+            if (!$code) { $code = $_.Exception.ResponseStatusCode }
+            if ($code -and [int]$code -ge 400 -and [int]$code -lt 500 -and [int]$code -notin 404, 408) {
+                $issues.Add("Could not remove assignment $($item.id). $($_.Exception.Message)")
+            }
+            else {
+                $uncertainDeletes.Add($item.id)
+                $issues.Add("DELETE response uncertain for assignment $($item.id). $($_.Exception.Message)")
+            }
         }
     }
 
@@ -1166,12 +1202,16 @@ function Remove-IntuneAppAssignment {
     $inclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
     $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
     $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
-    foreach ($inclusion in $inclusions) { Remove-CopiedAssignment $inclusion }
+    foreach ($inclusion in $inclusions) {
+        if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
+    }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
 
-    # Always check after inclusions, then repeat before each further exclusion.
+    # Check after inclusions even if no exclusions were copied. For each
+    # exclusion, follow its individual check with a fresh list before DELETE.
     # A failed read must leave the last confirmed counts intact.
     $remaining = $null
+    $exclusion = $null
     $deletedExclusions = 0
     $uncopiedCount = 0
     do {
@@ -1192,16 +1232,51 @@ function Remove-IntuneAppAssignment {
             $issues.Add('Intune still lists an inclusion on the old app. Exclusion cleanup stopped.')
             break
         }
-        if ($deletedExclusions -eq $exclusions.Count) { break }
-
-        $exclusion = $exclusions[$deletedExclusions]
-        Remove-CopiedAssignment $exclusion
-        if ($removedIds.Contains($exclusion.id) -or $alreadyGone.Contains($exclusion.id)) {
+        if ($null -ne $exclusion) {
+            $listed = $live | Where-Object { $_.id -eq $exclusion.id }
+            if (!$listed) {
+                $issues.Add("Assignment $($exclusion.id) was already removed from the old app. The new app still has the copy.")
+                break
+            }
+            if (![string]::Equals((Get-AssignmentSnapshot $exclusion), (Get-AssignmentSnapshot $listed), [StringComparison]::Ordinal)) {
+                $issues.Add("Assignment $($exclusion.id) changed after the copy and was not deleted.")
+                break
+            }
+            Remove-VerifiedAssignment $exclusion
+            if (!$removedIds.Contains($exclusion.id)) { break }
+            $deletedExclusions++
             $remaining = @($live | Where-Object { $_.id -ne $exclusion.id })
         }
-        if (!$removedIds.Contains($exclusion.id)) { break }
-        $deletedExclusions++
-    } while ($deletedExclusions -lt $exclusions.Count)
+
+        if ($deletedExclusions -eq $exclusions.Count) { break }
+        $exclusion = $exclusions[$deletedExclusions]
+        if (!(Test-CopiedAssignment $exclusion)) {
+            if ($alreadyGone.Contains($exclusion.id)) {
+                $remaining = @($remaining | Where-Object { $_.id -ne $exclusion.id })
+            }
+            break
+        }
+    } while ($true)
+
+    # The mandatory read after inclusions already checks their DELETE results.
+    # An exclusion DELETE happens after that read and needs its own check.
+    if ($uncertainDeletes.Count -and $inclusionsRemoved) {
+        try {
+            $remaining = @(Get-IntuneAppAssignment -AppId $OldAppId)
+        }
+        catch {
+            $remaining = $null
+            $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
+        }
+    }
+    foreach ($id in $uncertainDeletes) {
+        if ($null -eq $remaining) { $issues.Add("Assignment ${id}: state unknown.") }
+        elseif ($id -in $remaining.id) { $issues.Add("Assignment ${id}: still present.") }
+        else {
+            $issues.Add("Assignment ${id}: confirmed absent.")
+            if ($id -in $exclusions.id) { $deletedExclusions++ }
+        }
+    }
 
     if ($uncopiedCount) {
         $issues.Add("$uncopiedCount assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current.")
@@ -1224,6 +1299,12 @@ function Remove-IntuneAppAssignment {
                 else { $issues.Add("Exclusions deleted: $deletedExclusions.") }
                 if ($deletedExclusions) { $issues.Add('Check whether the deleted exclusions need to be restored.') }
             }
+        }
+        elseif ($uncertainDeletes.Count -and $inclusionsRemoved) {
+            $issues.Add('Exclusion cleanup stopped. Check which exclusions need to be restored.')
+        }
+        elseif ($exclusions.Count -eq 1) {
+            $issues.Add('Skipped the copied exclusion. No exclusions were deleted.')
         }
         elseif ($exclusions.Count) {
             $issues.Add("Skipped all $($exclusions.Count) copied exclusions. No exclusions were deleted.")
@@ -2828,6 +2909,8 @@ $copyAssignments = ($CopyAssignments.IsPresent -or $PreserveAssignments.IsPresen
 # Define variables needed for assignment checking/copying regardless of mode
 $updatableApps = @($appsToUpload | Where-Object { $_.IntuneVersion -ne 'Not in Intune' -and (Test-NewerVersion $_.GitHubVersion $_.IntuneVersion) })
 $script:assignmentWarnings = @()
+$overviewWarnings = @()
+$sharedAssignmentSources = @{}
 $fetchedAssignments = @{} # Hashtable to store fetched assignments [AppID -> AssignmentsArray]
 $assignmentsFound = $false # Flag to track if any assignments were found
 
@@ -2842,7 +2925,7 @@ if (($Upload -or $UpdateAll) -and $copyAssignments -and $updatableApps.Length -g
             $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
         }
         catch {
-            Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying is requested, assignments will be read again after upload."
+            Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying proceeds, the script will read assignments again after upload."
             continue
         }
         $fetchedAssignments[$updApp.IntuneAppId] = $assignments
@@ -2911,8 +2994,8 @@ if (-not $Upload -and -not $UpdateAll) {
                 $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
             }
             catch {
-                if (!$copyAssignments -and !$updateExistingIntuneApp) { $script:assignmentWarnings += $updApp.Name }
-                Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying is requested, assignments will be read again after upload."
+                if (!$updateExistingIntuneApp) { $overviewWarnings += $updApp.Name }
+                Write-Warning "$($updApp.Name): Could not display assignments. $($_.Exception.Message) If copying proceeds, the script will read assignments again after upload."
                 continue
             }
             $fetchedAssignments[$updApp.IntuneAppId] = $assignments
@@ -3025,6 +3108,24 @@ if (-not $UpdateAll -and -not $LocalFile -and -not $Upload) {
     if ($PreInstallScriptPath -or $PostInstallScriptPath) {
         Write-Host "`nℹ️ Note: Pre-install and post-install scripts are only supported for PKG apps, not DMG apps." -ForegroundColor Cyan
     }
+}
+
+# Only the final upload selection matters. Multiple catalog entries can
+# resolve to the same old app, so there is no unambiguous destination.
+if ($copyAssignments) {
+    $sources = $appsToUpload | Where-Object { $_.IntuneAppId } | Group-Object IntuneAppId
+    foreach ($source in $sources) {
+        if ($source.Count -lt 2) { continue }
+        $sharedAssignmentSources[$source.Name] = $true
+        $names = @($source.Group | ForEach-Object { $_.Name })
+        $script:assignmentWarnings += $names
+        Write-Warning "$($names -join ', ') share the same old app ($($source.Name)). Assignments will not be copied or removed. Set assignments manually in Intune. The next run will not retry for versions that are already current."
+    }
+}
+elseif ($overviewWarnings.Count) {
+    # Interactive users can opt into copying after the preview. Only report
+    # unresolved preview failures here if there will be no second read.
+    $script:assignmentWarnings += $overviewWarnings
 }
 
 # Main script for uploading only newer apps
@@ -3341,7 +3442,7 @@ foreach ($app in $appsToUpload) {
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
     $uploadStage = 'finalized'
 
-    if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId) {
+    if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
         # The overview can be stale by the time the upload finishes.
         $existingAssignments = $null
         try {
@@ -3352,7 +3453,10 @@ foreach ($app in $appsToUpload) {
             Write-Warning "${appDisplayName}: Could not read current assignments. $($_.Exception.Message) Nothing copied or removed. The next run will not retry because the new version is current. Set assignments manually in Intune."
         }
         if ($null -ne $existingAssignments) {
-            if ($existingAssignments.Count -and $null -ne $overview -and (ConvertTo-Json -InputObject $overview -Depth 100 -Compress) -cne (ConvertTo-Json -InputObject $existingAssignments -Depth 100 -Compress)) {
+            if ($null -eq $overview) {
+                Write-Host "${appDisplayName}: Read assignments again after upload." -ForegroundColor Cyan
+            }
+            elseif ($existingAssignments.Count -and (ConvertTo-Json -InputObject $overview -Depth 100 -Compress) -cne (ConvertTo-Json -InputObject $existingAssignments -Depth 100 -Compress)) {
                 Write-Host "${appDisplayName}: Assignments changed since the overview. Using current assignments." -ForegroundColor Cyan
             }
             if (!$existingAssignments.Count -and ($null -eq $overview -or $overview.Count)) {
@@ -3478,7 +3582,7 @@ if ($updateSummaries.Count -gt 0) {
 }
 
 if ($script:assignmentWarnings.Count) {
-    Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Check assignments in Intune."
+    Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Set missing assignments manually in Intune. The next run will not retry for versions that are already current."
 }
 if ($uploadFailures.Count) {
     Write-Host "`n❌ $($uploadFailures.Count) app uploads failed: $($uploadFailures -join ', '). Successful uploads are listed above." -ForegroundColor Red
