@@ -746,6 +746,10 @@ function UploadFileToAzureStorage($sasUri, $filepath) {
     $sasRenewalStopwatch = [System.Diagnostics.Stopwatch]::StartNew()
     $sasRenewalIntervalMinutes = 7
 
+    $showProgressBar = $false
+    try { $showProgressBar = -not [Console]::IsOutputRedirected -and [Console]::WindowWidth -gt 0 }
+    catch { } # Some hosts have no console.
+
     while (-not $uploadSuccess -and $retryCount -lt $maxRetries) {
         try {
             $fileStream = [System.IO.File]::OpenRead($filepath)
@@ -760,16 +764,17 @@ function UploadFileToAzureStorage($sasUri, $filepath) {
             $blockList.Declaration.Encoding = "utf-8"
             $blockBuffer = [byte[]]::new($blockSize)
 
-            # Show file size with proper formatting
-            $fileSizeMB = [Math]::Round($fileSize / 1MB, 2)
-            Write-Host "📦 File size: " -NoNewline
-            Write-Host "$fileSizeMB MB" -ForegroundColor Yellow
-            
-            if ($retryCount -gt 0) {
-                Write-Host "🔄 Attempt $($retryCount + 1) of $maxRetries" -ForegroundColor Yellow
+            try {
+                $fileSizeMB = [Math]::Round($fileSize / 1MB, 2)
+                Write-Host "📦 File size: " -NoNewline
+                Write-Host "$fileSizeMB MB" -ForegroundColor Yellow
+                if ($retryCount -gt 0) {
+                    Write-Host "🔄 Attempt $($retryCount + 1) of $maxRetries" -ForegroundColor Yellow
+                }
+                if ($showProgressBar) { Write-Host "" }
             }
-            Write-Host ""  # Add a blank line before progress bar
-            
+            catch { $showProgressBar = $false }
+
             while ($bytesRead = $fileStream.Read($blockBuffer, 0, $blockSize)) {
                 # Refresh the SAS URI before it expires so multi-GB uploads survive (Issue #154)
                 if ($sasRenewalStopwatch.Elapsed.TotalMinutes -ge $sasRenewalIntervalMinutes) {
@@ -829,37 +834,35 @@ function UploadFileToAzureStorage($sasUri, $filepath) {
                     }
                 }
 
-                $percentComplete = [Math]::Round(($blockId + 1) / $totalBlocks * 100, 1)
-                $uploadedMB = [Math]::Min(
-                    [Math]::Round(($blockId + 1) * $blockSize / 1MB, 1),
-                    [Math]::Round($fileSize / 1MB, 1)
-                )
-                $totalMB = [Math]::Round($fileSize / 1MB, 1)
-                
-                # Calculate basic progress
-                $uploadedMB = [Math]::Min([Math]::Round(($blockId + 1) * $blockSize / 1MB, 1), [Math]::Round($fileSize / 1MB, 1))
-                $totalMB = [Math]::Round($fileSize / 1MB, 1)
-                $percentComplete = [Math]::Round(($blockId + 1) / $totalBlocks * 100, 1)
-
-                # Build progress bar
-                $progressWidth = 50
-                $filledBlocks = [math]::Floor($percentComplete / 2)
-                $emptyBlocks = $progressWidth - $filledBlocks
-                $progressBar = "[" + ("▓" * $filledBlocks) + ("░" * $emptyBlocks) + "]"
-
-                # Clear line and write progress
-                [Console]::SetCursorPosition(0, [Console]::CursorTop)
-                [Console]::Write((" " * [Console]::WindowWidth))
-                [Console]::SetCursorPosition(0, [Console]::CursorTop)
-                Write-Host $progressBar -NoNewline
-                Write-Host " $percentComplete%" -NoNewline -ForegroundColor Cyan
-                Write-Host " ($uploadedMB MB / $totalMB MB)" -NoNewline
-                
                 $blockId++
+                if ($showProgressBar) {
+                    try {
+                        $percentComplete = [Math]::Round($blockId / $totalBlocks * 100, 1)
+                        $uploadedMB = [Math]::Round([Math]::Min([long]$blockId * $blockSize, $fileSize) / 1MB, 1)
+                        $totalMB = [Math]::Round($fileSize / 1MB, 1)
+                        $filledBlocks = [math]::Floor($percentComplete / 2)
+                        $progressBar = "[" + ("▓" * $filledBlocks) + ("░" * (50 - $filledBlocks)) + "]"
+
+                        [Console]::SetCursorPosition(0, [Console]::CursorTop)
+                        [Console]::Write((" " * [Console]::WindowWidth))
+                        [Console]::SetCursorPosition(0, [Console]::CursorTop)
+                        Write-Host $progressBar -NoNewline
+                        Write-Host " $percentComplete%" -NoNewline -ForegroundColor Cyan
+                        Write-Host " ($uploadedMB MB / $totalMB MB)" -NoNewline
+                    }
+                    catch {
+                        # Losing the console must never retry an already uploaded block.
+                        $showProgressBar = $false
+                    }
+                }
             }
-            
-            Write-Host ""
-            
+
+            try {
+                if ($showProgressBar) { Write-Host "" }
+                else { Write-Host "Uploaded 100% of file blocks" }
+            }
+            catch { } # A closed output stream must not prevent the block list commit.
+
             $fileStream.Close()
 
             Invoke-RestMethod -Method Put "$sasUri&comp=blocklist" -Body $blockList | Out-Null
