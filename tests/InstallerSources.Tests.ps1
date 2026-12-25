@@ -29,6 +29,14 @@ function Invoke-MgGraphRequest {
     $driver = Join-Path $root 'driver.ps1'
     @'
 param($Source)
+# Redirected Windows runners have no cursor. Keep the real upload and file stream.
+class Console {
+    static [bool] $IsOutputRedirected = $true
+    static [int] $CursorTop = 0
+    static [int] $WindowWidth = 80
+    static [void] SetCursorPosition([int]$left, [int]$top) {}
+    static [void] Write([string]$text) {}
+}
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = (Join-Path $PSScriptRoot 'modules') + [IO.Path]::PathSeparator + (Join-Path $PSHOME 'Modules')
 $expected = Join-Path $PSScriptRoot 'modules/Microsoft.Graph.Authentication/Microsoft.Graph.Authentication.psm1'
@@ -78,12 +86,12 @@ exit $LASTEXITCODE
             try {
                 $stdout = $child.StandardOutput.ReadToEndAsync()
                 $stderr = $child.StandardError.ReadToEndAsync()
-                if (!$child.WaitForExit(60000)) { $child.Kill($true); throw "Timed out: $case" }
-                $log = $stdout.Result + $stderr.Result
+                $timedOut = !$child.WaitForExit(60000)
+                if ($timedOut) { $child.Kill($true); $child.WaitForExit() }
+                $log = $stdout.Result + [Environment]::NewLine + $stderr.Result
                 $code = $child.ExitCode
             }
             finally { $child.Dispose() }
-            if ($log -notmatch 'Processing: Fixture') { throw "Fixture did not reach upload: $log" }
             $intact = [IO.File]::Exists($installer) -and (Get-FileHash -LiteralPath $installer).Hash -eq $sha
             $accepted = $code -eq 0 -and $log -match 'All operations completed successfully'
             $refused = $code -eq 1 -and $log -match 'local installer.*file://' -and $log -notmatch 'App created successfully'
@@ -94,9 +102,14 @@ exit $LASTEXITCODE
                 'file' { $accepted }
                 default { $refused }
             }
-            if (!$intact -or !$ok -or (Get-ChildItem -Force -Filter 'IntuneBrew-*') -or (Get-ChildItem -Filter '*.bin')) {
-                $failures += "$case in $cwd (exit $code, original intact $intact)"
+            if ($timedOut -or $log -notmatch 'Processing: Fixture' -or !$intact -or !$ok -or
+                (Get-ChildItem -Force -Filter 'IntuneBrew-*') -or (Get-ChildItem -Filter '*.bin')) {
+                $location = if ($cwd -eq $root) { 'installer folder' } else { 'other folder' }
+                $status = if ($timedOut) { 'timeout' } else { "exit $code" }
+                $failures += "$case in $location ($status, original intact $intact)"
                 Write-Host $failures[-1]
+                $tail = ($log.TrimEnd() -split '\r?\n' | Select-Object -Last 60) -join [Environment]::NewLine
+                Write-Host $tail.Replace($source, 'IntuneBrew.ps1').Replace($root, '<fixture>').Replace([IO.Path]::GetTempPath(), '<temp>/')
             }
         }
     }
