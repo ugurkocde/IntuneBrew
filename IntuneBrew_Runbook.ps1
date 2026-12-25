@@ -360,7 +360,8 @@ function EncryptFile($sourceFile) {
         $sourceStream = [System.IO.File]::OpenRead($sourceFile)
         $sourceSha256 = $sha256.ComputeHash($sourceStream)
         $sourceStream.Seek(0, "Begin") | Out-Null
-        $targetStream = [System.IO.File]::Open($targetFile, "Create")
+        $targetStream = [System.IO.File]::Open($targetFile, "CreateNew")
+        $appFiles[$targetFile] = $true
 
         $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
         $targetStream.Write($aes.IV, 0, $aes.IV.Length)
@@ -955,7 +956,8 @@ function Add-IntuneAppLogo {
             # Download the logo
             $tempLogoPath = Join-Path $workingDirectory "temp_logo.png"
             try {
-                Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath
+                New-AppDownload $tempLogoPath
+                Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath -ErrorAction Stop
             }
             catch {
                 Write-Log "⚠️ Could not download logo from repository. Error: $_" -Type "Warning"
@@ -1056,7 +1058,8 @@ function Download-AppFile($url, $fileName, $expectedHash, $workingDirectory) {
     }
     $leaf = $fileName.Replace('/', '-')
     if ([string]::IsNullOrWhiteSpace($leaf) -or $leaf -match '[\\*?"<>|\x00-\x1f]|[. ]$' -or
-        ([IO.Path]::DirectorySeparatorChar -eq '\' -and $leaf.Contains(':'))) {
+        $leaf.Contains('::') -or ([IO.Path]::DirectorySeparatorChar -eq '\' -and
+            ($leaf.Contains(':') -or $leaf -match '^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)'))) {
         throw 'The installer filename must be a basename.'
     }
     $outputPath = [IO.Path]::Combine($workingDirectory, $leaf)
@@ -1072,7 +1075,8 @@ function Download-AppFile($url, $fileName, $expectedHash, $workingDirectory) {
     }
     
     $ProgressPreference = 'SilentlyContinue'
-    Invoke-WebRequest -Uri $url -OutFile $outputPath
+    New-AppDownload $outputPath
+    Invoke-WebRequest -Uri $url -OutFile $outputPath -ErrorAction Stop
 
     Write-Log "✅ Download complete" -Type "Verbose"
     
@@ -1862,15 +1866,40 @@ $runDirectory = $null
 $pendingDirectories = @{}
 $remainingApps = @($appsToUpload).Count
 
+function New-AppDownload($path) {
+    # Reserve the name before the download can truncate an existing file.
+    $stream = [IO.File]::Open($path, 'CreateNew')
+    $appFiles[$path] = $true
+    $stream.Dispose()
+}
+
+function Remove-AppFile($files, $path) {
+    if (!$files.ContainsKey($path)) { return }
+    $item = [IO.FileInfo]::new($path)
+    if ($item.Exists -and !($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        Remove-Item -LiteralPath $path -Force -ErrorAction Stop
+    }
+    $files.Remove($path)
+}
+
 function Remove-PendingAppDirectories {
-    param([switch]$FinalAttempt)
-    foreach ($directory in @($pendingDirectories.Keys)) {
-        try {
-            Remove-Item -LiteralPath $directory -Force -Recurse -ErrorAction Stop
-            $pendingDirectories.Remove($directory)
+    param([string[]]$Directories = @($pendingDirectories.Keys), [switch]$FinalAttempt)
+    foreach ($directory in $Directories) {
+        $files = $pendingDirectories[$directory]
+        $failure = $null
+        foreach ($path in @($files.Keys)) {
+            try { Remove-AppFile $files $path }
+            catch { $failure = $_ }
         }
-        catch {
-            if ($FinalAttempt) { Write-Log "Warning: Could not remove $directory. Error: $_" -Type "Warning" }
+        if (!$failure) {
+            try {
+                [IO.Directory]::Delete($directory)
+                $pendingDirectories.Remove($directory)
+            }
+            catch { $failure = $_ }
+        }
+        if ($failure -and $FinalAttempt) {
+            Write-Log "Warning: Could not remove $directory. Remaining items were left in place. Error: $failure" -Type "Warning"
         }
     }
 }
@@ -1935,6 +1964,7 @@ foreach ($app in $appsToUpload) {
             $runDirectory = (New-Item -ItemType Directory -Path (Join-Path $PWD ('IntuneBrew-' + [guid]::NewGuid())) -ErrorAction Stop).FullName
         }
         $appDirectory = (New-Item -ItemType Directory -Path (Join-Path $runDirectory ([guid]::NewGuid().ToString())) -ErrorAction Stop).FullName
+        $appFiles = @{}
         $appFilePath = Download-AppFile $appInfo.url $appInfo.fileName $appInfo.sha $appDirectory
 
         Write-Log "Application Details:"
@@ -2029,7 +2059,7 @@ foreach ($app in $appsToUpload) {
         # The encrypted .bin file is all we need for upload
         if (Test-Path -LiteralPath $appFilePath) {
             try {
-                Remove-Item -LiteralPath $appFilePath -Force -ErrorAction Stop
+                Remove-AppFile $appFiles $appFilePath
                 Write-Log "Original file removed to free resources"
             }
             catch {
@@ -2183,7 +2213,7 @@ foreach ($app in $appsToUpload) {
             try {
                 [System.GC]::Collect()
                 [System.GC]::WaitForPendingFinalizers()
-                Remove-Item -LiteralPath $appFilePath -Force -ErrorAction Stop
+                Remove-AppFile $appFiles $appFilePath
             }
             catch {
                 Write-Log "Warning: Could not remove $appFilePath. Error: $_" -Type "Warning"
@@ -2199,7 +2229,7 @@ foreach ($app in $appsToUpload) {
                     [System.GC]::Collect()
                     [System.GC]::WaitForPendingFinalizers()
                     Start-Sleep -Seconds 2  # Give processes time to release handles
-                    Remove-Item -LiteralPath "$appFilePath.bin" -Force -ErrorAction Stop
+                    Remove-AppFile $appFiles "$appFilePath.bin"
                     $success = $true
                 }
                 catch {
@@ -2232,8 +2262,8 @@ foreach ($app in $appsToUpload) {
         if ($appDirectory) {
             [System.GC]::Collect()
             [System.GC]::WaitForPendingFinalizers()
-            try { Remove-Item -LiteralPath $appDirectory -Force -Recurse -ErrorAction Stop }
-            catch { $pendingDirectories[$appDirectory] = $true }
+            $pendingDirectories[$appDirectory] = $appFiles
+            Remove-PendingAppDirectories -Directories $appDirectory
         }
         # An error escaping the app handler may terminate the run immediately.
         if ($runDirectory -and (!$appHandled -or $remainingApps -eq 0)) {

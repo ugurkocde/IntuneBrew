@@ -21,6 +21,8 @@ if (!$Child -or $Child -eq [guid]::Empty) {
             if (!$process.WaitForExit([Math]::Max(0, [int](60000 - $timer.ElapsedMilliseconds)))) {
                 throw 'Runbook file test exceeded 60 seconds'
             }
+        }
+        foreach ($process in $children) {
             if ($process.ExitCode -ne 0) { throw "Runbook file test failed (exit $($process.ExitCode))" }
         }
         if (Get-ChildItem -LiteralPath $shared.FullName -Force) { throw 'Concurrent jobs left files behind' }
@@ -56,6 +58,14 @@ foreach ($name in 'Write-Log','Download-AppFile','EncryptFile','Add-IntuneAppLog
             $cryptoStream.Write()
         }
 '@
+        $closeFault = @'
+        if ($case -eq 'close') {
+            $cryptoStream.Dispose()
+            $cryptoStream = New-Object PSObject
+            $cryptoStream | Add-Member ScriptMethod Dispose { throw 'fixture close failed' }
+        }
+'@
+        $body = $body.Replace('$encryptionCompleted = $true', '$encryptionCompleted = $true' + [Environment]::NewLine + $closeFault)
         $marker = '$cryptoStream = [System.Security.Cryptography.CryptoStream]::new'
         $body = $body.Replace($marker, $fault + [Environment]::NewLine + $marker)
     }
@@ -78,7 +88,7 @@ function Remove-Item {
     [CmdletBinding()]
     param([Alias('LiteralPath')][string]$Path, [switch]$Force, [switch]$Recurse)
     Assert-Fixture $Path
-    if ($Recurse -and $Path -eq $script:firstDir) {
+    if ($script:firstDir -and $Path -eq (Join-Path $script:firstDir 'app.pkg.bin')) {
         $script:attempts++
         if (!$script:finalized) { $script:missedGC = $true }
         if ($case -eq 'locked' -or ($case -eq 'retry' -and !$script:released)) {
@@ -94,7 +104,7 @@ function Is-ValidUrl { $true }
 function Start-Sleep {}
 function Get-PSDrive {
     if ($app.Name -eq 'Second') {
-        if ($case -ne 'locked' -and $script:firstDir -and (Test-Path -LiteralPath $script:firstDir)) { return @{ Free = 0 } }
+        if ($case -ne 'locked' -and !$script:foreign -and $script:firstDir -and (Test-Path -LiteralPath $script:firstDir)) { return @{ Free = 0 } }
         if ($case -eq 'disk' -and ($script:handles[0].CanRead -or $script:handles[1].CanWrite)) { return @{ Free = 0 } }
     }
     return @{ Free = 2GB }
@@ -113,6 +123,10 @@ function Invoke-MgGraphRequest {
     return @{ id = 'fixture' }
 }
 function UploadFileToAzureStorage {
+    if ($script:foreign -and $app.Name -eq 'First') {
+        # The installer name is free again after encryption.
+        [IO.File]::WriteAllBytes((Join-Path $script:firstDir 'app.pkg'), $original)
+    }
     if ($case -in 'upload','retry','locked','logging' -and $app.Name -eq 'First') {
         $script:collected = $script:finalized = $false
         throw 'fixture upload failed'
@@ -121,6 +135,10 @@ function UploadFileToAzureStorage {
 function Invoke-WebRequest {
     param($Uri, $Method, $OutFile)
     if ($Method -eq 'Head') {
+        if ($case -eq 'collision' -and $appDirectory) {
+            $script:firstDir = $appDirectory
+            [IO.File]::WriteAllBytes((Join-Path $appDirectory 'app.pkg'), $original)
+        }
         # A second job can create these after the extension sweep, before the download.
         if ($case -eq 'late' -and !$script:seeded) {
             foreach ($leaf in 'app.pkg','app.pkg.bin') {
@@ -131,6 +149,7 @@ function Invoke-WebRequest {
         return @{ Headers = @{ 'Content-Length' = '3' } }
     }
     Assert-Fixture $OutFile
+    if ($case -in 'device','provider') { $script:unexpectedDownload = $true }
     if ($app.Name -eq 'First') { $script:firstDir = [IO.Path]::GetDirectoryName($OutFile) }
     if ($case -eq 'concurrent' -and $Uri -eq 'fixture') {
         # Both processes must reach the same download before either can finish.
@@ -141,8 +160,22 @@ function Invoke-WebRequest {
         while (![IO.File]::Exists($peer)) { [Threading.Thread]::Sleep(10) }
         if ([IO.File]::ReadAllText($peer) -eq $OutFile) { throw 'Concurrent jobs shared a download' }
     }
-    if ([IO.File]::Exists($OutFile)) { $script:overwritten += [IO.Path]::GetFileName($OutFile) }
-    if ($case -eq 'download') {
+    if ($Uri -eq 'fixture' -and $app.Name -eq 'First') {
+        if ($script:foreign) {
+            [IO.File]::WriteAllBytes((Join-Path $script:firstDir 'other.pkg'), $original)
+            $null = [IO.Directory]::CreateDirectory((Join-Path $script:firstDir 'other'))
+            $null = New-Item -ItemType SymbolicLink -Path (Join-Path $script:firstDir 'link') -Target (Join-Path $script:caseDir 'backup.pkg')
+        }
+        if ($case -in 'binary','icon') {
+            $leaf = if ($case -eq 'binary') { 'app.pkg.bin' } else { 'temp_logo.png' }
+            [IO.File]::WriteAllBytes((Join-Path $script:firstDir $leaf), $original)
+        }
+    }
+    # Only an empty file reserved by this app may already exist.
+    if ([IO.File]::Exists($OutFile) -and (!$appFiles -or !$appFiles[$OutFile] -or [IO.FileInfo]::new($OutFile).Length)) {
+        $script:overwritten += [IO.Path]::GetFileName($OutFile)
+    }
+    if ($case -eq 'download' -or ($case -eq 'partial' -and $Uri -ne 'fixture')) {
         [IO.File]::WriteAllBytes($OutFile, [byte[]]@(1))
         throw 'fixture download interrupted'
     }
@@ -153,10 +186,13 @@ $original = [byte[]]@(0,255,42,128)
 $hash = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' # abc
 $errorsByCase = @()
 $scenarios = if ($Worker -eq 1) {
-    'concurrent','success','checksum','download','upload','two','late','download-empty','upload-empty','terminating','disk','logging-Continue'
+    'concurrent','success','checksum','download','upload','two','late','download-empty','upload-empty','terminating','disk','logging-Continue',
+    'close','foreign','icon','mkdir'
 } else {
-    'concurrent','unsupported','logo','create','none','eclipse','traversal','backslash','retry','locked','upload-next','logging-Stop'
+    'concurrent','unsupported','logo','create','none','eclipse','traversal','backslash','retry','locked','upload-next','logging-Stop',
+    'upload-foreign','collision','binary','provider','partial'
 }
+if ($Worker -eq 1 -and $IsWindows) { $scenarios += 'device' }
 foreach ($scenario in $scenarios) {
     $case = ($scenario -split '-')[0]
     $dir = if ($case -eq 'concurrent') { Get-Item -LiteralPath (Join-Path $root $scenario) }
@@ -164,6 +200,8 @@ foreach ($scenario in $scenarios) {
     $script:caseDir = $dir.FullName
     Push-Location -LiteralPath $script:caseDir
     # The parent owns cleanup. An enclosing try would alter error handling under Continue.
+    $script:unexpectedDownload = $false
+    $script:foreign = $scenario -in 'foreign','upload-foreign'
     $script:overwritten = @()
     $script:seeded = $false
     $script:released = $script:missedGC = $false
@@ -187,8 +225,10 @@ foreach ($scenario in $scenarios) {
     if ($case -eq 'eclipse') { $appsToUpload[0].Manifest.fileName = 'Eclipse-IDE-for-C/C++-Developers-4.42.dmg' }
     if ($case -eq 'traversal') { $appsToUpload[0].Manifest.fileName = '../app.pkg' }
     if ($case -eq 'backslash') { $appsToUpload[0].Manifest.fileName = '..\app.pkg' }
+    if ($case -eq 'device') { $appsToUpload[0].Manifest.fileName = 'com9.pkg' }
+    if ($case -eq 'provider') { $appsToUpload[0].Manifest.fileName = 'file::app.pkg' }
     if ($case -eq 'none') { $appsToUpload = @() }
-    if ($case -in 'two','retry','locked','disk','logging' -or $scenario -eq 'upload-next') {
+    if ($case -in 'two','retry','locked','disk','logging' -or $script:foreign -or $scenario -eq 'upload-next') {
         $appsToUpload += @{ Name = 'Second'; GitHubVersion = '2'; JsonUrl = 'fixture'
             Manifest = @{ name = 'Second'; version = '2'; fileName = 'second.dmg'; url = 'fixture'; sha = $hash } }
     }
@@ -197,6 +237,14 @@ foreach ($scenario in $scenarios) {
         $ErrorActionPreference = 'Continue'
         if ($case -eq 'none') {
             function New-Item { $script:unexpectedFolder = $true; throw 'Unexpected folder creation' }
+        }
+        if ($case -eq 'mkdir') {
+            function New-Item {
+                [CmdletBinding()]
+                param($ItemType, $Path)
+                if ($PSBoundParameters['ErrorAction'] -ne 'Stop') { $script:unexpectedFolder = $true }
+                Write-Error 'fixture folder refused'
+            }
         }
         if ($case -eq 'logging') {
             $ErrorActionPreference = ($scenario -split '-')[1]
@@ -230,6 +278,13 @@ foreach ($scenario in $scenarios) {
         upload { 'fixture upload failed' }
         retry { 'fixture upload failed' }
         locked { 'fixture cleanup refused' }
+        device { 'filename must be a basename' }
+        partial { 'fixture download interrupted' }
+        provider { 'filename must be a basename' }
+        mkdir { 'fixture folder refused' }
+        close { 'fixture close failed' }
+        collision { 'Failed uploads: First\.' }
+        binary { 'Failed uploads: First\.' }
         disk { 'fixture disk full during write' }
         logging { 'fixture-logging-error' }
         unsupported { 'Unsupported file type' }
@@ -241,13 +296,14 @@ foreach ($scenario in $scenarios) {
         backslash { 'filename must be a basename' }
         default { 'Successfully processed First' }
     }
-    if ($script:unexpectedFolder -or $output -notmatch $expected -or ($appsToUpload.Count -eq 2 -and $scenario -ne 'logging-Stop' -and
-            ($output -notmatch 'Successfully processed Second' -or ($case -ne 'two' -and $output -notmatch 'Failed uploads: First\.'))) -or
+    if ($script:unexpectedDownload -or $script:unexpectedFolder -or $output -notmatch $expected -or ($appsToUpload.Count -eq 2 -and $scenario -ne 'logging-Stop' -and
+            ($output -notmatch 'Successfully processed Second' -or ($case -notin 'two','foreign' -and $output -notmatch 'Failed uploads: First\.'))) -or
+        ($case -in 'close','mkdir' -and $output -notmatch 'Failed uploads: First\.') -or
         ($scenario -eq 'logging-Stop' -and $output -match 'Successfully processed Second|Failed uploads:') -or
         ($case -eq 'retry' -and ($script:attempts -ne 2 -or $script:missedGC -or $output -match 'fixture cleanup refused')) -or
         ($case -eq 'locked' -and ($script:attempts -ne 3 -or [regex]::Matches($output, 'fixture cleanup refused').Count -ne 1 -or
             $output.IndexOf('fixture cleanup refused') -lt $output.IndexOf('Successfully processed Second'))) -or
-        ($case -in 'logo','eclipse','concurrent','success','two','late','none' -and $output -notmatch 'All operations completed successfully') -or
+        ($case -in 'logo','eclipse','concurrent','success','two','late','none','foreign','icon','partial' -and $output -notmatch 'All operations completed successfully') -or
         ($case -in 'success','two','late','concurrent' -and $output -notmatch 'Logo added successfully')) {
         $errorsByCase += "Unexpected $scenario execution (attempts=$script:attempts): $output"
     }
@@ -260,6 +316,27 @@ foreach ($scenario in $scenarios) {
         Assert-Fixture $parent
         [IO.Directory]::Delete($parent)
     }
+    $retained = @()
+    if ($script:foreign -or $case -in 'collision','binary','icon') {
+        $relative = $script:firstDir.Substring($script:caseDir.Length + 1).Replace('\', '/')
+        $retained += $relative.Split('/')[0], $relative
+        if ($script:foreign) {
+            $protected += "$relative/other.pkg", "$relative/app.pkg"
+            $retained += "$relative/other", "$relative/link"
+            $link = Get-Item -LiteralPath (Join-Path $script:firstDir 'link') -ErrorAction SilentlyContinue
+            if ($link.LinkType -ne 'SymbolicLink' -or $link.Target -ne (Join-Path $script:caseDir 'backup.pkg') -or
+                ![IO.Directory]::Exists((Join-Path $script:firstDir 'other'))) {
+                $errorsByCase += "Lost link or directory in $scenario"
+            }
+        }
+        elseif ($case -eq 'collision') { $protected += "$relative/app.pkg" }
+        elseif ($case -eq 'binary') { $protected += "$relative/app.pkg.bin" }
+        else { $protected += "$relative/temp_logo.png" }
+        if ([regex]::Matches($output, 'Warning: Could not remove ').Count -ne 1 -or
+            !$output.Contains("Warning: Could not remove $script:firstDir.")) {
+            $errorsByCase += "Missing or duplicate cleanup warning in $scenario"
+        }
+    }
     $missing = @()
     $changed = @()
     foreach ($leaf in $protected) {
@@ -269,7 +346,7 @@ foreach ($scenario in $scenarios) {
             $changed += $leaf
         }
     }
-    $allowed = @($protected)
+    $allowed = @($protected) + $retained
     if ($protected.Count) { $allowed += 'user' }
     $extra = @(Get-ChildItem -LiteralPath $script:caseDir -Recurse -Force | Where-Object {
         $_.FullName.Substring($script:caseDir.Length + 1).Replace('\', '/') -notin $allowed
