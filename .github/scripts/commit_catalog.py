@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Publish generated catalog changes without rebasing whole JSON documents."""
+import ast
 import json
 import pathlib
 import subprocess
@@ -36,7 +37,37 @@ def content_at(ref, path):
     return result.stdout if result.returncode == 0 else None
 
 
+def exclusions_at(ref):
+    """Read the literal policy without executing code from another revision."""
+    path = '.github/scripts/request_sources.py'
+    source = content_at(ref, path)
+    if source is None:
+        # Distinguish a revision predating the module from a failed blob read.
+        if not git('ls-tree', ref, '--', path).stdout:
+            return {}
+        raise ValueError(f'Cannot read EXCLUDED_CASKS at {ref}')
+    try:
+        tree = ast.parse(source)
+        targets = [node for node in ast.walk(tree) if isinstance(node, ast.Name)
+                   and node.id == 'EXCLUDED_CASKS' and isinstance(node.ctx, ast.Store)]
+        if not targets:
+            return {}
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and len(targets) == 1 and node.targets == targets:
+                policy = ast.literal_eval(node.value)
+                if isinstance(policy, dict) and all(isinstance(k, str) and isinstance(v, str)
+                                                    for k, v in policy.items()):
+                    return policy
+    except (SyntaxError, ValueError, TypeError) as error:
+        raise ValueError(f'Cannot read EXCLUDED_CASKS at {ref}') from error
+    raise ValueError(f'Cannot read EXCLUDED_CASKS at {ref}')
+
+
 def merge_content(path, base, generated, current):
+    if path.startswith('Apps/') and generated is not None:
+        from request_sources import excluded_app
+        if excluded_app(pathlib.Path(path).stem, json.loads(generated)):
+            raise ValueError('Excluded from catalog at owner request.')
     if generated == base:
         return current
     if current == base or generated == current:
@@ -87,6 +118,8 @@ def main(pending=False, approval=False):
     for attempt in range(5):
         git('fetch', 'origin', 'main')
         target = git('rev-parse', 'FETCH_HEAD').stdout.decode().strip()
+        if not pending and exclusions_at(base_ref) != exclusions_at(target):
+            raise ValueError('Catalog exclusions changed. Run a fresh build.')
         with tempfile.TemporaryDirectory(prefix='catalog-publish-') as directory:
             worktree = pathlib.Path(directory) / 'checkout'
             git('worktree', 'add', '--detach', str(worktree), target)

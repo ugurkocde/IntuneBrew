@@ -22,3 +22,19 @@ def required_recipe(token):
 def fulfilled_recipe(data):
     expected = required_recipe(source_token(data))
     return not expected or (data.get("packaging_recipe") == expected and data.get("type") == "app")
+
+
+# Keep these apps out of the catalog and withdrawal listings.
+EXCLUDED_CASKS = {"superduper": "SuperDuper!"}
+
+
+def is_excluded(value):
+    return isinstance(value, str) and (
+        value.casefold() in EXCLUDED_CASKS
+        or any(value.casefold() == name.casefold() for name in EXCLUDED_CASKS.values())
+    )
+
+
+def excluded_app(stem, data):
+    return is_excluded(stem) or any(is_excluded(data.get(key)) for key in (
+        'homebrew_cask', 'homebrew_formula', 'custom_source', 'name'))
