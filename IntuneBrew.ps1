@@ -139,7 +139,7 @@ Version 0.3.7: Fix Parse Errors
 
 #>
 param(
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 0)]
     [string[]]$Upload,
     
     [Parameter(Mandatory = $false)]
@@ -160,31 +160,31 @@ param(
     [Parameter(Mandatory = $false)]
     [switch]$CopyAssignments,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 1)]
     [string]$PreInstallScriptPath,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 2)]
     [string]$PostInstallScriptPath,
 
     [Parameter(Mandatory = $false)]
     [switch]$UseExistingIntuneApp,
 
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 3)]
     [string]$ConfigFile,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 4)]
     [string]$AppNamePrefix,
 
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 5)]
     [string]$AppNameSuffix,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 6)]
     [string]$Search,
     
     [Parameter(Mandatory = $false)]
     [switch]$PreserveAssignments,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 7)]
     [string]$BulkUpload,
     
     [Parameter(Mandatory = $false)]
@@ -193,7 +193,7 @@ param(
     [Parameter(Mandatory = $false)]
     [switch]$IgnoreVersionDetection,
     
-    [Parameter(Mandatory = $false)]
+    [Parameter(Mandatory = $false, Position = 8)]
     [string]$LocalJsonDirectory,
 
     [Parameter(Mandatory = $false)]
@@ -1953,11 +1953,11 @@ function Get-LocalAppFile {
     if ($ExpectedHash -notmatch '^[a-fA-F0-9]{64}$') {
         throw 'A valid SHA256 is required for local installers.'
     }
-    if ([string]::IsNullOrWhiteSpace($FileName) -or $FileName -match '[/\\]' -or
+    if ([string]::IsNullOrWhiteSpace($FileName) -or $FileName -match '[/\\]' -or ($IsWindows -and $FileName.Contains(':')) -or
         [System.IO.Path]::GetExtension($FileName).ToLowerInvariant() -notin @('.pkg', '.dmg')) {
         throw 'The local installer filename must be a PKG or DMG basename.'
     }
-    if ($FileUri.StartsWith('file://./')) {
+    if ($FileUri.StartsWith('file://./', [StringComparison]::OrdinalIgnoreCase)) {
         $relative = [Uri]::UnescapeDataString($FileUri.Substring(9))
         if (($relative -split '[/\\]') -contains '..' -or [System.IO.Path]::IsPathRooted($relative)) {
             throw 'Relative installer paths cannot escape the manifest directory.'
@@ -1980,33 +1980,85 @@ function Get-LocalAppFile {
         throw 'The local source must be a PKG or DMG file.'
     }
     $directory = Join-Path ([System.IO.Path]::GetTempPath()) ('IntuneBrew-' + [Guid]::NewGuid())
-    [System.IO.Directory]::CreateDirectory($directory) | Out-Null
     $destination = Join-Path $directory $FileName
+    $files = [hashtable]::new([StringComparer]::Ordinal)
+    $registered = $false
+    $null = New-Item -ItemType Directory -Path $directory -ErrorAction Stop
     try {
-        Copy-Item -LiteralPath $item.FullName -Destination $destination -ErrorAction Stop
+        # Reserve both names before copying or encrypting.
+        foreach ($path in $destination, "$destination.bin") {
+            [IO.File]::Open($path, 'CreateNew').Dispose()
+            $files[$path] = $true
+        }
+        [IO.File]::Copy($item.FullName, $destination, $true)
         if ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ne $ExpectedHash) {
             throw 'Local installer SHA256 does not match the manifest.'
         }
-        if (-not $script:LocalInstallerDirectories) { $script:LocalInstallerDirectories = @{} }
-        $script:LocalInstallerDirectories[$destination] = $directory
+        if (!$script:LocalInstallerDirectories) { $script:LocalInstallerDirectories = @{} }
+        $script:LocalInstallerDirectories[$destination] = $files
+        $registered = $true
         return $destination
     }
-    catch {
-        Remove-Item -LiteralPath $directory -Recurse -Force
-        throw
+    finally {
+        if (!$registered) { Remove-LocalAppFile -Path $destination -Files $files }
     }
 }
 
-# Only remove temporary directories created and registered by Get-LocalAppFile.
 function Remove-LocalAppFile {
-    param([string]$Path)
-    if ($Path -and $script:LocalInstallerDirectories -and $script:LocalInstallerDirectories.ContainsKey($Path)) {
-        $directory = $script:LocalInstallerDirectories[$Path]
-        if (Test-Path -LiteralPath $directory) {
-            Remove-Item -LiteralPath $directory -Recurse -Force -ErrorAction Stop
-        }
-        $script:LocalInstallerDirectories.Remove($Path)
+    param([string]$Path, $Files, [string]$FileOnly)
+    function Test-InstallerLink($entry) {
+        # Synced files can be reparse points without being links.
+        if (!($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $false }
+        $type = $entry.PSObject.Properties['LinkType']
+        if (!$type) { throw 'Cannot check for links because LinkType is unavailable.' }
+        return [bool]$type.Value
     }
+
+    if (!$Path) { return }
+    if ($null -eq $Files) {
+        if (!$script:LocalInstallerDirectories -or !$script:LocalInstallerDirectories.ContainsKey($Path)) { return }
+        $Files = $script:LocalInstallerDirectories[$Path]
+        if (!$FileOnly) { $script:LocalInstallerDirectories.Remove($Path) }
+    }
+    $directory = [IO.DirectoryInfo]::new([IO.Path]::GetDirectoryName($Path))
+    if (!$directory.Exists) { return }
+    $reason = $null
+    try {
+        if (Test-InstallerLink $directory) { throw 'The folder is a link.' }
+        $paths = if ($FileOnly) { $FileOnly } else { @($Files.Keys) }
+        foreach ($file in $paths) {
+            if (!$Files.ContainsKey($file)) { continue }
+            try {
+                $item = [IO.FileInfo]::new($file)
+                if ($item.Exists -and !(Test-InstallerLink $item)) {
+                    Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+                }
+                $Files.Remove($file)
+            }
+            catch {
+                if ($FileOnly) { throw }
+                $reason = $_.Exception.Message
+            }
+        }
+        if ($FileOnly) { return }
+        if (!$reason) {
+            try { $directory.Delete(); return }
+            catch [IO.IOException] {
+                if (!$directory.GetFileSystemInfos().Length) { throw }
+                $reason = 'The folder is not empty.'
+            }
+        }
+    }
+    catch {
+        if ($FileOnly) { throw }
+        $reason = $_.Exception.Message
+    }
+    Write-Warning "Could not remove $directory. Remaining items were left in place. $reason"
+}
+
+function New-InstallerFile($files, $path) {
+    [IO.File]::Open($path, 'CreateNew').Dispose()
+    $files[$path] = $true
 }
 
 # Fetches app information from GitHub JSON file or local file
@@ -2064,16 +2116,50 @@ function Get-GitHubAppInfo {
 
 # Downloads app installer file with progress indication
 function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
-    if ($url -like 'file://*') {
+    if ($url -is [string] -and $url -like 'file://*') {
         if (-not $localManifestDirectory) {
             throw 'Local installer access is allowed only from a selected local manifest.'
         }
         return Get-LocalAppFile -FileUri $url -FileName $fileName -ExpectedHash $expectedHash -BaseDirectory $localManifestDirectory -AllowNetworkPaths:$AllowNetworkPaths
     }
-    # Sanitize the filename - remove query parameters if present
+    $uri = $null
+    if ($url -isnot [string] -or $url -notmatch '^https://' -or
+        ![Uri]::TryCreate($url, [UriKind]::Absolute, [ref]$uri) -or $uri.Scheme -ne 'https' -or !$uri.Host) {
+        throw 'Expected an absolute https:// URL. A local installer requires a file:// address.'
+    }
+
     $sanitizedFileName = $fileName -replace '\?.*$', ''
-    $outputPath = Join-Path $PWD $sanitizedFileName
-    
+    # Some catalog names contain a slash (for example C/C++). Never create subdirectories.
+    if (!$localManifestDirectory -and $fileName -is [string] -and
+        $sanitizedFileName -notmatch '(^|/)(\.{0,2})(/|$)') {
+        $sanitizedFileName = $sanitizedFileName.Replace('/', '-')
+    }
+    if ($fileName -isnot [string] -or [string]::IsNullOrWhiteSpace($sanitizedFileName) -or
+        ($IsWindows -and $sanitizedFileName.Contains(':')) -or $sanitizedFileName -match '[/\\*"<>|\x00-\x1f]|[. ]$') {
+        throw 'The installer filename must be a basename.'
+    }
+
+    $directory = Join-Path $PWD ('IntuneBrew-' + [guid]::NewGuid())
+    $files = [hashtable]::new([StringComparer]::Ordinal)
+    $registered = $false
+    $null = New-Item -ItemType Directory -Path $directory -ErrorAction Stop
+    try {
+        $path = Get-DownloadedAppFile $url $sanitizedFileName $expectedHash $directory $files
+        New-InstallerFile $files "$path.bin"
+        if (!$script:LocalInstallerDirectories) { $script:LocalInstallerDirectories = @{} }
+        $script:LocalInstallerDirectories[$path] = $files
+        $registered = $true
+        return $path
+    }
+    finally {
+        if (!$registered) { Remove-LocalAppFile -Path (Join-Path $directory $sanitizedFileName) -Files $files }
+    }
+}
+
+function Get-DownloadedAppFile($url, $sanitizedFileName, $expectedHash, $directory, $files) {
+    $outputPath = Join-Path $directory $sanitizedFileName
+    New-InstallerFile $files $outputPath
+
     # Handle redirects explicitly for URLs that might use special redirects
     try {
         # First try with standard Invoke-WebRequest
@@ -2091,13 +2177,18 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
             if ($response.StatusCode -eq 'Found' -or $response.StatusCode -eq 'Redirect' -or
                 $response.StatusCode -eq 'MovedPermanently' -or $response.StatusCode -eq 'TemporaryRedirect') {
                 $redirectUrl = $response.GetResponseHeader("Location")
+                $target = $null
+                if (!$redirectUrl -or ![Uri]::TryCreate([Uri]$url, $redirectUrl, [ref]$target) -or $target.Scheme -notin 'http','https') {
+                    throw [Security.SecurityException]::new('Installer redirects must use HTTP or HTTPS.')
+                }
                 Write-Host "Following redirect to: $redirectUrl" -ForegroundColor Gray
-                Invoke-WebRequest -Uri $redirectUrl -OutFile $outputPath
+                Invoke-WebRequest -Uri $target -OutFile $outputPath
             }
             else {
                 throw "Failed to handle redirect"
             }
         }
+        catch [Security.SecurityException] { throw }
         catch {
             # If that also fails, try using System.Net.WebClient which handles some redirects differently
             Write-Host "Trying final download method..." -ForegroundColor Yellow
@@ -2146,36 +2237,36 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
             }
             
             # If we still have an invalid filename (with ? or other invalid chars), use a default
-            if ($finalFileName -match '[\/\\\:\*\?\"\<\>\|]') {
+            if (($IsWindows -and $finalFileName.Contains(':')) -or $finalFileName -match '[. ]$|^$|[\/\\\*\?\"\<\>\|]') {
                 $extension = if ($url -match '\.(dmg|pkg)') { $matches[1] } else { "dmg" }
                 $finalFileName = "raycast.$extension"
                 Write-Host "Using default filename due to invalid characters: $finalFileName" -ForegroundColor Yellow
             }
             
-            # Update the output path with the final filename
-            $outputPath = Join-Path $PWD $finalFileName
+            # Release the partial download before moving without overwrite.
+            Remove-LocalAppFile -Path $outputPath -Files $files -FileOnly $outputPath
+            $outputPath = Join-Path $directory $finalFileName
             Write-Host "Final download path: $outputPath" -ForegroundColor Gray
             
             # Create a temporary file with a unique name
-            $tempFile = [System.IO.Path]::GetTempFileName()
+            $tempFile = Join-Path $directory ([IO.Path]::GetRandomFileName())
             
             try {
-                # Download to the temporary file first
+                New-InstallerFile $files $tempFile
                 $webClient = New-Object System.Net.WebClient
                 $webClient.DownloadFile($url, $tempFile)
                 
                 # Check if the file was downloaded successfully
-                if (Test-Path $tempFile) {
+                if (Test-Path -LiteralPath $tempFile) {
                     # Move the temporary file to the final destination
-                    Move-Item -Path $tempFile -Destination $outputPath -Force
+                    [IO.File]::Move($tempFile, $outputPath)
+                    $files[$outputPath] = $true
+                    $files.Remove($tempFile)
                     Write-Host "File downloaded successfully to $outputPath" -ForegroundColor Green
                 }
             }
             catch {
                 Write-Host "Error downloading file: $_" -ForegroundColor Red
-                if (Test-Path $tempFile) {
-                    Remove-Item $tempFile -Force
-                }
                 throw
             }
         }
@@ -2207,7 +2298,6 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
         }
         else {
             Write-Host "`nAborting due to missing hash." -ForegroundColor Red
-            Remove-Item $outputPath -Force
             throw "Operation cancelled - No hash provided for verification"
         }
     }
@@ -2217,7 +2307,7 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
     Write-Host ""
     Write-Host "   • Expected hash: $expectedHash" -ForegroundColor Gray
     Write-Host "   • Calculating file hash..." -ForegroundColor Gray
-    $fileHash = Get-FileHash -Path $outputPath -Algorithm SHA256
+    $fileHash = Get-FileHash -LiteralPath $outputPath -Algorithm SHA256
     Write-Host "   • Actual hash: $($fileHash.Hash)" -ForegroundColor Gray
     
     # Case-insensitive comparison of the hashes
@@ -2252,7 +2342,6 @@ function Get-AppFile($url, $fileName, $expectedHash, $localManifestDirectory) {
         }
         else {
             Write-Host "`nAborting operation due to hash mismatch." -ForegroundColor Red
-            Remove-Item $outputPath -Force
             Write-Host "`n"
             throw "Security validation failed - SHA256 hash of the downloaded file does not match the expected value"
         }
@@ -3164,7 +3253,7 @@ foreach ($app in $appsToUpload) {
     try {
     Write-Host "⬇️  Downloading application..." -ForegroundColor Yellow
     $appFilePath = Get-AppFile -url $appInfo.url -fileName $appInfo.fileName -expectedHash $appInfo.sha -localManifestDirectory $appInfo.localManifestDirectory
-    if ($appInfo.localManifestDirectory) { $localInstallerCopy = $appFilePath }
+    $localInstallerCopy = $appFilePath
     
     # Check if the downloaded file has a proper name and extension
     $fileExtension = [System.IO.Path]::GetExtension($appFilePath)
@@ -3182,12 +3271,27 @@ foreach ($app in $appsToUpload) {
         }
         
         # Create a proper filename using the app name (original name for file system compatibility)
-        $properFileName = $app.Name.Replace(" ", "") + $expectedExtension
+        $properFileName = ($app.Name.Replace(" ", "") -replace '[/\\:*?"<>|\x00-\x1f]', '-') + $expectedExtension
         $newFilePath = Join-Path ([System.IO.Path]::GetDirectoryName($appFilePath)) $properFileName
         
         # Rename the file
         Write-Host "Renaming file to use app name: $properFileName" -ForegroundColor Yellow
-        Move-Item -Path $appFilePath -Destination $newFilePath -Force
+        if ($newFilePath -cne $appFilePath) {
+            $files = $script:LocalInstallerDirectories[$localInstallerCopy]
+            Remove-LocalAppFile -Path $localInstallerCopy -FileOnly "$appFilePath.bin"
+            if ($newFilePath -eq $appFilePath) {
+                # Use a distinct intermediate name on case-insensitive volumes.
+                $intermediate = Join-Path ([IO.Path]::GetDirectoryName($appFilePath)) ([IO.Path]::GetRandomFileName())
+                [IO.File]::Move($appFilePath, $intermediate)
+                $files.Remove($appFilePath)
+                $files[$intermediate] = $true
+                $appFilePath = $intermediate
+            }
+            [IO.File]::Move($appFilePath, $newFilePath)
+            $files.Remove($appFilePath)
+            $files[$newFilePath] = $true
+            New-InstallerFile $files "$newFilePath.bin"
+        }
         $appFilePath = $newFilePath
     }
 
@@ -3283,10 +3387,6 @@ foreach ($app in $appsToUpload) {
         Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
 
         Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
-        $encryptedFilePath = "$appFilePath.bin"
-        if (Test-Path $encryptedFilePath) {
-            Remove-Item $encryptedFilePath -Force
-        }
         $fileEncryptionInfo = EncryptFile $appFilePath
         Write-Host "✅ Encryption complete" -ForegroundColor Green
 
@@ -3496,17 +3596,17 @@ foreach ($app in $appsToUpload) {
 
 
     Write-Host "`n🧹 Cleaning up temporary files..." -ForegroundColor Yellow
-    if (Test-Path $appFilePath) {
+    if ($script:LocalInstallerDirectories -and (Test-Path -LiteralPath $appFilePath)) {
         try {
             [System.GC]::Collect()
             [System.GC]::WaitForPendingFinalizers()
-            Remove-Item $appFilePath -Force -ErrorAction Stop
+            Remove-LocalAppFile -Path $localInstallerCopy -FileOnly $appFilePath
         }
         catch {
             Write-Host "Warning: Could not remove $appFilePath. Error: $_" -ForegroundColor Yellow
         }
     }
-    if (Test-Path "$appFilePath.bin") {
+    if ($script:LocalInstallerDirectories -and (Test-Path -LiteralPath "$appFilePath.bin")) {
         $maxAttempts = 3
         $attempt = 0
         $success = $false
@@ -3516,7 +3616,7 @@ foreach ($app in $appsToUpload) {
                 [System.GC]::Collect()
                 [System.GC]::WaitForPendingFinalizers()
                 Start-Sleep -Seconds 2  # Give processes time to release handles
-                Remove-Item "$appFilePath.bin" -Force -ErrorAction Stop
+                Remove-LocalAppFile -Path $localInstallerCopy -FileOnly "$appFilePath.bin"
                 $success = $true
             }
             catch {
