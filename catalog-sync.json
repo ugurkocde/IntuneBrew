@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-24T20:08:17.705942Z",
-  "lastFullSyncAt": "2026-12-24T20:08:17.705942Z",
+  "lastPublishedAt": "2026-12-25T01:00:47.515563Z",
+  "lastFullSyncAt": "2026-12-25T01:00:47.515563Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -79,6 +79,10 @@
     },
     {
       "app": "lark",
+      "stage": "collection"
+    },
+    {
+      "app": "mediainfo",
       "stage": "collection"
     },
     {
@@ -163,7 +167,7 @@
     }
   ],
   "appCount": 1138,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51655488236",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51693248704",
   "withdrawnApps": [
     {
       "app": "adguard",
@@ -267,7 +271,7 @@
     }
   ],
   "identityBackfill": {
-    "lastAttempted": "companion"
+    "lastAttempted": "mockoon"
   },
   "checksumVerification": {
     "verified": {
@@ -476,8 +480,8 @@
         "date": "2026-12-20T00:45:27.388045Z"
       },
       "beekeeper-studio": {
-        "sha": "d03fed01f2ef800d5c709cf6fd304ffa8c9221a698bada375b5e8000f9b65bd1",
-        "date": "2026-12-23T00:42:14.541090Z"
+        "sha": "40ecbef1d003deb1e88c93b1852c360cb67e4d3bc46f818d0088302edba631d1",
+        "date": "2026-12-25T00:32:45.347904Z"
       },
       "betterdisplay": {
         "sha": "b2589315a2d38751ec26c68cdc1ffec919c9fd0e3dc4ff5ee5de18f3594d34ba",
@@ -1272,8 +1276,8 @@
         "date": "2026-12-24T00:48:16.065454Z"
       },
       "jetbrains-toolbox": {
-        "sha": "d062487994410b3e822b3854a586e546166fdf8e82b0adb27d9eef1c0cf16100",
-        "date": "2026-12-24T00:48:20.500113Z"
+        "sha": "0d72a7ff4fb1055da7e44e0f0540b8f31fd5e06c7a96d93a4f91a1fbcddccd43",
+        "date": "2026-12-25T00:25:26.721472Z"
       },
       "jitsi-meet": {
         "sha": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a",
@@ -1317,59 +1321,175 @@
       },
       "kiro": {
         "sha": "b1e0686edd3bda3ef867b1f91ae021a5a675554a35b40dc6c815c306afff3c50",
-        "date": "2026-12-23T00:24:28.232313Z"
+        "date": "2026-12-25T00:33:45.836643Z"
+      },
+      "kitty": {
+        "sha": "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e",
+        "date": "2026-12-25T00:33:46.684685Z"
+      },
+      "kodi": {
+        "sha": "4ae19c4d20f41e81c8889302874179c5b8bf1d86bbb3c61b6a7e0d0f2e6cbf22",
+        "date": "2026-12-25T00:33:52.352704Z"
       },
       "krisp": {
         "sha": "d48f1547e153daffc866f719111ef3a0a5b30c547cdb45da219e989fb88392d3",
-        "date": "2026-12-22T00:28:38.873601Z"
+        "date": "2026-12-25T00:33:57.373694Z"
+      },
+      "krita": {
+        "sha": "273f61d6b6a0bfacb21084336cc6522b66c1d74b9f92a59e641b69cd66988175",
+        "date": "2026-12-25T00:34:05.023489Z"
       },
       "langdock": {
         "sha": "b25e3bf3f2437acab7164e1979ec65d4b544acd0e3662bccc76edf6c74cfb905",
-        "date": "2026-12-23T00:26:56.121572Z"
+        "date": "2026-12-25T00:36:07.651808Z"
+      },
+      "lapce": {
+        "sha": "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5",
+        "date": "2026-12-25T00:36:08.666111Z"
+      },
+      "launchbar": {
+        "sha": "8f71c28e8ac9d9d283ad7cda1f2f3d89a8b0b12a386b97277b197eb283886d1c",
+        "date": "2026-12-25T00:36:11.044247Z"
       },
       "launchos": {
         "sha": "7ef3df7c3524cd7690feaf2074bb3c344fa11a225cf86c49fa2fa4d4a8b350be",
-        "date": "2026-12-24T12:19:59.854148Z"
+        "date": "2026-12-25T00:36:11.180142Z"
       },
       "lens": {
         "sha": "153e9cb74bb2d4b9850292b793945ad714d9cb9d711e518c7cc6b07c6d10a6d9",
-        "date": "2026-12-18T14:17:16.004476Z"
+        "date": "2026-12-25T00:36:13.520514Z"
       },
       "libreoffice": {
         "sha": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
-        "date": "2026-12-23T00:27:06.714028Z"
+        "date": "2026-12-25T00:36:25.787622Z"
+      },
+      "librewolf": {
+        "sha": "c9318e4501b371585ca6f927acbb7ba6fd55d9168e25803929ddad0df52e51e1",
+        "date": "2026-12-25T00:36:28.512038Z"
+      },
+      "lightburn": {
+        "sha": "f8b11fbff4cffd0277185a55ee6b660167466f95ccc0c65440d0a6c2d7efc567",
+        "date": "2026-12-25T00:36:30.876080Z"
       },
       "linearmouse": {
         "sha": "a70172bd0d3c32a375424d94ac8a2bfb49e0abab4122d1a3f4c04d0a621018d0",
-        "date": "2026-12-20T00:31:04.783997Z"
+        "date": "2026-12-25T00:36:31.055048Z"
       },
       "linphone": {
         "sha": "408575162b11dbfe1ff38e0454bb6c136f347b114f7177e7138cd3328017aa60",
-        "date": "2026-12-24T00:43:39.016041Z"
+        "date": "2026-12-25T00:46:41.759780Z"
+      },
+      "little-snitch": {
+        "sha": "dc71a9f8f8e1c2d1b5ab52c043a4d7b163f1c042381eae5676886e1c37ce5fcd",
+        "date": "2026-12-25T00:46:45.777812Z"
       },
       "lm-studio": {
         "sha": "5b0eca578539512bfe88159b19c21ca808d44f8c6fe87295456afeeff19cefa2",
-        "date": "2026-12-21T00:37:57.087867Z"
+        "date": "2026-12-25T00:46:55.659790Z"
+      },
+      "local": {
+        "sha": "845d161115b5d52b9c25fc9c7f0ff0518cf3bb05dd805b9639421283cfb5fb5d",
+        "date": "2026-12-25T00:46:59.543392Z"
+      },
+      "localsend": {
+        "sha": "92e70bef9a521623de8e2575fe2f2092e72e72fa7c5482b8b4db3ce6a6649b8c",
+        "date": "2026-12-25T00:47:00.440813Z"
+      },
+      "logseq": {
+        "sha": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+        "date": "2026-12-25T00:47:02.006525Z"
       },
       "lookaway": {
         "sha": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
-        "date": "2026-12-19T00:27:20.750126Z"
+        "date": "2026-12-25T00:47:03.283350Z"
       },
       "loom": {
         "sha": "a3cedb92858ae784c6a7cda72079a94b108c420ae6f445be7aa0e2db7b8c8919",
-        "date": "2026-12-22T00:33:49.099992Z"
+        "date": "2026-12-25T00:47:03.697567Z"
+      },
+      "losslesscut": {
+        "sha": "3c0e2b3ec25fec66cf0cef343450d9a333e4bba5d64456c34cd18e891a3f5947",
+        "date": "2026-12-25T00:47:06.646950Z"
+      },
+      "low-profile": {
+        "sha": "352724ffb62e691d5f26ea09a22b03e945c223fc9e02c45acd6ddbd9b45ea010",
+        "date": "2026-12-25T00:47:07.018226Z"
+      },
+      "lulu": {
+        "sha": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+        "date": "2026-12-25T00:47:07.333276Z"
+      },
+      "lunacy": {
+        "sha": "28e57cdcd2942f7c0ea67a3e95c8cae209ce15675730015bf32772f4f0bff298",
+        "date": "2026-12-25T00:47:08.312709Z"
+      },
+      "lunar": {
+        "sha": "2fd0961e4d58ad95ee5529f2c6e05d6999cd3fb2d511b77d3cbcbfbdbb74d686",
+        "date": "2026-12-25T00:47:08.470473Z"
+      },
+      "lunatask": {
+        "sha": "93dedebb249e12250c798738d50599b60a14d1adcc60a2cf0714ef2d6c1ec2e9",
+        "date": "2026-12-25T00:47:13.962316Z"
+      },
+      "maccleaner-pro": {
+        "sha": "8c8f0d6c81330a6df8255551c38eaf7c3c3952b73ef3e92f3f3ab5ece945bcfe",
+        "date": "2026-12-25T00:47:15.529163Z"
       },
       "macdown-3000": {
         "sha": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
-        "date": "2026-12-22T00:28:54.502847Z"
+        "date": "2026-12-25T00:47:16.115505Z"
+      },
+      "macshot": {
+        "sha": "05262f41598031db256d27e6efb3052692b77bc78670b8554f286258cb917835",
+        "date": "2026-12-25T00:47:16.594611Z"
+      },
+      "mactex": {
+        "sha": "e30af0640f51979a95b9f54084456d1e16749b79e12e65bdebd630fb2795ff1e",
+        "date": "2026-12-25T00:50:38.564389Z"
+      },
+      "macusb": {
+        "sha": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
+        "date": "2026-12-25T00:50:39.323663Z"
+      },
+      "magicquit": {
+        "sha": "2deebd8efc69f06ae51cbc17eecfa15310a8a6a46a800645b285d2be360fd922",
+        "date": "2026-12-25T00:50:40.807107Z"
+      },
+      "mamp": {
+        "sha": "b48ba5b42ad72e3167efa71e26306014996d6c948685ce9b840353e8132a452c",
+        "date": "2026-12-25T00:51:15.500278Z"
+      },
+      "marginnote": {
+        "sha": "582ce0ca83d46e9ba814cd0548052ccc0e75110b45fea4a64f196cc425c35222",
+        "date": "2026-12-25T00:51:26.094537Z"
       },
       "markdown-preview": {
         "sha": "0af79d6dce0db1d545d88dd83fe3215126f26447d5623f0ed08cbbec0968081e",
-        "date": "2026-12-24T00:43:41.136542Z"
+        "date": "2026-12-25T00:51:26.624661Z"
+      },
+      "markedit": {
+        "sha": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
+        "date": "2026-12-25T00:51:26.965583Z"
+      },
+      "marta": {
+        "sha": "960f3529c099a6e1429dbb15ab120c09ab9d76c6424133a18bdb954c4465bdb6",
+        "date": "2026-12-25T00:51:27.940443Z"
       },
       "masscode": {
         "sha": "3f890d321bd6531d97d20904473f2b1fb496b93125d8115bfe2d36f50f799a8c",
-        "date": "2026-12-24T00:43:44.095147Z"
+        "date": "2026-12-25T00:51:35.248215Z"
+      },
+      "mega": {
+        "sha": "ffefdaf157598e477411650c60528f82aaf36446136344ac61ba5fbfa0f612ab",
+        "date": "2026-12-25T00:51:48.196069Z"
+      },
+      "meld": {
+        "sha": "aea65bbe21842e9c2e72c547df996858abbe05b2610c583f5121215556009527",
+        "date": "2026-12-25T00:51:48.745180Z"
+      },
+      "mellel": {
+        "sha": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
+        "date": "2026-12-25T00:51:51.240826Z"
       },
       "microsoft-edge": {
         "sha": "93d0ae8586f46f50a43940303a4d3f5a335a8248e355c4d771a30b16c92f149c",
@@ -1652,8 +1772,8 @@
         "date": "2026-12-23T00:36:48.043595Z"
       }
     },
-    "lastSwept": "kicad",
-    "verifiedCount": 3,
+    "lastSwept": "mellel",
+    "verifiedCount": 47,
     "deferredCount": 0
   }
 }
