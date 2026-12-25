@@ -656,14 +656,13 @@ else {
 Import-Module Microsoft.Graph.Authentication
 
 # Encrypts app file using AES encryption for Intune upload
-function EncryptFile($sourceFile) {
+function EncryptFile($sourceFile, $targetStream = $null) {
     function GenerateKey() {
         $aesSp = [System.Security.Cryptography.AesCryptoServiceProvider]::new()
         $aesSp.GenerateKey()
         return $aesSp.Key
     }
 
-    $targetFile = "$sourceFile.bin"
     $sha256 = [System.Security.Cryptography.SHA256]::Create()
     $aes = [System.Security.Cryptography.Aes]::Create()
     $aes.Key = GenerateKey
@@ -671,26 +670,35 @@ function EncryptFile($sourceFile) {
     $hmac.Key = GenerateKey
     $hashLength = $hmac.HashSize / 8
 
-    $sourceStream = [System.IO.File]::OpenRead($sourceFile)
-    $sourceSha256 = $sha256.ComputeHash($sourceStream)
-    $sourceStream.Seek(0, "Begin") | Out-Null
-    $targetStream = [System.IO.File]::Open($targetFile, "Create")
+    $sourceStream = $cryptoStream = $null
+    try {
+        $sourceStream = [System.IO.File]::OpenRead($sourceFile)
+        $sourceSha256 = $sha256.ComputeHash($sourceStream)
+        $sourceStream.Seek(0, "Begin") | Out-Null
+        if (-not $targetStream) { $targetStream = [IO.File]::Open("$sourceFile.bin", "Create") }
 
-    $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
-    $targetStream.Write($aes.IV, 0, $aes.IV.Length)
-    $transform = $aes.CreateEncryptor()
-    $cryptoStream = [System.Security.Cryptography.CryptoStream]::new($targetStream, $transform, "Write")
-    $sourceStream.CopyTo($cryptoStream)
-    $cryptoStream.FlushFinalBlock()
+        $targetStream.Write((New-Object byte[] $hashLength), 0, $hashLength)
+        $targetStream.Write($aes.IV, 0, $aes.IV.Length)
+        $transform = $aes.CreateEncryptor()
+        $cryptoStream = [System.Security.Cryptography.CryptoStream]::new($targetStream, $transform, "Write")
+        $sourceStream.CopyTo($cryptoStream)
+        $cryptoStream.FlushFinalBlock()
 
-    $targetStream.Seek($hashLength, "Begin") | Out-Null
-    $mac = $hmac.ComputeHash($targetStream)
-    $targetStream.Seek(0, "Begin") | Out-Null
-    $targetStream.Write($mac, 0, $mac.Length)
-
-    $targetStream.Close()
-    $cryptoStream.Close()
-    $sourceStream.Close()
+        $targetStream.Seek($hashLength, "Begin") | Out-Null
+        $mac = $hmac.ComputeHash($targetStream)
+        $targetStream.Seek(0, "Begin") | Out-Null
+        $targetStream.Write($mac, 0, $mac.Length)
+    }
+    catch { throw }
+    finally {
+        try {
+            if ($cryptoStream) { $cryptoStream.Dispose() }
+        }
+        finally {
+            if ($targetStream) { $targetStream.Dispose() }
+            if ($sourceStream) { $sourceStream.Dispose() }
+        }
+    }
 
     return [PSCustomObject][ordered]@{
         encryptionKey        = [System.Convert]::ToBase64String($aes.Key)
@@ -734,7 +742,7 @@ function Request-RenewedSasUri {
 
 function UploadFileToAzureStorage($sasUri, $filepath) {
     $blockSize = 8 * 1024 * 1024  # 8 MB block size
-    $fileSize = (Get-Item $filepath).Length
+    $fileSize = (Get-Item -LiteralPath $filepath).Length
     $totalBlocks = [Math]::Ceiling($fileSize / $blockSize)
 
     $maxRetries = 3
@@ -905,9 +913,9 @@ function Add-IntuneAppLogo {
     Write-Host "`n🖼️  Adding app logo..." -ForegroundColor Yellow
     
     try {
-        $tempLogoPath = $null
+        $downloadedLogo = $null
 
-        if ($localLogoPath -and (Test-Path $localLogoPath)) {
+        if ($localLogoPath -and (Test-Path -LiteralPath $localLogoPath)) {
             # Use the provided local logo file
             $tempLogoPath = $localLogoPath
             Write-Host "Using local logo file: $localLogoPath" -ForegroundColor Gray
@@ -919,7 +927,8 @@ function Add-IntuneAppLogo {
             Write-Host "Downloading logo from: $logoUrl" -ForegroundColor Gray
             
             # Download the logo
-            $tempLogoPath = Join-Path $PWD "temp_logo.png"
+            $downloadedLogo = [IO.Path]::GetTempFileName()
+            $tempLogoPath = $downloadedLogo
             try {
                 Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath
             }
@@ -943,7 +952,7 @@ function Add-IntuneAppLogo {
             }
         }
 
-        if (-not $tempLogoPath -or -not (Test-Path $tempLogoPath)) {
+        if (-not $tempLogoPath -or -not (Test-Path -LiteralPath $tempLogoPath)) {
             Write-Host "ℹ️ No valid logo file available" -ForegroundColor Cyan
             Write-Host "   • The app will be deployed without a logo" -ForegroundColor Gray
             return
@@ -968,16 +977,16 @@ function Add-IntuneAppLogo {
 
         Invoke-MgGraphRequest -Method PATCH -Uri $logoUri -Body ($updateBody | ConvertTo-Json -Depth 10)
         Write-Host "✅ Logo added successfully" -ForegroundColor Green
-
-        # Cleanup
-        if (Test-Path $tempLogoPath) {
-            Remove-Item $tempLogoPath -Force
-        }
     }
     catch {
         Write-Host "ℹ️ Could not add app logo" -ForegroundColor Cyan
         Write-Host "   • Error: $($_.Exception.Message)" -ForegroundColor Gray
         Write-Host "   • The app will be deployed without a logo" -ForegroundColor Gray
+    }
+    finally {
+        if ($downloadedLogo) {
+            Remove-Item -LiteralPath $downloadedLogo -Force -ErrorAction SilentlyContinue
+        }
     }
 }
 # Function to get assignments for a specific Intune app
@@ -1426,32 +1435,56 @@ if ($LocalFile) {
     Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
     
     Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
-    $encryptedFilePath = "$localFilePath.bin"
-    if (Test-Path $encryptedFilePath) {
-        Remove-Item $encryptedFilePath -Force
+    # Reserve a sibling file so large encrypted installers stay on the same volume.
+    $temporaryName = "$([guid]::NewGuid()).bin"
+    $encryptedStream = $null
+    try {
+        try {
+            $candidate = [IO.Path]::Combine([IO.Path]::GetDirectoryName($localFilePath), $temporaryName)
+            $encryptedStream = [IO.File]::Open($candidate, 'CreateNew')
+        }
+        catch [UnauthorizedAccessException], [IO.IOException] {
+            $candidate = [IO.Path]::Combine([IO.Path]::GetTempPath(), $temporaryName)
+            $encryptedStream = [IO.File]::Open($candidate, 'CreateNew')
+        }
+        $encryptedFilePath = $encryptedStream.Name
+        $fileEncryptionInfo = EncryptFile $localFilePath $encryptedStream
+        Write-Host "✅ Encryption complete" -ForegroundColor Green
+
+        Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
+        $fileContent = @{
+            "@odata.type" = "#microsoft.graph.mobileAppContentFile"
+            name          = $fileName
+            size          = (Get-Item -LiteralPath $localFilePath -ErrorAction Stop).Length
+            sizeEncrypted = (Get-Item -LiteralPath $encryptedFilePath -ErrorAction Stop).Length
+            isDependency  = $false
+        }
+
+        $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
+        $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json) -ErrorAction Stop
+
+        do {
+            Start-Sleep -Seconds 5
+            $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
+            $fileStatus = $null
+            try {
+                $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri -ErrorAction Stop
+            }
+            catch {
+                if ($ErrorActionPreference -eq 'Stop') { throw }
+                Write-Error -ErrorRecord $_ -ErrorAction Continue
+            }
+        } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
+
+        UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
     }
-    $fileEncryptionInfo = EncryptFile $localFilePath
-    Write-Host "✅ Encryption complete" -ForegroundColor Green
-    
-    Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
-    $fileContent = @{
-        "@odata.type" = "#microsoft.graph.mobileAppContentFile"
-        name          = $fileName
-        size          = (Get-Item $localFilePath).Length
-        sizeEncrypted = (Get-Item "$localFilePath.bin").Length
-        isDependency  = $false
+    catch { throw }
+    finally {
+        if ($encryptedStream) {
+            $encryptedStream.Dispose()
+            Remove-Item -LiteralPath $encryptedStream.Name -Force -ErrorAction SilentlyContinue
+        }
     }
-    
-    $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
-    $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json)
-    
-    do {
-        Start-Sleep -Seconds 5
-        $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-        $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-    } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
-    
-    UploadFileToAzureStorage $fileStatus.azureStorageUri "$localFilePath.bin"
     Write-Host "✅ Upload completed successfully" -ForegroundColor Green
     
     Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
@@ -1496,9 +1529,6 @@ if ($LocalFile) {
     }
     
     Write-Host "`n🧹 Cleaning up temporary files..." -ForegroundColor Yellow
-    if (Test-Path "$localFilePath.bin") {
-        Remove-Item "$localFilePath.bin" -Force
-    }
     Write-Host "✅ Cleanup complete" -ForegroundColor Green
     
     Write-Host "`n✨ Successfully uploaded $appDisplayName" -ForegroundColor Cyan
