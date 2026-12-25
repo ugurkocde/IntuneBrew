@@ -53,37 +53,50 @@ $runner = Join-Path $PSScriptRoot 'scripts/Invoke-IntuneBrewTenant.ps1'
 $executable = (Get-Process -Id $PID).Path
 $options = @{ NonInteractive = $true; UseExistingIntuneApp = [bool]$UseExistingIntuneApp; PreserveAssignments = [bool]$PreserveAssignments }
 if ($UpdateAll) { $options.UpdateAll = $true } else { $options.Upload = @($Upload) }
-$results = @($approved | ForEach-Object -Parallel {
-    $tenant = $_
-    $directory = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrewBatch-' + [guid]::NewGuid())
-    $started = [DateTime]::UtcNow
-    $exitCode = 1
-    $assignmentWarning = $false
-    try {
-        [IO.Directory]::CreateDirectory($directory) | Out-Null
-        $invocation = Join-Path $directory 'invocation.json'
-        $parameters = @{} + $using:options
-        $parameters.ConfigFile = $tenant.ConfigFile
-        @{ ScriptPath = $using:scriptPath; Parameters = $parameters; WorkingDirectory = $directory } |
-            ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $invocation
-        # Do not aggregate child output, which may contain tenant or credential details.
-        & $using:executable -NoProfile -NonInteractive -File $using:runner -InvocationPath $invocation 2>$null |
-            ForEach-Object {
-                if ($_ -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+# Undocumented workaround for shared startup profile crashes in parallel children
+# (PowerShell/PowerShell#26528, dotnet/runtime#121977). Disable multicore JIT during launch.
+$previousJitMinimum = $env:DOTNET_MultiCoreJitMinNumCpus
+try {
+    $env:DOTNET_MultiCoreJitMinNumCpus = '65535'
+    $results = @($approved | ForEach-Object -Parallel {
+        $tenant = $_
+        $directory = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrewBatch-' + [guid]::NewGuid())
+        $started = [DateTime]::UtcNow
+        $exitCode = 1
+        $assignmentWarning = $false
+        try {
+            [IO.Directory]::CreateDirectory($directory) | Out-Null
+            $invocation = Join-Path $directory 'invocation.json'
+            $parameters = @{} + $using:options
+            $parameters.ConfigFile = $tenant.ConfigFile
+            @{ ScriptPath = $using:scriptPath; Parameters = $parameters; WorkingDirectory = $directory } |
+                ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $invocation
+            # Do not aggregate child output, which may contain tenant or credential details.
+            & $using:executable -NoProfile -NonInteractive -File $using:runner -InvocationPath $invocation 2>$null |
+                ForEach-Object {
+                    if ($_ -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+                }
+            $exitCode = $LASTEXITCODE
+            # A child can exit zero before it even starts the runner.
+            if ($exitCode -eq 0 -and -not [IO.File]::Exists((Join-Path $directory '.intunebrew-tenant-complete'))) {
+                $exitCode = 1
             }
-        $exitCode = $LASTEXITCODE
-    }
-    catch { $exitCode = 1 }
-    finally {
-        if (Test-Path -LiteralPath $directory) { Remove-Item -LiteralPath $directory -Recurse -Force -ErrorAction SilentlyContinue }
-    }
-    [PSCustomObject]@{
-        Tenant = $tenant.Name
-        Status = $(if ($exitCode -ne 0) { 'Failed' } elseif ($assignmentWarning) { 'Assignment warning' } else { 'Succeeded' })
-        ExitCode = $exitCode
-        DurationSeconds = [math]::Round(([DateTime]::UtcNow - $started).TotalSeconds, 1)
-    }
-} -ThrottleLimit $ThrottleLimit)
+        }
+        catch { $exitCode = 1 }
+        finally {
+            if (Test-Path -LiteralPath $directory) { Remove-Item -LiteralPath $directory -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+        [PSCustomObject]@{
+            Tenant = $tenant.Name
+            Status = $(if ($exitCode -ne 0) { 'Failed' } elseif ($assignmentWarning) { 'Assignment warning' } else { 'Succeeded' })
+            ExitCode = $exitCode
+            DurationSeconds = [math]::Round(([DateTime]::UtcNow - $started).TotalSeconds, 1)
+        }
+    } -ThrottleLimit $ThrottleLimit)
+}
+finally {
+    $env:DOTNET_MultiCoreJitMinNumCpus = $previousJitMinimum
+}
 $results = @($results | Sort-Object Tenant)
 @{ schemaVersion = 1; completedAt = [DateTime]::UtcNow.ToString('o'); tenants = $results } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $summaryFile
