@@ -71,6 +71,10 @@ launchctl unload -w /Library/LaunchAgents/com.nomachine.uninstallAgent.plist 2>/
 launchctl unload -w /Library/LaunchDaemons/com.nomachine.uninstallAgent.plist 2>/dev/null || true
 launchctl unload -w ~/Library/LaunchAgents/com.nomachine.uninstallAgent.plist 2>/dev/null || true
 
+# Kill application with bundle ID com.nomachine.nxdock if running
+echo "Stopping application with bundle ID com.nomachine.nxdock if running..."
+killall -9 "com.nomachine.nxdock" 2>/dev/null || true
+
 # Remove /Library/Application Support/NoMachine
 echo "Removing /Library/Application Support/NoMachine..."
 if [ -d "/Library/Application Support/NoMachine" ]; then
