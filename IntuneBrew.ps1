@@ -224,6 +224,12 @@ function New-LocalUploadInfo {
     }
     $uri = [Uri]::new($item.FullName, [UriKind]::Absolute)
     if ($uri.Host -and $uri.Host -ne 'localhost' -and -not $AllowNetworkPaths) { throw 'Network installers require -AllowNetworkPaths.' }
+    # A symbolic link's directory entry may report a different length than its target.
+    try { $stream = [IO.File]::Open($item.FullName, 'Open', 'Read', 'ReadWrite, Delete') }
+    catch { throw }
+    try { $isEmpty = $stream.Length -eq 0 }
+    finally { $stream.Dispose() }
+    if ($isEmpty) { throw "Installer '$($item.Name)' is empty." }
     $metadata = @{}
     if ($MetadataPath) { $metadata = Get-Content -LiteralPath $MetadataPath -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable }
     if ($Name) { $metadata.name = $Name }
@@ -1348,6 +1354,15 @@ if ($LocalFile) {
         if ($NonInteractive) { exit 1 }; exit
     }
 
+    try { $stream = [IO.File]::Open($localFilePath, 'Open', 'Read', 'ReadWrite, Delete') }
+    catch { throw }
+    try { $isEmpty = $stream.Length -eq 0 }
+    finally { $stream.Dispose() }
+    if ($isEmpty) {
+        Write-Host "Installer '$([IO.Path]::GetFileName($localFilePath))' is empty." -ForegroundColor Red
+        exit 1
+    }
+
     # Get app details from user
     Write-Host "`nPlease provide the following application details:" -ForegroundColor Cyan
     $originalAppDisplayName = Read-Host "Display Name"
@@ -1999,6 +2014,7 @@ function Get-LocalAppFile {
             $inputFile = [IO.File]::OpenRead($item.FullName)
             try { $inputFile.CopyTo($copy) }
             finally { $inputFile.Dispose() }
+            if ($copy.Length -eq 0) { throw "Installer '$($item.Name)' is empty." }
         }
         finally { $copy.Dispose() }
         if ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ne $ExpectedHash) {
@@ -2299,6 +2315,8 @@ function Get-DownloadedAppFile($url, $sanitizedFileName, $expectedHash, $directo
         }
     }
 
+    $downloadedFile = Get-Item -LiteralPath $outputPath -Force -ErrorAction Stop
+    if ($downloadedFile.Length -eq 0) { throw "Installer '$($downloadedFile.Name)' is empty." }
     Write-Host "✅ Download complete" -ForegroundColor Green
     
     # Validate file integrity using SHA256 hash
