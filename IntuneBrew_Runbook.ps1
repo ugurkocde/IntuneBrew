@@ -1532,30 +1532,43 @@ function Get-IntuneApps {
         else { $hasState = $null -ne $_.PSObject.Properties['publishingState'] }
         !$hasState -or $_.publishingState -eq 'published'
     }
-    $totalApps = $githubJsonUrls.Count
-    $currentApp = 0
+    $urls = @($githubJsonUrls)
+    $keys = @($supportedApps.PSObject.Properties.Name)
+    $retry = [Collections.Generic.List[int]]::new()
+    $missingKeys = [Collections.Generic.List[string]]::new()
 
     Write-Log "Checking app versions in Intune..."
 
-    foreach ($jsonUrl in $githubJsonUrls) {
-        $currentApp++
-        
-        # Check if the URL is valid
-        if (-not (Is-ValidUrl $jsonUrl)) {
+    # Queue failures behind all first reads. Recovered apps follow normal discovery.
+    for ($index = 0; $index -lt $urls.Count + $retry.Count; $index++) {
+        $firstRead = $index -lt $urls.Count
+        $position = if ($firstRead) { $index } else { $retry[$index - $urls.Count] }
+        $jsonUrl = $urls[$position]
+        $appInfo = $null
+        if (Is-ValidUrl $jsonUrl) {
+            try { $appInfo = Get-GitHubAppInfo $jsonUrl }
+            catch { Write-Log "Error fetching app info for $jsonUrl. $_" -Type "Warning" }
+        }
+        else {
             Write-Log "Invalid URL format: $jsonUrl" -Type "Error"
-            continue
         }
 
-        # Fetch GitHub app info
-        $appInfo = Get-GitHubAppInfo $jsonUrl
-        if ($appInfo -eq $null) {
-            Write-Log "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -Type "Warning"
+        if ([string]::IsNullOrWhiteSpace($appInfo.name) -or [string]::IsNullOrWhiteSpace($appInfo.bundleId)) {
+            if ($firstRead) {
+                $retry.Add($position)
+                Write-Log "Could not read $jsonUrl. Retrying after the catalog scan." -Type "Warning"
+            }
+            else {
+                $key = $keys[$position]
+                $missingKeys.Add($key)
+                Write-Log "Could not read $key after two attempts. Skipping." -Type "Warning"
+            }
             continue
         }
 
         $appName = $appInfo.name
-        if ($appInfo.bundleId) { $bundleOwners[$appInfo.bundleId] += @($appName) }
-        Write-Log "[$currentApp/$totalApps] Checking: $appName"
+        $bundleOwners[$appInfo.bundleId] += @($appName)
+        Write-Log "[$($position + 1)/$($urls.Count)] Checking: $appName"
 
         # Fetch Intune app info
         $intuneQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$appName'&`$orderby=createdDateTime desc"
@@ -1656,10 +1669,17 @@ function Get-IntuneApps {
         $intuneVersion = $entry.primaryBundleVersion
         $bundleId = $entry.primaryBundleId
         if (Is-NewerVersion $appInfo.version $intuneVersion) {
-            if ($bundleId -and $appInfo.bundleId -and $bundleId -ne $appInfo.bundleId -and $bundleOwners[$bundleId].Count -eq 1) {
-                $owner = $bundleOwners[$bundleId][0]
-                $script:bundleWarnings += "$appName is NOT updated. Entry $($entry.id) has the bundle ID $bundleId, which belongs to $owner in the catalog. To keep $owner, rename the entry to $owner. To change to $appName, upload it with IntuneBrew.ps1 and set the assignments yourself."
-                continue
+            if (![string]::IsNullOrWhiteSpace($bundleId) -and $bundleId -ne $appInfo.bundleId) {
+                $ownerCount = $bundleOwners[$bundleId].Count
+                if ($missingKeys.Count -and $ownerCount -lt 2) {
+                    $script:bundleWarnings += "$appName is NOT updated. The catalog could not be read completely (missing: $($missingKeys -join ', ')). Nothing was changed for this app. The next run will check again."
+                    continue
+                }
+                if ($ownerCount -eq 1) {
+                    $owner = $bundleOwners[$bundleId][0]
+                    $script:bundleWarnings += "$appName is NOT updated. Entry $($entry.id) has the bundle ID $bundleId, which belongs to $owner in the catalog. To keep $owner, rename the entry to $owner. To change to $appName, upload it with IntuneBrew.ps1 and set the assignments yourself."
+                    continue
+                }
             }
             Write-Log "Update available for $appName ($intuneVersion → $($appInfo.version))"
         }
