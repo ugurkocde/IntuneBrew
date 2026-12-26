@@ -1,7 +1,7 @@
 {
   "app_name": "Signal",
   "app_key": "signal",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "total_cves": 5,
   "summary": {
     "critical": 0,

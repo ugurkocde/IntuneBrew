@@ -1,7 +1,7 @@
 {
   "app_name": "Mozilla Firefox Esr",
   "app_key": "mozilla_firefox_esr",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "total_cves": 3519,
   "summary": {
     "critical": 518,
