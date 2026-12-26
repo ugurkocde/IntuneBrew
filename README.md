@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -713,23 +713,15 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-25T22:29:06.740247Z*
+*Last checked: 2026-12-26T00:37:50.045884Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| nomachine | 9.8.2 | 10.3.10 |
-| ocenaudio | 3.22.4 | 3.22.5 |
-| ok json | 3.1.4 | 3.2 |
-| ollama | 0.40.25 | 0.40.26 |
-| onlyswitch | 3.9.2 | 3.10.0 |
-| orbstack | 2.3.0 | 2.3.1 |
-| pitch | 2.159.0-stable.3 | 2.159.0-stable.4 |
-| plexamp | 4.75.1 | 5.0.1 |
-| updf | 3.1.0 | 3.1.1 |
-| webcatalog | 85.4.1 | 85.5.0 |
-| workflowy | 4.3.2612201844 | 4.3.2612241227 |
+| netron | 9.4.1 | 9.4.2 |
+| plexamp | 5.0.1 | 5.0.2 |
 
 14 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
@@ -1363,7 +1355,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/netbeans_ide.png' width='32' height='32'> NetBeans IDE | 32 |
 | <img src='Logos/netiquette.png' width='32' height='32'> Netiquette | 2.3.0 |
 | <img src='Logos/netnewswire.png' width='32' height='32'> NetNewsWire | 7.4.1 |
-| <img src='Logos/netron.png' width='32' height='32'> Netron | 9.4.1 |
+| <img src='Logos/netron.png' width='32' height='32'> Netron | 9.4.2 |
 | <img src='Logos/netspot.png' width='32' height='32'> NetSpot | 6.1.6456 |
 | <img src='Logos/nextcloud.png' width='32' height='32'> Nextcloud | 35.0.7 |
 | <img src='Logos/nextcloud_talk_desktop.png' width='32' height='32'> Nextcloud Talk Desktop | 2.3.7 |
@@ -1464,7 +1456,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/plex.png' width='32' height='32'> Plex | 1.115.0.426 |
 | <img src='Logos/plex_htpc.png' width='32' height='32'> Plex HTPC | 1.71.1.346 |
 | <img src='Logos/plex_media_server.png' width='32' height='32'> Plex Media Server | 1.43.6.11212 |
-| <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 5.0.1 |
+| <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 5.0.2 |
 | <img src='Logos/plezy.png' width='32' height='32'> Plezy | 2.26.0 |
 | <img src='Logos/plistedit_pro.png' width='32' height='32'> PlistEdit Pro | 1.10.0 |
 | <img src='Logos/podman_desktop.png' width='32' height='32'> Podman Desktop | 1.31.0 |

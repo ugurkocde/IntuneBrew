@@ -10,7 +10,7 @@
   "fileName": "ocenaudio_universal.dmg",
   "category": "Media",
   "publisher": "Ocenaudio",
-  "previous_version": "3.22.4",
+  "previous_version": "3.22.5",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "5bb3170fe8a53f889beb50dad48372775cbfe3f265514798d91b0c634e344064",

@@ -11,5 +11,12 @@
   "sha": "34e521018e9eb991d30421830b15a0566d0bc7a533248c54fe0e715e6570d478",
   "category": "Productivity",
   "publisher": "Unsloth Studio",
-  "previous_version": "0.1.942-beta"
+  "previous_version": "0.1.942-beta",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "34e521018e9eb991d30421830b15a0566d0bc7a533248c54fe0e715e6570d478",
+    "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.942-beta/Unsloth-Desktop-MacOS.dmg",
+    "appName": "Unsloth.app",
+    "bundleId": "ai.unsloth.studio"
+  }
 }

@@ -1,15 +1,15 @@
 {
   "name": "Plexamp",
   "description": "Music player focusing on visuals",
-  "version": "5.0.1",
-  "url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.1-aarch64.dmg",
-  "vendor_url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.1-aarch64.dmg",
+  "version": "5.0.2",
+  "url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.2-aarch64.dmg",
+  "vendor_url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.2-aarch64.dmg",
   "bundleId": "tv.plex.plexamp",
   "homepage": "https://plexamp.com/",
   "homebrew_cask": "plexamp",
-  "fileName": "Plexamp-5.0.1-aarch64.dmg",
-  "sha": "d85e55ea2d3081b76c890b74b11bd5d275476129344ccc58ae5f500c037ca3b6",
+  "fileName": "Plexamp-5.0.2-aarch64.dmg",
+  "sha": "1315f824f7ee7053ebe133481ec0375bbaa74fc8d19b987e9da2dec7f0e9175d",
   "category": "Media",
   "publisher": "Plex, Inc.",
-  "previous_version": "4.75.1"
+  "previous_version": "5.0.1"
 }

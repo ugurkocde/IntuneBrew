@@ -1,82 +1,19 @@
 {
-  "lastChecked": "2026-12-25T22:29:06.740247Z",
+  "lastChecked": "2026-12-26T00:37:50.045884Z",
   "updates": [
     {
-      "appName": "nomachine",
-      "previousVersion": "9.8.2",
-      "newVersion": "10.3.10",
-      "changelog": "https://www.nomachine.com/changelog",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/nomachine.png"
-    },
-    {
-      "appName": "ocenaudio",
-      "previousVersion": "3.22.4",
-      "newVersion": "3.22.5",
+      "appName": "netron",
+      "previousVersion": "9.4.1",
+      "newVersion": "9.4.2",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ocenaudio.png"
-    },
-    {
-      "appName": "ok json",
-      "previousVersion": "3.1.4",
-      "newVersion": "3.2",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ok_json.png"
-    },
-    {
-      "appName": "ollama",
-      "previousVersion": "0.40.25",
-      "newVersion": "0.40.26",
-      "changelog": "https://github.com/ollama/ollama/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ollama.png"
-    },
-    {
-      "appName": "onlyswitch",
-      "previousVersion": "3.9.2",
-      "newVersion": "3.10.0",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onlyswitch.png"
-    },
-    {
-      "appName": "orbstack",
-      "previousVersion": "2.3.0",
-      "newVersion": "2.3.1",
-      "changelog": "https://docs.orbstack.dev/changelog",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/orbstack.png"
-    },
-    {
-      "appName": "pitch",
-      "previousVersion": "2.159.0-stable.3",
-      "newVersion": "2.159.0-stable.4",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/netron.png"
     },
     {
       "appName": "plexamp",
-      "previousVersion": "4.75.1",
-      "newVersion": "5.0.1",
+      "previousVersion": "5.0.1",
+      "newVersion": "5.0.2",
       "changelog": null,
       "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/plexamp.png"
-    },
-    {
-      "appName": "updf",
-      "previousVersion": "3.1.0",
-      "newVersion": "3.1.1",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/updf.png"
-    },
-    {
-      "appName": "webcatalog",
-      "previousVersion": "85.4.1",
-      "newVersion": "85.5.0",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/webcatalog.png"
-    },
-    {
-      "appName": "workflowy",
-      "previousVersion": "4.3.2612201844",
-      "newVersion": "4.3.2612241227",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/workflowy.png"
     }
   ]
 }

@@ -11,5 +11,12 @@
   "sha": "b887609f33e7a055476c4691dab5d340b6108aea0798f8707ee9284f7a1b7906",
   "category": "Developer Tools",
   "publisher": "Unity Technologies",
-  "previous_version": "4.0.4"
+  "previous_version": "4.0.4",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b887609f33e7a055476c4691dab5d340b6108aea0798f8707ee9284f7a1b7906",
+    "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.4/UnityHubSetup-4.0.4-arm64.dmg",
+    "appName": "Unity Hub.app",
+    "bundleId": "com.unity3d.unityhub"
+  }
 }

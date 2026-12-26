@@ -11,5 +11,12 @@
   "sha": "1e3c1ea4f9c38c9f21b0233afab81abcdb889ffb1601e015653d02a757c02ff5",
   "category": "Design",
   "publisher": "Rive, Inc.",
-  "previous_version": "0.9.1325"
+  "previous_version": "0.9.1325",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1e3c1ea4f9c38c9f21b0233afab81abcdb889ffb1601e015653d02a757c02ff5",
+    "url": "https://releases.rive.app/macos/0.9.1325/Rive.dmg",
+    "appName": "Rive.app",
+    "bundleId": "app.rive.editor"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-25T22:29:06.740247Z",
-  "lastFullSyncAt": "2026-12-25T22:29:06.740247Z",
+  "lastPublishedAt": "2026-12-26T00:37:50.045884Z",
+  "lastFullSyncAt": "2026-12-26T00:37:50.045884Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -63,7 +63,7 @@
     }
   ],
   "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51855527539",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51870214703",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -503,7 +503,7 @@
     }
   ],
   "identityBackfill": {
-    "lastAttempted": "reqable"
+    "lastAttempted": "masscode"
   },
   "checksumVerification": {
     "verified": {
@@ -1619,69 +1619,169 @@
         "sha": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
         "date": "2026-12-25T00:51:51.240826Z"
       },
+      "mem": {
+        "sha": "8b6298f6dac699be5c160679d3759149a262cf1e41ea305084648dd591de41ae",
+        "date": "2026-12-26T00:28:42.209202Z"
+      },
+      "memory-cleaner": {
+        "sha": "90fc441d11083bb3160ac22f7e6fb82627b11f8a1243b0bbdf04a07365100b69",
+        "date": "2026-12-26T00:28:42.659531Z"
+      },
+      "menubarx": {
+        "sha": "63973867313ab0bfff6861b35d72fe91fc78c84085a2650b42b21d41cabba97e",
+        "date": "2026-12-26T00:28:45.509685Z"
+      },
+      "micro-snitch": {
+        "sha": "700a265156ae7c8138d7764a0ce87feba098bcaf77deed9b8d9aaa0b3c4fa197",
+        "date": "2026-12-26T00:28:46.536706Z"
+      },
+      "microsoft-auto-update": {
+        "sha": "1c46ce6153986c9edc72c247d49c46ead0aa7553680ac00611bd6ec7b93c6445",
+        "date": "2026-12-26T00:28:47.199695Z"
+      },
       "microsoft-edge": {
         "sha": "93d0ae8586f46f50a43940303a4d3f5a335a8248e355c4d771a30b16c92f149c",
-        "date": "2026-12-19T00:27:36.135435Z"
+        "date": "2026-12-26T00:28:49.845598Z"
       },
       "microsoft-excel": {
         "sha": "f751857703c1d153aec07db73c8c413b514dac023f300fc9fbed5cd5ebb60811",
-        "date": "2026-12-24T12:21:25.138332Z"
+        "date": "2026-12-26T00:28:58.605674Z"
       },
       "microsoft-office": {
         "sha": "ce51ea8748611f1f1f1578bee9d05d66f0d01c08108e74b64843ec8c76bff6b0",
-        "date": "2026-12-24T12:13:52.549631Z"
+        "date": "2026-12-26T00:29:19.079813Z"
       },
       "microsoft-office-businesspro": {
         "sha": "c54740dbd624661c843812523db23ca2a8891cce26f0d44d5da6248342d00222",
-        "date": "2026-12-24T12:21:11.650913Z"
+        "date": "2026-12-26T00:29:40.268537Z"
       },
       "microsoft-onenote": {
         "sha": "bf8dc0533b4428df995bc133bc6f04af77d01737094dadd31e75f4d39bbc5ea7",
-        "date": "2026-12-24T12:21:28.769312Z"
+        "date": "2026-12-26T00:29:43.866217Z"
+      },
+      "microsoft-openjdk": {
+        "sha": "90f216ff75400a6c6b2c822f2240b5c75f49443a997a781e2fe7208f54abeb97",
+        "date": "2026-12-26T00:29:53.438250Z"
+      },
+      "microsoft-outlook": {
+        "sha": "08af27aaa8f55d8f15669ac5246ffa92d7c8266e3879971145010c8c50a78509",
+        "date": "2026-12-26T00:30:00.995143Z"
       },
       "microsoft-powerpoint": {
         "sha": "17b53a43ab24f8d0175a76ec7496ce1b3ec6029d331ec02986c0bb11c5510d13",
-        "date": "2026-12-24T12:21:35.571115Z"
+        "date": "2026-12-26T00:30:06.952211Z"
+      },
+      "microsoft-teams": {
+        "sha": "0088ff00180a60ea9d6f55e00eb38031aff0407dd9aaf332b53e31fe1f889328",
+        "date": "2026-12-26T00:30:22.052894Z"
       },
       "microsoft-word": {
         "sha": "000b02e4ea30c7d13311e26ca21cde0def0629a793a8e520deb73519d37d6279",
-        "date": "2026-12-24T12:21:43.463750Z"
+        "date": "2026-12-26T00:30:30.975536Z"
+      },
+      "middle": {
+        "sha": "e70bfa5aac3c0f108c99b31456e46304e7f945e7a9f1a4c2c73d3c8694c9d2b5",
+        "date": "2026-12-26T00:30:31.150148Z"
       },
       "milanote": {
         "sha": "62d4f02665ee587d1e55c6b4ee1830c6ca4954041b0b5320e4ae72cab0af9159",
-        "date": "2026-12-24T00:43:53.406440Z"
+        "date": "2026-12-26T00:30:35.353547Z"
+      },
+      "mimestream": {
+        "sha": "174c86d2117c92c5bba7a22c8ce017093b192c32cfc2a0528e2bab9baa0d9f3f",
+        "date": "2026-12-26T00:30:35.952670Z"
+      },
+      "mindmac": {
+        "sha": "cc5f87c6b53d9f332c681ab6bc02befc2e3ed86a984b222581f75877e65665c0",
+        "date": "2026-12-26T00:30:36.597761Z"
+      },
+      "mindmanager": {
+        "sha": "e87745a0890d69c67a4b34ea7e6900e3fa610431a83df7ce1f3b240ffe68e397",
+        "date": "2026-12-26T00:30:40.445823Z"
+      },
+      "missive": {
+        "sha": "12b59e67373fd180a6b64d7697ba76f34ee8afffee9010b358ff5979086e224f",
+        "date": "2026-12-26T00:30:41.922096Z"
+      },
+      "mist": {
+        "sha": "12715f8906ac9d0ede6f0665e703c323bdfcc99e54c8fae3a4ad8c516374483f",
+        "date": "2026-12-26T00:30:42.452828Z"
       },
       "mixxx": {
         "sha": "247f0f3bbe957e82db7f332332ffc24c9cf7bc5e9c053fc9d520d9dcb3b630f3",
-        "date": "2026-12-23T00:27:25.648070Z"
+        "date": "2026-12-26T00:30:43.156582Z"
       },
       "mockoon": {
         "sha": "86d8f3a46bbd9ab101161a500646c695f834d5fc0eb1bbaae6254cb2e5836a5e",
-        "date": "2026-12-22T00:29:09.560392Z"
+        "date": "2026-12-26T00:30:44.284471Z"
       },
       "modern-csv": {
         "sha": "8c97e9559b9601d1b0716f206acd4f9ea18e7349ae54e1ebaed5045092734c42",
-        "date": "2026-12-20T00:31:28.499357Z"
+        "date": "2026-12-26T00:30:44.628283Z"
       },
       "mongodb-compass": {
         "sha": "ed7d164313afc5e2fe14b99d7254aa8fc017975cb4f75f52d188a52694128765",
-        "date": "2026-12-24T00:44:06.735142Z"
+        "date": "2026-12-26T00:30:46.597854Z"
+      },
+      "monitorcontrol": {
+        "sha": "e058da598b92f6ca674f4398c0b6fa49b3b5567ccfddccf6c6a5b23c5c625612",
+        "date": "2026-12-26T00:30:47.412590Z"
       },
       "moom": {
         "sha": "7f6098ae61bd70b97220d614e83c7b6ecce4238820a999e5e98ee53b14433249",
-        "date": "2026-12-22T00:29:09.961811Z"
+        "date": "2026-12-26T00:30:47.965042Z"
+      },
+      "moonlight": {
+        "sha": "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc",
+        "date": "2026-12-26T00:30:48.851852Z"
       },
       "morgen": {
         "sha": "a0e8841df4861e2250cac5fd602850339420a302d852906840af3a2efd6d8299",
-        "date": "2026-12-24T16:08:13.093773Z"
+        "date": "2026-12-26T00:30:50.973087Z"
+      },
+      "mos": {
+        "sha": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35",
+        "date": "2026-12-26T00:30:51.555714Z"
       },
       "motrix": {
         "sha": "b3231e0540dd23928fa2c58e4e8df20ff34eaa28aefc39ad38b55ec9603c99cc",
-        "date": "2026-12-24T00:44:08.392165Z"
+        "date": "2026-12-26T00:30:52.717910Z"
+      },
+      "mounty": {
+        "sha": "b5f0867af3ee034c61582bc40e6ebeae549cb4570381ba82d012aca8d5c72888",
+        "date": "2026-12-26T00:30:54.003756Z"
+      },
+      "mouseless": {
+        "sha": "1e3fb57febaff24f3a62e81ac14b0351167d95fcd2e446bfc688100f4b77d8b0",
+        "date": "2026-12-26T00:30:54.665913Z"
+      },
+      "movist-pro": {
+        "sha": "a0061c287b99fcf7efc9541308d335923b8142ee248f796998ccbf30f9e2357b",
+        "date": "2026-12-26T00:30:55.255020Z"
       },
       "mqttx": {
         "sha": "246cd4661a645277bafa7b4cefd31435eb369212a80723857216d5a55826b16e",
-        "date": "2026-12-24T00:44:10.508400Z"
+        "date": "2026-12-26T00:30:56.501854Z"
+      },
+      "mullvad-browser": {
+        "sha": "1134f4f0ee5054a92355414014d07f662d45cca9c3e676a9219ea219dd038a08",
+        "date": "2026-12-26T00:31:01.055723Z"
+      },
+      "mullvad-vpn": {
+        "sha": "c8c7dffed9d7f95d348dde3583d3264df683b22b7f3331d436a52a90807d93e6",
+        "date": "2026-12-26T00:31:07.399436Z"
+      },
+      "multi": {
+        "sha": "b0130645123e501cfe4d02c7de3c6d8cd9e0bf263af85671244de1d150d84916",
+        "date": "2026-12-26T00:31:07.949254Z"
+      },
+      "multipass": {
+        "sha": "87bea28b67857eda23d61a5c5133dfd08da6bd082002d44585aa02bbb46dff0a",
+        "date": "2026-12-26T00:31:09.393648Z"
+      },
+      "multitouch": {
+        "sha": "1b9f09e462dd0ce3b25a958406e582abaac771635e9c1f350d49cf87755e6ac6",
+        "date": "2026-12-26T00:31:09.679649Z"
       },
       "multiviewer": {
         "sha": "14bc662b11b144f21e3f70e531b82584652e93ee72e78b56f79df1b0ea91db70",
@@ -1740,8 +1840,8 @@
         "date": "2026-12-23T00:28:17.052807Z"
       },
       "orbstack": {
-        "sha": "1180974169df185c8af93ced8eb50cd934657dd3c26c00d141bf1d6c12db2303",
-        "date": "2026-12-25T22:15:21.227881Z"
+        "sha": "468bc1e2912913ab8b231b6698d844adfb0254c8f0cf285ae5642b7402f435c9",
+        "date": "2026-12-26T00:28:04.454941Z"
       },
       "pale-moon": {
         "sha": "e334bb174a93fb9abd16d04225504c0da785075fee18d49acf8ad9869c7912e7",
@@ -1760,8 +1860,8 @@
         "date": "2026-12-25T22:15:28.533014Z"
       },
       "plexamp": {
-        "sha": "d85e55ea2d3081b76c890b74b11bd5d275476129344ccc58ae5f500c037ca3b6",
-        "date": "2026-12-25T22:15:29.000071Z"
+        "sha": "1315f824f7ee7053ebe133481ec0375bbaa74fc8d19b987e9da2dec7f0e9175d",
+        "date": "2026-12-26T00:28:05.329670Z"
       },
       "preform": {
         "sha": "e5823b37f6ad99bd872868b091ac363343392b7b09b0e166111e1a16a4c5d6c9",
@@ -1908,8 +2008,8 @@
         "date": "2026-12-23T00:36:48.043595Z"
       }
     },
-    "lastSwept": "mellel",
-    "verifiedCount": 7,
+    "lastSwept": "multitouch",
+    "verifiedCount": 45,
     "deferredCount": 0
   }
 }

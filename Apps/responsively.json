@@ -11,5 +11,12 @@
   "sha": "fb0740a127c1682f8b11d077dabf77dfe221490356a080583432f2fa880988f4",
   "category": "Developer Tools",
   "publisher": "Responsively",
-  "previous_version": "2.0.1"
+  "previous_version": "2.0.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "fb0740a127c1682f8b11d077dabf77dfe221490356a080583432f2fa880988f4",
+    "url": "https://github.com/responsively-org/responsively-app-releases/releases/download/v2.0.1/ResponsivelyApp-2.0.1-arm64.dmg",
+    "appName": "ResponsivelyApp.app",
+    "bundleId": "app.responsively"
+  }
 }

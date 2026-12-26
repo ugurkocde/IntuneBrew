@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "19130538c552edc783327bbb97cc7c8f0b4e44c42b34a4891722b89c5de36ca8",
   "changelog": "https://github.com/ollama/ollama/releases",
-  "previous_version": "0.40.25",
+  "previous_version": "0.40.26",
   "category": "Developer Tools",
   "publisher": "Ollama",
   "homebrew_cask": "ollama-app",

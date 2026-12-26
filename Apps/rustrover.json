@@ -11,5 +11,12 @@
   "sha": "2de099f0ab085ae9ce0306f690fabd6625cbac5f0b6c14e945969634e297febc",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.3"
+  "previous_version": "2026.3.3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "2de099f0ab085ae9ce0306f690fabd6625cbac5f0b6c14e945969634e297febc",
+    "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.3-aarch64.dmg",
+    "appName": "RustRover.app",
+    "bundleId": "com.jetbrains.rustrover"
+  }
 }
