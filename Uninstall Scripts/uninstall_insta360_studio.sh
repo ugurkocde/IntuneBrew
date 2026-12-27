@@ -21,6 +21,14 @@ pkill -f "Insta360 Studio" 2>/dev/null || true
 echo "Stopping application with bundle ID com.insta360.studio if running..."
 killall -9 "com.insta360.studio" 2>/dev/null || true
 
+# Remove $HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*
+echo "Removing $HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*..."
+if [ -d "$HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*" ]; then
+    rm -rf "$HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*" ]; then
+    rm -f "$HOME/Library/Application Scripts/com.insta360.studio.QuickLookHost*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Application Support/Insta360/Insta360 Studio
 echo "Removing $HOME/Library/Application Support/Insta360/Insta360 Studio..."
 if [ -d "$HOME/Library/Application Support/Insta360/Insta360 Studio" ]; then
@@ -43,6 +51,14 @@ if [ -d "$HOME/Library/Caches/Insta360/Insta360 Studio" ]; then
     rm -rf "$HOME/Library/Caches/Insta360/Insta360 Studio" 2>/dev/null || true
 elif [ -f "$HOME/Library/Caches/Insta360/Insta360 Studio" ]; then
     rm -f "$HOME/Library/Caches/Insta360/Insta360 Studio" 2>/dev/null || true
+fi
+
+# Remove $HOME/Library/Containers/com.insta360.studio.QuickLookHost*
+echo "Removing $HOME/Library/Containers/com.insta360.studio.QuickLookHost*..."
+if [ -d "$HOME/Library/Containers/com.insta360.studio.QuickLookHost*" ]; then
+    rm -rf "$HOME/Library/Containers/com.insta360.studio.QuickLookHost*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Containers/com.insta360.studio.QuickLookHost*" ]; then
+    rm -f "$HOME/Library/Containers/com.insta360.studio.QuickLookHost*" 2>/dev/null || true
 fi
 
 # Remove $HOME/Library/Saved Application State/com.insta360.studio.savedState
