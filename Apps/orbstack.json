@@ -12,5 +12,12 @@
   "changelog": "https://docs.orbstack.dev/changelog",
   "category": "Developer Tools",
   "publisher": "OrbStack",
-  "previous_version": "2.3.1"
+  "previous_version": "2.3.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "468bc1e2912913ab8b231b6698d844adfb0254c8f0cf285ae5642b7402f435c9",
+    "url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25428_arm64.dmg",
+    "appName": "OrbStack.app",
+    "bundleId": "dev.kdrag0n.MacVirt"
+  }
 }

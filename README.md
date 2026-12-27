@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -714,16 +714,20 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-26T00:37:50.045884Z*
+*Last checked: 2026-12-27T00:44:05.707623Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| netron | 9.4.1 | 9.4.2 |
-| plexamp | 5.0.1 | 5.0.2 |
+| fluidvoice | 1.6.15 | 1.6.16 |
+| fsnotes | 7.6.4 | 7.6.5 |
+| marginnote | 5.0.4 | 5.0.5 |
+| t3 code | 0.1.17 | 0.1.18 |
+| wins | 4.1 | 4.1.1 |
 
-14 app updates could not be published. See [catalog sync status](catalog-sync.json).
+16 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1064,7 +1068,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/flexoptix_app.png' width='32' height='32'> FLEXOPTIX App | 5.72.0-latest |
 | <img src='Logos/flowvision.png' width='32' height='32'> FlowVision | 1.7.6 |
 | <img src='Logos/fluid.png' width='32' height='32'> Fluid | 2.1.2 |
-| <img src='Logos/fluidvoice.png' width='32' height='32'> FluidVoice | 1.6.15 |
+| <img src='Logos/fluidvoice.png' width='32' height='32'> FluidVoice | 1.6.16 |
 | <img src='Logos/flycut.png' width='32' height='32'> Flycut | 1.9.6 |
 | <img src='Logos/folx.png' width='32' height='32'> Folx | 5.34 |
 | <img src='Logos/fontagent.png' width='32' height='32'> FontAgent | 10.5.0 |
@@ -1082,7 +1086,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/freemacsoft_appcleaner.png' width='32' height='32'> FreeMacSoft AppCleaner | 3.7 |
 | <img src='Logos/front.png' width='32' height='32'> Front | 3.84.1 |
 | <img src='Logos/fsmonitor.png' width='32' height='32'> FSMonitor | 2.0 |
-| <img src='Logos/fsnotes.png' width='32' height='32'> FSNotes | 7.6.4 |
+| <img src='Logos/fsnotes.png' width='32' height='32'> FSNotes | 7.6.5 |
 | <img src='Logos/funter.png' width='32' height='32'> Funter | 7.1.5 |
 | <img src='Logos/fuset.png' width='32' height='32'> FUSE-T | 1.2.9 |
 | <img src='Logos/gather_town.png' width='32' height='32'> Gather Town | 1.44.2 |
@@ -1262,7 +1266,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/mailspring.png' width='32' height='32'> Mailspring | 2.0.3 |
 | <img src='Logos/malwarebytes_for_mac.png' width='32' height='32'> Malwarebytes for Mac | 5.31.1.4442 |
 | <img src='Logos/mamp.png' width='32' height='32'> MAMP | 7.6 |
-| <img src='Logos/marginnote.png' width='32' height='32'> MarginNote | 5.0.4 |
+| <img src='Logos/marginnote.png' width='32' height='32'> MarginNote | 5.0.5 |
 | <img src='Logos/markdown_preview.png' width='32' height='32'> Markdown Preview | 0.0.79 |
 | <img src='Logos/markedit.png' width='32' height='32'> MarkEdit | 1.38.0 |
 | <img src='Logos/marsedit.png' width='32' height='32'> MarsEdit | 5.4.8 |
@@ -1660,7 +1664,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/syncovery.png' width='32' height='32'> Syncovery | 12.12.5 |
 | <img src='Logos/syntax_highlight.png' width='32' height='32'> Syntax Highlight | 2.1.32 |
 | <img src='Logos/systhist.png' width='32' height='32'> SystHist | 1.22 |
-| <img src='Logos/t3_code.png' width='32' height='32'> T3 Code | 0.1.17 |
+| <img src='Logos/t3_code.png' width='32' height='32'> T3 Code | 0.1.18 |
 | <img src='Logos/tabby.png' width='32' height='32'> Tabby | 1.0.238 |
 | <img src='Logos/tableau_desktop.png' width='32' height='32'> Tableau Desktop | 2026.3.3 |
 | <img src='Logos/tableau_prep.png' width='32' height='32'> Tableau Prep | 2026.3.3 |
@@ -1770,7 +1774,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/winbox.png' width='32' height='32'> WinBox | 4.5.102000 |
 | <img src='Logos/windowkeys.png' width='32' height='32'> WindowKeys | 3.0.1 |
 | <img src='Logos/windows_app.png' width='32' height='32'> Windows App | 11.4.5 |
-| <img src='Logos/wins.png' width='32' height='32'> Wins | 4.1 |
+| <img src='Logos/wins.png' width='32' height='32'> Wins | 4.1.1 |
 | <img src='Logos/winzip.png' width='32' height='32'> WinZip | 12.0.7282 |
 | <img src='Logos/wirecast.png' width='32' height='32'> Wirecast | 16.5.5 |
 | <img src='Logos/wireshark.png' width='32' height='32'> Wireshark | 5.0.1 |

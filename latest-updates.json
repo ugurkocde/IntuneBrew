@@ -1,19 +1,40 @@
 {
-  "lastChecked": "2026-12-26T00:37:50.045884Z",
+  "lastChecked": "2026-12-27T00:44:05.707623Z",
   "updates": [
     {
-      "appName": "netron",
-      "previousVersion": "9.4.1",
-      "newVersion": "9.4.2",
+      "appName": "fluidvoice",
+      "previousVersion": "1.6.15",
+      "newVersion": "1.6.16",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/netron.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fluidvoice.png"
     },
     {
-      "appName": "plexamp",
-      "previousVersion": "5.0.1",
-      "newVersion": "5.0.2",
+      "appName": "fsnotes",
+      "previousVersion": "7.6.4",
+      "newVersion": "7.6.5",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/plexamp.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fsnotes.png"
+    },
+    {
+      "appName": "marginnote",
+      "previousVersion": "5.0.4",
+      "newVersion": "5.0.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/marginnote.png"
+    },
+    {
+      "appName": "t3 code",
+      "previousVersion": "0.1.17",
+      "newVersion": "0.1.18",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/t3_code.png"
+    },
+    {
+      "appName": "wins",
+      "previousVersion": "4.1",
+      "newVersion": "4.1.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wins.png"
     }
   ]
 }

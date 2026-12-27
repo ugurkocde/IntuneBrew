@@ -11,5 +11,12 @@
   "sha": "1315f824f7ee7053ebe133481ec0375bbaa74fc8d19b987e9da2dec7f0e9175d",
   "category": "Media",
   "publisher": "Plex, Inc.",
-  "previous_version": "5.0.1"
+  "previous_version": "5.0.2",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "1315f824f7ee7053ebe133481ec0375bbaa74fc8d19b987e9da2dec7f0e9175d",
+    "url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.2-aarch64.dmg",
+    "appName": "Plexamp.app",
+    "bundleId": "tv.plex.plexamp"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-26T00:37:50.045884Z",
-  "lastFullSyncAt": "2026-12-26T00:37:50.045884Z",
+  "lastPublishedAt": "2026-12-27T00:44:05.707623Z",
+  "lastFullSyncAt": "2026-12-27T00:44:05.707623Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -42,6 +42,14 @@
       "stage": "bundle ID validation"
     },
     {
+      "app": "mural",
+      "stage": "collection"
+    },
+    {
+      "app": "qgis_ltr",
+      "stage": "collection"
+    },
+    {
       "app": "roon",
       "stage": "collection"
     },
@@ -63,7 +71,7 @@
     }
   ],
   "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/51870214703",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52031036035",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -503,7 +511,7 @@
     }
   ],
   "identityBackfill": {
-    "lastAttempted": "masscode"
+    "lastAttempted": "linphone"
   },
   "checksumVerification": {
     "verified": {
@@ -1200,8 +1208,8 @@
         "date": "2026-12-23T00:45:33.924861Z"
       },
       "fluidvoice": {
-        "sha": "4abc0e150f6b6f80279bac6c1a64fa523ebc0e3bcbb1c692621a4b6b5853da19",
-        "date": "2026-12-23T00:45:34.875317Z"
+        "sha": "503d6e822555a9bf9bca2cc79818a4460a0329b2b926cc7296901f5414edb3de",
+        "date": "2026-12-27T00:34:41.775505Z"
       },
       "fontbase": {
         "sha": "8d8d95086a5dd44c5263d2c87a942873b79a2ae334be530c0ab110d901b8e41f",
@@ -1592,8 +1600,8 @@
         "date": "2026-12-25T00:51:15.500278Z"
       },
       "marginnote": {
-        "sha": "582ce0ca83d46e9ba814cd0548052ccc0e75110b45fea4a64f196cc425c35222",
-        "date": "2026-12-25T00:51:26.094537Z"
+        "sha": "d78a8dce788dbb3421cebd43e26e9b280b14aafe20779cdf054667b3de99f5e5",
+        "date": "2026-12-27T00:35:06.308549Z"
       },
       "markdown-preview": {
         "sha": "0af79d6dce0db1d545d88dd83fe3215126f26447d5623f0ed08cbbec0968081e",
@@ -1785,59 +1793,167 @@
       },
       "multiviewer": {
         "sha": "14bc662b11b144f21e3f70e531b82584652e93ee72e78b56f79df1b0ea91db70",
-        "date": "2026-12-24T00:44:15.141999Z"
+        "date": "2026-12-27T00:35:36.143529Z"
+      },
+      "museeks": {
+        "sha": "ff8b3053fefdabb99c54868e74b4857087ac501bf91a026df60776bded2befb7",
+        "date": "2026-12-27T00:35:36.743059Z"
+      },
+      "musescore": {
+        "sha": "9d6f24d9cdf7293a1c6e9c5486e8f281ea18c91bf6794c48bc20ded255e63207",
+        "date": "2026-12-27T00:35:39.056924Z"
       },
       "mysqlworkbench": {
         "sha": "5c44ece5fc7785c559d025d88d583ab51eb4b398851d46294a9c8c4f26548897",
-        "date": "2026-12-24T00:22:46.791954Z"
+        "date": "2026-12-27T00:35:44.143406Z"
+      },
+      "name-mangler": {
+        "sha": "97cb71af1145bb5b7bec59d7350f3542c554db2569508fb159785ee370578b5f",
+        "date": "2026-12-27T00:35:44.776219Z"
+      },
+      "naps2": {
+        "sha": "94c53d010c674dd3bfbfecfcb8af8a2cf6b6206196954dcd5181d47446f0e601",
+        "date": "2026-12-27T00:35:45.329768Z"
+      },
+      "neo-network-utility": {
+        "sha": "803a4590c5c15a224f7418989e5c4e5bec490317b7cc9415b2a97a88cdb60ff6",
+        "date": "2026-12-27T00:35:46.475592Z"
+      },
+      "netbeans": {
+        "sha": "8f87398d8076d664d2dddeb26c25cc7e4267d1cf1aca5116fa9a72cede96ed99",
+        "date": "2026-12-27T00:35:56.223211Z"
       },
       "nextcloud": {
         "sha": "9ace8498adbdab7c7226b223f2d247203ce8001803fddbc9d63a3a4179f4c642",
-        "date": "2026-12-23T00:43:31.434835Z"
+        "date": "2026-12-27T00:35:57.303733Z"
       },
       "nextcloud-talk": {
         "sha": "6f94a577c5dde8b91566dc8ba68b6cc64f11b698010e2e0c3ae15b15b8bcd15b",
-        "date": "2026-12-19T00:27:48.714095Z"
+        "date": "2026-12-27T00:35:59.755983Z"
+      },
+      "nextpad++": {
+        "sha": "ed20c004934326fa821c8e764198959198504051417e8be1ef22e6d0055e6acf",
+        "date": "2026-12-27T00:36:00.195865Z"
+      },
+      "nightfall": {
+        "sha": "b98e86466bb89b04b9f5d3f98e4b74c03950052e8821b515ec1ea0c7f71bef6a",
+        "date": "2026-12-27T00:36:00.718753Z"
+      },
+      "nitro-pdf-pro": {
+        "sha": "30163c747a5ae1305f3df2bb8ade1750bc19ff5ef6d67d4115ef9b84a059d2fb",
+        "date": "2026-12-27T00:36:02.894379Z"
+      },
+      "nosql-workbench": {
+        "sha": "a6ee4fbe834c9ffce48073252357fb975d52f0393f4ec34c6b0a9627e2b4fd3c",
+        "date": "2026-12-27T00:36:07.919515Z"
+      },
+      "notesnook": {
+        "sha": "87c2bc86cdbe192618296fa31127550bfd09d29724a4764f93a0f738b9397535",
+        "date": "2026-12-27T00:36:08.849728Z"
+      },
+      "notion": {
+        "sha": "d9138909b74e7c40666f714e0d7cd79e11129e77260c1246ae40b4314d871c8b",
+        "date": "2026-12-27T00:36:09.708614Z"
+      },
+      "numi": {
+        "sha": "7171ae8a82bd180c0e6f8913d7ceb4f14ffc5e0aa3ff51f2cfbc2719f72ad597",
+        "date": "2026-12-27T00:36:10.223231Z"
+      },
+      "nuphyio": {
+        "sha": "b56195b883688657aa845e954a43381140d9780c7cad2a594e142310e33a5cef",
+        "date": "2026-12-27T00:36:32.411225Z"
+      },
+      "obs": {
+        "sha": "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8",
+        "date": "2026-12-27T00:36:33.424543Z"
       },
       "obsidian": {
         "sha": "fbe15c03e21526a54c8a770de4abbb3fa8b9771bdb8db5a6084c6b0ec50ec81c",
-        "date": "2026-12-23T00:27:43.106179Z"
+        "date": "2026-12-27T00:36:34.899246Z"
+      },
+      "okta-verify": {
+        "sha": "8e8d3be25bb9134c667bfe671332faf98fb68a446091c98d3506c9e3894346d7",
+        "date": "2026-12-27T00:36:36.325815Z"
+      },
+      "omnidisksweeper": {
+        "sha": "cea5153769290a17c11c58696ac9e32423e4128cec6565ef9a9b5f2c73b0df5c",
+        "date": "2026-12-27T00:36:36.744668Z"
       },
       "omnifocus": {
         "sha": "aa354f6d428e682108e833e25ac52174b89d19cb01e2c7009a2e4aed37c8ee1e",
-        "date": "2026-12-23T00:27:47.240991Z"
+        "date": "2026-12-27T00:36:37.427441Z"
+      },
+      "omnigraffle": {
+        "sha": "4ec5b75abfc7102ffe10df09ce479a95a2d3ee60a1fd828e996dc291b2c0d898",
+        "date": "2026-12-27T00:36:41.980048Z"
+      },
+      "omnioutliner": {
+        "sha": "9750f93ec6e3ea66c53e1d41b89674b33777cb55cba74e64f1a51d6bf74f4cd8",
+        "date": "2026-12-27T00:36:42.852910Z"
+      },
+      "omniplan": {
+        "sha": "8aef27a5f12fa83b6d8874ef2b853970473ea02e0939a225da6809d341f0c568",
+        "date": "2026-12-27T00:36:43.960963Z"
       },
       "one-switch": {
         "sha": "19b4104e987e0d29f9e6aec3f624427da5ccb77fa3b1f2e4569dfb617afbbe4b",
-        "date": "2026-12-24T12:20:30.231300Z"
+        "date": "2026-12-27T00:36:44.501463Z"
+      },
+      "onedrive": {
+        "sha": "34705b81345f91616e5a5feeacc0d5b2bd4e8c5fdd9068f8f4872edc3e276461",
+        "date": "2026-12-27T00:36:50.628880Z"
+      },
+      "onionshare": {
+        "sha": "6fa4fe394834cea3082f4e13f2972cefef3a3edb5bdf73ca2d473b61890c7f03",
+        "date": "2026-12-27T00:36:53.254169Z"
       },
       "only-switch": {
         "sha": "77d4dfc4da90cfeee698956446b2a21ab5faa12cd7327965752a586a384fe1e8",
-        "date": "2026-12-25T22:15:16.513344Z"
+        "date": "2026-12-27T00:36:53.254243Z"
+      },
+      "openaudible": {
+        "sha": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
+        "date": "2026-12-27T00:36:54.918709Z"
+      },
+      "openboard": {
+        "sha": "23a0c2eb78a21f7edf36649c6cd99890a819a757d4f5f8b0498e13dac0353a88",
+        "date": "2026-12-27T00:36:59.124392Z"
+      },
+      "opencloud": {
+        "sha": "5d3240255d8e612088ddb27decaf80107fed7c4d566ca0112290e1ac7d917f61",
+        "date": "2026-12-27T00:37:00.141535Z"
       },
       "opencode-desktop": {
         "sha": "b2a4ae8edd7df5692b5a5550aed2f7fd7307be54ec7cff7daf91d3514c3afdb6",
-        "date": "2026-12-23T00:27:54.536264Z"
+        "date": "2026-12-27T00:37:02.254412Z"
+      },
+      "openrefine": {
+        "sha": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
+        "date": "2026-12-27T00:37:04.210090Z"
       },
       "openvpn-connect": {
         "sha": "eb00a673e85fb4b2033148e49a7d37ace297d52884cb9b4725363b802785cbc6",
-        "date": "2026-12-23T00:43:21.423788Z"
+        "date": "2026-12-27T00:37:05.664971Z"
       },
       "openwhispr": {
         "sha": "287d7205d70b173503fcedf24a9850bb0fca23aaebef4f6937e9e2bf6679da87",
-        "date": "2026-12-24T16:08:37.085302Z"
+        "date": "2026-12-27T00:37:16.241735Z"
       },
       "openwork": {
         "sha": "d295878cd528d5ac01b6287ffce332a1931b18e6b7946eb2a5465395c01b41f0",
-        "date": "2026-12-24T00:23:24.743919Z"
+        "date": "2026-12-27T00:37:20.244416Z"
       },
       "opera": {
         "sha": "041df96fb7b9632e03d8cdd4ed615062e1180f03ec7de33295c2c123b98dd25b",
-        "date": "2026-12-23T00:28:06.567292Z"
+        "date": "2026-12-27T00:37:28.606410Z"
       },
       "opera-gx": {
         "sha": "e28cc2ccbe8dc66efd812fb793222517c56989f68c53ab6edd232890f7cf5fc0",
-        "date": "2026-12-23T00:28:17.052807Z"
+        "date": "2026-12-27T00:37:38.861127Z"
+      },
+      "optimus-player": {
+        "sha": "7f9e9ca3ec2a7dde8beeb5a34238449cc94aa9e1d7041260ef0b78526b60b112",
+        "date": "2026-12-27T00:37:39.757087Z"
       },
       "orbstack": {
         "sha": "468bc1e2912913ab8b231b6698d844adfb0254c8f0cf285ae5642b7402f435c9",
@@ -1944,8 +2060,8 @@
         "date": "2026-12-24T19:55:18.533083Z"
       },
       "t3-code": {
-        "sha": "ab7615f1f3d0dc91b83438c9a81797f4f4d1cacd76dbdf8db94045530cdcb5db",
-        "date": "2026-12-21T06:49:14.809518Z"
+        "sha": "aef1837580457409aa11b1d5ff4fdc140286e70f0287114512e75e7d8d242adf",
+        "date": "2026-12-27T00:31:14.650982Z"
       },
       "tableau-public": {
         "sha": "bbe23de47aff41af2e37ff0472ba7a0c1750663b36517e59bee80cdb1424916f",
@@ -2008,8 +2124,8 @@
         "date": "2026-12-23T00:36:48.043595Z"
       }
     },
-    "lastSwept": "multitouch",
-    "verifiedCount": 45,
+    "lastSwept": "optimus-player",
+    "verifiedCount": 46,
     "deferredCount": 0
   }
 }

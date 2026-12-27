@@ -13,5 +13,5 @@
   "previous_version": "10.10.0",
   "homebrew_cask": "betaflight-configurator",
   "deprecated": true,
-  "deprecation_reason": "deprecated in Homebrew: discontinued"
+  "deprecation_reason": "disabled in Homebrew: discontinued"
 }
