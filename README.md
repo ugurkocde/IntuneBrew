@@ -1984,6 +1984,21 @@ Run the local script version containing the `-DryRun` parameter. This compares I
 - Setup or lookup failures abort the dry run with exit code `1`, rather than reporting an incomplete check as successful.
 - `-DryRun` requires `-UpdateAll` and cannot be combined with `-Upload`, `-BulkUpload`, `-LocalFile`, `-LocalFilePath`, or `-Search`.
 
+### Exclude Apps From Updates
+
+Use `-ExcludeFile` with `-UpdateAll` to leave specific apps alone, for example while a new version is broken. List one catalog key per line, as used with `-Upload`. Text after `#` is shown as the reason:
+
+```text
+# Apps to leave alone
+spotify  # 1.2.3 does not launch
+```
+
+```powershell
+./IntuneBrew.ps1 -UpdateAll -ExcludeFile ./excluded-apps.txt
+```
+
+Excluded apps are still checked, and every completed run ends with a list of them and any newer version available. A missing file or an unknown catalog key stops the run before anything is updated.
+
 ### Copy Assignments
 
 Using the `-CopyAssignments` switch with `IntuneBrew.ps1` or creating a `CopyAssignments` Variable with Boolean Value `true` in your Azure Automation indicates that assignments from the existing app version should be copied to the new version.
