@@ -736,7 +736,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | stats | 3.1.5 | 3.1.6 |
 | xquartz | 2.8.7 | 2.8.8 |
 
-16 app updates could not be published. See [catalog sync status](catalog-sync.json).
+13 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

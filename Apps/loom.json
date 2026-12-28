@@ -2,14 +2,15 @@
   "name": "Loom",
   "description": "Screen and video recording software",
   "version": "2.0.88",
-  "url": "https://packages.loom.com/mac/Loom-2.0.88.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e22fd20827147f9de3f95a50facf0dd77b2663dc8c608b41d5673d39ebde0fb9/loom_2.0.88.pkg",
   "vendor_url": "https://packages.loom.com/mac/Loom-2.0.88.zip",
   "bundleId": "com.loom.desktop.native",
   "homepage": "https://www.loom.com/",
   "homebrew_cask": "loom",
-  "fileName": "Loom-2.0.88.zip",
-  "sha": "a3cedb92858ae784c6a7cda72079a94b108c420ae6f445be7aa0e2db7b8c8919",
+  "fileName": "loom_2.0.88.pkg",
+  "sha": "e22fd20827147f9de3f95a50facf0dd77b2663dc8c608b41d5673d39ebde0fb9",
   "category": "Productivity",
   "publisher": "Loom, Inc.",
-  "previous_version": "2.0.88"
+  "previous_version": "2.0.88",
+  "type": "app"
 }

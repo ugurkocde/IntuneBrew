@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-28T00:47:54.848577Z",
+  "lastPublishedAt": "2026-12-28T08:44:45.132313Z",
   "lastFullSyncAt": "2026-12-28T00:47:54.848577Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -71,7 +71,7 @@
     }
   ],
   "appCount": 1054,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52194600184",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52257709875",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -1546,10 +1546,6 @@
       "lookaway": {
         "sha": "f8a49106ee588d71da0bb7465e8b04947d57b0ec07ace29622220996931316c1",
         "date": "2026-12-25T00:47:03.283350Z"
-      },
-      "loom": {
-        "sha": "a3cedb92858ae784c6a7cda72079a94b108c420ae6f445be7aa0e2db7b8c8919",
-        "date": "2026-12-25T00:47:03.697567Z"
       },
       "losslesscut": {
         "sha": "3c0e2b3ec25fec66cf0cef343450d9a333e4bba5d64456c34cd18e891a3f5947",
