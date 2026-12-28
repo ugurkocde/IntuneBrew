@@ -11,5 +11,12 @@
   "sha": "d78a8dce788dbb3421cebd43e26e9b280b14aafe20779cdf054667b3de99f5e5",
   "category": "Productivity",
   "publisher": "MarginNote Team",
-  "previous_version": "5.0.4"
+  "previous_version": "5.0.5",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d78a8dce788dbb3421cebd43e26e9b280b14aafe20779cdf054667b3de99f5e5",
+    "url": "https://dist.marginnote.cn/MarginNote5.0.5.dmg",
+    "appName": "MarginNote 5.app",
+    "bundleId": "QReader.MarginStudy.easy"
+  }
 }

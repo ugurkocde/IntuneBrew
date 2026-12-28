@@ -9,7 +9,7 @@
   "homebrew_cask": "t3-code",
   "fileName": "T3-Code-0.1.18-arm64.dmg",
   "sha": "aef1837580457409aa11b1d5ff4fdc140286e70f0287114512e75e7d8d242adf",
-  "previous_version": "0.1.17",
+  "previous_version": "0.1.18",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "aef1837580457409aa11b1d5ff4fdc140286e70f0287114512e75e7d8d242adf",

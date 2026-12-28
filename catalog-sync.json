@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-27T00:44:05.707623Z",
-  "lastFullSyncAt": "2026-12-27T00:44:05.707623Z",
+  "lastPublishedAt": "2026-12-28T00:47:54.848577Z",
+  "lastFullSyncAt": "2026-12-28T00:47:54.848577Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -70,8 +70,8 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52031036035",
+  "appCount": 1054,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52194600184",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -528,8 +528,8 @@
         "date": "2026-12-19T00:40:11.475191Z"
       },
       "activitywatch": {
-        "sha": "d11a43a15d7ccedaef16a62c2888ccdf66637ee3e9eeadb700833365f291ac79",
-        "date": "2026-12-23T00:40:23.671322Z"
+        "sha": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28",
+        "date": "2026-12-28T00:34:48.030097Z"
       },
       "actual": {
         "sha": "50cf44e1c2dfbf2b09e19c4f8ea5a863424932ade77f5a67969822b0f4838acd",
@@ -868,8 +868,8 @@
         "date": "2026-12-21T00:40:27.869091Z"
       },
       "clipy": {
-        "sha": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
-        "date": "2026-12-21T00:40:28.296790Z"
+        "sha": "b0c9ea51d640ac860049a078b2db0c26fff890afa889da93d20e409d921d22e6",
+        "date": "2026-12-28T00:35:26.918359Z"
       },
       "clop": {
         "sha": "806e0ac94f26a8d2103e6b48f11c63b406d4052ce92766e0f640a3e245dbc908",
@@ -1332,8 +1332,8 @@
         "date": "2026-12-24T00:45:33.472711Z"
       },
       "hiddenbar": {
-        "sha": "aeb760554d3aa85b119b9df36924dc910fa1b8498e34a97bd69a7d20cae31572",
-        "date": "2026-12-24T00:45:33.832562Z"
+        "sha": "a857a08ec8d4465ea6a38b7cb890b01ad33d3617875253900fd894a1dc7ee1d8",
+        "date": "2026-12-28T00:35:54.798097Z"
       },
       "highlight-ai": {
         "sha": "6ae6babcbec2860991e1aa18fd028f5cdf9b604a5b45bcd412097919d21b3908",
@@ -1908,8 +1908,8 @@
         "date": "2026-12-27T00:36:53.254169Z"
       },
       "only-switch": {
-        "sha": "77d4dfc4da90cfeee698956446b2a21ab5faa12cd7327965752a586a384fe1e8",
-        "date": "2026-12-27T00:36:53.254243Z"
+        "sha": "ec3eec88e71962e779ded0d35e9fb168db367b48e05b4c9936fd6668d14823ac",
+        "date": "2026-12-28T00:27:23.002967Z"
       },
       "openaudible": {
         "sha": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
@@ -1956,52 +1956,168 @@
         "date": "2026-12-27T00:37:39.757087Z"
       },
       "orbstack": {
-        "sha": "468bc1e2912913ab8b231b6698d844adfb0254c8f0cf285ae5642b7402f435c9",
-        "date": "2026-12-26T00:28:04.454941Z"
+        "sha": "e131c9f385f65fa61fcbc73829121f116f788fb774fad2833d01725fd2299ce5",
+        "date": "2026-12-28T00:27:27.448938Z"
+      },
+      "osquery": {
+        "sha": "950cc119f68c4d292f3e9407171205633e7174e13fc14ab593f48c75d907bd4f",
+        "date": "2026-12-28T00:36:41.686823Z"
+      },
+      "outset": {
+        "sha": "f6e39f905b2877ccb5d7a2578e404282d76e7f228a4f8c17260a0ee88fb497c3",
+        "date": "2026-12-28T00:36:42.046141Z"
+      },
+      "owncloud": {
+        "sha": "5cb93aa3e91c774b5a393da1e9e41094b64eb40b9072cd85b1b8c0385b5785db",
+        "date": "2026-12-28T00:36:47.722595Z"
+      },
+      "pacifist": {
+        "sha": "4d929772eb822b2e994e0876d6a0a0aa0067088f3cfadc595021dd79ddec1304",
+        "date": "2026-12-28T00:36:50.256071Z"
       },
       "pale-moon": {
         "sha": "e334bb174a93fb9abd16d04225504c0da785075fee18d49acf8ad9869c7912e7",
-        "date": "2026-12-23T00:22:19.509260Z"
+        "date": "2026-12-28T00:36:50.256116Z"
+      },
+      "paletro": {
+        "sha": "6b2d354e9d46d42c51011592940d1375e8e3d6da6953b6872d22958a8ff37430",
+        "date": "2026-12-28T00:36:50.615517Z"
+      },
+      "parallels": {
+        "sha": "dec875f18bad3ea6e92e02cd5c87b9a6bf60306c76cfa46759eeffdd126aed57",
+        "date": "2026-12-28T00:36:51.590936Z"
       },
       "paseo": {
         "sha": "e55b0285fcf4d19116748ecad67c99f5655eca66755228baf53f1d436c8dc2d2",
-        "date": "2026-12-24T00:23:52.072507Z"
+        "date": "2026-12-28T00:36:54.917930Z"
+      },
+      "pastebot": {
+        "sha": "4dd3cc839503199f7cdbf77264ec997e467791d22a5ddf751172e5cb8f29343c",
+        "date": "2026-12-28T00:36:55.264129Z"
+      },
+      "pdf-pals": {
+        "sha": "60ac37efd5754b98793b6dd44de1c491c5b80d0b0ac6b6715c4a73f15ee9634f",
+        "date": "2026-12-28T00:36:56.085447Z"
+      },
+      "pdfsam-basic": {
+        "sha": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+        "date": "2026-12-28T00:36:57.467840Z"
+      },
+      "perimeter81": {
+        "sha": "aca03e07cd6e71c1f45ff3a1e2d0fc832ce9c61146eebab35b6557b1fe47307b",
+        "date": "2026-12-28T00:37:02.327412Z"
+      },
+      "permute": {
+        "sha": "f87e2a21eb16d13d3cd41df0bfc1316d057e02e1000f939197ee1ca731f4c966",
+        "date": "2026-12-28T00:37:02.909219Z"
+      },
+      "pgadmin4": {
+        "sha": "746d4a3b216769baf435b83b8bdc7986a22aa61a7c014aceecd8194f07aef1aa",
+        "date": "2026-12-28T00:37:06.244230Z"
+      },
+      "phoenix-code": {
+        "sha": "7419ea32a4b1fbc92ad46407ce3dea6ac93655206a36e3a7c4a134b129434acf",
+        "date": "2026-12-28T00:37:11.468407Z"
+      },
+      "phoenix-slides": {
+        "sha": "0abfb07aca4dbfce3c35dc4263d0ad52c803ced67f90449bdc0bd07a65334298",
+        "date": "2026-12-28T00:37:11.835220Z"
+      },
+      "phpstorm": {
+        "sha": "706768068baf2e13dfc75a74408a0548734c5305a402a978e08745dfb3f6133c",
+        "date": "2026-12-28T00:37:20.323435Z"
       },
       "picview": {
         "sha": "9d01b74a6ec4e8cb3903f0b6a0a83226aad9533926bda171c256451f7a659c06",
-        "date": "2026-12-23T00:28:21.391685Z"
+        "date": "2026-12-28T00:37:21.378419Z"
+      },
+      "pika": {
+        "sha": "5f43ae9e2c80ad75d1247f50b68c443cb647df791642c457d3f448ce424699ed",
+        "date": "2026-12-28T00:37:21.680381Z"
+      },
+      "piphero": {
+        "sha": "0ace00722786d40520f959a4aa08562b4e55cdcfccf138ca0101fd3341d59541",
+        "date": "2026-12-28T00:37:24.344528Z"
       },
       "pitch": {
         "sha": "c59b1fdf09c9872343682fbe1dfd9892407cadb61bcdefe9f0a34983503294b5",
-        "date": "2026-12-25T22:15:28.533014Z"
+        "date": "2026-12-28T00:37:26.825662Z"
+      },
+      "pixelsnap": {
+        "sha": "72a75e8be630601bb990a19c9199a1ff8ec893262e7d0714c39f2a2288c26190",
+        "date": "2026-12-28T00:37:28.698227Z"
       },
       "plexamp": {
         "sha": "1315f824f7ee7053ebe133481ec0375bbaa74fc8d19b987e9da2dec7f0e9175d",
-        "date": "2026-12-26T00:28:05.329670Z"
+        "date": "2026-12-28T00:37:28.953442Z"
+      },
+      "podman-desktop": {
+        "sha": "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596",
+        "date": "2026-12-28T00:37:34.628642Z"
+      },
+      "popchar": {
+        "sha": "ef47095bd1f8aac4419f10d23ed071b9b8475bb13322cc9c1ca91f54461002b7",
+        "date": "2026-12-28T00:37:34.976218Z"
+      },
+      "popsql": {
+        "sha": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
+        "date": "2026-12-28T00:37:39.464470Z"
+      },
+      "postico": {
+        "sha": "8843d9cf44201004adc3f5bc05d85ae60741bc5978afe53520922205e4066995",
+        "date": "2026-12-28T00:37:41.599889Z"
+      },
+      "powershell@preview": {
+        "sha": "31b9ad434af07c8f65258dc288a4dab550d6f237df6697eae7e88475b389ad58",
+        "date": "2026-12-28T00:37:43.440805Z"
       },
       "preform": {
         "sha": "e5823b37f6ad99bd872868b091ac363343392b7b09b0e166111e1a16a4c5d6c9",
-        "date": "2026-12-20T00:32:36.409775Z"
+        "date": "2026-12-28T00:37:46.479549Z"
+      },
+      "prism": {
+        "sha": "951be55de9129ac2526f6bacd02ac15b1e336a50685ca314c5e9307a9ac4552c",
+        "date": "2026-12-28T00:37:51.953883Z"
       },
       "privileges": {
         "sha": "9f2e2d593d005963a750b9a6408318f0ac0a2f5234531013560eec85b7396f43",
-        "date": "2026-12-20T00:36:18.814155Z"
+        "date": "2026-12-28T00:37:52.414789Z"
+      },
+      "processing": {
+        "sha": "6c77d5e4849f56d9d4ea38555b8aff94eb12f84ddffb1cc783d99f79e8ea2d8f",
+        "date": "2026-12-28T00:38:00.331743Z"
+      },
+      "processspy": {
+        "sha": "f04806b3887ac56998d6639fd411f4a5c2c2c6b02a382cd7751518e60d39046c",
+        "date": "2026-12-28T00:38:00.458854Z"
+      },
+      "proton-drive": {
+        "sha": "aa8b13c9b4085e90106017b55dd0195073961fc01b2ffe58b308820327a9818c",
+        "date": "2026-12-28T00:38:10.457033Z"
       },
       "proton-mail": {
         "sha": "42d2f561fe89e5a0280ad8c28019d718fac4ac85b193e99f9681ab02e83877da",
-        "date": "2026-12-23T00:28:34.539780Z"
+        "date": "2026-12-28T00:38:20.482506Z"
       },
       "proton-mail-bridge": {
         "sha": "5c33718a260c9f1ace35e8a885275a3eb3641ff8ba9bd3aea499d1023e7dc1bd",
-        "date": "2026-12-23T00:28:35.939544Z"
+        "date": "2026-12-28T00:38:23.785341Z"
       },
       "proton-pass": {
         "sha": "dd2b7bcc62eb508a8e8c3087dbfe5467c00f85f9126392a22ec1d9bd57734a45",
-        "date": "2026-12-20T00:36:28.674684Z"
+        "date": "2026-12-28T00:38:36.117798Z"
+      },
+      "protonvpn": {
+        "sha": "662ea912764a95f3b100e1c22695a3fc2a2366de10df81762f3c36a5307eefc0",
+        "date": "2026-12-28T00:38:36.890620Z"
       },
       "protopie": {
         "sha": "2ec743a2d0c6cdc5f3e58b0ee696b56be74408ad205c4aa031c16876adf43853",
-        "date": "2026-12-24T12:20:36.747197Z"
+        "date": "2026-12-28T00:38:42.356390Z"
+      },
+      "proxyman": {
+        "sha": "d1b2aa2813db5f204787c37cf563b08ad86bfe670f6993f6659edf341a21154d",
+        "date": "2026-12-28T00:38:44.117125Z"
       },
       "qgis": {
         "sha": "f975372b6330fa7449f7aa7661865ff55c8e59209a319e7ad64baa62d5a4d94b",
@@ -2039,6 +2155,10 @@
         "sha": "250a833993ce78562bd4d96581f4792f9e19db142989534ccd084d3438765292",
         "date": "2026-12-24T00:25:17.715212Z"
       },
+      "salesforce-cli": {
+        "sha": "c6dfbc4345465a78b6c0eb5a161c92ac2c63be26cf2e971dd94e80046736679d",
+        "date": "2026-12-28T00:36:31.218339Z"
+      },
       "session": {
         "sha": "6becea2d52ab3da12b564af02bada48d25d69af8c2ec35c6ec69599d03fece1c",
         "date": "2026-12-18T14:18:07.180042Z"
@@ -2052,8 +2172,8 @@
         "date": "2026-12-23T00:33:13.067338Z"
       },
       "stats": {
-        "sha": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
-        "date": "2026-12-21T00:28:55.264572Z"
+        "sha": "a6de60051f0d17b01f270c7813c9f2e79942e1dbf272b67c7a2504ba5dfd7026",
+        "date": "2026-12-28T00:31:43.066220Z"
       },
       "swish": {
         "sha": "2534982bec5be88ff4cae10d56cb97b5d4be73e401de0afc9ac7b660e1b67440",
@@ -2111,6 +2231,10 @@
         "sha": "9f2eb88e41793003f82b72774d0bfaa5626a37b0a740175722559d054cc2e53b",
         "date": "2026-12-24T15:03:48.244320Z"
       },
+      "xquartz": {
+        "sha": "685b7d950e16f2c8252525cb5045d496d6d3b14429d040b31bca8bb102fbc8c7",
+        "date": "2026-12-28T00:36:41.220068Z"
+      },
       "zen": {
         "sha": "16a9a3919fc8c57df82044066099a216dc8d27662caeec238f977e8c39810958",
         "date": "2026-12-24T00:28:16.744103Z"
@@ -2124,8 +2248,8 @@
         "date": "2026-12-23T00:36:48.043595Z"
       }
     },
-    "lastSwept": "optimus-player",
-    "verifiedCount": 46,
+    "lastSwept": "proxyman",
+    "verifiedCount": 50,
     "deferredCount": 0
   }
 }

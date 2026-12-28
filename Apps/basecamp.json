@@ -1,14 +1,14 @@
 {
   "name": "Basecamp",
   "description": "All-In-One Toolkit for Working Remotely",
-  "version": "5.2.7",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/06b631424041c8f7cdb59d468fb4f399fb94786830ac8bdb81495e2be147fe76/basecamp_5.2.7.pkg",
-  "vendor_url": "https://basecamp.com/desktop/Basecamp-5.2.7-mac.zip",
+  "version": "5.2.8",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/09c75fc07908a15a65d1bd69a9f78309b745997d251eb8697c350e8f3e3f4446/basecamp_5.2.8.pkg",
+  "vendor_url": "https://basecamp.com/desktop/Basecamp-5.2.8-mac.zip",
   "bundleId": "com.basecamp.basecamp3",
   "homepage": "https://basecamp.com/help/3,2.4.2/guides/apps/mac",
-  "fileName": "basecamp_5.2.7.pkg",
+  "fileName": "basecamp_5.2.8.pkg",
   "type": "app",
-  "sha": "06b631424041c8f7cdb59d468fb4f399fb94786830ac8bdb81495e2be147fe76",
+  "sha": "09c75fc07908a15a65d1bd69a9f78309b745997d251eb8697c350e8f3e3f4446",
   "previous_version": "5.2.7",
   "qa_info": {
     "qa_timestamp": "2025-05-19T08:02:58Z",
@@ -23,5 +23,5 @@
   "category": "Productivity",
   "publisher": "Basecamp, LLC",
   "homebrew_cask": "basecamp",
-  "vendor_sha256": "4918be9d473cfecf44553f7303634126d53f94af9498f092bbb518faefa086f8"
+  "vendor_sha256": "a7a60feb31d2930295cb5a7c49887dcc2d4ff9492e232ea735c92e41376e2d96"
 }

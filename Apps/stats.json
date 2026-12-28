@@ -1,22 +1,22 @@
 {
   "name": "Stats",
   "description": "System monitor for the menu bar",
-  "version": "3.1.5",
-  "url": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
-  "vendor_url": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
+  "version": "3.1.6",
+  "url": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
+  "vendor_url": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
   "bundleId": "eu.exelban.Stats",
   "homepage": "https://github.com/exelban/stats",
   "homebrew_cask": "stats",
   "fileName": "Stats.dmg",
-  "sha": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
+  "sha": "a6de60051f0d17b01f270c7813c9f2e79942e1dbf272b67c7a2504ba5dfd7026",
   "changelog": "https://github.com/exelban/stats/releases",
   "category": "Utilities",
   "publisher": "exelban",
   "previous_version": "3.1.5",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "b4fb5f7a64ecb3e990d7b3158eb274acd113f0644c81babbb596b3a371cd6990",
-    "url": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
+    "artifactSha256": "a6de60051f0d17b01f270c7813c9f2e79942e1dbf272b67c7a2504ba5dfd7026",
+    "url": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
     "appName": "Stats.app",
     "bundleId": "eu.exelban.Stats"
   }

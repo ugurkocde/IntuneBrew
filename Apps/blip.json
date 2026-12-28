@@ -1,14 +1,14 @@
 {
   "name": "blip",
   "description": "Send any size file between devices",
-  "version": "1.2.9",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d5e6c8ec18291c0a6087e151138a0355ca658868cbb2734f06eff193cd7af114/blip_1.2.9.pkg",
-  "vendor_url": "https://f000.backblazeb2.com/file/push-mac/Blip-20261203141723.zip",
+  "version": "1.2.10",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/78d8ffebd936c4bd0bc7e24893b5b16cb5d01c07f065f5a36230407af6818412/blip_1.2.10.pkg",
+  "vendor_url": "https://f000.backblazeb2.com/file/push-mac/Blip-20261225144557.zip",
   "bundleId": "net.blip.macos",
   "homepage": "https://blip.net/",
-  "fileName": "blip_1.2.9.pkg",
+  "fileName": "blip_1.2.10.pkg",
   "type": "app",
-  "sha": "d5e6c8ec18291c0a6087e151138a0355ca658868cbb2734f06eff193cd7af114",
+  "sha": "78d8ffebd936c4bd0bc7e24893b5b16cb5d01c07f065f5a36230407af6818412",
   "previous_version": "1.2.9",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:27:03Z",
@@ -23,5 +23,5 @@
   "category": "Utilities",
   "publisher": "Blip",
   "homebrew_cask": "blip",
-  "vendor_sha256": "da9ea995a621f0aeec38c99e388eeb87f4177e335ed4c014d5ab49dbf987a6d3"
+  "vendor_sha256": "caa157be84a32d5bec1a43fecc70cf16e426ab082b63f39f7b3ac2d19ce6c1a4"
 }

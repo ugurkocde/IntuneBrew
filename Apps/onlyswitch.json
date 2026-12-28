@@ -1,21 +1,21 @@
 {
   "name": "OnlySwitch",
   "description": "System and utility switches",
-  "version": "3.10.0",
-  "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.0/OnlySwitch.dmg",
-  "vendor_url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.0/OnlySwitch.dmg",
+  "version": "3.10.2",
+  "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.2/OnlySwitch.dmg",
+  "vendor_url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.2/OnlySwitch.dmg",
   "bundleId": "jacklandrin.OnlySwitch",
   "homepage": "https://github.com/jacklandrin/OnlySwitch",
   "homebrew_cask": "only-switch",
   "fileName": "OnlySwitch.dmg",
-  "sha": "77d4dfc4da90cfeee698956446b2a21ab5faa12cd7327965752a586a384fe1e8",
+  "sha": "ec3eec88e71962e779ded0d35e9fb168db367b48e05b4c9936fd6668d14823ac",
   "category": "Utilities",
   "publisher": "jacklandrin",
   "previous_version": "3.10.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "77d4dfc4da90cfeee698956446b2a21ab5faa12cd7327965752a586a384fe1e8",
-    "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.0/OnlySwitch.dmg",
+    "artifactSha256": "ec3eec88e71962e779ded0d35e9fb168db367b48e05b4c9936fd6668d14823ac",
+    "url": "https://github.com/jacklandrin/OnlySwitch/releases/download/release_3.10.2/OnlySwitch.dmg",
     "appName": "Only Switch.app",
     "bundleId": "jacklandrin.OnlySwitch"
   }

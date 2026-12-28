@@ -12,5 +12,12 @@
   "changelog": "https://github.com/lmstudio-ai/Release/releases",
   "category": "Developer Tools",
   "publisher": "LM Studio",
-  "previous_version": "0.4.32+3"
+  "previous_version": "0.4.32+3",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "5b0eca578539512bfe88159b19c21ca808d44f8c6fe87295456afeeff19cefa2",
+    "url": "https://installers.lmstudio.ai/darwin/arm64/0.4.32-3/LM-Studio-0.4.32-3-arm64.dmg",
+    "appName": "LM Studio.app",
+    "bundleId": "ai.elementlabs.lmstudio"
+  }
 }

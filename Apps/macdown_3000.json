@@ -11,5 +11,12 @@
   "sha": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
   "category": "Developer Tools",
   "publisher": "MacDown Project",
-  "previous_version": "3000.0.9"
+  "previous_version": "3000.0.9",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "49adf742fa2015ee7c8484d35a6de612a21d919d84d510a031cd441c82cfb555",
+    "url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.9/MacDown-3000.0.9.dmg",
+    "appName": "MacDown 3000.app",
+    "bundleId": "app.macdown.macdown3000"
+  }
 }

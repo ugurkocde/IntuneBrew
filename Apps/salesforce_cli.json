@@ -1,18 +1,16 @@
 {
   "name": "Salesforce CLI",
   "description": "CLI tools for Salesforce",
-  "version": "2.143.6",
-  "url": "https://github.com/salesforcecli/cli/releases/download/2.143.6/sf-v2.143.6-4b4ce38-arm64.pkg",
-  "vendor_url": "https://github.com/salesforcecli/cli/releases/download/2.130.9/sf-v2.130.9-43b21a1-arm64.pkg",
+  "version": "2.162.7",
+  "url": "https://developer.salesforce.com/media/salesforce-cli/sf/versions/2.162.7/fae5504/sf-v2.162.7-fae5504-arm64.pkg",
+  "vendor_url": "https://developer.salesforce.com/media/salesforce-cli/sf/versions/2.162.7/fae5504/sf-v2.162.7-fae5504-arm64.pkg",
   "bundleId": "com.salesforce.cli",
   "homepage": "https://developer.salesforce.com/tools/salesforcecli",
-  "fileName": "sf-v2.143.6-4b4ce38-arm64.pkg",
+  "homebrew_cask": "salesforce-cli",
+  "fileName": "sf-v2.162.7-fae5504-arm64.pkg",
+  "sha": "c6dfbc4345465a78b6c0eb5a161c92ac2c63be26cf2e971dd94e80046736679d",
   "type": "pkg",
-  "sha": "b88421083db749ba554170909872b2478621cc0dacdd145bf112e7003efe6cac",
   "category": "Developer Tools",
   "publisher": "Salesforce, Inc.",
-  "previous_version": "2.142.7",
-  "homebrew_cask": "salesforce-cli",
-  "deprecated": true,
-  "deprecation_reason": "disabled in Homebrew: fails_gatekeeper_check"
+  "previous_version": "2.143.6"
 }

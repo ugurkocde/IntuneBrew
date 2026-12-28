@@ -1,18 +1,18 @@
 {
   "name": "iTerm2",
   "description": "Terminal emulator as alternative to Apple's Terminal app",
-  "version": "3.7.10",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c7765e7ef8ce1defd7a3774fbdb3615403c348fc2d0b021d5123d4227b1de2c4/iterm2_3.7.10.pkg",
-  "vendor_url": "https://iterm2.com/downloads/stable/iTerm2-3_7_10.zip",
+  "version": "3.7.11",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c4a6feada2243f8b38afe62bd757ce1c300b3da1c2e3b4703e3fbdd5a5a5fff7/iterm2_3.7.11.pkg",
+  "vendor_url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.zip",
   "bundleId": "com.googlecode.iterm2",
   "homepage": "https://iterm2.com/",
-  "fileName": "iterm2_3.7.10.pkg",
+  "fileName": "iterm2_3.7.11.pkg",
   "type": "app",
-  "sha": "c7765e7ef8ce1defd7a3774fbdb3615403c348fc2d0b021d5123d4227b1de2c4",
+  "sha": "c4a6feada2243f8b38afe62bd757ce1c300b3da1c2e3b4703e3fbdd5a5a5fff7",
   "changelog": "https://iterm2.com/downloads/stable/changelog.txt",
   "previous_version": "3.7.10",
   "category": "Developer Tools",
   "publisher": "The iTerm2 Project",
   "homebrew_cask": "iterm2",
-  "vendor_sha256": "c8ae3e6712316bc23f94504bcbef99ee05c77b67badc695a4a5870d9539bbe08"
+  "vendor_sha256": "78cb4c07841388b04b4d632554c7bed4e6d94f1b1864fc85e1e21ec6e39cee58"
 }

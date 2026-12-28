@@ -1,40 +1,96 @@
 {
-  "lastChecked": "2026-12-27T00:44:05.707623Z",
+  "lastChecked": "2026-12-28T00:47:54.848577Z",
   "updates": [
     {
-      "appName": "fluidvoice",
-      "previousVersion": "1.6.15",
-      "newVersion": "1.6.16",
+      "appName": "activitywatch",
+      "previousVersion": "0.14.5",
+      "newVersion": "0.14.6",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fluidvoice.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/activitywatch.png"
     },
     {
-      "appName": "fsnotes",
-      "previousVersion": "7.6.4",
-      "newVersion": "7.6.5",
+      "appName": "basecamp",
+      "previousVersion": "5.2.7",
+      "newVersion": "5.2.8",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fsnotes.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/basecamp.png"
     },
     {
-      "appName": "marginnote",
-      "previousVersion": "5.0.4",
-      "newVersion": "5.0.5",
+      "appName": "blip",
+      "previousVersion": "1.2.9",
+      "newVersion": "1.2.10",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/marginnote.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/blip.png"
     },
     {
-      "appName": "t3 code",
-      "previousVersion": "0.1.17",
-      "newVersion": "0.1.18",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/t3_code.png"
+      "appName": "clipy",
+      "previousVersion": "1.4.2",
+      "newVersion": "2.0.0",
+      "changelog": "https://github.com/Clipy/Clipy/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/clipy.png"
     },
     {
-      "appName": "wins",
-      "previousVersion": "4.1",
-      "newVersion": "4.1.1",
+      "appName": "dockfix",
+      "previousVersion": "5.6.1",
+      "newVersion": "5.6.2",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/wins.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dockfix.png"
+    },
+    {
+      "appName": "dockview",
+      "previousVersion": "2.7.0",
+      "newVersion": "2.7.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/dockview.png"
+    },
+    {
+      "appName": "hidden bar",
+      "previousVersion": "1.14.0",
+      "newVersion": "1.15.0",
+      "changelog": "https://github.com/dwarvesf/hidden/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/hidden_bar.png"
+    },
+    {
+      "appName": "iterm2",
+      "previousVersion": "3.7.10",
+      "newVersion": "3.7.11",
+      "changelog": "https://iterm2.com/downloads/stable/changelog.txt",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/iterm2.png"
+    },
+    {
+      "appName": "onlyswitch",
+      "previousVersion": "3.10.0",
+      "newVersion": "3.10.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onlyswitch.png"
+    },
+    {
+      "appName": "orbstack",
+      "previousVersion": "2.3.1",
+      "newVersion": "2.3.2",
+      "changelog": "https://docs.orbstack.dev/changelog",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/orbstack.png"
+    },
+    {
+      "appName": "salesforce cli",
+      "previousVersion": "2.143.6",
+      "newVersion": "2.162.7",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/salesforce_cli.png"
+    },
+    {
+      "appName": "stats",
+      "previousVersion": "3.1.5",
+      "newVersion": "3.1.6",
+      "changelog": "https://github.com/exelban/stats/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/stats.png"
+    },
+    {
+      "appName": "xquartz",
+      "previousVersion": "2.8.7",
+      "newVersion": "2.8.8",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/xquartz.png"
     }
   ]
 }
