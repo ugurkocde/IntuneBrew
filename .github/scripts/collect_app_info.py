@@ -2227,7 +2227,9 @@ def _mounted_bundle_metadata(mount_point, bundle_id, team_id=None, *, app_name=N
             # Keep the absent field visible so the inspector can tag the fallback.
         elif not valid(short):
             return InspectionRefusal("SHORT_MALFORMED", True)
-        if "CFBundleVersion" in info and not valid(build):
+        if build == "":
+            build = None
+        elif "CFBundleVersion" in info and not valid(build):
             return InspectionRefusal("BUILD_MALFORMED", True)
         # Keep exact root-app selection and require the pinned Developer ID
         # signature before returning the Pale Moon exception.

@@ -31,11 +31,11 @@ def fixture(token='future-one', name='Future One', checksum=DIGEST):
 
 
 def app_bundle(root, name='Fixture.app', bundle='org.example.fixture', short='1.2.3',
-               *, plist_format=plistlib.FMT_XML):
+               *, build='7', plist_format=plistlib.FMT_XML):
     contents = Path(root) / name / 'Contents'
     contents.mkdir(parents=True)
     (contents / 'Info.plist').write_bytes(plistlib.dumps(
-        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': '7'},
+        {'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': short, 'CFBundleVersion': build},
         fmt=plist_format))
     return contents
 
@@ -306,6 +306,34 @@ class DiscoveryReaderTests(unittest.TestCase):
                                             team_id='ABCDEFGHIJ', app_name='Fixture.app')
         self.assertEqual(refusal.code, 'SIGNATURE_IDENTITY_INVALID')
         download.assert_not_called()
+
+    def test_matching_identity_with_empty_build_records_evidence(self):
+        payload = b'fixture disk image'
+        digest = hashlib.sha256(payload).hexdigest()
+        raw = fixture(name='Fixture', checksum=digest)
+        info = {'url': raw['url'], 'fileName': 'future-one.dmg', 'sha': digest,
+                'bundleId': 'org.example.fixture'}
+
+        def download(url, agent, target, **kwargs):
+            return target.write(payload)
+
+        def run(args, **kwargs):
+            if args[:2] == ['hdiutil', 'attach']:
+                app_bundle(args[args.index('-mountpoint') + 1], build='')
+            return SimpleNamespace(returncode=0)
+
+        with patch.object(c.shutil, 'which', return_value='hdiutil'), \
+                patch.object(c, '_stream_to_temp_file', side_effect=download), \
+                patch.object(c.subprocess, 'run', side_effect=run), \
+                patch.object(c, 'identity_budget', c.IdentityBudget()), \
+                patch.object(c, 'identity_last_attempted', None), \
+                patch.object(c, 'identity_evidence', []) as records:
+            obs = c.observe_bundle_identity(info, dict(info), raw, raw['token'])
+        self.assertIsNone(obs.bundle_version)
+        self.assertEqual(records[-1]['status'], 'VERIFIED_MATCH')
+        self.assertEqual(info['bundleIdEvidence'], {
+            'inspector': c.IDENTITY_INSPECTOR_VERSION, 'artifactSha256': digest,
+            'url': raw['url'], 'appName': 'Fixture.app', 'bundleId': 'org.example.fixture'})
 
     def test_pale_moon_exact_identifier_requires_pinned_developer_id(self):
         payload = b'fixture disk image'

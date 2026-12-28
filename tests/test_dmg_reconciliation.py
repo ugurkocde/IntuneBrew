@@ -404,9 +404,29 @@ class InspectorTests(unittest.TestCase):
                 self.assertEqual(self.inspect().code, 'SHORT_MALFORMED')
         self.prepare = lambda root: fake_app(root, short=' 2.0 ')
         self.assertEqual(self.inspect().short_version, ' 2.0 ')
-        for build in [42, '']:
+        for build in [42, 'x' * 65, '7\n']:
             self.prepare = lambda root: fake_app(root, build=build)
             self.assertEqual(self.inspect().code, 'BUILD_MALFORMED')
+
+    def test_optional_build_metadata_and_observations(self):
+        observations = {}
+        for build, expected in [(None, None), ('', None), ('7', '7'), ('  ', '  ')]:
+            with self.subTest(build=build), tempfile.TemporaryDirectory() as root:
+                self.prepare = lambda mount: fake_app(mount, build=build)
+                self.prepare(root)
+                metadata = c._mounted_bundle_metadata(root, BUNDLE)
+                observation = self.inspect()
+                observations[build] = observation
+                self.assertEqual(metadata, ('2.0', expected))
+                self.assertIsInstance(observation, c.BundleObservation)
+                self.assertEqual(observation.bundle_version, expected)
+        self.assertEqual(observations[''], observations[None])
+
+    def test_empty_build_requires_valid_short_version(self):
+        for short in [None, '', 42]:
+            with self.subTest(short=short):
+                self.prepare = lambda root: fake_app(root, short=short, build='')
+                self.assertEqual(self.inspect().code, 'SHORT_MALFORMED')
 
     def test_missing_short_and_non_string_identity(self):
         def prepare(root):
