@@ -38,7 +38,9 @@ The following apps are intentionally excluded from collection, packaging, and th
 | Jellyfin, KiCad, Kobo, Nektony MacCleaner Pro, Oka Unarchiver, OpenShot Video Editor, Orca Slicer, QuickLook Video | Temporarily withdrawn. The catalog bundle ID does not belong to the app in the published file. |
 | SketchUp, SoundAnchor, Starface | Temporarily withdrawn. The catalog bundle ID does not belong to the app in the published file. |
 | Adobe Creative Cloud, Amazon Music, Backblaze, Box Tools, HMA! VPN, OpenWebStart, SmartBear SoapUI | Temporarily withdrawn. The published file contains an installer but no copy of the app itself. |
+| cardPresso | Temporarily withdrawn. The vendor ZIP does not match the Homebrew checksum. The app has no version for Intune to compare. |
 | Claude Code, Steam | Temporarily withdrawn. The published file is not a disk image. |
+| ExpressVPN | Temporarily withdrawn. The published file is an installer app that must run with administrator rights. |
 | Contexts | Vendor installer fails TLS validation. |
 | jamovi | Vendor installer redirects to an HTML error page. |
 | BusyContacts | Published artifact contains AppleDouble metadata instead of a macOS installer. |

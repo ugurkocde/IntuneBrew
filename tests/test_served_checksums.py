@@ -124,8 +124,8 @@ class ServedChecksumTests(unittest.TestCase):
             4k-slideshow-maker 4k-stogram 4k-video-downloader 4k-video-to-mp3 abbyy-finereader-pdf
             ableton-live-lite ableton-live-suite adobe-creative-cloud amazon-music android-file-transfer
             android-ndk axure-rp backblaze binary-ninja-free bitrix24 boom-3d box-tools brave-browser
-            calmly-writer capcut claude-code cloudcompare cncnet datagraph defold disk-drill dosbox eclipse-dsl
-            eclipse-installer eclipse-jee eclipse-modeling eclipse-php eudic filemaker-pro
+            calmly-writer capcut cardpresso claude-code cloudcompare cncnet datagraph defold disk-drill dosbox eclipse-dsl
+            eclipse-installer eclipse-jee eclipse-modeling eclipse-php eudic expressvpn filemaker-pro
             firefox@developer-edition floorp fontlab free-download-manager google-ads-editor google-web-designer
             guilded hma-vpn hopper-disassembler hoppscotch instantview jellyfin keybase kicad kobo kodi lark
             maccleaner-pro meld mucommander oka-unarchiver opal-composer openshot-video-editor openwebstart
@@ -134,7 +134,7 @@ class ServedChecksumTests(unittest.TestCase):
             starface steam stoplight-studio teamviewer-quicksupport trae ungoogled-chromium waterfox wechat
             xmind
         """.split())
-        self.assertEqual(len(additions), 84)
+        self.assertEqual(len(additions), 86)
         self.assertTrue(expected.isdisjoint(additions))
         expected.update(additions)
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
@@ -145,12 +145,14 @@ class ServedChecksumTests(unittest.TestCase):
         regular = withdrawn(c.homebrew_cask_urls)
         dmg = withdrawn(c.pkg_in_dmg_urls)
         pkg = withdrawn(c.pkg_in_pkg_urls)
-        self.assertCountEqual([data["token"] for data in regular + dmg + pkg],
+        direct = withdrawn(c.pkg_urls)
+        sources = regular + dmg + pkg + direct
+        self.assertCountEqual([data["token"] for data in sources],
                               expected - {"rhino", "cncnet", "qlvideo", "starface"})
-        paths = {data["token"]: self.write_prior(data) for data in regular + dmg + pkg}
+        paths = {data["token"]: self.write_prior(data) for data in sources}
         self.write_prior(self.cask("healthy"))
         for _ in range(2):
-            with self.collector(regular, pkg_in_dmg=dmg, pkg_in_pkg=pkg) as download:
+            with self.collector(regular, pkgs=direct, pkg_in_dmg=dmg, pkg_in_pkg=pkg) as download:
                 c.main()
                 download.assert_not_called()
             self.assertEqual(self.report()["failures"], [])
@@ -190,7 +192,9 @@ class ServedChecksumTests(unittest.TestCase):
             claude_code steam
         """.split():
             reasons[key] = c.NOT_DISK_IMAGE
-        self.assertEqual(len(reasons), 84)
+        reasons["cardpresso"] = "The vendor ZIP does not match the Homebrew checksum. The app has no version for Intune to compare."
+        reasons["expressvpn"] = "The published file is an installer app that must run with administrator rights."
+        self.assertEqual(len(reasons), 86)
         tokens = set()
         for key, reason in reasons.items():
             path = Path("Apps", key + ".json")
@@ -205,16 +209,19 @@ class ServedChecksumTests(unittest.TestCase):
                 # The first collection must withdraw an active or previously held record.
                 del data["deprecated"], data["deprecation_reason"]
                 path.write_text(json.dumps(data, indent=2))
-        self.assertEqual(len(tokens), 84)
+        self.assertEqual(len(tokens), 86)
         self.assertTrue({"rhino", "cncnet", "qlvideo", "starface"} <= tokens)
         regular = [self.cask(c.get_cask_token(url)) for url in c.homebrew_cask_urls
                    if c.get_cask_token(url) in tokens]
-        self.assertEqual(len(regular), 80)
+        self.assertEqual(len(regular), 81)
+        direct = [self.cask(c.get_cask_token(url)) for url in c.pkg_urls
+                  if c.get_cask_token(url) in tokens]
+        self.assertEqual([data["token"] for data in direct], ["expressvpn"])
         starface = ".github/scripts/scrapers/starface.sh"
         self.assertIn(starface, c.custom_scrapers)
         self.write_prior(self.cask("healthy"))
         for _ in range(2):
-            with (self.collector(regular, event="schedule") as download,
+            with (self.collector(regular, pkgs=direct, event="schedule") as download,
                   patch.object(c, "custom_scrapers", [starface]),
                   patch.object(c.subprocess, "run") as run):
                 c.main()
