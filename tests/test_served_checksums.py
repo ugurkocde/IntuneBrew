@@ -68,6 +68,24 @@ class ServedChecksumTests(unittest.TestCase):
     def report(self):
         return json.loads(Path("collection-report.json").read_text())
 
+    def test_loom_zip_is_repackaged_as_app(self):
+        url = "https://formulae.brew.sh/api/cask/loom.json"
+        self.assertEqual(c.app_urls.count(url), 1)
+        for sources in (c.homebrew_cask_urls, c.pkg_urls, c.pkg_in_dmg_urls, c.pkg_in_pkg_urls):
+            self.assertNotIn(url, sources)
+
+        data = fixture("loom", "Loom", SHA)
+        data["url"] = "https://example.test/Loom-2.0.88.zip"
+        data["version"] = "2.0.88"
+        catalog = json.loads((Path(__file__).resolve().parents[1] / "Apps/loom.json").read_text())
+        path = self.write_prior(data, fileName="Loom-2.0.88.zip", bundleId=catalog["bundleId"])
+        with self.collector([], app=[data]) as download:
+            c.main()
+            download.assert_not_called()
+        updated = json.loads(path.read_text())
+        self.assertEqual(updated["type"], "app")
+        self.assertEqual(updated["bundleId"], "com.loom.desktop.native")
+
     def test_pkg_only_dmg_sources(self):
         for token in ("acronis-true-image", "dingtalk", "karabiner-elements",
                       "loupedeck", "sf-symbols", "sonobus", "splashtop-business", "syncovery", "zwift"):
