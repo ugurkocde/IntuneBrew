@@ -68,23 +68,38 @@ class ServedChecksumTests(unittest.TestCase):
     def report(self):
         return json.loads(Path("collection-report.json").read_text())
 
-    def test_loom_zip_is_repackaged_as_app(self):
-        url = "https://formulae.brew.sh/api/cask/loom.json"
-        self.assertEqual(c.app_urls.count(url), 1)
-        for sources in (c.homebrew_cask_urls, c.pkg_urls, c.pkg_in_dmg_urls, c.pkg_in_pkg_urls):
-            self.assertNotIn(url, sources)
+    def test_archive_casks_are_repackaged_as_apps(self):
+        cases = (
+            ("loom", "Loom", "zip", "com.loom.desktop.native"),
+            ("appflowy", "AppFlowy", "zip", "com.appflowy.appflowy.flutter"),
+            ("wondershare-edrawmax", "EdrawMax", "zip", "com.edrawsoft.edrawmax"),
+            ("fing", "Fing Desktop", "zip", "com.fing.app"),
+            ("hiddenbar", "Hidden Bar", "zip", "com.dwarvesv.minimalbar"),
+            ("mos", "Mos", "zip", "com.caldis.Mos"),
+            ("neo-network-utility", "Neo Network Utility", "dmg.zip", "com.devon-technologies.network-utility"),
+            ("one-switch", "One Switch", "zip", "studio.fireball.OneSwitch"),
+            ("popchar", "PopChar X", "zip", "com.macility.popchar3"),
+            ("vox", "VOX", "zip", "com.coppertino.Vox"),
+            ("vscodium", "VSCodium", "zip", "com.vscodium"),
+            ("jamie", "Jamie", "app.tar.gz", "com.jamie.app"),
+        )
+        for token, name, suffix, bundle_id in cases:
+            with self.subTest(token=token):
+                url = f"https://formulae.brew.sh/api/cask/{token}.json"
+                self.assertEqual(c.app_urls.count(url), 1)
+                for sources in (c.homebrew_cask_urls, c.pkg_urls, c.pkg_in_dmg_urls, c.pkg_in_pkg_urls):
+                    self.assertNotIn(url, sources)
 
-        data = fixture("loom", "Loom", SHA)
-        data["url"] = "https://example.test/Loom-2.0.88.zip"
-        data["version"] = "2.0.88"
-        catalog = json.loads((Path(__file__).resolve().parents[1] / "Apps/loom.json").read_text())
-        path = self.write_prior(data, fileName="Loom-2.0.88.zip", bundleId=catalog["bundleId"])
-        with self.collector([], app=[data]) as download:
-            c.main()
-            download.assert_not_called()
-        updated = json.loads(path.read_text())
-        self.assertEqual(updated["type"], "app")
-        self.assertEqual(updated["bundleId"], "com.loom.desktop.native")
+                data = fixture(token, name, SHA)
+                filename = f"{token}-{data['version']}.{suffix}"
+                data["url"] = f"https://example.test/{filename}"
+                path = self.write_prior(data, fileName=filename, bundleId=bundle_id)
+                with self.collector([], app=[data]) as download:
+                    c.main()
+                    download.assert_not_called()
+                updated = json.loads(path.read_text())
+                self.assertEqual(updated["type"], "app")
+                self.assertEqual(updated["bundleId"], bundle_id)
 
     def test_pkg_only_dmg_sources(self):
         for token in ("acronis-true-image", "dingtalk", "karabiner-elements",
