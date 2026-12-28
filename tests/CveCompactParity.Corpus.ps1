@@ -5,11 +5,28 @@ if ($ShardIndex -ge $ShardCount) { throw 'Invalid parity shard.' }
 # Committed-only parity is intentional: dirty full or compact feeds must never pass unnoticed.
 $dirty = @(& git -C $root status --porcelain --untracked-files=all -- CVE/ CVE-Holds/ IntuneBrew.ps1 IntuneBrew_Runbook.ps1)
 if ($LASTEXITCODE -ne 0 -or $dirty.Count -ne 0) { throw 'Commit or revert full/compact CVE feed edits before parity testing.' }
-$allFiles = @(Get-ChildItem (Join-Path $root 'CVE/*.json') | Sort-Object Name)
+$allFiles = @(Get-ChildItem (Join-Path $root 'CVE/*.json'))
 if ($allFiles.Count -lt 126) { throw 'The current all-app CVE parity corpus unexpectedly shrank.' }
-$selected = @(); for ($index = 0; $index -lt $allFiles.Count; $index++) {
-    if (($index % $ShardCount) -eq $ShardIndex) { $selected += $allFiles[$index] }
+# Count compact arrays without materializing every record in PowerShell.
+$weights = [Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+foreach ($file in $allFiles) {
+    $json = [Text.Json.JsonDocument]::Parse([IO.File]::ReadAllText((Join-Path $root 'CVE-Holds' $file.Name)))
+    try { $weights.Add($file.Name, $json.RootElement.GetProperty('vulnerabilities').GetArrayLength()) }
+    finally { $json.Dispose() }
 }
+# Assign largest apps first, breaking ties by ordinal file name and then lowest shard index.
+[Array]::Sort[object]($allFiles, [Comparison[object]]{
+    param($a, $b)
+    $order = $weights[$b.Name].CompareTo($weights[$a.Name])
+    if ($order) { return $order }
+    return [string]::CompareOrdinal($a.Name, $b.Name)
+})
+$loads = [int[]]::new($ShardCount)
+$selected = @(foreach ($file in $allFiles) {
+    $shard = [Array]::IndexOf($loads, [Linq.Enumerable]::Min($loads))
+    $loads[$shard] += $weights[$file.Name]
+    if ($shard -eq $ShardIndex) { $file }
+})
 
 # Provenance describes published Git blob bytes. A Windows text checkout can use CRLF instead.
 function Get-TrackedCveBytes([string]$Path) {
@@ -182,6 +199,7 @@ foreach ($file in $selected) {
     if ($compact.source_sha256 -cne $digest -or $compact.app_key -cne $file.BaseName -or $compact.schema_version -ne 1) { throw 'Compact provenance drift.' }
     $small = ConvertTo-CveDataset $compact
     if ($small.vulnerabilities.Count -ne $full.vulnerabilities.Count) { throw 'Compaction dropped records.' }
+    if ($weights[$file.Name] -ne $small.vulnerabilities.Count) { throw 'Parity shard record count differs.' }
     $boundary = '2.0.0'
     foreach ($record in $full.vulnerabilities) {
         foreach ($field in 'affected_version_start','affected_version_end','fixed_version') {
