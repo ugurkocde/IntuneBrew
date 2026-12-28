@@ -12,5 +12,7 @@
   "type": "pkg",
   "category": "Security",
   "publisher": "ExpressVPN International Ltd.",
-  "previous_version": "14.4.0.17595"
+  "previous_version": "14.4.0.17595",
+  "deprecated": true,
+  "deprecation_reason": "The published file is an installer app that must run with administrator rights."
 }

@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1054-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1052-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -903,7 +903,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/capto.png' width='32' height='32'> Capto | 2.1.6 |
 | <img src='Logos/carbon_copy_cloner.png' width='32' height='32'> Carbon Copy Cloner | 7.2.3 |
 | <img src='Logos/cardhop.png' width='32' height='32'> Cardhop | 2.5.3 |
-| ❌ cardPresso | 1.7.140 |
 | <img src='Logos/castr.png' width='32' height='32'> castr | 3.1.0 |
 | <img src='Logos/catch.png' width='32' height='32'> Catch | 2.3 |
 | <img src='Logos/chalk.png' width='32' height='32'> Chalk | 1.7.5 |
@@ -1057,7 +1056,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/evernote.png' width='32' height='32'> Evernote | 10.105.4 |
 | <img src='Logos/exifrenamer.png' width='32' height='32'> ExifRenamer | 2.4.0 |
 | <img src='Logos/expandrive.png' width='32' height='32'> ExpanDrive | 2026.10.02.902 |
-| <img src='Logos/expressvpn.png' width='32' height='32'> ExpressVPN | 14.4.0.17595 |
 | <img src='Logos/flux.png' width='32' height='32'> f.lux | 42.5 |
 | <img src='Logos/fantastical.png' width='32' height='32'> Fantastical | 4.2.5 |
 | <img src='Logos/farrago.png' width='32' height='32'> Farrago | 2.2.1 |

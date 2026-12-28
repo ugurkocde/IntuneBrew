@@ -11,5 +11,7 @@
   "sha": "fccb6c5de6de364136b49d84bbac9e337ab220a7e53846304cb85e6e81dcfc4c",
   "category": "Design",
   "publisher": "CardPresso",
-  "previous_version": "1.7.140"
+  "previous_version": "1.7.140",
+  "deprecated": true,
+  "deprecation_reason": "The vendor ZIP does not match the Homebrew checksum. The app has no version for Intune to compare."
 }
