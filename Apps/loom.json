@@ -4,7 +4,7 @@
   "version": "2.0.88",
   "url": "https://packages.loom.com/mac/Loom-2.0.88.zip",
   "vendor_url": "https://packages.loom.com/mac/Loom-2.0.88.zip",
-  "bundleId": "com.loom.desktop",
+  "bundleId": "com.loom.desktop.native",
   "homepage": "https://www.loom.com/",
   "homebrew_cask": "loom",
   "fileName": "Loom-2.0.88.zip",
