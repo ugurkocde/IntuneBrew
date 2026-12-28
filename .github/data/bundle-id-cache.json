@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-28T09:02:04.981Z",
+  "last_full_scan": "2026-12-28T09:20:23.526Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -299,8 +299,8 @@
       "name": "Apparency"
     },
     "appflowy": {
-      "last_checked": "2026-01-17T08:37:42.043Z",
-      "bundle_id": "io.appflowy.AppFlowy",
+      "last_checked": "2026-12-28T09:20:23.513Z",
+      "bundle_id": "com.appflowy.appflowy.flutter",
       "status": "verified",
       "source": "file",
       "name": "AppFlowy"
@@ -3240,8 +3240,8 @@
       "name": "FileMaker Pro"
     },
     "fing_desktop": {
-      "last_checked": "2026-01-17T08:37:42.087Z",
-      "bundle_id": "com.fing.service",
+      "last_checked": "2026-12-28T09:20:23.518Z",
+      "bundle_id": "com.fing.app",
       "status": "verified",
       "source": "file",
       "name": "Fing Desktop"
@@ -3901,10 +3901,10 @@
       "name": "Jami"
     },
     "jamie": {
-      "last_checked": "2026-01-17T00:55:06.863Z",
-      "bundle_id": "ai.meetjamie.app",
+      "last_checked": "2026-12-28T09:20:23.519Z",
+      "bundle_id": "com.jamie.app",
       "status": "verified",
-      "source": "api",
+      "source": "file",
       "name": "Jamie"
     },
     "jamovi": {
