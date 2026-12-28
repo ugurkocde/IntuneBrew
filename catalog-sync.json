@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-28T09:33:30.266083Z",
-  "lastFullSyncAt": "2026-12-28T00:47:54.848577Z",
+  "lastPublishedAt": "2026-12-28T10:51:41.024334Z",
+  "lastFullSyncAt": "2026-12-28T10:51:41.024334Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -32,6 +32,10 @@
     {
       "app": "grok_build",
       "stage": "bundle ID validation"
+    },
+    {
+      "app": "keepassxc",
+      "stage": "collection"
     },
     {
       "app": "meetingbar",
@@ -70,8 +74,8 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1054,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52264737528",
+  "appCount": 1052,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52276172793",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -178,6 +182,10 @@
       "name": "CapCut"
     },
     {
+      "app": "cardpresso",
+      "name": "cardPresso"
+    },
+    {
       "app": "chronosync",
       "name": "ChronoSync"
     },
@@ -236,6 +244,10 @@
     {
       "app": "eudic",
       "name": "Eudic"
+    },
+    {
+      "app": "expressvpn",
+      "name": "ExpressVPN"
     },
     {
       "app": "filemaker_pro",
@@ -1154,10 +1166,6 @@
       "evernote": {
         "sha": "98d1f6d52718a0b05222b7cdce14a3755ece619edf0a1b8557af75afbfe2cd73",
         "date": "2026-12-23T00:45:02.522324Z"
-      },
-      "expressvpn": {
-        "sha": "b01703bbcf3e6f86a17852808ab4d1bda898069a72b59b73c18d851bba24ce4d",
-        "date": "2026-12-23T00:45:06.098841Z"
       },
       "fathom": {
         "sha": "52cde7601e54637f72c2c9221201415ce9175c06f16bee00381ba854aba8a8d8",
@@ -2115,6 +2123,10 @@
         "sha": "1e3c1ea4f9c38c9f21b0233afab81abcdb889ffb1601e015653d02a757c02ff5",
         "date": "2026-12-23T00:32:57.715831Z"
       },
+      "rotato": {
+        "sha": "4870ec6828cd100fe08f24e4aafd9384031a61286d135677743abf932fe1ad74",
+        "date": "2026-12-28T10:37:28.381329Z"
+      },
       "rubymine": {
         "sha": "250a833993ce78562bd4d96581f4792f9e19db142989534ccd084d3438765292",
         "date": "2026-12-24T00:25:17.715212Z"
@@ -2209,7 +2221,7 @@
       }
     },
     "lastSwept": "proxyman",
-    "verifiedCount": 50,
+    "verifiedCount": 3,
     "deferredCount": 0
   }
 }

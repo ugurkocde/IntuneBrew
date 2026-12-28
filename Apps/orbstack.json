@@ -12,7 +12,7 @@
   "changelog": "https://docs.orbstack.dev/changelog",
   "category": "Developer Tools",
   "publisher": "OrbStack",
-  "previous_version": "2.3.1",
+  "previous_version": "2.3.2",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "e131c9f385f65fa61fcbc73829121f116f788fb774fad2833d01725fd2299ce5",

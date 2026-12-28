@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "Kovid Goyal",
-  "previous_version": "9.21.0"
+  "previous_version": "9.21.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e",
+    "url": "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0.dmg",
+    "appName": "calibre.app",
+    "bundleId": "net.kovidgoyal.calibre"
+  }
 }

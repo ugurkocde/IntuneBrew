@@ -22,5 +22,12 @@
   },
   "category": "Developer Tools",
   "publisher": "Apidog",
-  "previous_version": "2.8.59"
+  "previous_version": "2.8.59",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "54d6ce7b8d33af57d5988d410a83992b5bda47d4f104b5454e7fb4553be0b170",
+    "url": "https://file-assets.apidog.com/download/2.8.59/legacy-Apidog-macOS-arm64-2.8.59.dmg",
+    "appName": "Apidog.app",
+    "bundleId": "com.apidog.app"
+  }
 }

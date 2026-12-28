@@ -9,7 +9,7 @@
   "fileName": "blip_1.2.10.pkg",
   "type": "app",
   "sha": "78d8ffebd936c4bd0bc7e24893b5b16cb5d01c07f065f5a36230407af6818412",
-  "previous_version": "1.2.9",
+  "previous_version": "1.2.10",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:27:03Z",
     "qa_result": "Installation successful and verified",

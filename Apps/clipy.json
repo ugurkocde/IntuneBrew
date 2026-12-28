@@ -22,5 +22,12 @@
   },
   "category": "Utilities",
   "publisher": "Clipy Team",
-  "previous_version": "1.4.2"
+  "previous_version": "2.0.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b0c9ea51d640ac860049a078b2db0c26fff890afa889da93d20e409d921d22e6",
+    "url": "https://github.com/Clipy/Clipy/releases/download/2.0.0/Clipy_2.0.0.dmg",
+    "appName": "Clipy.app",
+    "bundleId": "com.clipy-app.Clipy"
+  }
 }

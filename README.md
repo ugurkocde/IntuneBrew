@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1052-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -716,27 +716,17 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-28T00:47:54.848577Z*
+*Last checked: 2026-12-28T10:51:41.024334Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| activitywatch | 0.14.5 | 0.14.6 |
-| basecamp | 5.2.7 | 5.2.8 |
-| blip | 1.2.9 | 1.2.10 |
-| clipy | 1.4.2 | 2.0.0 |
-| dockfix | 5.6.1 | 5.6.2 |
-| dockview | 2.7.0 | 2.7.1 |
-| hidden bar | 1.14.0 | 1.15.0 |
-| iterm2 | 3.7.10 | 3.7.11 |
-| onlyswitch | 3.10.0 | 3.10.2 |
-| orbstack | 2.3.1 | 2.3.2 |
-| salesforce cli | 2.143.6 | 2.162.7 |
-| stats | 3.1.5 | 3.1.6 |
-| xquartz | 2.8.7 | 2.8.8 |
+| flowvision | 1.7.6 | 1.8.0 |
+| rotato | 163 | 163.1 |
 
-13 app updates could not be published. See [catalog sync status](catalog-sync.json).
+17 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -1073,7 +1063,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/firecamp.png' width='32' height='32'> Firecamp | 2.6.1 |
 | <img src='Logos/fission.png' width='32' height='32'> Fission | 2.9.5 |
 | <img src='Logos/flexoptix_app.png' width='32' height='32'> FLEXOPTIX App | 5.72.0-latest |
-| <img src='Logos/flowvision.png' width='32' height='32'> FlowVision | 1.7.6 |
+| <img src='Logos/flowvision.png' width='32' height='32'> FlowVision | 1.8.0 |
 | <img src='Logos/fluid.png' width='32' height='32'> Fluid | 2.1.2 |
 | <img src='Logos/fluidvoice.png' width='32' height='32'> FluidVoice | 1.6.16 |
 | <img src='Logos/flycut.png' width='32' height='32'> Flycut | 1.9.6 |
@@ -1553,7 +1543,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/rode_central.png' width='32' height='32'> Rode Central | 2.2.0 |
 | <img src='Logos/rode_connect.png' width='32' height='32'> Rode Connect | 1.3.48 |
 | <img src='Logos/roon.png' width='32' height='32'> Roon | 2.74.2 |
-| <img src='Logos/rotato.png' width='32' height='32'> Rotato | 163 |
+| <img src='Logos/rotato.png' width='32' height='32'> Rotato | 163.1 |
 | <img src='Logos/rstudio.png' width='32' height='32'> RStudio | 2026.11.0+203 |
 | <img src='Logos/rsyncui.png' width='32' height='32'> RsyncUI | 3.6.0 |
 | <img src='Logos/rubymine.png' width='32' height='32'> RubyMine | 2026.3.2.1 |

@@ -11,7 +11,7 @@
   "sha": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28",
   "category": "Productivity",
   "publisher": "ActivityWatch",
-  "previous_version": "0.14.5",
+  "previous_version": "0.14.6",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28",

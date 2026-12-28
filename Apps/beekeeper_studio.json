@@ -11,5 +11,12 @@
   "sha": "40ecbef1d003deb1e88c93b1852c360cb67e4d3bc46f818d0088302edba631d1",
   "category": "Developer Tools",
   "publisher": "Beekeeper Studio",
-  "previous_version": "6.3.7"
+  "previous_version": "6.3.7",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "40ecbef1d003deb1e88c93b1852c360cb67e4d3bc46f818d0088302edba631d1",
+    "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.7/Beekeeper-Studio-6.3.7-arm64.dmg",
+    "appName": "Beekeeper Studio.app",
+    "bundleId": "io.beekeeperstudio.desktop"
+  }
 }

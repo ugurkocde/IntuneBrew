@@ -12,7 +12,7 @@
   "changelog": "https://github.com/exelban/stats/releases",
   "category": "Utilities",
   "publisher": "exelban",
-  "previous_version": "3.1.5",
+  "previous_version": "3.1.6",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "a6de60051f0d17b01f270c7813c9f2e79942e1dbf272b67c7a2504ba5dfd7026",
