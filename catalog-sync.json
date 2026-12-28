@@ -1,17 +1,13 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-28T10:51:41.024334Z",
-  "lastFullSyncAt": "2026-12-28T10:51:41.024334Z",
+  "lastPublishedAt": "2026-12-28T11:56:49.050558Z",
+  "lastFullSyncAt": "2026-12-28T11:56:49.050558Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
     {
       "app": "azure_cli",
       "stage": "packaging"
-    },
-    {
-      "app": "bambu_studio",
-      "stage": "collection"
     },
     {
       "app": "cmux",
@@ -32,10 +28,6 @@
     {
       "app": "grok_build",
       "stage": "bundle ID validation"
-    },
-    {
-      "app": "keepassxc",
-      "stage": "collection"
     },
     {
       "app": "meetingbar",
@@ -75,7 +67,7 @@
     }
   ],
   "appCount": 1052,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52276172793",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52286228093",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -670,6 +662,10 @@
       "balsamiq-wireframes": {
         "sha": "3817553ac4801b3a245b55f1996870371cd3599a8c99f0054dd796bc09ceeca7",
         "date": "2026-12-20T00:45:22.136134Z"
+      },
+      "bambu-studio": {
+        "sha": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",
+        "date": "2026-12-28T11:38:28.482213Z"
       },
       "bankid": {
         "sha": "090eec0517551aec1a22e2617d03a4f8462eeb13cf7bd68ca583c1ef863dcd07",

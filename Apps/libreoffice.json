@@ -12,5 +12,12 @@
   "changelog": "https://www.libreoffice.org/download/release-notes/",
   "category": "Productivity",
   "publisher": "The Document Foundation",
-  "previous_version": "26.8.4.1"
+  "previous_version": "26.8.4.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
+    "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
+    "appName": "LibreOffice.app",
+    "bundleId": "org.libreoffice.script"
+  }
 }

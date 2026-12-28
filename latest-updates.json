@@ -1,19 +1,12 @@
 {
-  "lastChecked": "2026-12-28T10:51:41.024334Z",
+  "lastChecked": "2026-12-28T11:56:49.050558Z",
   "updates": [
     {
-      "appName": "flowvision",
-      "previousVersion": "1.7.6",
-      "newVersion": "1.8.0",
+      "appName": "bambu studio",
+      "previousVersion": "02.09.01.70",
+      "newVersion": "02.09.02.65",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/flowvision.png"
-    },
-    {
-      "appName": "rotato",
-      "previousVersion": "163",
-      "newVersion": "163.1",
-      "changelog": "https://rotato.app/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/rotato.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bambu_studio.png"
     }
   ]
 }

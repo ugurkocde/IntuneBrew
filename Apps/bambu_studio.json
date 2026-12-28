@@ -1,14 +1,14 @@
 {
   "name": "Bambu Studio",
   "description": "3D model slicing software for 3D printers, maintained by Bambu Lab",
-  "version": "02.09.01.70",
-  "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.01.70/Bambu_Studio_mac-v02.09.01.70-20261103183404.dmg",
-  "vendor_url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.01.70/Bambu_Studio_mac-v02.09.01.70-20261103183404.dmg",
+  "version": "02.09.02.65",
+  "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.dmg",
+  "vendor_url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.dmg",
   "bundleId": "com.bambulab.bambu-studio",
   "homepage": "https://bambulab.com/en/download/studio",
   "homebrew_cask": "bambu-studio",
-  "fileName": "Bambu_Studio_mac-v02.09.01.70-20261103183404.dmg",
-  "sha": "e4f42ac1542cb107cb21cbf98717de7b17e735bdb46fd2a18249e30929e3310d",
+  "fileName": "Bambu_Studio_v02.09.02.65-20261207204539.dmg",
+  "sha": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:36:08Z",
     "qa_result": "Installation successful and verified",
@@ -21,5 +21,12 @@
   },
   "category": "Design",
   "publisher": "Bambu Lab",
-  "previous_version": "02.09.01.70"
+  "previous_version": "02.09.01.70",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.dmg",
+    "appName": "BambuStudio.app",
+    "bundleId": "com.bambulab.bambu-studio"
+  }
 }

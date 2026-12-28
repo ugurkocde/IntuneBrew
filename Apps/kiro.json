@@ -11,5 +11,12 @@
   "sha": "b1e0686edd3bda3ef867b1f91ae021a5a675554a35b40dc6c815c306afff3c50",
   "category": "Developer Tools",
   "publisher": "Kiro",
-  "previous_version": "1.7.76"
+  "previous_version": "1.7.76",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b1e0686edd3bda3ef867b1f91ae021a5a675554a35b40dc6c815c306afff3c50",
+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.76/kiro-ide-1.7.76-stable-darwin-arm64.dmg",
+    "appName": "Kiro.app",
+    "bundleId": "dev.kiro.desktop"
+  }
 }

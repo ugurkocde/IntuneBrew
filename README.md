@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1052-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -717,16 +717,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-28T10:51:41.024334Z*
+*Last checked: 2026-12-28T11:56:49.050558Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| flowvision | 1.7.6 | 1.8.0 |
-| rotato | 163 | 163.1 |
+| bambu studio | 02.09.01.70 | 02.09.02.65 |
 
-17 app updates could not be published. See [catalog sync status](catalog-sync.json).
+15 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
@@ -825,7 +825,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/backuploupe.png' width='32' height='32'> BackupLoupe | 3.15.4 |
 | <img src='Logos/badgeify.png' width='32' height='32'> Badgeify | 1.15.1 |
 | <img src='Logos/balsamiq_wireframes.png' width='32' height='32'> Balsamiq Wireframes | 4.8.6 |
-| <img src='Logos/bambu_studio.png' width='32' height='32'> Bambu Studio | 02.09.01.70 |
+| <img src='Logos/bambu_studio.png' width='32' height='32'> Bambu Studio | 02.09.02.65 |
 | <img src='Logos/bankid_security_application_sweden.png' width='32' height='32'> BankID Security Application (Sweden) | 7.19.2 |
 | <img src='Logos/bartender.png' width='32' height='32'> Bartender | 7.3.0 |
 | <img src='Logos/basecamp.png' width='32' height='32'> Basecamp | 5.2.8 |

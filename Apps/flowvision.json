@@ -9,7 +9,7 @@
   "fileName": "flowvision_1.8.0.pkg",
   "type": "app",
   "sha": "b3458baa2d4f716a2bcca5a12e992a832b2090322a9aec9ade5ef2553cebd652",
-  "previous_version": "1.7.6",
+  "previous_version": "1.8.0",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:11:12Z",
     "qa_result": "Installation successful and verified",
