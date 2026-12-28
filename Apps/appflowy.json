@@ -4,7 +4,7 @@
   "version": "0.16.0",
   "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
   "vendor_url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
-  "bundleId": "io.appflowy.AppFlowy",
+  "bundleId": "com.appflowy.appflowy.flutter",
   "homepage": "https://www.appflowy.io/",
   "homebrew_cask": "appflowy",
   "fileName": "AppFlowy-0.16.0-macos-universal.zip",

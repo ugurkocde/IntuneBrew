@@ -4,7 +4,7 @@
   "version": "5.8.2",
   "url": "https://github.com/meetjamie/releases/releases/download/app-v5.8.2/Jamie_5.8.2_universal.app.tar.gz",
   "vendor_url": "https://github.com/meetjamie/releases/releases/download/app-v5.8.2/Jamie_5.8.2_universal.app.tar.gz",
-  "bundleId": "ai.meetjamie.app",
+  "bundleId": "com.jamie.app",
   "homepage": "https://meetjamie.ai/",
   "homebrew_cask": "jamie",
   "fileName": "Jamie_5.8.2_universal.app.tar.gz",
