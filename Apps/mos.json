@@ -2,14 +2,16 @@
   "name": "Mos",
   "description": "Smooths scrolling and set mouse scroll directions independently",
   "version": "4.4.1",
-  "url": "https://github.com/Caldis/Mos/releases/download/4.4.1/Mos.Versions.4.4.1-20261204.4.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/63a180f49756e2dd70cd91e886a4883893fc097edf01e07e679c66d4a3c6404f/mos_4.4.1.pkg",
   "vendor_url": "https://github.com/Caldis/Mos/releases/download/4.4.1/Mos.Versions.4.4.1-20261204.4.zip",
   "bundleId": "com.caldis.Mos",
   "homepage": "https://mos.caldis.me/",
   "homebrew_cask": "mos",
-  "fileName": "Mos.Versions.4.4.1-20261204.4.zip",
-  "sha": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35",
+  "fileName": "mos_4.4.1.pkg",
+  "sha": "63a180f49756e2dd70cd91e886a4883893fc097edf01e07e679c66d4a3c6404f",
   "category": "Utilities",
   "publisher": "Caldis",
-  "previous_version": "4.4.1"
+  "previous_version": "4.4.1",
+  "type": "app",
+  "vendor_sha256": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35"
 }

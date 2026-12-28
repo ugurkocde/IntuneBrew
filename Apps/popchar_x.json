@@ -2,14 +2,16 @@
   "name": "PopChar X",
   "description": "Utility to display all characters of a font",
   "version": "11.0",
-  "url": "https://storage.ergonis.com/apps/production/popchar/archive/PopChar_110.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c86ed0d0e823079f35ba0272725f32fc2c0577a9449c9ee83394b3df3a0ec2be/popchar_x_11.0.pkg",
   "vendor_url": "https://storage.ergonis.com/apps/production/popchar/archive/PopChar_110.zip",
   "bundleId": "com.macility.popchar3",
   "homepage": "https://www.ergonis.com/products/popcharx/",
   "homebrew_cask": "popchar",
-  "fileName": "PopChar_110.zip",
-  "sha": "ef47095bd1f8aac4419f10d23ed071b9b8475bb13322cc9c1ca91f54461002b7",
+  "fileName": "popchar_x_11.0.pkg",
+  "sha": "c86ed0d0e823079f35ba0272725f32fc2c0577a9449c9ee83394b3df3a0ec2be",
   "category": "Design",
   "publisher": "Ergonis Software",
-  "previous_version": "11.0"
+  "previous_version": "11.0",
+  "type": "app",
+  "vendor_sha256": "ef47095bd1f8aac4419f10d23ed071b9b8475bb13322cc9c1ca91f54461002b7"
 }

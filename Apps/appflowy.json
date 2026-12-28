@@ -2,14 +2,16 @@
   "name": "AppFlowy",
   "description": "Open-source project and knowledge management tool",
   "version": "0.16.0",
-  "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/38a4ff70ae90e27696e11a70cb92201061d61884b55468b3cb11c7ec026ec57b/appflowy_0.16.0.pkg",
   "vendor_url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
   "bundleId": "com.appflowy.appflowy.flutter",
   "homepage": "https://www.appflowy.io/",
   "homebrew_cask": "appflowy",
-  "fileName": "AppFlowy-0.16.0-macos-universal.zip",
-  "sha": "6625ae8094f6c9bf63c2022de6005a8f89b890db868af806e28199e7b383c8d7",
+  "fileName": "appflowy_0.16.0.pkg",
+  "sha": "38a4ff70ae90e27696e11a70cb92201061d61884b55468b3cb11c7ec026ec57b",
   "category": "Productivity",
   "publisher": "AppFlowy",
-  "previous_version": "0.16.0"
+  "previous_version": "0.16.0",
+  "type": "app",
+  "vendor_sha256": "6625ae8094f6c9bf63c2022de6005a8f89b890db868af806e28199e7b383c8d7"
 }

@@ -2,12 +2,12 @@
   "name": "EdrawMax",
   "description": "Diagram software",
   "version": "14.5.2",
-  "url": "https://download.edrawsoft.com/cbs_down/edraw-max_full5380.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2a1fda98f17b3c1d2573bed6f01182712aa8ae0217edadfd5e46c737dd2c1ec8/edrawmax_14.5.2.pkg",
   "vendor_url": "https://download.edrawsoft.com/cbs_down/edraw-max_full5380.zip",
   "bundleId": "com.edrawsoft.edrawmax",
   "homepage": "https://www.edrawsoft.com/",
   "homebrew_cask": "wondershare-edrawmax",
-  "fileName": "edraw-max_full5380.zip",
+  "fileName": "edrawmax_14.5.2.pkg",
   "qa_info": {
     "qa_timestamp": "2025-05-13T08:10:20Z",
     "qa_result": "Installation successful and verified",
@@ -21,5 +21,6 @@
   "category": "Design",
   "publisher": "EdrawSoft",
   "previous_version": "14.5.2",
-  "sha": "1171c6350a201de0ee0daedbb6c5106d5afb34b641b401f042dc475673a2da7f"
+  "sha": "2a1fda98f17b3c1d2573bed6f01182712aa8ae0217edadfd5e46c737dd2c1ec8",
+  "type": "app"
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-28T08:44:45.132313Z",
+  "lastPublishedAt": "2026-12-28T09:33:30.266083Z",
   "lastFullSyncAt": "2026-12-28T00:47:54.848577Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -71,7 +71,7 @@
     }
   ],
   "appCount": 1054,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52257709875",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52264737528",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -622,10 +622,6 @@
       "apparency": {
         "sha": "6c497a59b6258c50e57dd96312f392cfeb06518258c1e6f72d8c21dae54c5a6b",
         "date": "2026-12-19T00:46:20.769692Z"
-      },
-      "appflowy": {
-        "sha": "6625ae8094f6c9bf63c2022de6005a8f89b890db868af806e28199e7b383c8d7",
-        "date": "2026-12-24T00:33:09.389768Z"
       },
       "applite": {
         "sha": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
@@ -1187,10 +1183,6 @@
         "sha": "2b8af93c0f1be1870d490ffe3e8a5ef2e17bc83bf48cfc5b4b83791861cdf22e",
         "date": "2026-12-23T00:45:21.229134Z"
       },
-      "fing": {
-        "sha": "a82600762d494916fe0caed28621123d26f56bf5e369c76b2460661919c3d1bb",
-        "date": "2026-12-23T00:45:22.913561Z"
-      },
       "firecamp": {
         "sha": "8b7df7244da0e577a7a5793822af6144548a65024e6b1f8166513ec2435ccb08",
         "date": "2026-12-23T00:45:26.359112Z"
@@ -1331,10 +1323,6 @@
         "sha": "6db5ca77fb01004b6d041fc2a22660c1b25de8b16f6323598aaf163f7efe90d8",
         "date": "2026-12-24T00:45:33.472711Z"
       },
-      "hiddenbar": {
-        "sha": "a857a08ec8d4465ea6a38b7cb890b01ad33d3617875253900fd894a1dc7ee1d8",
-        "date": "2026-12-28T00:35:54.798097Z"
-      },
       "highlight-ai": {
         "sha": "6ae6babcbec2860991e1aa18fd028f5cdf9b604a5b45bcd412097919d21b3908",
         "date": "2026-12-24T00:46:23.522479Z"
@@ -1418,10 +1406,6 @@
       "jami": {
         "sha": "26c52333c3deb2fa143450548541fbc70e9cb6c93a915e97f0d32424754caa2e",
         "date": "2026-12-24T00:48:01.181877Z"
-      },
-      "jamie": {
-        "sha": "3d766bf74e3c49af45b551eb12b808049d63f93725acd0b0b8d21b25aecd2f88",
-        "date": "2026-12-24T00:48:01.779468Z"
       },
       "jasp": {
         "sha": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
@@ -1743,10 +1727,6 @@
         "sha": "a0e8841df4861e2250cac5fd602850339420a302d852906840af3a2efd6d8299",
         "date": "2026-12-26T00:30:50.973087Z"
       },
-      "mos": {
-        "sha": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35",
-        "date": "2026-12-26T00:30:51.555714Z"
-      },
       "motrix": {
         "sha": "b3231e0540dd23928fa2c58e4e8df20ff34eaa28aefc39ad38b55ec9603c99cc",
         "date": "2026-12-26T00:30:52.717910Z"
@@ -1810,10 +1790,6 @@
       "naps2": {
         "sha": "94c53d010c674dd3bfbfecfcb8af8a2cf6b6206196954dcd5181d47446f0e601",
         "date": "2026-12-27T00:35:45.329768Z"
-      },
-      "neo-network-utility": {
-        "sha": "803a4590c5c15a224f7418989e5c4e5bec490317b7cc9415b2a97a88cdb60ff6",
-        "date": "2026-12-27T00:35:46.475592Z"
       },
       "netbeans": {
         "sha": "8f87398d8076d664d2dddeb26c25cc7e4267d1cf1aca5116fa9a72cede96ed99",
@@ -1890,10 +1866,6 @@
       "omniplan": {
         "sha": "8aef27a5f12fa83b6d8874ef2b853970473ea02e0939a225da6809d341f0c568",
         "date": "2026-12-27T00:36:43.960963Z"
-      },
-      "one-switch": {
-        "sha": "19b4104e987e0d29f9e6aec3f624427da5ccb77fa3b1f2e4569dfb617afbbe4b",
-        "date": "2026-12-27T00:36:44.501463Z"
       },
       "onedrive": {
         "sha": "34705b81345f91616e5a5feeacc0d5b2bd4e8c5fdd9068f8f4872edc3e276461",
@@ -2051,10 +2023,6 @@
         "sha": "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596",
         "date": "2026-12-28T00:37:34.628642Z"
       },
-      "popchar": {
-        "sha": "ef47095bd1f8aac4419f10d23ed071b9b8475bb13322cc9c1ca91f54461002b7",
-        "date": "2026-12-28T00:37:34.976218Z"
-      },
       "popsql": {
         "sha": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
         "date": "2026-12-28T00:37:39.464470Z"
@@ -2206,10 +2174,6 @@
       "vorssaint": {
         "sha": "dbc8bbc2d9bad40aea49432e87625a22b9d82348b77c3365eaa1e41271990523",
         "date": "2026-12-22T00:31:20.504330Z"
-      },
-      "vox": {
-        "sha": "da24975a3c157d40428af0717e9134a7273f65949a50bc671d6061a90c8e6ca3",
-        "date": "2026-12-24T00:30:44.715884Z"
       },
       "wealthfolio": {
         "sha": "0f9bfe55178b4f25a58ed71c481d8b87552a50fcb10a614ed3b5069cf61ef4f6",

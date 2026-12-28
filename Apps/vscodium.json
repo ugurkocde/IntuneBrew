@@ -2,15 +2,16 @@
   "name": "VSCodium",
   "description": "Binary releases of VS Code without MS branding/telemetry/licensing",
   "version": "1.143.17232",
-  "url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c62e9131664ee1c45901d56dc4286652f53abff55f4eb9d929d466a1f3ae40b4/vscodium_1.143.17232.pkg",
   "vendor_url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip",
   "bundleId": "com.vscodium",
   "homepage": "https://github.com/VSCodium/vscodium",
   "homebrew_cask": "vscodium",
-  "fileName": "VSCodium-darwin-arm64-1.143.17232.zip",
-  "sha": "ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917",
+  "fileName": "vscodium_1.143.17232.pkg",
+  "sha": "c62e9131664ee1c45901d56dc4286652f53abff55f4eb9d929d466a1f3ae40b4",
   "changelog": "https://github.com/VSCodium/vscodium/releases",
   "category": "Developer Tools",
   "publisher": "VSCodium",
-  "previous_version": "1.143.17232"
+  "previous_version": "1.143.17232",
+  "type": "app"
 }

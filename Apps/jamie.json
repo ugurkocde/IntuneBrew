@@ -2,14 +2,16 @@
   "name": "Jamie",
   "description": "AI-powered meeting notes",
   "version": "5.8.2",
-  "url": "https://github.com/meetjamie/releases/releases/download/app-v5.8.2/Jamie_5.8.2_universal.app.tar.gz",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/94bc67872d085b3e21e3e54b732880c872ede7ba2a8bfbb7b07d3e23d8c64d42/jamie_5.8.2.pkg",
   "vendor_url": "https://github.com/meetjamie/releases/releases/download/app-v5.8.2/Jamie_5.8.2_universal.app.tar.gz",
   "bundleId": "com.jamie.app",
   "homepage": "https://meetjamie.ai/",
   "homebrew_cask": "jamie",
-  "fileName": "Jamie_5.8.2_universal.app.tar.gz",
-  "sha": "3d766bf74e3c49af45b551eb12b808049d63f93725acd0b0b8d21b25aecd2f88",
+  "fileName": "jamie_5.8.2.pkg",
+  "sha": "94bc67872d085b3e21e3e54b732880c872ede7ba2a8bfbb7b07d3e23d8c64d42",
   "category": "Productivity",
   "publisher": "Jamie AI, Inc.",
-  "previous_version": "5.8.2"
+  "previous_version": "5.8.2",
+  "type": "app",
+  "vendor_sha256": "3d766bf74e3c49af45b551eb12b808049d63f93725acd0b0b8d21b25aecd2f88"
 }

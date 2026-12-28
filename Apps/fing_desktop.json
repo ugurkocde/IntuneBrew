@@ -2,14 +2,16 @@
   "name": "Fing Desktop",
   "description": "Network scanner",
   "version": "4.0.3",
-  "url": "https://get.fing.com/fing-desktop-releases/mac/Fing-4.0.3-mac.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e50894af9e3ca4d181afe08bf004bc83af7de1d72388eb9b4444ad11f2ad39d5/fing_desktop_4.0.3.pkg",
   "vendor_url": "https://get.fing.com/fing-desktop-releases/mac/Fing-4.0.3-mac.zip",
   "bundleId": "com.fing.app",
   "homepage": "https://www.fing.com/products/fing-desktop",
   "homebrew_cask": "fing",
-  "fileName": "Fing-4.0.3-mac.zip",
-  "sha": "a82600762d494916fe0caed28621123d26f56bf5e369c76b2460661919c3d1bb",
+  "fileName": "fing_desktop_4.0.3.pkg",
+  "sha": "e50894af9e3ca4d181afe08bf004bc83af7de1d72388eb9b4444ad11f2ad39d5",
   "category": "Utilities",
   "publisher": "Fing Limited",
-  "previous_version": "4.0.3"
+  "previous_version": "4.0.3",
+  "type": "app",
+  "vendor_sha256": "a82600762d494916fe0caed28621123d26f56bf5e369c76b2460661919c3d1bb"
 }
