@@ -3668,6 +3668,7 @@ foreach ($app in $appsToUpload) {
         OldVersion = $oldVersionDisplay
         NewVersion = $appInfo.version # This is $appInfo.version from GitHub, which is the version being installed/updated to
         Duration   = $duration
+        CreatedNew = $appWasCreatedThisRun
     }
 
     Write-Host "`n✨ Successfully processed $($appInfo.name)" -ForegroundColor Cyan
@@ -3701,6 +3702,9 @@ if ($updateSummaries.Count -gt 0) {
         $durationFormatted = Format-TimeSpanForSummary $summaryEntry.Duration
         if ($summaryEntry.OldVersion -eq "Newly installed") {
             Write-Host "$($summaryEntry.AppName) (version $($summaryEntry.NewVersion)) was uploaded in $durationFormatted."
+        }
+        elseif ($summaryEntry.CreatedNew) {
+            Write-Host "$($summaryEntry.AppName) (version $($summaryEntry.NewVersion)) was uploaded as a new app in $durationFormatted. The existing app (version $($summaryEntry.OldVersion)) is still in Intune."
         }
         else {
             Write-Host "$($summaryEntry.AppName) was updated from $($summaryEntry.OldVersion) to $($summaryEntry.NewVersion) in $durationFormatted."
