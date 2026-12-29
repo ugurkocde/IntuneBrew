@@ -23,6 +23,12 @@ launchctl unload -w /Library/LaunchAgents/com.nordvpn.macos.helper.plist 2>/dev/
 launchctl unload -w /Library/LaunchDaemons/com.nordvpn.macos.helper.plist 2>/dev/null || true
 launchctl unload -w ~/Library/LaunchAgents/com.nordvpn.macos.helper.plist 2>/dev/null || true
 
+# Unload service com.nordvpn.macos.updater
+echo "Unloading service com.nordvpn.macos.updater..."
+launchctl unload -w /Library/LaunchAgents/com.nordvpn.macos.updater.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/com.nordvpn.macos.updater.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/com.nordvpn.macos.updater.plist 2>/dev/null || true
+
 # Unload service com.nordvpn.NordVPN.Helper
 echo "Unloading service com.nordvpn.NordVPN.Helper..."
 launchctl unload -w /Library/LaunchAgents/com.nordvpn.NordVPN.Helper.plist 2>/dev/null || true
@@ -107,6 +113,46 @@ if [ -d "$HOME/Library/Saved Application State/com.nordvpn.macos.savedState" ]; 
     rm -rf "$HOME/Library/Saved Application State/com.nordvpn.macos.savedState" 2>/dev/null || true
 elif [ -f "$HOME/Library/Saved Application State/com.nordvpn.macos.savedState" ]; then
     rm -f "$HOME/Library/Saved Application State/com.nordvpn.macos.savedState" 2>/dev/null || true
+fi
+
+# Remove /Library/Application Support/com.nordvpn.macos.updater
+echo "Removing /Library/Application Support/com.nordvpn.macos.updater..."
+if [ -d "/Library/Application Support/com.nordvpn.macos.updater" ]; then
+    rm -rf "/Library/Application Support/com.nordvpn.macos.updater" 2>/dev/null || true
+elif [ -f "/Library/Application Support/com.nordvpn.macos.updater" ]; then
+    rm -f "/Library/Application Support/com.nordvpn.macos.updater" 2>/dev/null || true
+fi
+
+# Remove /Library/LaunchDaemons/com.nordvpn.macos.helper.plist
+echo "Removing /Library/LaunchDaemons/com.nordvpn.macos.helper.plist..."
+if [ -d "/Library/LaunchDaemons/com.nordvpn.macos.helper.plist" ]; then
+    rm -rf "/Library/LaunchDaemons/com.nordvpn.macos.helper.plist" 2>/dev/null || true
+elif [ -f "/Library/LaunchDaemons/com.nordvpn.macos.helper.plist" ]; then
+    rm -f "/Library/LaunchDaemons/com.nordvpn.macos.helper.plist" 2>/dev/null || true
+fi
+
+# Remove /Library/LaunchDaemons/com.nordvpn.macos.updater.plist
+echo "Removing /Library/LaunchDaemons/com.nordvpn.macos.updater.plist..."
+if [ -d "/Library/LaunchDaemons/com.nordvpn.macos.updater.plist" ]; then
+    rm -rf "/Library/LaunchDaemons/com.nordvpn.macos.updater.plist" 2>/dev/null || true
+elif [ -f "/Library/LaunchDaemons/com.nordvpn.macos.updater.plist" ]; then
+    rm -f "/Library/LaunchDaemons/com.nordvpn.macos.updater.plist" 2>/dev/null || true
+fi
+
+# Remove /Library/PrivilegedHelperTools/com.nordvpn.macos.helper
+echo "Removing /Library/PrivilegedHelperTools/com.nordvpn.macos.helper..."
+if [ -d "/Library/PrivilegedHelperTools/com.nordvpn.macos.helper" ]; then
+    rm -rf "/Library/PrivilegedHelperTools/com.nordvpn.macos.helper" 2>/dev/null || true
+elif [ -f "/Library/PrivilegedHelperTools/com.nordvpn.macos.helper" ]; then
+    rm -f "/Library/PrivilegedHelperTools/com.nordvpn.macos.helper" 2>/dev/null || true
+fi
+
+# Remove /Library/PrivilegedHelperTools/com.nordvpn.macos.updater
+echo "Removing /Library/PrivilegedHelperTools/com.nordvpn.macos.updater..."
+if [ -d "/Library/PrivilegedHelperTools/com.nordvpn.macos.updater" ]; then
+    rm -rf "/Library/PrivilegedHelperTools/com.nordvpn.macos.updater" 2>/dev/null || true
+elif [ -f "/Library/PrivilegedHelperTools/com.nordvpn.macos.updater" ]; then
+    rm -f "/Library/PrivilegedHelperTools/com.nordvpn.macos.updater" 2>/dev/null || true
 fi
 
 echo "Uninstallation complete!"

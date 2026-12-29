@@ -37,6 +37,14 @@ elif [ -f "$HOME/Library/Application Support/Stellarium" ]; then
     rm -f "$HOME/Library/Application Support/Stellarium" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Caches/stellarium
+echo "Removing $HOME/Library/Caches/stellarium..."
+if [ -d "$HOME/Library/Caches/stellarium" ]; then
+    rm -rf "$HOME/Library/Caches/stellarium" 2>/dev/null || true
+elif [ -f "$HOME/Library/Caches/stellarium" ]; then
+    rm -f "$HOME/Library/Caches/stellarium" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Preferences/Stellarium
 echo "Removing $HOME/Library/Preferences/Stellarium..."
 if [ -d "$HOME/Library/Preferences/Stellarium" ]; then
