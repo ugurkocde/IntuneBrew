@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-29T00:55:03.749686Z",
+  "lastPublishedAt": "2026-12-29T10:47:22.507334Z",
   "lastFullSyncAt": "2026-12-29T00:55:03.749686Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -71,7 +71,7 @@
     }
   ],
   "appCount": 1052,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52416797302",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52502552021",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -1496,8 +1496,8 @@
         "date": "2026-12-25T00:36:13.520514Z"
       },
       "libreoffice": {
-        "sha": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
-        "date": "2026-12-25T00:36:25.787622Z"
+        "sha": "1629464ee5531ffc20f22a9136ec0161931de99d79ca0013e5cab547117dcf5d",
+        "date": "2026-12-29T10:38:16.177848Z"
       },
       "librewolf": {
         "sha": "c9318e4501b371585ca6f927acbb7ba6fd55d9168e25803929ddad0df52e51e1",

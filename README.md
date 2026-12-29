@@ -746,7 +746,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | tuple | 4.0.8 | 4.0.9 |
 | unsloth desktop | 0.1.942-beta | 0.1.943-beta |
 
-16 app updates could not be published. See [catalog sync status](catalog-sync.json).
+11 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 

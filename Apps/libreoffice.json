@@ -8,14 +8,14 @@
   "homepage": "https://www.libreoffice.org/",
   "homebrew_cask": "libreoffice",
   "fileName": "LibreOffice_26.8.4_MacOS_aarch64.dmg",
-  "sha": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
+  "sha": "1629464ee5531ffc20f22a9136ec0161931de99d79ca0013e5cab547117dcf5d",
   "changelog": "https://www.libreoffice.org/download/release-notes/",
   "category": "Productivity",
   "publisher": "The Document Foundation",
   "previous_version": "26.8.4.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "f12ba7fd6704a3c18b0db57aeccdb6b2e7f5dd324226450866ac2c5ceaf0c5ae",
+    "artifactSha256": "1629464ee5531ffc20f22a9136ec0161931de99d79ca0013e5cab547117dcf5d",
     "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
     "appName": "LibreOffice.app",
     "bundleId": "org.libreoffice.script"
