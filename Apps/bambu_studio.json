@@ -21,7 +21,7 @@
   },
   "category": "Design",
   "publisher": "Bambu Lab",
-  "previous_version": "02.09.01.70",
+  "previous_version": "02.09.02.65",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",

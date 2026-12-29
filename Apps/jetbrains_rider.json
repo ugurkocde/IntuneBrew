@@ -1,22 +1,15 @@
 {
   "name": "JetBrains Rider",
   "description": ".NET IDE",
-  "version": "2026.3.2",
-  "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2-aarch64.dmg",
-  "vendor_url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2-aarch64.dmg",
+  "version": "2026.3.2.1",
+  "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.dmg",
+  "vendor_url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.dmg",
   "bundleId": "com.jetbrains.rider",
   "homepage": "https://www.jetbrains.com/rider/",
   "homebrew_cask": "rider",
-  "fileName": "JetBrains.Rider-2026.3.2-aarch64.dmg",
-  "sha": "a81343a8ea95f2733638ce467e794b7add667f1c8ae33886a43b718a85b496f6",
+  "fileName": "JetBrains.Rider-2026.3.2.1-aarch64.dmg",
+  "sha": "59ad77d4c23417829800d81ed4bf88d42d7724752f5fb5f32b2ed5c55f35ae84",
   "category": "Developer Tools",
   "publisher": "JetBrains s.r.o.",
-  "previous_version": "2026.3.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "a81343a8ea95f2733638ce467e794b7add667f1c8ae33886a43b718a85b496f6",
-    "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2-aarch64.dmg",
-    "appName": "Rider.app",
-    "bundleId": "com.jetbrains.rider"
-  }
+  "previous_version": "2026.3.2"
 }

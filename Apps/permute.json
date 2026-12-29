@@ -1,21 +1,21 @@
 {
   "name": "Permute",
   "description": "Converts and edits video, audio or image files",
-  "version": "4.1.6",
-  "url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4218.dmg",
-  "vendor_url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4218.dmg",
+  "version": "4.1.7",
+  "url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4223.dmg",
+  "vendor_url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4223.dmg",
   "bundleId": "com.charliemonroe.Permute-4",
   "homepage": "https://software.charliemonroe.net/permute/",
   "homebrew_cask": "permute",
-  "fileName": "Permute_4_4218.dmg",
-  "sha": "f87e2a21eb16d13d3cd41df0bfc1316d057e02e1000f939197ee1ca731f4c966",
+  "fileName": "Permute_4_4223.dmg",
+  "sha": "3dc04d7c7ffbe8e64b59cd2d7249f814e37556482f9b04ecd236105286891820",
   "category": "Media",
   "publisher": "Charlie Monroe",
   "previous_version": "4.1.6",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "f87e2a21eb16d13d3cd41df0bfc1316d057e02e1000f939197ee1ca731f4c966",
-    "url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4218.dmg",
+    "artifactSha256": "3dc04d7c7ffbe8e64b59cd2d7249f814e37556482f9b04ecd236105286891820",
+    "url": "https://software.charliemonroe.net/trial/permute/v4/Permute_4_4223.dmg",
     "appName": "Permute 4.app",
     "bundleId": "com.charliemonroe.Permute-4"
   }

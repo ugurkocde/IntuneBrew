@@ -1,17 +1,17 @@
 {
   "name": "Reactotron",
   "description": "Desktop app for inspecting React JS and React Native projects",
-  "version": "3.11.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/reactotron_3.11.0.pkg",
-  "vendor_url": "https://github.com/infinitered/reactotron/releases/download/reactotron-app%403.11.0/Reactotron-3.11.0-arm64-mac.zip",
+  "version": "3.11.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465/reactotron_3.11.1.pkg",
+  "vendor_url": "https://github.com/infinitered/reactotron/releases/download/reactotron-app%403.11.1/Reactotron-3.11.1-arm64-mac.zip",
   "bundleId": "com.reactotron.app",
   "homepage": "https://github.com/infinitered/reactotron",
-  "fileName": "reactotron_3.11.0.pkg",
+  "fileName": "reactotron_3.11.1.pkg",
   "type": "app",
-  "sha": "6aeb9746776120bd85463eee90811298d76f3fb756d2b7a7ac6193a6b51ec825",
+  "sha": "eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465",
   "previous_version": "3.11.0",
   "category": "Developer Tools",
   "publisher": "Infinite Red",
   "homebrew_cask": "reactotron",
-  "vendor_sha256": "9d0cd7ddf65de5587160dd7a9e4b862265b7275df548423d20e12dcce1cef1ae"
+  "vendor_sha256": "e514989e9e4efd4baa753e15bd368bfd928e3f1cf3af3f29df5e2176116796bb"
 }

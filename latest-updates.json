@@ -1,12 +1,145 @@
 {
-  "lastChecked": "2026-12-28T11:56:49.050558Z",
+  "lastChecked": "2026-12-29T00:55:03.749686Z",
   "updates": [
     {
-      "appName": "bambu studio",
-      "previousVersion": "02.09.01.70",
-      "newVersion": "02.09.02.65",
+      "appName": "bettertouchtool",
+      "previousVersion": "6.1253",
+      "newVersion": "6.1260",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bambu_studio.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/bettertouchtool.png"
+    },
+    {
+      "appName": "chatgpt",
+      "previousVersion": "26.1218.51550",
+      "newVersion": "26.1218.102019",
+      "changelog": "https://help.openai.com/en/articles/9703738-macos-app-release-notes",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/chatgpt.png"
+    },
+    {
+      "appName": "clop",
+      "previousVersion": "3.8.11",
+      "newVersion": "3.8.12",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/clop.png"
+    },
+    {
+      "appName": "downie",
+      "previousVersion": "4.13.9",
+      "newVersion": "4.13.10",
+      "changelog": "https://software.charliemonroe.net/downie/version-history/",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/downie.png"
+    },
+    {
+      "appName": "ente",
+      "previousVersion": "2.0.0",
+      "newVersion": "2.0.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ente.png"
+    },
+    {
+      "appName": "gitbutler",
+      "previousVersion": "0.23.7",
+      "newVersion": "0.23.8",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/gitbutler.png"
+    },
+    {
+      "appName": "imazing",
+      "previousVersion": "3.7.2",
+      "newVersion": "3.7.3",
+      "changelog": "https://imazing.com/guides/imazing-release-notes",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/imazing.png"
+    },
+    {
+      "appName": "jetbrains rider",
+      "previousVersion": "2026.3.2",
+      "newVersion": "2026.3.2.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/jetbrains_rider.png"
+    },
+    {
+      "appName": "nordvpn",
+      "previousVersion": "10.17.1",
+      "newVersion": "10.18.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/nordvpn.png"
+    },
+    {
+      "appName": "ocenaudio",
+      "previousVersion": "3.22.5",
+      "newVersion": "3.22.6",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/ocenaudio.png"
+    },
+    {
+      "appName": "onlyswitch",
+      "previousVersion": "3.10.2",
+      "newVersion": "3.10.3",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onlyswitch.png"
+    },
+    {
+      "appName": "paseo",
+      "previousVersion": "0.22.4",
+      "newVersion": "0.23.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/paseo.png"
+    },
+    {
+      "appName": "permute",
+      "previousVersion": "4.1.6",
+      "newVersion": "4.1.7",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/permute.png"
+    },
+    {
+      "appName": "pibar",
+      "previousVersion": "1.2.1",
+      "newVersion": "1.2.3",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pibar.png"
+    },
+    {
+      "appName": "pitch",
+      "previousVersion": "2.159.0-stable.4",
+      "newVersion": "2.159.0-stable.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
+    },
+    {
+      "appName": "reactotron",
+      "previousVersion": "3.11.0",
+      "newVersion": "3.11.1",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/reactotron.png"
+    },
+    {
+      "appName": "stellarium",
+      "previousVersion": "26.3",
+      "newVersion": "26.4",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/stellarium.png"
+    },
+    {
+      "appName": "tableplus",
+      "previousVersion": "27.6.0",
+      "newVersion": "27.6.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tableplus.png"
+    },
+    {
+      "appName": "tuple",
+      "previousVersion": "4.0.8",
+      "newVersion": "4.0.9",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tuple.png"
+    },
+    {
+      "appName": "unsloth desktop",
+      "previousVersion": "0.1.942-beta",
+      "newVersion": "0.1.943-beta",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/unsloth_desktop.png"
     }
   ]
 }

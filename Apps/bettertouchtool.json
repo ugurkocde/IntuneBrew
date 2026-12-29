@@ -1,14 +1,14 @@
 {
   "name": "BetterTouchTool",
   "description": "Tool to customise input devices and automate computer systems",
-  "version": "6.1253",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0f4e0745191510a53a8b34ebb16c5257aba0d8e6a870f368889e4494d4e931ff/bettertouchtool_6.1253.pkg",
-  "vendor_url": "https://folivora.ai/releases/btt6.1253-2026122204.zip",
+  "version": "6.1260",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e607c88afdbc154043b530c724b317378bd31bb99782ba03001a35fbe8732c88/bettertouchtool_6.1260.pkg",
+  "vendor_url": "https://folivora.ai/releases/btt6.1260-2026122801.zip",
   "bundleId": "com.hegenberg.BetterTouchTool",
   "homepage": "https://folivora.ai/",
-  "fileName": "bettertouchtool_6.1253.pkg",
+  "fileName": "bettertouchtool_6.1260.pkg",
   "type": "app",
-  "sha": "0f4e0745191510a53a8b34ebb16c5257aba0d8e6a870f368889e4494d4e931ff",
+  "sha": "e607c88afdbc154043b530c724b317378bd31bb99782ba03001a35fbe8732c88",
   "previous_version": "6.1253",
   "qa_info": {
     "qa_timestamp": "2025-05-19T06:53:16Z",
@@ -23,5 +23,5 @@
   "category": "Utilities",
   "publisher": "folivora labs GmbH",
   "homebrew_cask": "bettertouchtool",
-  "vendor_sha256": "180468386fb6b2a8e7a44f7e928674f62083c311c07e2fd2a36ac787f1840eb2"
+  "vendor_sha256": "1c8d8497b0b06a2ef2b04d5802c0738bb01a817b86c12a980942cc4c092fbd81"
 }

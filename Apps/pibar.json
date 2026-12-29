@@ -1,17 +1,17 @@
 {
   "name": "PiBar",
   "description": "Pi-hole(s) management in the menu bar",
-  "version": "1.2.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/pibar_1.2.1.pkg",
-  "vendor_url": "https://amiantos.s3.amazonaws.com/PiBar-1.2.1.zip",
+  "version": "1.2.3",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ee7f1006b52c87c4331a5c4c9f08d68605bfbb760a2d059650ad2e25f736bd46/pibar_1.2.3.pkg",
+  "vendor_url": "https://amiantos.s3.amazonaws.com/PiBar-1.2.3.zip",
   "bundleId": "net.amiantos.PiBar",
   "homepage": "https://github.com/amiantos/pibar",
-  "fileName": "pibar_1.2.1.pkg",
+  "fileName": "pibar_1.2.3.pkg",
   "type": "app",
-  "sha": "9f466cefb7282163600a3096c81735fc0280e3e55bc0238a84bab3e517b937ed",
+  "sha": "ee7f1006b52c87c4331a5c4c9f08d68605bfbb760a2d059650ad2e25f736bd46",
   "category": "Utilities",
   "publisher": "amiantos",
   "previous_version": "1.2.1",
   "homebrew_cask": "pibar",
-  "vendor_sha256": "a36a898bc4f933c700e9d42d4a589b4253b504d460bbbd63929b492f44f5c6f3"
+  "vendor_sha256": "1a07f43fa9409c47dd252563c70d4e810e4332ca1981d5b6172cdfa14759047c"
 }
