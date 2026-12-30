@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Cache file tracking which apps have had their bundle IDs verified by OpenAI",
-  "last_full_scan": "2026-12-30T00:53:39.282Z",
+  "last_full_scan": "2026-12-30T14:36:33.500Z",
   "apps": {
     "1password": {
       "last_checked": "2026-01-15T09:38:57.586Z",
@@ -9597,6 +9597,13 @@
       "status": "verified",
       "source": "file",
       "name": "Helium Browser"
+    },
+    "mimecast_for_mac": {
+      "last_checked": "2026-12-30T14:36:33.491Z",
+      "bundle_id": "com.mimecast.Mimecast-Mail",
+      "status": "verified",
+      "source": "file",
+      "name": "Mimecast for Mac"
     }
   }
 }
