@@ -1,7 +1,7 @@
 {
   "app_name": "Microsoft Office",
   "app_key": "microsoft_office",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "total_cves": 1955,
   "summary": {
     "critical": 24,
@@ -1106,7 +1106,7 @@
     {
       "cve_id": "CVE-2026-78509",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 9.8,
       "severity": "CRITICAL",
@@ -10766,7 +10766,7 @@
     {
       "cve_id": "CVE-2026-69285",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10787,7 +10787,7 @@
     {
       "cve_id": "CVE-2026-69442",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10808,7 +10808,7 @@
     {
       "cve_id": "CVE-2026-69477",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an authorized attacker to execute code locally.",
       "base_score": 7.3,
       "severity": "HIGH",
@@ -10829,7 +10829,7 @@
     {
       "cve_id": "CVE-2026-69529",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10850,7 +10850,7 @@
     {
       "cve_id": "CVE-2026-69556",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-10-30",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10871,7 +10871,7 @@
     {
       "cve_id": "CVE-2026-69614",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10892,7 +10892,7 @@
     {
       "cve_id": "CVE-2026-69629",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10913,7 +10913,7 @@
     {
       "cve_id": "CVE-2026-69632",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10934,7 +10934,7 @@
     {
       "cve_id": "CVE-2026-69671",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10955,7 +10955,7 @@
     {
       "cve_id": "CVE-2026-69678",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10976,7 +10976,7 @@
     {
       "cve_id": "CVE-2026-69686",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -10997,7 +10997,7 @@
     {
       "cve_id": "CVE-2026-69722",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11018,7 +11018,7 @@
     {
       "cve_id": "CVE-2026-69742",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Publisher allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11039,7 +11039,7 @@
     {
       "cve_id": "CVE-2026-69759",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11060,7 +11060,7 @@
     {
       "cve_id": "CVE-2026-69764",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11081,7 +11081,7 @@
     {
       "cve_id": "CVE-2026-69767",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-10-30",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11102,7 +11102,7 @@
     {
       "cve_id": "CVE-2026-69778",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11123,7 +11123,7 @@
     {
       "cve_id": "CVE-2026-69797",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office PowerPoint allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11144,7 +11144,7 @@
     {
       "cve_id": "CVE-2026-72972",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11165,7 +11165,7 @@
     {
       "cve_id": "CVE-2026-72973",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11186,7 +11186,7 @@
     {
       "cve_id": "CVE-2026-77898",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 7.5,
       "severity": "HIGH",
@@ -11207,7 +11207,7 @@
     {
       "cve_id": "CVE-2026-77901",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Null pointer dereference in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11228,7 +11228,7 @@
     {
       "cve_id": "CVE-2026-78504",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11249,7 +11249,7 @@
     {
       "cve_id": "CVE-2026-78505",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-11-23",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11270,7 +11270,7 @@
     {
       "cve_id": "CVE-2026-78507",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11291,7 +11291,7 @@
     {
       "cve_id": "CVE-2026-78510",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-25",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 8.4,
       "severity": "HIGH",
@@ -11312,7 +11312,7 @@
     {
       "cve_id": "CVE-2026-78511",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11333,7 +11333,7 @@
     {
       "cve_id": "CVE-2026-78512",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-24",
+      "last_modified_date": "2026-12-30",
       "description": "Numeric truncation error in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11354,7 +11354,7 @@
     {
       "cve_id": "CVE-2026-78514",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11375,7 +11375,7 @@
     {
       "cve_id": "CVE-2026-78517",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-12-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11396,7 +11396,7 @@
     {
       "cve_id": "CVE-2026-78518",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11417,7 +11417,7 @@
     {
       "cve_id": "CVE-2026-78519",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11438,7 +11438,7 @@
     {
       "cve_id": "CVE-2026-78521",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11459,7 +11459,7 @@
     {
       "cve_id": "CVE-2026-78524",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-10-30",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds write in Microsoft Office allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11480,7 +11480,7 @@
     {
       "cve_id": "CVE-2026-78525",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11501,7 +11501,7 @@
     {
       "cve_id": "CVE-2026-78526",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11522,7 +11522,7 @@
     {
       "cve_id": "CVE-2026-80080",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Double free in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11564,7 +11564,7 @@
     {
       "cve_id": "CVE-2026-80085",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11585,7 +11585,7 @@
     {
       "cve_id": "CVE-2026-81385",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Deserialization of untrusted data in Microsoft Office Publisher allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11606,7 +11606,7 @@
     {
       "cve_id": "CVE-2026-81386",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11627,7 +11627,7 @@
     {
       "cve_id": "CVE-2026-81388",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11648,7 +11648,7 @@
     {
       "cve_id": "CVE-2026-81389",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.0,
       "severity": "HIGH",
@@ -11669,7 +11669,7 @@
     {
       "cve_id": "CVE-2026-81396",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-10-30",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11690,7 +11690,7 @@
     {
       "cve_id": "CVE-2026-81397",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11711,7 +11711,7 @@
     {
       "cve_id": "CVE-2026-81398",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11732,7 +11732,7 @@
     {
       "cve_id": "CVE-2026-81947",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11753,7 +11753,7 @@
     {
       "cve_id": "CVE-2026-81948",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11774,7 +11774,7 @@
     {
       "cve_id": "CVE-2026-81949",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11795,7 +11795,7 @@
     {
       "cve_id": "CVE-2026-81950",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Double free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11816,7 +11816,7 @@
     {
       "cve_id": "CVE-2026-81951",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11837,7 +11837,7 @@
     {
       "cve_id": "CVE-2026-81952",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11858,7 +11858,7 @@
     {
       "cve_id": "CVE-2026-81953",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11879,7 +11879,7 @@
     {
       "cve_id": "CVE-2026-81954",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11900,7 +11900,7 @@
     {
       "cve_id": "CVE-2026-81955",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-12-03",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Graphics Component allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -11921,7 +11921,7 @@
     {
       "cve_id": "CVE-2026-81956",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11942,7 +11942,7 @@
     {
       "cve_id": "CVE-2026-81957",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11963,7 +11963,7 @@
     {
       "cve_id": "CVE-2026-81959",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -11984,7 +11984,7 @@
     {
       "cve_id": "CVE-2026-81960",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12026,7 +12026,7 @@
     {
       "cve_id": "CVE-2026-63513",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12047,7 +12047,7 @@
     {
       "cve_id": "CVE-2026-63515",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12068,7 +12068,7 @@
     {
       "cve_id": "CVE-2026-63518",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12089,7 +12089,7 @@
     {
       "cve_id": "CVE-2026-63519",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12110,7 +12110,7 @@
     {
       "cve_id": "CVE-2026-63525",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Numeric truncation error in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12131,7 +12131,7 @@
     {
       "cve_id": "CVE-2026-63526",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12152,7 +12152,7 @@
     {
       "cve_id": "CVE-2026-63527",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12173,7 +12173,7 @@
     {
       "cve_id": "CVE-2026-63532",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12194,7 +12194,7 @@
     {
       "cve_id": "CVE-2026-63533",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-10-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12215,7 +12215,7 @@
     {
       "cve_id": "CVE-2026-64898",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12236,7 +12236,7 @@
     {
       "cve_id": "CVE-2026-64903",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12257,7 +12257,7 @@
     {
       "cve_id": "CVE-2026-64904",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12278,7 +12278,7 @@
     {
       "cve_id": "CVE-2026-64905",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12299,7 +12299,7 @@
     {
       "cve_id": "CVE-2026-64906",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-10-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12320,7 +12320,7 @@
     {
       "cve_id": "CVE-2026-64907",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12341,7 +12341,7 @@
     {
       "cve_id": "CVE-2026-64908",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12362,7 +12362,7 @@
     {
       "cve_id": "CVE-2026-64909",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Integer underflow (wrap or wraparound) in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12383,7 +12383,7 @@
     {
       "cve_id": "CVE-2026-64910",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12404,7 +12404,7 @@
     {
       "cve_id": "CVE-2026-64911",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12425,7 +12425,7 @@
     {
       "cve_id": "CVE-2026-64912",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12446,7 +12446,7 @@
     {
       "cve_id": "CVE-2026-64914",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12467,7 +12467,7 @@
     {
       "cve_id": "CVE-2026-64915",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12488,7 +12488,7 @@
     {
       "cve_id": "CVE-2026-64919",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12509,7 +12509,7 @@
     {
       "cve_id": "CVE-2026-64920",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Access allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12530,7 +12530,7 @@
     {
       "cve_id": "CVE-2026-65656",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper neutralization of special elements used in a command ('command injection') in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12551,7 +12551,7 @@
     {
       "cve_id": "CVE-2026-65657",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12572,7 +12572,7 @@
     {
       "cve_id": "CVE-2026-65661",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12593,7 +12593,7 @@
     {
       "cve_id": "CVE-2026-65664",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12614,7 +12614,7 @@
     {
       "cve_id": "CVE-2026-65807",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -12635,7 +12635,7 @@
     {
       "cve_id": "CVE-2026-66807",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12656,7 +12656,7 @@
     {
       "cve_id": "CVE-2026-68792",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper neutralization of special elements used in a command ('command injection') in Microsoft Office allows an authorized attacker to elevate privileges locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12677,7 +12677,7 @@
     {
       "cve_id": "CVE-2026-68793",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12698,7 +12698,7 @@
     {
       "cve_id": "CVE-2026-68794",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12719,7 +12719,7 @@
     {
       "cve_id": "CVE-2026-68795",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12740,7 +12740,7 @@
     {
       "cve_id": "CVE-2026-68796",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12782,7 +12782,7 @@
     {
       "cve_id": "CVE-2026-68800",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-11-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12803,7 +12803,7 @@
     {
       "cve_id": "CVE-2026-68801",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12824,7 +12824,7 @@
     {
       "cve_id": "CVE-2026-68803",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12845,7 +12845,7 @@
     {
       "cve_id": "CVE-2026-68804",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12866,7 +12866,7 @@
     {
       "cve_id": "CVE-2026-68805",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12887,7 +12887,7 @@
     {
       "cve_id": "CVE-2026-68806",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds write in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12908,7 +12908,7 @@
     {
       "cve_id": "CVE-2026-68807",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-11-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12929,7 +12929,7 @@
     {
       "cve_id": "CVE-2026-68810",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12950,7 +12950,7 @@
     {
       "cve_id": "CVE-2026-68811",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12971,7 +12971,7 @@
     {
       "cve_id": "CVE-2026-68812",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -12992,7 +12992,7 @@
     {
       "cve_id": "CVE-2026-68814",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13013,7 +13013,7 @@
     {
       "cve_id": "CVE-2026-68815",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13034,7 +13034,7 @@
     {
       "cve_id": "CVE-2026-68816",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13055,7 +13055,7 @@
     {
       "cve_id": "CVE-2026-68817",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13076,7 +13076,7 @@
     {
       "cve_id": "CVE-2026-70130",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 8.4,
       "severity": "HIGH",
@@ -13097,7 +13097,7 @@
     {
       "cve_id": "CVE-2026-70311",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13118,7 +13118,7 @@
     {
       "cve_id": "CVE-2026-70313",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13139,7 +13139,7 @@
     {
       "cve_id": "CVE-2026-70329",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -13160,7 +13160,7 @@
     {
       "cve_id": "CVE-2026-62870",
       "published_date": "2026-08-04",
-      "last_modified_date": "2026-08-09",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
       "base_score": 8.8,
       "severity": "HIGH",
@@ -13181,7 +13181,7 @@
     {
       "cve_id": "CVE-2026-50675",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13202,7 +13202,7 @@
     {
       "cve_id": "CVE-2026-55899",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13223,7 +13223,7 @@
     {
       "cve_id": "CVE-2026-55948",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13244,7 +13244,7 @@
     {
       "cve_id": "CVE-2026-56193",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 7.1,
       "severity": "HIGH",
@@ -13265,7 +13265,7 @@
     {
       "cve_id": "CVE-2026-58618",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13286,7 +13286,7 @@
     {
       "cve_id": "CVE-2026-47290",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13307,7 +13307,7 @@
     {
       "cve_id": "CVE-2026-47642",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13328,7 +13328,7 @@
     {
       "cve_id": "CVE-2026-50301",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-11-10",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 8.4,
       "severity": "HIGH",
@@ -13349,7 +13349,7 @@
     {
       "cve_id": "CVE-2026-50314",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13370,7 +13370,7 @@
     {
       "cve_id": "CVE-2026-50467",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13391,7 +13391,7 @@
     {
       "cve_id": "CVE-2026-50665",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13412,7 +13412,7 @@
     {
       "cve_id": "CVE-2026-54131",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13433,7 +13433,7 @@
     {
       "cve_id": "CVE-2026-55017",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13454,7 +13454,7 @@
     {
       "cve_id": "CVE-2026-55018",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13475,7 +13475,7 @@
     {
       "cve_id": "CVE-2026-55022",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13496,7 +13496,7 @@
     {
       "cve_id": "CVE-2026-55024",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13517,7 +13517,7 @@
     {
       "cve_id": "CVE-2026-55025",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13538,7 +13538,7 @@
     {
       "cve_id": "CVE-2026-55029",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13559,7 +13559,7 @@
     {
       "cve_id": "CVE-2026-55031",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13580,7 +13580,7 @@
     {
       "cve_id": "CVE-2026-55032",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13601,7 +13601,7 @@
     {
       "cve_id": "CVE-2026-55033",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13622,7 +13622,7 @@
     {
       "cve_id": "CVE-2026-55036",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13643,7 +13643,7 @@
     {
       "cve_id": "CVE-2026-55037",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13664,7 +13664,7 @@
     {
       "cve_id": "CVE-2026-55038",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13685,7 +13685,7 @@
     {
       "cve_id": "CVE-2026-55039",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Integer underflow (wrap or wraparound) in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13706,7 +13706,7 @@
     {
       "cve_id": "CVE-2026-55041",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13727,7 +13727,7 @@
     {
       "cve_id": "CVE-2026-55043",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13748,7 +13748,7 @@
     {
       "cve_id": "CVE-2026-55044",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13769,7 +13769,7 @@
     {
       "cve_id": "CVE-2026-55045",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 8.4,
       "severity": "HIGH",
@@ -13790,7 +13790,7 @@
     {
       "cve_id": "CVE-2026-55048",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13811,7 +13811,7 @@
     {
       "cve_id": "CVE-2026-55049",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13832,7 +13832,7 @@
     {
       "cve_id": "CVE-2026-55053",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13853,7 +13853,7 @@
     {
       "cve_id": "CVE-2026-55055",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13874,7 +13874,7 @@
     {
       "cve_id": "CVE-2026-55056",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13895,7 +13895,7 @@
     {
       "cve_id": "CVE-2026-55058",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13916,7 +13916,7 @@
     {
       "cve_id": "CVE-2026-55120",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13937,7 +13937,7 @@
     {
       "cve_id": "CVE-2026-55122",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 7.1,
       "severity": "HIGH",
@@ -13958,7 +13958,7 @@
     {
       "cve_id": "CVE-2026-55123",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office PowerPoint allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -13979,7 +13979,7 @@
     {
       "cve_id": "CVE-2026-55125",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-10-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14000,7 +14000,7 @@
     {
       "cve_id": "CVE-2026-55127",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14021,7 +14021,7 @@
     {
       "cve_id": "CVE-2026-55128",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14042,7 +14042,7 @@
     {
       "cve_id": "CVE-2026-55129",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14063,7 +14063,7 @@
     {
       "cve_id": "CVE-2026-55130",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14084,7 +14084,7 @@
     {
       "cve_id": "CVE-2026-55131",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14105,7 +14105,7 @@
     {
       "cve_id": "CVE-2026-55132",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Double free in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14147,7 +14147,7 @@
     {
       "cve_id": "CVE-2026-55134",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14168,7 +14168,7 @@
     {
       "cve_id": "CVE-2026-55136",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14189,7 +14189,7 @@
     {
       "cve_id": "CVE-2026-55137",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14210,7 +14210,7 @@
     {
       "cve_id": "CVE-2026-55140",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14231,7 +14231,7 @@
     {
       "cve_id": "CVE-2026-55141",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Stack-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14252,7 +14252,7 @@
     {
       "cve_id": "CVE-2026-55947",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -14273,7 +14273,7 @@
     {
       "cve_id": "CVE-2026-55949",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
       "base_score": 7.8,
       "severity": "HIGH",
@@ -24563,8 +24563,8 @@
     {
       "cve_id": "CVE-2018-8522",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory, aka \"Microsoft Outlook Remote Code Execution Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office, Microsoft Outlook. This CVE ID is unique from CVE-2018-8524, CVE-2018-8576, CVE-2018-8582.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could use a specially crafted file to perform actions in the security context of the current user. For example, the file could then take actions on behalf of the logged-on user with the same permissions as the current user.\nTo exploit the vulnerability, a user must open a specially crafted file with an affected version of Microsoft Outlook software. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) that contains a specially crafted file that is designed to exploit the vulnerability. However, an attacker would have no way to force the user to visit the website. Instead, an attacker would have to convince the user to click a link, typically by way of an enticement in an email or Instant Messenger message, and then convince the user to open the specially crafted file.\nNote that the Preview Pane is not an attack vector for this vulnerability.\nThe security update addresses the vulnerability by correcting how Microsoft Outlook handles files in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24584,8 +24584,8 @@
     {
       "cve_id": "CVE-2018-8524",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory, aka \"Microsoft Outlook Remote Code Execution Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office, Microsoft Outlook. This CVE ID is unique from CVE-2018-8522, CVE-2018-8576, CVE-2018-8582.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could use a specially crafted file to perform actions in the security context of the current user. For example, the file could then take actions on behalf of the logged-on user with the same permissions as the current user.\nTo exploit the vulnerability, a user must open a specially crafted file with an affected version of Microsoft Outlook software. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) that contains a specially crafted file that is designed to exploit the vulnerability. However, an attacker would have no way to force the user to visit the website. Instead, an attacker would have to convince the user to click a link, typically by way of an enticement in an email or Instant Messenger message, and then convince the user to open the specially crafted file.\nNote that the Preview Pane is not an attack vector for this vulnerability.\nThe security update addresses the vulnerability by correcting how Microsoft Outlook handles files in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24605,8 +24605,8 @@
     {
       "cve_id": "CVE-2018-8539",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Word software when it fails to properly handle objects in memory, aka \"Microsoft Word Remote Code Execution Vulnerability.\" This affects Microsoft SharePoint Server, Microsoft Office. This CVE ID is unique from CVE-2018-8573.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Word software when it fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could use a specially crafted file to perform actions in the security context of the current user. For example, the file could then take actions on behalf of the logged-on user with the same permissions as the current user.\nTo exploit the vulnerability, a user must open a specially crafted file with an affected version of Microsoft Word software. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) that contains a specially crafted file that is designed to exploit the vulnerability. However, an attacker would have no way to force the user to visit the website. Instead, an attacker would have to convince the user to click a link, typically by way of an enticement in an email or Instant Messenger message, and then convince the user to open the specially crafted file.\nThe security update addresses the vulnerability by correcting how Microsoft Word handles files in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24626,8 +24626,8 @@
     {
       "cve_id": "CVE-2018-8573",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Word software when it fails to properly handle objects in memory, aka \"Microsoft Word Remote Code Execution Vulnerability.\" This affects Microsoft Word, Office 365 ProPlus, Microsoft Office. This CVE ID is unique from CVE-2018-8539.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Word software when it fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could use a specially crafted file to perform actions in the security context of the current user. For example, the file could then take actions on behalf of the logged-on user with the same permissions as the current user.\nTo exploit the vulnerability, a user must open a specially crafted file with an affected version of Microsoft Word software. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) that contains a specially crafted file that is designed to exploit the vulnerability. However, an attacker would have no way to force the user to visit the website. Instead, an attacker would have to convince the user to click a link, typically by way of an enticement in an email or Instant Messenger message, and then convince the user to open the specially crafted file.\nThe security update addresses the vulnerability by correcting how Microsoft Word handles files in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24647,8 +24647,8 @@
     {
       "cve_id": "CVE-2018-8574",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Excel software when the software fails to properly handle objects in memory, aka \"Microsoft Excel Remote Code Execution Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office, Microsoft Excel. This CVE ID is unique from CVE-2018-8577.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Excel software when the software fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could run arbitrary code in the context of the current user. If the current user is logged on with administrative user rights, an attacker could take control of the affected system. An attacker could then install programs; view, change, or delete data; or create new accounts with full user rights. Users whose accounts are configured to have fewer user rights on the system could be less impacted than users who operate with administrative user rights.\nExploitation of the vulnerability requires that a user open a specially crafted file with an affected version of Microsoft Excel. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) containing a specially crafted file designed to exploit the vulnerability. An attacker would have no way to force users to visit the website. Instead, an attacker would have to convince users to click a link, typically by way of an enticement in an email or instant message, and then convince them to open the specially crafted file.\nThe security update addresses the vulnerability by correcting how Microsoft Excel handles objects in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24668,8 +24668,8 @@
     {
       "cve_id": "CVE-2018-8576",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory, aka \"Microsoft Outlook Remote Code Execution Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office, Microsoft Outlook. This CVE ID is unique from CVE-2018-8522, CVE-2018-8524, CVE-2018-8582.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Outlook software when it fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could use a specially crafted file to perform actions in the security context of the current user. For example, the file could then take actions on behalf of the logged-on user with the same permissions as the current user.\nTo exploit the vulnerability, a user must open a specially crafted file with an affected version of Microsoft Outlook software. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) that contains a specially crafted file that is designed to exploit the vulnerability. However, an attacker would have no way to force the user to visit the website. Instead, an attacker would have to convince the user to click a link, typically by way of an enticement in an email or Instant Messenger message, and then convince the user to open the specially crafted file.\nNote that the Preview Pane is not an attack vector for this vulnerability.\nThe security update addresses the vulnerability by correcting how Microsoft Outlook handles files in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -24689,8 +24689,8 @@
     {
       "cve_id": "CVE-2018-8577",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A remote code execution vulnerability exists in Microsoft Excel software when the software fails to properly handle objects in memory, aka \"Microsoft Excel Remote Code Execution Vulnerability.\" This affects Microsoft Office, Office 365 ProPlus, Microsoft Excel, Microsoft Excel Viewer, Excel. This CVE ID is unique from CVE-2018-8574.",
+      "last_modified_date": "2026-12-29",
+      "description": "A remote code execution vulnerability exists in Microsoft Excel software when the software fails to properly handle objects in memory. An attacker who successfully exploited the vulnerability could run arbitrary code in the context of the current user. If the current user is logged on with administrative user rights, an attacker could take control of the affected system. An attacker could then install programs; view, change, or delete data; or create new accounts with full user rights. Users whose accounts are configured to have fewer user rights on the system could be less impacted than users who operate with administrative user rights.\nExploitation of the vulnerability requires that a user open a specially crafted file with an affected version of Microsoft Excel. In an email attack scenario, an attacker could exploit the vulnerability by sending the specially crafted file to the user and convincing the user to open the file. In a web-based attack scenario, an attacker could host a website (or leverage a compromised website that accepts or hosts user-provided content) containing a specially crafted file designed to exploit the vulnerability. An attacker would have no way to force users to visit the website. Instead, an attacker would have to convince users to click a link, typically by way of an enticement in an email or instant message, and then convince them to open the specially crafted file.\nThe security update addresses the vulnerability by correcting how Microsoft Excel handles objects in memory.",
       "base_score": 7.8,
       "severity": "HIGH",
       "cvss_version": "3.0",
@@ -35021,7 +35021,7 @@
     {
       "cve_id": "CVE-2026-64918",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-12-08",
+      "last_modified_date": "2026-12-30",
       "description": "Insufficiently protected credentials in Microsoft Office allows an unauthorized attacker to perform spoofing over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35042,7 +35042,7 @@
     {
       "cve_id": "CVE-2026-69626",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35063,7 +35063,7 @@
     {
       "cve_id": "CVE-2026-69719",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35084,7 +35084,7 @@
     {
       "cve_id": "CVE-2026-69734",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35105,7 +35105,7 @@
     {
       "cve_id": "CVE-2026-69739",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35126,7 +35126,7 @@
     {
       "cve_id": "CVE-2026-72938",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35147,7 +35147,7 @@
     {
       "cve_id": "CVE-2026-72956",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35168,7 +35168,7 @@
     {
       "cve_id": "CVE-2026-72974",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35189,7 +35189,7 @@
     {
       "cve_id": "CVE-2026-72975",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35210,7 +35210,7 @@
     {
       "cve_id": "CVE-2026-72976",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an authorized attacker to disclose information locally.",
       "base_score": 5.0,
       "severity": "MEDIUM",
@@ -35231,7 +35231,7 @@
     {
       "cve_id": "CVE-2026-72977",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35252,7 +35252,7 @@
     {
       "cve_id": "CVE-2026-77911",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-10-30",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35273,7 +35273,7 @@
     {
       "cve_id": "CVE-2026-78502",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35294,7 +35294,7 @@
     {
       "cve_id": "CVE-2026-78503",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35315,7 +35315,7 @@
     {
       "cve_id": "CVE-2026-78506",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Improper null termination in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35336,7 +35336,7 @@
     {
       "cve_id": "CVE-2026-78513",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35357,7 +35357,7 @@
     {
       "cve_id": "CVE-2026-78515",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35378,7 +35378,7 @@
     {
       "cve_id": "CVE-2026-78520",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to execute code over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35399,7 +35399,7 @@
     {
       "cve_id": "CVE-2026-78522",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-08",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35420,7 +35420,7 @@
     {
       "cve_id": "CVE-2026-80073",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-09",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35441,7 +35441,7 @@
     {
       "cve_id": "CVE-2026-80076",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35462,7 +35462,7 @@
     {
       "cve_id": "CVE-2026-80078",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35483,7 +35483,7 @@
     {
       "cve_id": "CVE-2026-80079",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-08",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35504,7 +35504,7 @@
     {
       "cve_id": "CVE-2026-80082",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35525,7 +35525,7 @@
     {
       "cve_id": "CVE-2026-80084",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-10",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Outlook allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35546,7 +35546,7 @@
     {
       "cve_id": "CVE-2026-80086",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35567,7 +35567,7 @@
     {
       "cve_id": "CVE-2026-80087",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35588,7 +35588,7 @@
     {
       "cve_id": "CVE-2026-80088",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35609,7 +35609,7 @@
     {
       "cve_id": "CVE-2026-80089",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35630,7 +35630,7 @@
     {
       "cve_id": "CVE-2026-80090",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35651,7 +35651,7 @@
     {
       "cve_id": "CVE-2026-80091",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35672,7 +35672,7 @@
     {
       "cve_id": "CVE-2026-81387",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Exposure of sensitive system information to an unauthorized control sphere in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35693,7 +35693,7 @@
     {
       "cve_id": "CVE-2026-81390",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35714,7 +35714,7 @@
     {
       "cve_id": "CVE-2026-81391",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35735,7 +35735,7 @@
     {
       "cve_id": "CVE-2026-81392",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35756,7 +35756,7 @@
     {
       "cve_id": "CVE-2026-81393",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35777,7 +35777,7 @@
     {
       "cve_id": "CVE-2026-81394",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Exposure of sensitive system information to an unauthorized control sphere in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35798,7 +35798,7 @@
     {
       "cve_id": "CVE-2026-81395",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35819,7 +35819,7 @@
     {
       "cve_id": "CVE-2026-81399",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35840,7 +35840,7 @@
     {
       "cve_id": "CVE-2026-81400",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35861,7 +35861,7 @@
     {
       "cve_id": "CVE-2026-81401",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Access of resource using incompatible type ('type confusion') in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35882,7 +35882,7 @@
     {
       "cve_id": "CVE-2026-81958",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35903,7 +35903,7 @@
     {
       "cve_id": "CVE-2026-83949",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-12-09",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35924,7 +35924,7 @@
     {
       "cve_id": "CVE-2026-83951",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-12-09",
+      "last_modified_date": "2026-12-30",
       "description": "Buffer over-read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35945,7 +35945,7 @@
     {
       "cve_id": "CVE-2026-85875",
       "published_date": "2026-09-08",
-      "last_modified_date": "2026-09-17",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -35966,7 +35966,7 @@
     {
       "cve_id": "CVE-2026-70105",
       "published_date": "2026-08-20",
-      "last_modified_date": "2026-10-26",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -35987,7 +35987,7 @@
     {
       "cve_id": "CVE-2026-62842",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36008,7 +36008,7 @@
     {
       "cve_id": "CVE-2026-62882",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Insufficiently protected credentials in Microsoft Office Outlook allows an unauthorized attacker to perform spoofing over a network.",
       "base_score": 4.3,
       "severity": "MEDIUM",
@@ -36029,7 +36029,7 @@
     {
       "cve_id": "CVE-2026-63517",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36050,7 +36050,7 @@
     {
       "cve_id": "CVE-2026-63521",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36071,7 +36071,7 @@
     {
       "cve_id": "CVE-2026-63524",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36092,7 +36092,7 @@
     {
       "cve_id": "CVE-2026-63528",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36113,7 +36113,7 @@
     {
       "cve_id": "CVE-2026-63529",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36134,7 +36134,7 @@
     {
       "cve_id": "CVE-2026-63530",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36155,7 +36155,7 @@
     {
       "cve_id": "CVE-2026-63531",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36176,7 +36176,7 @@
     {
       "cve_id": "CVE-2026-64899",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36197,7 +36197,7 @@
     {
       "cve_id": "CVE-2026-64917",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36218,7 +36218,7 @@
     {
       "cve_id": "CVE-2026-66806",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Off-by-one error in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36239,7 +36239,7 @@
     {
       "cve_id": "CVE-2026-66809",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36260,7 +36260,7 @@
     {
       "cve_id": "CVE-2026-66810",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36281,7 +36281,7 @@
     {
       "cve_id": "CVE-2026-68797",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36302,7 +36302,7 @@
     {
       "cve_id": "CVE-2026-68799",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36323,7 +36323,7 @@
     {
       "cve_id": "CVE-2026-68802",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36344,7 +36344,7 @@
     {
       "cve_id": "CVE-2026-68808",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36365,7 +36365,7 @@
     {
       "cve_id": "CVE-2026-68809",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Incomplete cleanup in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36386,7 +36386,7 @@
     {
       "cve_id": "CVE-2026-68813",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-10-24",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36407,7 +36407,7 @@
     {
       "cve_id": "CVE-2026-70310",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-10-24",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36428,7 +36428,7 @@
     {
       "cve_id": "CVE-2026-70312",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36449,7 +36449,7 @@
     {
       "cve_id": "CVE-2026-70314",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36470,7 +36470,7 @@
     {
       "cve_id": "CVE-2026-70315",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36491,7 +36491,7 @@
     {
       "cve_id": "CVE-2026-70316",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36512,7 +36512,7 @@
     {
       "cve_id": "CVE-2026-70317",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36533,7 +36533,7 @@
     {
       "cve_id": "CVE-2026-70318",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-12",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36554,7 +36554,7 @@
     {
       "cve_id": "CVE-2026-70319",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36575,7 +36575,7 @@
     {
       "cve_id": "CVE-2026-70320",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36596,7 +36596,7 @@
     {
       "cve_id": "CVE-2026-70322",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36617,7 +36617,7 @@
     {
       "cve_id": "CVE-2026-70323",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36638,7 +36638,7 @@
     {
       "cve_id": "CVE-2026-70325",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-14",
+      "last_modified_date": "2026-12-30",
       "description": "Improper input validation in Microsoft Office PowerPoint allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36659,7 +36659,7 @@
     {
       "cve_id": "CVE-2026-70327",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -36680,7 +36680,7 @@
     {
       "cve_id": "CVE-2026-70328",
       "published_date": "2026-08-11",
-      "last_modified_date": "2026-08-13",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -36701,7 +36701,7 @@
     {
       "cve_id": "CVE-2026-55054",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-12-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information over a network.",
       "base_score": 6.5,
       "severity": "MEDIUM",
@@ -36722,7 +36722,7 @@
     {
       "cve_id": "CVE-2026-50678",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 6.6,
       "severity": "MEDIUM",
@@ -36743,7 +36743,7 @@
     {
       "cve_id": "CVE-2026-54988",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-10-14",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 6.1,
       "severity": "MEDIUM",
@@ -36764,7 +36764,7 @@
     {
       "cve_id": "CVE-2026-48580",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36785,7 +36785,7 @@
     {
       "cve_id": "CVE-2026-50408",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36806,7 +36806,7 @@
     {
       "cve_id": "CVE-2026-55023",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36827,7 +36827,7 @@
     {
       "cve_id": "CVE-2026-55026",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 6.2,
       "severity": "MEDIUM",
@@ -36848,7 +36848,7 @@
     {
       "cve_id": "CVE-2026-55027",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36869,7 +36869,7 @@
     {
       "cve_id": "CVE-2026-55028",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36890,7 +36890,7 @@
     {
       "cve_id": "CVE-2026-55035",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36911,7 +36911,7 @@
     {
       "cve_id": "CVE-2026-55042",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Use of uninitialized resource in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36932,7 +36932,7 @@
     {
       "cve_id": "CVE-2026-55046",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36953,7 +36953,7 @@
     {
       "cve_id": "CVE-2026-55047",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36974,7 +36974,7 @@
     {
       "cve_id": "CVE-2026-55050",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -36995,7 +36995,7 @@
     {
       "cve_id": "CVE-2026-55057",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Integer overflow or wraparound in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37016,7 +37016,7 @@
     {
       "cve_id": "CVE-2026-55121",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37037,7 +37037,7 @@
     {
       "cve_id": "CVE-2026-55124",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Improper validation of specified type of input in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37058,7 +37058,7 @@
     {
       "cve_id": "CVE-2026-55138",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Untrusted pointer dereference in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37079,7 +37079,7 @@
     {
       "cve_id": "CVE-2026-55139",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37100,7 +37100,7 @@
     {
       "cve_id": "CVE-2026-55142",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Numeric truncation error in Microsoft Office Word allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37121,7 +37121,7 @@
     {
       "cve_id": "CVE-2026-55898",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-15",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
       "base_score": 6.1,
       "severity": "MEDIUM",
@@ -37142,7 +37142,7 @@
     {
       "cve_id": "CVE-2026-56192",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -37163,7 +37163,7 @@
     {
       "cve_id": "CVE-2026-56195",
       "published_date": "2026-07-14",
-      "last_modified_date": "2026-07-16",
+      "last_modified_date": "2026-12-30",
       "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information locally.",
       "base_score": 5.5,
       "severity": "MEDIUM",
@@ -39032,8 +39032,8 @@
     {
       "cve_id": "CVE-2018-8546",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "A denial of service vulnerability exists in Skype for Business, aka \"Microsoft Skype for Business Denial of Service Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office, Microsoft Lync, Skype.",
+      "last_modified_date": "2026-12-29",
+      "description": "A denial of service vulnerability exists in Skype for Business. An attacker who successfully exploited the vulnerability could cause Skype for Business to stop responding. Note that the denial of service would not allow an attacker to execute code or to elevate the attacker's user rights.\nFor an attack to be successful, this vulnerability requires that a user sends a number of emojis in the affected version of Skype for Business.\nThe security update addresses the vulnerability by correcting how Skype for Business handles emojis.",
       "base_score": 5.9,
       "severity": "MEDIUM",
       "cvss_version": "3.0",
@@ -39053,8 +39053,8 @@
     {
       "cve_id": "CVE-2018-8558",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "An information disclosure vulnerability exists when Microsoft Outlook fails to respect \"Default link type\" settings configured via the SharePoint Online Admin Center, aka \"Microsoft Outlook Information Disclosure Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office. This CVE ID is unique from CVE-2018-8579.",
+      "last_modified_date": "2026-12-29",
+      "description": "An information disclosure vulnerability exists when Microsoft Outlook fails to respect &quot;Default link type&quot; settings configured via the SharePoint Online Admin Center.\nA malicious user could potentially share anonymously-accessible links to other users via email where these links are intended to be accessed only by specific users.\nThe security update addresses the vulnerability by correcting how Microsoft Outlook generates links inserted into emails via the &quot;Attach File&quot; interface.",
       "base_score": 6.5,
       "severity": "MEDIUM",
       "cvss_version": "3.0",
@@ -39074,8 +39074,8 @@
     {
       "cve_id": "CVE-2018-8579",
       "published_date": "2018-11-14",
-      "last_modified_date": "2026-06-17",
-      "description": "An information disclosure vulnerability exists when attaching files to Outlook messages, aka \"Microsoft Outlook Information Disclosure Vulnerability.\" This affects Office 365 ProPlus, Microsoft Office. This CVE ID is unique from CVE-2018-8558.",
+      "last_modified_date": "2026-12-29",
+      "description": "An information disclosure vulnerability exists when attaching files to Outlook messages. This vulnerability could potentially allow users to share attached files such that they are accessible by anonymous users where they should be restricted to specific users.\nTo exploit this vulnerability, an attacker would have to attach a file as a link to an email. The email could then be shared with individuals that should not have access to the files, ignoring the default organizational setting.\nThe security update addresses the vulnerability by correcting how Outlook handles file attachment links.",
       "base_score": 6.5,
       "severity": "MEDIUM",
       "cvss_version": "3.0",

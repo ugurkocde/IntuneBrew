@@ -1,7 +1,7 @@
 {
   "app_name": "Google Chrome",
   "app_key": "google_chrome",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "total_cves": 8505,
   "summary": {
     "critical": 748,
@@ -23198,7 +23198,7 @@
     {
       "cve_id": "CVE-2026-131060",
       "published_date": "2026-11-17",
-      "last_modified_date": "2026-11-18",
+      "last_modified_date": "2026-12-29",
       "description": "Buffer overflow in Media in Google Chrome prior to 158.0.8127.36 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
       "base_score": 8.8,
       "severity": "HIGH",
