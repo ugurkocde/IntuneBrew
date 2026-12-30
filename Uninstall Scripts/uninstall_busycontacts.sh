@@ -17,6 +17,12 @@ fi
 echo "Stopping BusyContacts if running..."
 pkill -f "BusyContacts" 2>/dev/null || true
 
+# Unload service N4RA379GBW.com.busymac.busycontacts.sync-agent
+echo "Unloading service N4RA379GBW.com.busymac.busycontacts.sync-agent..."
+launchctl unload -w /Library/LaunchAgents/N4RA379GBW.com.busymac.busycontacts.sync-agent.plist 2>/dev/null || true
+launchctl unload -w /Library/LaunchDaemons/N4RA379GBW.com.busymac.busycontacts.sync-agent.plist 2>/dev/null || true
+launchctl unload -w ~/Library/LaunchAgents/N4RA379GBW.com.busymac.busycontacts.sync-agent.plist 2>/dev/null || true
+
 # Kill application with bundle ID com.busymac.busycontacts if running
 echo "Stopping application with bundle ID com.busymac.busycontacts if running..."
 killall -9 "com.busymac.busycontacts" 2>/dev/null || true
