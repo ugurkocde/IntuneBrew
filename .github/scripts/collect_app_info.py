@@ -528,6 +528,7 @@ app_urls = [
     "https://formulae.brew.sh/api/cask/vox.json",
     "https://formulae.brew.sh/api/cask/vscodium.json",
     "https://formulae.brew.sh/api/cask/jamie.json",
+    "https://formulae.brew.sh/api/cask/mimecast.json",
 ]
 
 # DMG
