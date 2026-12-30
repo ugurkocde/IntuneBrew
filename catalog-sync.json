@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-29T10:47:22.507334Z",
-  "lastFullSyncAt": "2026-12-29T00:55:03.749686Z",
+  "lastPublishedAt": "2026-12-30T00:52:16.401008Z",
+  "lastFullSyncAt": "2026-12-30T00:52:16.401008Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -46,10 +46,6 @@
       "stage": "collection"
     },
     {
-      "app": "remnote",
-      "stage": "packaging"
-    },
-    {
       "app": "roon",
       "stage": "collection"
     },
@@ -71,7 +67,7 @@
     }
   ],
   "appCount": 1052,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52502552021",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52645047969",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -760,8 +756,8 @@
         "date": "2026-12-20T00:47:20.230191Z"
       },
       "brainfm": {
-        "sha": "cda4331331f01495eb55286380f2ace04228f89cc94a733643e58a53beafef9a",
-        "date": "2026-12-20T00:47:21.739950Z"
+        "sha": "e12e7e684bb950ebc24a20b42033b3ff8285ef9b35bc05c80866e5dcda5da49e",
+        "date": "2026-12-30T00:32:27.382314Z"
       },
       "breaktimer": {
         "sha": "2b5d3d3a8b9b85c5f41b4eb4384a341ecf6d7d2c0b377619e051a97ceb9ebfdd",
@@ -1124,8 +1120,8 @@
         "date": "2026-12-22T00:39:46.802550Z"
       },
       "elgato-stream-deck": {
-        "sha": "12f8d7533177bc0280f787754782d2bb6cdb6b60c71e18e3f25d62f4cb60aaf1",
-        "date": "2026-12-22T00:39:51.045082Z"
+        "sha": "515969f8eadc4fcdcdc0b014ee5f8fb2ef0cf7fb37a819b2518544abd4abe103",
+        "date": "2026-12-30T00:32:46.447931Z"
       },
       "elgato-wave-link": {
         "sha": "e464493fdbdeb5a7e6cdd68f1d3c6972de3e12241caea1b6ebf1782d30001b85",
@@ -1304,8 +1300,8 @@
         "date": "2026-12-23T00:23:50.521324Z"
       },
       "granola": {
-        "sha": "6ac60dd0db618af9c2ebe2bf49590125f9d3aebdf04cd907d3d906f0aa9a9845",
-        "date": "2026-12-23T00:23:55.220521Z"
+        "sha": "1913e4c55af469e8046462e61cd8195b1f5c755004330fc4a1846a2b5e6f39ad",
+        "date": "2026-12-30T00:33:00.989100Z"
       },
       "handbrake-app": {
         "sha": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309",
@@ -1624,8 +1620,8 @@
         "date": "2026-12-26T00:28:42.659531Z"
       },
       "menubarx": {
-        "sha": "63973867313ab0bfff6861b35d72fe91fc78c84085a2650b42b21d41cabba97e",
-        "date": "2026-12-26T00:28:45.509685Z"
+        "sha": "ff1b4f7454ba643e9c06d10accd0f1e8ff6c5aef23b971c9f6206faf017a7b5b",
+        "date": "2026-12-30T00:23:08.117302Z"
       },
       "micro-snitch": {
         "sha": "700a265156ae7c8138d7764a0ce87feba098bcaf77deed9b8d9aaa0b3c4fa197",
@@ -1748,8 +1744,8 @@
         "date": "2026-12-26T00:30:54.665913Z"
       },
       "movist-pro": {
-        "sha": "a0061c287b99fcf7efc9541308d335923b8142ee248f796998ccbf30f9e2357b",
-        "date": "2026-12-26T00:30:55.255020Z"
+        "sha": "61b127ddec9ae32e73cce68ba833043eb702ddc494de35f9ddb8703e7f0a05ba",
+        "date": "2026-12-30T00:23:17.476106Z"
       },
       "mqttx": {
         "sha": "246cd4661a645277bafa7b4cefd31435eb369212a80723857216d5a55826b16e",
@@ -1900,8 +1896,8 @@
         "date": "2026-12-27T00:37:00.141535Z"
       },
       "opencode-desktop": {
-        "sha": "b2a4ae8edd7df5692b5a5550aed2f7fd7307be54ec7cff7daf91d3514c3afdb6",
-        "date": "2026-12-27T00:37:02.254412Z"
+        "sha": "13206f01848cc72b965d19f7ff93077053b34da128ca3336637c99cdcbf37ab1",
+        "date": "2026-12-30T00:24:43.603252Z"
       },
       "openrefine": {
         "sha": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
@@ -1916,8 +1912,8 @@
         "date": "2026-12-27T00:37:16.241735Z"
       },
       "openwork": {
-        "sha": "d295878cd528d5ac01b6287ffce332a1931b18e6b7946eb2a5465395c01b41f0",
-        "date": "2026-12-27T00:37:20.244416Z"
+        "sha": "d2ae1f619152ed7b09488311ced15c903425484d1e35eba042a7c2237c96c22a",
+        "date": "2026-12-30T00:24:50.690287Z"
       },
       "opera": {
         "sha": "041df96fb7b9632e03d8cdd4ed615062e1180f03ec7de33295c2c123b98dd25b",
@@ -2253,23 +2249,159 @@
       },
       "salesforce-cli": {
         "sha": "c6dfbc4345465a78b6c0eb5a161c92ac2c63be26cf2e971dd94e80046736679d",
-        "date": "2026-12-28T00:36:31.218339Z"
+        "date": "2026-12-30T00:36:02.548239Z"
+      },
+      "sanesidebuttons": {
+        "sha": "694a381e7dcef5a237e2eedb203c4fb63008faea7e3615c0070c437a53740403",
+        "date": "2026-12-30T00:36:02.966242Z"
+      },
+      "sc-menu": {
+        "sha": "482341d649c72d13c8ee266456325e74e498bc848c7f6af03609549d022aaff3",
+        "date": "2026-12-30T00:36:03.317962Z"
+      },
+      "scratch": {
+        "sha": "a0184df50e26ba3fbffd665b972108dfa3f0d7ce07b3fa7096a7c6749af3ff29",
+        "date": "2026-12-30T00:36:05.770190Z"
+      },
+      "screenflow": {
+        "sha": "00bb03b77cffcdee8d1ed12011c2e303bb9117021deee611a402090116d84263",
+        "date": "2026-12-30T00:36:06.754132Z"
+      },
+      "scribus": {
+        "sha": "46729a3bdc0e432bd3cfbae508da401aeb9f7a0159a7a03f3fef1de631557ac6",
+        "date": "2026-12-30T00:36:08.721689Z"
+      },
+      "securesafe": {
+        "sha": "95dcdded370eab5a222ea7944dc6a452ff6319caf3f283a26c274f27f775e605",
+        "date": "2026-12-30T00:36:12.817838Z"
+      },
+      "sensei": {
+        "sha": "837b64711684aac349aaf6c242dbed32e1527f387aa74e19c68e7ea2625d6180",
+        "date": "2026-12-30T00:36:14.347743Z"
       },
       "session": {
         "sha": "6becea2d52ab3da12b564af02bada48d25d69af8c2ec35c6ec69599d03fece1c",
-        "date": "2026-12-18T14:18:07.180042Z"
+        "date": "2026-12-30T00:36:17.573449Z"
       },
       "session-manager-plugin": {
         "sha": "ca52ba1d148973001ccf178c986ad0d38f0a49a6b0c81b8008c23e1856295908",
-        "date": "2026-12-19T00:39:36.457662Z"
+        "date": "2026-12-30T00:36:18.544432Z"
+      },
+      "shapr3d": {
+        "sha": "931c46b49ee68ddf70cb84473153df68f7a5cedc7bca0bdb887fc4274b8da346",
+        "date": "2026-12-30T00:37:27.997137Z"
+      },
+      "shift": {
+        "sha": "ca34a501b4b5eaa4cbf50065ce28b378d0a09e0695ff220642a5053bfc184ead",
+        "date": "2026-12-30T00:37:29.476113Z"
+      },
+      "shotcut": {
+        "sha": "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b",
+        "date": "2026-12-30T00:37:31.086460Z"
+      },
+      "silhouette-studio": {
+        "sha": "67cd092dc653c7af19e145c4ace6af9f1fa820d98af16efd3df5e80ac01a56f9",
+        "date": "2026-12-30T00:37:34.283449Z"
       },
       "simplenote": {
         "sha": "d8d54c6a1b89eba8a7ff7c0ea2bafaff9d77c5bb49ac189b575c1d1f2337b8e0",
-        "date": "2026-12-23T00:33:13.067338Z"
+        "date": "2026-12-30T00:37:40.372049Z"
+      },
+      "skim": {
+        "sha": "52f38dd90f975dfa20c77f7e09f6deb9a85db02d8271cd7c792ccd376ad3da4b",
+        "date": "2026-12-30T00:37:41.149555Z"
+      },
+      "slab": {
+        "sha": "d11ed9ee57487132d098e8d424bba0ccca0c67c13cee4c1a6709174b5ea729a7",
+        "date": "2026-12-30T00:37:45.023653Z"
+      },
+      "slack": {
+        "sha": "70da5cd541b5f7843f496e152c5e18e9f00dbc7a49bd192262e8c39c26710ba3",
+        "date": "2026-12-30T00:37:45.652146Z"
+      },
+      "smartsvn": {
+        "sha": "66d9cc4f62d4eebf00d1c1162d5e982fe5046f15f6c63f7ee7e3a7ff34a853c8",
+        "date": "2026-12-30T00:37:46.257122Z"
+      },
+      "snagit": {
+        "sha": "47eefe352d5e0435eb5cb8e01a00ba273f6beb5dd18617b6452a499b604b98eb",
+        "date": "2026-12-30T00:37:48.101132Z"
+      },
+      "sonic-visualiser": {
+        "sha": "214b1cfb5f6f1f6ad183fcc8f89a994b567d55309ffb555f707440e4259b7319",
+        "date": "2026-12-30T00:37:49.915932Z"
+      },
+      "sound-control": {
+        "sha": "7f3e54ea673ad4a483a3406cc2d341ec314c87e567d3f367d9b3b8423273bc4b",
+        "date": "2026-12-30T00:37:50.996272Z"
+      },
+      "spamsieve": {
+        "sha": "25fd3dcbea3448ba4bfd2185c474091dc06a94d6942d6affddaa11f1196520ab",
+        "date": "2026-12-30T00:37:53.152994Z"
+      },
+      "spitfire-audio": {
+        "sha": "f478d88e4b58eac983e2b481122305b7d91525a047616999d2889f974237ed3a",
+        "date": "2026-12-30T00:37:53.361562Z"
+      },
+      "spyder": {
+        "sha": "9ef34b4849908a628bf2cdcf56efcb16bcb7e543c830a133821675bae88a0824",
+        "date": "2026-12-30T00:38:05.435167Z"
+      },
+      "sqlectron": {
+        "sha": "c4eb68ce51cf0fadbe30c67ffc309c71832461132aaffa3abfaeeb8bc9a72265",
+        "date": "2026-12-30T00:38:08.521185Z"
+      },
+      "squirrel-app": {
+        "sha": "614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287",
+        "date": "2026-12-30T00:38:08.961390Z"
+      },
+      "ssh-config-editor": {
+        "sha": "f5a6f2b96570842029ace90fd7c1171a7167f9cac4021ce666a71b1c98f0aec8",
+        "date": "2026-12-30T00:38:09.177296Z"
+      },
+      "staruml": {
+        "sha": "91df4902c0923f6f41f24325584435f87297c42cf61ecca01c45eea0e31eac24",
+        "date": "2026-12-30T00:38:19.992248Z"
       },
       "stats": {
         "sha": "a6de60051f0d17b01f270c7813c9f2e79942e1dbf272b67c7a2504ba5dfd7026",
-        "date": "2026-12-28T00:31:43.066220Z"
+        "date": "2026-12-30T00:38:20.292133Z"
+      },
+      "steermouse": {
+        "sha": "90730bd03bab6f0f8eecf011eca4167b233160a3f5260448dadd7104e09179c3",
+        "date": "2026-12-30T00:38:21.434278Z"
+      },
+      "streamlabs": {
+        "sha": "60be6614cf6e32d065cb04b63e29e54f7af25539604296ca17eb3b7b48d2c569",
+        "date": "2026-12-30T00:38:35.127704Z"
+      },
+      "stremio": {
+        "sha": "f85286f24856e78d7160eb493e6e86994871979a10bc02aa55470c893346fbb4",
+        "date": "2026-12-30T00:38:35.747166Z"
+      },
+      "studio-3t": {
+        "sha": "da03d052b9b978869636389089d1ccc88af2b4a5fe2364173a865a5ebb9a4596",
+        "date": "2026-12-30T00:38:37.457711Z"
+      },
+      "supercollider": {
+        "sha": "ed264b32752d27fc86e506dd0a7eb36de7c19ebce73c3fdf2ed5514f8c73f02e",
+        "date": "2026-12-30T00:38:42.169987Z"
+      },
+      "superkey": {
+        "sha": "e7d638e06bb8b61b7fb776c33a336ff2fefcb092533789801200c33d5e645d40",
+        "date": "2026-12-30T00:38:42.342113Z"
+      },
+      "supportcompanion": {
+        "sha": "7a8e02eab999c597a591cf401f14fd0147dc520a39d9c1895db52666f96cf795",
+        "date": "2026-12-30T00:38:42.728291Z"
+      },
+      "supremo": {
+        "sha": "878611cd82a49c6a9f26c35a1ed473e97546f3f1083f39ae20f212ffa3e79307",
+        "date": "2026-12-30T00:38:45.991515Z"
+      },
+      "surfshark": {
+        "sha": "a7c0a7f559c2e2e1fc15438e9b3c47274edebdf45e931f3223190e13ca0f93b0",
+        "date": "2026-12-30T00:38:47.286748Z"
       },
       "swish": {
         "sha": "2534982bec5be88ff4cae10d56cb97b5d4be73e401de0afc9ac7b660e1b67440",
@@ -2294,6 +2426,10 @@
       "teamviewer": {
         "sha": "4f31624f9c3fa2faa33af5b8dd08834a0b94a336090b2ca81dd2976aba6d70a9",
         "date": "2026-12-23T00:44:04.379413Z"
+      },
+      "tradingview": {
+        "sha": "b1cb5972fbb5160f4ef1ce5cd67f16ed4c51dfd8abc1c6c4f8a5d73349775c99",
+        "date": "2026-12-30T00:29:54.747448Z"
       },
       "unity-hub": {
         "sha": "b887609f33e7a055476c4691dab5d340b6108aea0798f8707ee9284f7a1b7906",
@@ -2340,8 +2476,8 @@
         "date": "2026-12-23T00:36:48.043595Z"
       }
     },
-    "lastSwept": "safe-exam-browser",
-    "verifiedCount": 53,
+    "lastSwept": "surfshark",
+    "verifiedCount": 49,
     "deferredCount": 0
   }
 }

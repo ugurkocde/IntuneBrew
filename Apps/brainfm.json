@@ -1,22 +1,15 @@
 {
   "name": "Brain.fm",
   "description": "Desktop client for brain.fm",
-  "version": "0.0.339",
-  "url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.339-arm64.dmg",
-  "vendor_url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.339-arm64.dmg",
+  "version": "0.0.346",
+  "url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.346-arm64.dmg",
+  "vendor_url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.346-arm64.dmg",
   "bundleId": "com.electron.brain.fm",
   "homepage": "https://www.brain.fm/download",
   "homebrew_cask": "brainfm",
-  "fileName": "Brain.fm-0.0.339-arm64.dmg",
-  "sha": "cda4331331f01495eb55286380f2ace04228f89cc94a733643e58a53beafef9a",
+  "fileName": "Brain.fm-0.0.346-arm64.dmg",
+  "sha": "e12e7e684bb950ebc24a20b42033b3ff8285ef9b35bc05c80866e5dcda5da49e",
   "category": "Productivity",
   "publisher": "Brain.fm, LLC",
-  "previous_version": "0.0.339",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "cda4331331f01495eb55286380f2ace04228f89cc94a733643e58a53beafef9a",
-    "url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.339-arm64.dmg",
-    "appName": "Brain.fm.app",
-    "bundleId": "com.electron.brain.fm"
-  }
+  "previous_version": "0.0.339"
 }

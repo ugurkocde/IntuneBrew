@@ -1,17 +1,17 @@
 {
   "name": "RemNote",
   "description": "Spaced-repetition powered note-taking tool",
-  "version": "1.30.24",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a56e8b2fdac2ba8553f8e82a3ddd40aa14e3a628d780b39e7296d3a3350d2bdf/remnote_1.30.24.pkg",
-  "vendor_url": "https://download2.remnote.io/remnote-desktop2/RemNote-1.30.24-arm64-mac.zip",
+  "version": "1.30.29",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/618c2fa5f7ab97baf0b306758a065bf60d2faee0a90ade151bd128c88c895282/remnote_1.30.29.pkg",
+  "vendor_url": "https://download2.remnote.io/remnote-desktop2/RemNote-1.30.29-arm64-mac.zip",
   "bundleId": "io.remnote",
   "homepage": "https://www.remnote.com/",
-  "fileName": "remnote_1.30.24.pkg",
+  "fileName": "remnote_1.30.29.pkg",
   "type": "app",
-  "sha": "a56e8b2fdac2ba8553f8e82a3ddd40aa14e3a628d780b39e7296d3a3350d2bdf",
+  "sha": "618c2fa5f7ab97baf0b306758a065bf60d2faee0a90ade151bd128c88c895282",
   "category": "Productivity",
   "publisher": "RemNote",
   "previous_version": "1.30.24",
   "homebrew_cask": "remnote",
-  "vendor_sha256": "2faf62f0bcce73dab0478068e87b04d3c4ef4f8ab5f8e6e13a7bbd41ca176d50"
+  "vendor_sha256": "de638e8bd242a86f6b9dd5eb668d216b42310c2e8e6ab557b8a4180fe6d78f5d"
 }

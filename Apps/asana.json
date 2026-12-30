@@ -1,14 +1,14 @@
 {
   "name": "Asana",
   "description": "Manage team projects and tasks",
-  "version": "2.12.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/23a79a7be62a56bbe1d33404752df1b9a52467a93ec635bb461f4671bf881306/asana_2.12.1.pkg",
-  "vendor_url": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.12.1/Asana-darwin-arm64-2.12.1.zip",
+  "version": "2.13.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c6afefb716402ef62bd997629c779ea158c77913db165719715c07a232d71d28/asana_2.13.0.pkg",
+  "vendor_url": "https://desktop-downloads.asana.com/darwin_arm64/prod/v2.13.0/Asana-darwin-arm64-2.13.0.zip",
   "bundleId": "com.electron.asana",
   "homepage": "https://asana.com/",
-  "fileName": "asana_2.12.1.pkg",
+  "fileName": "asana_2.13.0.pkg",
   "type": "app",
-  "sha": "23a79a7be62a56bbe1d33404752df1b9a52467a93ec635bb461f4671bf881306",
+  "sha": "c6afefb716402ef62bd997629c779ea158c77913db165719715c07a232d71d28",
   "previous_version": "2.12.1",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:33:56Z",
@@ -23,5 +23,5 @@
   "category": "Productivity",
   "publisher": "Asana, Inc.",
   "homebrew_cask": "asana",
-  "vendor_sha256": "c8262d12911ac16a0baaa7bfe80436bb2af30a183ce6648e6565bbc9a05fb2f5"
+  "vendor_sha256": "05785b869415b2334e2ffc81069348284a8ac6ca495857cba05fe2d281290025"
 }

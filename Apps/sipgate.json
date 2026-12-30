@@ -1,17 +1,17 @@
 {
   "name": "sipgate",
   "description": "Softphone for making telephone calls over the internet",
-  "version": "2.46.2",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/sipgate_2.46.2.pkg",
-  "vendor_url": "https://s3-eu-central-1.amazonaws.com/desktop.download.sipgate.com/sipgate-2.46.2.zip",
+  "version": "2.46.6",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5c32aa1877705ac51d95cae110a6a677dba792519208d701099bc91ef6fc48f0/sipgate_2.46.6.pkg",
+  "vendor_url": "https://s3-eu-central-1.amazonaws.com/desktop.download.sipgate.com/sipgate-2.46.6.zip",
   "bundleId": "com.sipgate.desktop",
   "homepage": "https://www.sipgate.de/app",
-  "fileName": "sipgate_2.46.2.pkg",
+  "fileName": "sipgate_2.46.6.pkg",
   "type": "app",
-  "sha": "054d11356526c17b9f2a6934f528b8fd86017aec182e1e01f01cb71707aa5c49",
+  "sha": "5c32aa1877705ac51d95cae110a6a677dba792519208d701099bc91ef6fc48f0",
   "category": "Communication",
   "publisher": "sipgate GmbH",
   "previous_version": "2.46.2",
   "homebrew_cask": "sipgate",
-  "vendor_sha256": "252f5447260f08d14a17f14e4e8e468d33bc515086fa8b5d828f930f2b03ed99"
+  "vendor_sha256": "de86ebfefe1264199374734152f380da14113e4e48c7fd852c7ff41cc561575d"
 }

@@ -1,17 +1,17 @@
 {
   "name": "MacWhisper",
   "description": "Speech recognition tool",
-  "version": "16.4",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/6bbeced3d5f65aeb98fb557226a0fa099c1db0f7dddff2c0a9f144a5a85eb274/macwhisper_16.4.pkg",
-  "vendor_url": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1640.zip",
+  "version": "16.5",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2dc458da58063d1f5071cc9521ec0bad6b521103abe70e992e3665790cd02b1a/macwhisper_16.5.pkg",
+  "vendor_url": "https://cdn.macwhisper.com/macwhisper/MacWhisper-1650.zip",
   "bundleId": "com.goodsnooze.MacWhisper",
   "homepage": "https://goodsnooze.gumroad.com/l/macwhisper",
-  "fileName": "macwhisper_16.4.pkg",
+  "fileName": "macwhisper_16.5.pkg",
   "type": "app",
-  "sha": "6bbeced3d5f65aeb98fb557226a0fa099c1db0f7dddff2c0a9f144a5a85eb274",
+  "sha": "2dc458da58063d1f5071cc9521ec0bad6b521103abe70e992e3665790cd02b1a",
   "previous_version": "16.4",
   "category": "Productivity",
   "publisher": "Goodsnooze",
   "homebrew_cask": "macwhisper",
-  "vendor_sha256": "da0f7c54922b15c15dcf8a57e8eac3be2fa2d814a0669f2e6ed7c964eba5b3e8"
+  "vendor_sha256": "f0babd5f2cb87499421de4341b4606419b146124b68561e3f52b7617ecd56585"
 }

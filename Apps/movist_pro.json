@@ -1,21 +1,21 @@
 {
   "name": "Movist Pro",
   "description": "Media player",
-  "version": "2.21.2",
-  "url": "https://update.cocoable.com/MovistPro_2.21.2.dmg",
-  "vendor_url": "https://update.cocoable.com/MovistPro_2.21.2.dmg",
+  "version": "2.21.3",
+  "url": "https://update.cocoable.com/MovistPro_2.21.3.dmg",
+  "vendor_url": "https://update.cocoable.com/MovistPro_2.21.3.dmg",
   "bundleId": "com.movist.MovistPro",
   "homepage": "https://movistprime.com/",
   "homebrew_cask": "movist-pro",
-  "fileName": "MovistPro_2.21.2.dmg",
-  "sha": "a0061c287b99fcf7efc9541308d335923b8142ee248f796998ccbf30f9e2357b",
+  "fileName": "MovistPro_2.21.3.dmg",
+  "sha": "61b127ddec9ae32e73cce68ba833043eb702ddc494de35f9ddb8703e7f0a05ba",
   "category": "Media",
   "publisher": "Movist Prime",
   "previous_version": "2.21.2",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "a0061c287b99fcf7efc9541308d335923b8142ee248f796998ccbf30f9e2357b",
-    "url": "https://update.cocoable.com/MovistPro_2.21.2.dmg",
+    "artifactSha256": "61b127ddec9ae32e73cce68ba833043eb702ddc494de35f9ddb8703e7f0a05ba",
+    "url": "https://update.cocoable.com/MovistPro_2.21.3.dmg",
     "appName": "Movist Pro.app",
     "bundleId": "com.movist.MovistPro"
   }

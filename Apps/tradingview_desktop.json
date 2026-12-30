@@ -1,22 +1,15 @@
 {
   "name": "TradingView Desktop",
   "description": "Charting and social-networking for investment traders",
-  "version": "3.5.1",
-  "url": "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg",
-  "vendor_url": "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg",
+  "version": "4.0.0",
+  "url": "https://tvd-packages.tradingview.com/stable/4.0.0/darwin/TradingView.dmg",
+  "vendor_url": "https://tvd-packages.tradingview.com/stable/4.0.0/darwin/TradingView.dmg",
   "bundleId": "com.tradingview.tradingviewapp.desktop",
   "homepage": "https://www.tradingview.com/desktop/",
   "homebrew_cask": "tradingview",
   "fileName": "TradingView.dmg",
-  "sha": "cdad82143590dcdf82efcd9e7f0cb4c994d331cb3bc76c7a96362910d02d3c23",
+  "sha": "b1cb5972fbb5160f4ef1ce5cd67f16ed4c51dfd8abc1c6c4f8a5d73349775c99",
   "category": "Productivity",
   "publisher": "TradingView",
-  "previous_version": "3.5.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "cdad82143590dcdf82efcd9e7f0cb4c994d331cb3bc76c7a96362910d02d3c23",
-    "url": "https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg",
-    "appName": "TradingView.app",
-    "bundleId": "com.tradingview.tradingviewapp.desktop"
-  }
+  "previous_version": "3.5.1"
 }
