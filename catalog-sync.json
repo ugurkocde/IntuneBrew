@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-30T00:52:16.401008Z",
+  "lastPublishedAt": "2026-12-30T14:35:16.499259Z",
   "lastFullSyncAt": "2026-12-30T00:52:16.401008Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
@@ -66,8 +66,8 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1052,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52645047969",
+  "appCount": 1053,
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52769484000",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",

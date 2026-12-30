@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1052-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -746,7 +746,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 | twingate | 2026.279.29231 | 2026.357.33217 |
 | zeplin | 10.33.1 | 10.34.0 |
 
-15 app updates could not be published. See [catalog sync status](catalog-sync.json).
+11 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
 ## ✨ Features
 
