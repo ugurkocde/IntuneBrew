@@ -27,6 +27,7 @@ function Invoke-MgGraphRequest {
         if ($script:committed) { return @{ uploadState = 'commitFileSuccess'; isCommitted = $true } }
         return @{ uploadState = 'azureStorageUriRequestSuccess'; azureStorageUri = 'https://127.0.0.1/upload' }
     }
+    if ($Method -eq 'GET' -and $Uri -like '*/mobileApps/fixture') { return @{ publishingState='published'; committedContentVersion='fixture' } }
     if ($Method -eq 'GET') { return @{ value = @() } }
     return @{ id = 'fixture' }
 }

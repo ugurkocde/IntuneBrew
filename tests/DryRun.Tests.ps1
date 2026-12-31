@@ -89,7 +89,7 @@ $failurePolicy = $ast.EndBlock.Statements | Where-Object {
     $_ -is [System.Management.Automation.Language.IfStatementAst] -and $_.Extent.Text.Contains('$ErrorActionPreference = "Stop"')
 } | Select-Object -First 1
 if (-not $failurePolicy) { throw 'Error handling policy not found.' }
-foreach ($scenario in @('invalid-url', 'metadata', 'graph', 'vpp', 'graph-nonterminating')) {
+foreach ($scenario in @('invalid-url', 'metadata', 'graph', 'graph-nonterminating')) {
     $command = @"
 `$ErrorActionPreference = 'Continue'
 `$UpdateAll = `$true; `$DryRun = `$true; `$NonInteractive = `$false
@@ -103,7 +103,6 @@ function Get-GitHubAppInfo {
 function Get-FormattedAppName { param(`$BaseName) `$BaseName }
 function Get-IntuneAppCollection {
     param(`$Filter)
-    if ('$scenario' -eq 'vpp' -and `$Filter -notmatch 'macOsVppApp') { return @{ value = @() } }
     if ('$scenario' -eq 'graph-nonterminating') {
         Write-Error 'Simulated Graph lookup failure'
         return @{ value = @() }

@@ -227,9 +227,9 @@ function Invoke-MgGraphRequest {
     param($Uri, $Method)
     if ($Uri.Contains('displayName')) {
         if ($script:byBundle) { return @{ value = @() } }
-        return @{ value = @(@{ id = 'fake-app'; primaryBundleVersion = '1' }) }
+        return @{ value = @(@{ id = 'fake-app'; publishingState = 'published'; primaryBundleVersion = '1' }) }
     }
-    return @{ value = @(@{ id = 'fake-app'; primaryBundleVersion = '1'; primaryBundleId = 'invalid.fixture'; displayName = 'Renamed fixture' }) }
+    return @{ value = @(@{ id = 'fake-app'; publishingState = 'published'; primaryBundleVersion = '1'; primaryBundleId = 'invalid.fixture'; displayName = 'Renamed fixture' }) }
 }
 $githubJsonUrls = @($url)
 foreach ($mode in @($false, $true)) {

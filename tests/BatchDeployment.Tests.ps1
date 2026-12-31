@@ -139,6 +139,10 @@ exit ($codes | Measure-Object -Maximum).Maximum
         $incomplete[0].ExitCode -ne 1 -or (Get-Content (Join-Path $root 'tenant 2.json.trace') -Raw) -notmatch 'early process exit 0') {
         throw 'A zero exit without completion must fail the batch.'
     }
+    'Start-Sleep -Seconds 90' | Set-Content -LiteralPath $stub
+    $log = & (Get-Process -Id $PID).Path -NoProfile -File $batch -TenantManifest $manifest -UpdateAll -IntuneBrewPath $stub -SummaryPath $summary -TenantTimeoutSeconds 1 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 1 -or $log -notmatch 'timed out' -or
+        (Get-Content $summary -Raw | ConvertFrom-Json).tenants[0].ExitCode -ne 124) { throw "Silent child timeout failed: $log" }
     $tenants[1].configFile = $tenants[0].configFile
     @{ tenants = $tenants } | ConvertTo-Json -Depth 4 | Set-Content $manifest
     Invoke-TestDriver 'duplicate tenants' -PlanOnly

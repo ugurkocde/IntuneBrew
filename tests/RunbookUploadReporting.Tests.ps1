@@ -3,6 +3,8 @@ $source = Get-Content (Join-Path $PSScriptRoot '../IntuneBrew_Runbook.ps1') -Raw
 $ast = [Management.Automation.Language.Parser]::ParseInput($source, [ref]$null, [ref]$null)
 $logger = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Write-Log' }, $true)
 . ([scriptblock]::Create($logger.Extent.Text))
+$wait = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Wait-IntuneUpload' }, $true)
+. ([scriptblock]::Create($wait.Extent.Text))
 $start = $source.IndexOf('# Main script for uploading only newer apps')
 $production = [scriptblock]::Create($source.Substring($start))
 
@@ -31,6 +33,7 @@ function Invoke-MgGraphRequest {
         Write-Error 'PATCH refused'
         return
     }
+    if ($Method -eq 'GET' -and $Uri -like '*/mobileApps/new') { return @{ publishingState='published'; committedContentVersion='new' } }
     if ($Method -eq 'GET') {
         if ($app.Name -eq 'Broken') {
             $stage = if ($script:committed) { 'commit' } else { 'storage' }
@@ -79,17 +82,17 @@ try {
             $script:assignmentWarnings = @()
             if ($withWarning) { $script:assignmentWarnings += 'Other' }
             $output = & { $ErrorActionPreference = 'Continue'; & $production } *>&1 | Out-String
-            $failed = $case -in 'patch','timeout','space'
+            $failed = $case -in 'patch','timeout','space','storage','commit'
             $expectedReads = if ($failed) { 'Next' } else { 'Broken,Next' }
             if (($failed -ne ($output -match 'Failed uploads.*Broken')) -or
                 ($failed -eq ($output -match 'Successfully processed Broken')) -or
                 ((!$failed -and !$withWarning) -ne ($output -match 'All operations completed successfully')) -or
                 $output -notmatch 'Successfully processed Next' -or ($script:reads -join ',') -ne $expectedReads -or
                 ($withWarning -ne ($output -match 'assignment warnings for Other')) -or
-                ($case -in 'storage','commit' -and $script:polls[$case] -ne 2) -or
+                ($case -in 'storage','commit' -and $script:polls[$case] -ne 1) -or
                 ($case -eq 'space' -and $output -notmatch 'Not enough space to process Broken') -or
-                ($case -eq 'timeout' -and ($script:polls.commit -ne 10 -or $script:commits -ne 11 -or
-                    $output -notmatch 'Failed to commit file after 10 attempts'))) {
+                ($case -eq 'timeout' -and ($script:polls.commit -ne 1 -or $script:commits -ne 1 -or
+                    $output -notmatch 'commitFileTimedOut'))) {
                 $failedCases += "$case (assignment warning: $withWarning)"
             }
         }

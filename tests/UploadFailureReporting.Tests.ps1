@@ -16,7 +16,8 @@ $initializers = foreach ($name in @('existingAssignments', 'updateSummaries', 'u
         $_.Left.VariablePath.UserPath -eq $name -and $_.Extent.StartOffset -lt $loop.Extent.StartOffset
     } | Select-Object -Last 1
 }
-$production = (@($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
+$wait = $statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -eq 'Wait-IntuneUpload' }
+$production = (@($wait) + @($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
     ForEach-Object { $_.Extent.Text }) -join "`n"
 
 # The renaming logic normally normalizes unknown extensions before this branch.
@@ -48,6 +49,7 @@ $script:CommitPolls = 0; $script:UploadCalls = 0; $script:SleepSeconds = @()
 $appsToUpload = @(foreach ($index in 1..$(if ($Scenario -eq 'noninteractive-second-failure') { 3 } elseif ($Scenario -in @('mixed', 'missing-second-id', 'noninteractive')) { 2 } else { 1 })) {
     $name = "Fake app $index"
     [pscustomobject]@{ Name=$name; FormattedName=$name; IntuneVersion='Not in Intune';
+        LatestAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
         IntuneAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
         Manifest=@{name=$name; version='1.0'; bundleId='com.example.fake'; fileName="fake-$index.dmg";
             url='https://example.invalid/fake.dmg'; sha=('f'*64); description='Fake';
@@ -89,6 +91,9 @@ function Invoke-MgGraphRequest {
     if ($Uri -match '/commit$') {
         if ($Scenario -eq 'commit-error') { Write-Error 'FAKE commit rejected'; return }
         $script:Committed = $true; return
+    }
+    if ($Method -eq 'GET' -and $Uri -match '/mobileApps/[^/]+$') {
+        return @{ publishingState='published'; committedContentVersion='fake-version' }
     }
     if ($Method -eq 'GET') {
         if ($Scenario -eq 'poll-error' -or ($Scenario -eq 'post-commit-poll-error' -and $script:Committed)) { Write-Error 'FAKE poll rejected'; return }
@@ -187,8 +192,8 @@ try {
         if ($scenario -eq 'failure-held' -and $output.Contains('other selected updates completed')) { throw 'Held message masked a failed upload.' }
         if ($scenario -like 'final-*') {
             if (@($receipt.Calls | Where-Object Uri -Match '/commit$').Count -ne 11 -or
-                @($receipt.Calls | Where-Object Method -eq 'GET').Count -ne 12 -or
-                @($receipt.Calls | Where-Object Method -eq 'GET' | Select-Object -ExpandProperty Uri -Unique).Count -ne 1 -or
+                @($receipt.Calls | Where-Object Method -eq 'GET' | Where-Object Uri -Match '/files/').Count -ne 12 -or
+                @($receipt.Calls | Where-Object Method -eq 'GET' | Where-Object Uri -Match '/files/' | Select-Object -ExpandProperty Uri -Unique).Count -ne 1 -or
                 $receipt.UploadCalls -ne 1 -or $receipt.SleepSeconds[11] -ne 10) {
                 throw "$scenario changed the commit budget or the single delayed reconciliation read."
             }

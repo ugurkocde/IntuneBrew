@@ -15,7 +15,8 @@ param(
     [string]$SummaryPath = './intunebrew-batch-summary.json',
     [string]$IntuneBrewPath = (Join-Path $PSScriptRoot 'IntuneBrew.ps1'),
     [switch]$UseExistingIntuneApp,
-    [switch]$PreserveAssignments
+    [switch]$PreserveAssignments,
+    [ValidateRange(1, 86400)][int]$TenantTimeoutSeconds = 14400
 )
 $ErrorActionPreference = 'Stop'
 if ([bool]$Upload -eq [bool]$UpdateAll) { throw 'Specify either -Upload or -UpdateAll.' }
@@ -57,6 +58,11 @@ $results = @($approved | ForEach-Object -Parallel {
     $tenant = $_
     $directory = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrewBatch-' + [guid]::NewGuid())
     $started = [DateTime]::UtcNow
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $timeout = $using:TenantTimeoutSeconds
+    function Assert-TenantDeadline {
+        if ($timer.Elapsed.TotalSeconds -ge $timeout) { throw [TimeoutException]::new('Tenant deployment timed out.') }
+    }
     $exitCode = 1
     $assignmentWarning = $false
     $process = $null
@@ -84,24 +90,26 @@ $results = @($approved | ForEach-Object -Parallel {
         # Drain both pipes concurrently without retaining private output. Poll so pipeline stop runs finally.
         $discard = $process.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)
         while ($true) {
+            Assert-TenantDeadline
             $read = $process.StandardOutput.ReadLineAsync()
-            while (-not $read.Wait(100)) {}
+            while (-not $read.Wait(100)) { Assert-TenantDeadline }
             $line = $read.Result
             if ($null -eq $line) { break }
             if ($line -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
         }
-        while (-not $discard.Wait(100)) {}
-        while (-not $process.WaitForExit(100)) {}
+        while (-not $discard.Wait(100)) { Assert-TenantDeadline }
+        while (-not $process.WaitForExit(100)) { Assert-TenantDeadline }
         $exitCode = $process.ExitCode
         # A child can exit zero before it even starts the runner.
         if ($exitCode -eq 0 -and -not [IO.File]::Exists((Join-Path $directory '.intunebrew-tenant-complete'))) {
             $exitCode = 1
         }
     }
+    catch [TimeoutException] { $exitCode = 124; Write-Warning "$($tenant.Name) timed out. Check Intune before retrying." }
     catch { $exitCode = 1 }
     finally {
         if ($process) {
-            try { if (-not $process.HasExited) { $process.Kill() } }
+            try { if (-not $process.HasExited) { $process.Kill($true); $null = $process.WaitForExit(5000) } }
             catch [InvalidOperationException] {} # Exited between the check and Kill.
             finally { $process.Dispose() }
         }

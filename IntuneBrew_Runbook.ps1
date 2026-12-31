@@ -316,8 +316,66 @@ Write-Log "All required permissions are present"
 # Import required modules
 Import-Module Microsoft.Graph.Authentication
 
+# Keep this helper identical in the standalone CLI and Automation runbook.
+function Wait-IntuneUpload {
+    param(
+        [string]$Uri,
+        [ValidateSet('Storage','Commit','Publication')][string]$Stage,
+        [string]$ExpectedVersion,
+        [string]$CommitBody
+    )
+    $seconds = if ($Stage -eq 'Storage') { 60 } else { 300 }
+    $interval = if ($Stage -eq 'Commit') { 10 } else { 5 }
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $retries = 0
+    $last = 'unavailable'
+    for ($poll = 0; $poll -lt ($seconds / $interval); $poll++) {
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -ne 'Publication' -or $poll) { Start-Sleep -Seconds $interval }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        try { $status = Invoke-MgGraphRequest -Method GET -Uri $Uri -ErrorAction Stop }
+        catch {
+            if ($Stage -ne 'Publication') { throw }
+            $last = 'read-back unavailable'
+            continue
+        }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -eq 'Publication') {
+            $last = "$($status.publishingState), committed version '$($status.committedContentVersion)' (expected '$ExpectedVersion')"
+            if ($status.publishingState -eq 'published' -and $ExpectedVersion -and
+                [string]$status.committedContentVersion -ceq $ExpectedVersion) { return }
+            if ($status.publishingState -match 'failed|error|timedout') { break }
+            continue
+        }
+
+        $last = [string]$status.uploadState
+        if ($Stage -eq 'Storage' -and $last -eq 'azureStorageUriRequestSuccess') {
+            if (!$status.azureStorageUri) { throw 'Storage allocation returned no upload URI.' }
+            return $status
+        }
+        if ($Stage -eq 'Commit') {
+            if ($last -eq 'commitFileSuccess') {
+                if ($status.isCommitted -is [bool] -and !$status.isCommitted) { break }
+                return $status
+            }
+            if ($last -eq 'commitFileFailed') {
+                if ($null -ne $status.isCommitted -and ($status.isCommitted -isnot [bool] -or $status.isCommitted)) { break }
+                # Only a final observed refusal with an explicit false flag permits cleanup.
+                if ($retries -ge 10) {
+                    if ($status.isCommitted -is [bool]) { return $status }
+                    break
+                }
+                Invoke-MgGraphRequest -Method POST -Uri "$Uri/commit" -Body $CommitBody -ErrorAction Stop | Out-Null
+                $retries++
+                continue
+            }
+        }
+        if ($retries -ge 10 -or $last -match 'failed|error|timedout|cancel') { break }
+    }
+    throw "$Stage unresolved at $Uri (last status: $last). Check Intune before retrying."
+}
+
 # Encrypts app file using AES encryption for Intune upload
-# Fixed with proper resource disposal to prevent memory leaks (Issue #45)
 function EncryptFile($sourceFile) {
     function GenerateKey() {
         $aesSp = [System.Security.Cryptography.AesCryptoServiceProvider]::new()
@@ -1226,6 +1284,10 @@ function Select-LatestAppRecord {
     param([object[]]$Apps)
 
     if ($null -eq $Apps -or $Apps.Count -eq 0) { return $null }
+    $Apps = @($Apps | Where-Object {
+        $_.primaryBundleVersion -match '[1-9]' -and $_.primaryBundleVersion -match '^\s*[vV]?\d'
+    })
+    if (!$Apps.Count) { return $null }
     # Only a wholly canonical Unraid group changes the legacy selection path.
     $unraidVersions = [Collections.Generic.List[object]]::new()
     foreach ($app in $Apps) {
@@ -1525,10 +1587,17 @@ function Get-AllMacOsApps {
 
 function Get-IntuneApps {
     $intuneApps = @()
-    $isPublished = {
-        if ($_ -is [System.Collections.IDictionary]) { $hasState = $_.Contains('publishingState') }
-        else { $hasState = $null -ne $_.PSObject.Properties['publishingState'] }
-        !$hasState -or $_.publishingState -eq 'published'
+    $isPublished = { $_.publishingState -eq 'published' }
+    # Pin every manifest before eligibility, holds or the per-run limit can hide a channel.
+    $catalog = @{}
+    $channels = @{}
+    $complete = $true
+    foreach ($url in $githubJsonUrls) {
+        if (!(Is-ValidUrl $url)) { $complete = $false; continue }
+        $manifest = Get-GitHubAppInfo $url
+        if (!$manifest.name) { $complete = $false; continue }
+        $catalog[$url] = $manifest
+        if ($manifest.bundleId) { $channels[$manifest.bundleId] += @($manifest.name) }
     }
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
@@ -1545,7 +1614,7 @@ function Get-IntuneApps {
         }
 
         # Fetch GitHub app info
-        $appInfo = Get-GitHubAppInfo $jsonUrl
+        $appInfo = $catalog[$jsonUrl]
         if ($appInfo -eq $null) {
             Write-Log "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -Type "Warning"
             continue
@@ -1555,10 +1624,11 @@ function Get-IntuneApps {
         Write-Log "[$currentApp/$totalApps] Checking: $appName"
 
         # Fetch Intune app info
-        $intuneQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$appName'&`$orderby=createdDateTime desc"
+        $escapedName = $appName.Replace("'", "''")
+        $intuneQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$escapedName'&`$orderby=createdDateTime desc"
 
         try {
-            $response = Invoke-MgGraphRequest -Uri $intuneQueryUri -Method Get
+            $response = Get-IntuneAppCollection -Uri $intuneQueryUri
             $named = @()
             if ($response.value.Count) { $named = @($response.value) }
             $published = @($named | Where-Object $isPublished)
@@ -1567,6 +1637,16 @@ function Get-IntuneApps {
                 $bundleMatches = @(Get-AllMacOsApps | Where-Object {
                     $_.primaryBundleId -eq $appInfo.bundleId -and $_.id -notin $named.id
                 })
+            }
+
+            if ($bundleMatches.Count -and (!$complete -or $channels[$appInfo.bundleId].Count -gt 1)) {
+                $unmapped = @($bundleMatches | Where-Object { $_.displayName -notin $channels[$appInfo.bundleId] })
+                if ($unmapped.Count) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. Ambiguous bundle ID '$($appInfo.bundleId)' for $($unmapped.displayName -join ', '). Use an exact catalog channel name and verify the full catalog is available."
+                    continue
+                }
+                # Exact names belong exclusively to their own catalog channels.
+                $bundleMatches = @()
             }
 
             # A bundle ID alone cannot identify the intended app when a draft is involved.
@@ -1583,12 +1663,15 @@ function Get-IntuneApps {
             }
 
             if ($named.Count -gt 0) {
-                $candidates = if ($published.Count) { $published } else { $named }
-                $latestAppEntry = Select-LatestAppRecord $candidates
+                $latestAppEntry = Select-LatestAppRecord @($published | Sort-Object id)
+                if ($published.Count -and !$latestAppEntry) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. No comparable published version."
+                    continue
+                }
                 if (!$published.Count -or (Is-NewerVersion $appInfo.version $latestAppEntry.primaryBundleVersion)) {
                     $blocking = @($named | Where-Object {
                         $_.id -notin $published.id -and (
-                            (!$published.Count -and $_.publishingState -eq 'processing') -or
+                            !$published.Count -or $_.primaryBundleVersion -notmatch '[1-9]' -or $_.primaryBundleVersion -notmatch '^\s*[vV]?\d' -or
                             !(Is-NewerVersion $appInfo.version $_.primaryBundleVersion)
                         )
                     })
@@ -1607,7 +1690,6 @@ function Get-IntuneApps {
                 }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
                 $intuneAppId = $latestAppEntry.id # Get the ID of the latest version
-                if (!$published.Count -and !$UseExistingIntuneApp) { $intuneAppId = $null }
                 $githubVersion = $appInfo.version
 
                 # Check if GitHub version is newer
@@ -1627,7 +1709,11 @@ function Get-IntuneApps {
                 # Fall back to matching by bundle id so apps that were renamed in Intune
                 # or uploaded with a name prefix are still detected (Issue #217)
                 if ($bundleMatches.Count -gt 0) {
-                    $latestAppEntry = Select-LatestAppRecord $bundleMatches
+                    $latestAppEntry = Select-LatestAppRecord @($bundleMatches | Sort-Object id)
+                    if (!$latestAppEntry) {
+                        $script:unpublishedWarnings += "$appName is NOT updated. No comparable published version."
+                        continue
+                    }
                     $intuneVersion = $latestAppEntry.primaryBundleVersion
                     $githubVersion = $appInfo.version
                     Write-Log "$appName matched by bundle id '$($appInfo.bundleId)' under display name '$($latestAppEntry.displayName)'"
@@ -1645,7 +1731,7 @@ function Get-IntuneApps {
                 else {
                     # Before treating the app as missing, check whether it is managed through
                     # Apple VPP, so a duplicate PKG/DMG entry is not created (Issue #204)
-                    $vppQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOsVppApp')) and displayName eq '$appName'"
+                    $vppQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOsVppApp')) and displayName eq '$escapedName'"
                     $vppResponse = Invoke-MgGraphRequest -Uri $vppQueryUri -Method Get
 
                     if ($vppResponse.value.Count -gt 0) {
@@ -2142,20 +2228,8 @@ foreach ($app in $appsToUpload) {
             Write-Log "Content file entry created successfully"
 
             Write-Log "Waiting for Azure Storage URI..."
-            $maxWaitAttempts = 12  # 1 minute total (5 seconds * 12)
-            $waitAttempt = 0
-            do {
-                Start-Sleep -Seconds 5
-                $waitAttempt++
-                Write-Log "Checking upload state (attempt $waitAttempt of $maxWaitAttempts)..."
-                
-                $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-                $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-                
-                if ($waitAttempt -eq $maxWaitAttempts -and $fileStatus.uploadState -ne "azureStorageUriRequestSuccess") {
-                    throw "Timed out waiting for Azure Storage URI"
-                }
-            } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
+            $fileStatusUri = "$contentFileUri/$($contentFile.id)"
+            $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
 
             Write-Log "Received Azure Storage URI, starting upload..."
             UploadFileToAzureStorage $fileStatus.azureStorageUri "$appFilePath.bin"
@@ -2175,26 +2249,10 @@ foreach ($app in $appsToUpload) {
         $safeToDelete = $false
         Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
 
-        $retryCount = 0
-        $maxRetries = 10
-        do {
-            Start-Sleep -Seconds 10
-            $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-            $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-            if ($fileStatus.uploadState -in "commitFileFailed", "commitFileTimedOut") {
-                if ($fileStatus.uploadState -eq "commitFileFailed" -and $retryCount -eq ($maxRetries - 1)) { break }
-                $commitResponse = Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
-                $retryCount++
-            }
-        } while ($fileStatus.uploadState -ne "commitFileSuccess" -and $retryCount -lt $maxRetries)
-
-        if ($fileStatus.uploadState -eq "commitFileSuccess") {
-            Write-Log "✅ File committed successfully" -Type "Info"
-        }
-        else {
-            $safeToDelete = $fileStatus.uploadState -eq "commitFileFailed"
-            Write-Log "Failed to commit file after $maxRetries attempts." -Type "Error"
-            throw "Failed to commit file after $maxRetries attempts for $($app.Name)"
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -CommitBody ($commitData | ConvertTo-Json)
+        if ($fileStatus.uploadState -ne 'commitFileSuccess') {
+            $safeToDelete = $true
+            throw 'Latest observed status failed and the file is not committed.'
         }
 
         $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)"
@@ -2220,6 +2278,7 @@ foreach ($app in $appsToUpload) {
         }
 
         Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json -Depth 10) -ErrorAction Stop
+        Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
 
         if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
             # The overview can be stale by the time the upload finishes.

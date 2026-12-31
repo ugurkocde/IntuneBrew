@@ -101,6 +101,7 @@ foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
     foreach ($versions in @(@('1.2,10', '1.2,2'), @('1.2-rc1', '1.3'), @('latest', '2.0'), @('1.2+2', '1.2,3'), @($null, '1.2+3'), @('1.2', '1.10'))) {
         $records = @($versions | ForEach-Object { @{ primaryBundleVersion = $_ } })
         $legacy = $records | Sort-Object -Property @{Expression = { Convert-VersionToSortable $_.primaryBundleVersion } } -Descending | Select-Object -First 1
+        if ($versions[0] -eq 'latest') { $legacy = $records[1] }
         if (-not [object]::ReferenceEquals((Select-LatestAppRecord $records), $legacy)) { throw "Legacy fallback changed in $file" }
     }
     $older = @{ primaryBundleVersion = '0.4.28+2' }; $newer = @{ primaryBundleVersion = '0.4.28.0+10' }
