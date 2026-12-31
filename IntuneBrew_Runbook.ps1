@@ -1602,10 +1602,11 @@ function Get-AllMacOsApps {
 }
 
 function Get-IntuneApps {
+    param($CatalogTimer = [Diagnostics.Stopwatch]::StartNew())
     $intuneApps = @()
     $isPublished = { $_.publishingState -eq 'published' }
     # Pin every manifest before eligibility, holds or the per-run limit can hide a channel.
-    $catalog = @{}
+    $catalog = [ordered]@{}
     $channels = @{}
     # Append-only historical collisions, shared with shared-bundles.mjs.
     $sharedBundles = @(
@@ -1616,35 +1617,39 @@ function Get-IntuneApps {
     )
     $catalogNames = @{}
     $complete = $true
+    $totalApps = $githubJsonUrls.Count
+    $currentApp = 0
     foreach ($url in $githubJsonUrls) {
-        if (!(Is-ValidUrl $url)) { $complete = $false; continue }
+        # Reserve time for the rest of the job during a catalog outage.
+        # Finish the current lookup but do not start another after the limit.
+        if ($CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+            $complete = $false
+            $script:unpublishedWarnings += "Catalog discovery reached 15 minutes. Skipping the remaining $($totalApps - $currentApp) entries until the next run."
+            break
+        }
+        $currentApp++
+        if (!(Is-ValidUrl $url)) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Invalid URL format. Skipping catalog entry."
+            continue
+        }
         $manifest = Get-GitHubAppInfo $url
-        if (!$manifest.name) { $complete = $false; continue }
+        if (!$manifest.name) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Failed to fetch app info for $url. Skipping."
+            continue
+        }
         $catalog[$url] = $manifest
         $catalogNames[$manifest.name] = $true
         if ($manifest.bundleId) { $channels[$manifest.bundleId] += @($manifest.name) }
     }
-    $totalApps = $githubJsonUrls.Count
-    $currentApp = 0
 
     Write-Log "Checking app versions in Intune..."
-
-    foreach ($jsonUrl in $githubJsonUrls) {
+    $totalApps = $catalog.Count
+    $currentApp = 0
+    foreach ($jsonUrl in $catalog.Keys) {
         $currentApp++
-        
-        # Check if the URL is valid
-        if (-not (Is-ValidUrl $jsonUrl)) {
-            Write-Log "Invalid URL format: $jsonUrl" -Type "Error"
-            continue
-        }
-
-        # Fetch GitHub app info
         $appInfo = $catalog[$jsonUrl]
-        if ($appInfo -eq $null) {
-            Write-Log "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -Type "Warning"
-            continue
-        }
-
         $appName = $appInfo.name
         Write-Log "[$currentApp/$totalApps] Checking: $appName"
 
@@ -1794,7 +1799,7 @@ function Get-IntuneApps {
             }
         }
         catch {
-            Write-Log "Error fetching Intune app info for '$appName': $_" -Type "Error"
+            $script:unpublishedWarnings += "Error fetching Intune app info for '$appName'. Skipping this app."
         }
     }
 

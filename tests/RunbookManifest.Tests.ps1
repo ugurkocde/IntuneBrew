@@ -36,6 +36,7 @@ function Get-AllMacOsApps {
 function Invoke-MgGraphRequest { throw 'Unexpected Graph request' }
 function Get-RunbookCveAssessment { @{ Held = $false } }
 
+$script:unpublishedWarnings = @()
 $result = @(Get-IntuneApps)
 $apps = @($result | Where-Object { $_ -isnot [string] })
 if ($apps.Count -ne 1 -or $apps[0].Manifest.version -ne '2' -or $apps[0].LatestAppId -ne 'reader') {
@@ -45,6 +46,34 @@ if ($attempts["$base/missing.json"] -ne 1 -or $attempts["$base/down.json"] -ne 3
     $attempts["$base/reader.json"] -ne 3 -or ($delays -join ',') -ne '1,2,1,2') {
     throw "Unexpected retries: $($attempts | ConvertTo-Json), delays: $delays"
 }
-$warnings = @($result | Where-Object { $_ -is [string] -and $_.Contains('[Warning]') })
+$warnings = $script:unpublishedWarnings
 if ($warnings.Count -ne 2 -or $warnings[0] -notlike '*/missing.json*Skipping*' -or
     $warnings[1] -notlike '*/down.json*Skipping*') { throw "Unexpected warnings: $warnings" }
+
+# A long outage must not start a fresh retry sequence for every manifest.
+# Exercise the boundary without delaying the test or replacing discovery.
+$githubJsonUrls = @("$base/reader.json", "$base/later.json", "$base/last.json")
+$timer = @{ Elapsed = [TimeSpan]::FromMinutes(14) }
+function Invoke-RestMethod {
+    param($Uri)
+    $attempts[$Uri]++
+    $timer.Elapsed = [TimeSpan]::FromMinutes(15)
+    return @{ name = 'Reader'; version = '2'; bundleId = 'test.reader' }
+}
+$script:unpublishedWarnings = @()
+$apps = @(Get-IntuneApps -CatalogTimer $timer | Where-Object { $_ -isnot [string] })
+if ($apps.Count -ne 1 -or $apps[0].LatestAppId -ne 'reader' -or
+    $attempts["$base/later.json"] -or $attempts["$base/last.json"] -or
+    $script:unpublishedWarnings.Count -ne 1 -or $script:unpublishedWarnings[0] -notlike '*remaining 2 entries*') {
+    throw 'The deadline did not retain the exact match and report the unread catalog entries.'
+}
+function Get-AllMacOsApps {
+    @{ id = 'reader'; displayName = 'Renamed'; primaryBundleVersion = '1'
+       primaryBundleId = 'test.reader'; publishingState = 'published' }
+}
+$timer.Elapsed = [TimeSpan]::FromMinutes(14)
+$script:unpublishedWarnings = @()
+$apps = @(Get-IntuneApps -CatalogTimer $timer | Where-Object { $_ -isnot [string] })
+if ($apps.Count -or !($script:unpublishedWarnings -match 'Ambiguous bundle ID')) {
+    throw 'The deadline allowed a renamed match in an incomplete catalog.'
+}

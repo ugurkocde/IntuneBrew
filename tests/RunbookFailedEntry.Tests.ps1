@@ -30,7 +30,7 @@ $worker = {
     function Clear-MemoryAggressively {}
     function Add-IntuneAppLogo {}
     function Start-Sleep {}
-    function Is-ValidUrl { $true }
+    function Is-ValidUrl { $args[0] -ne 'Invalid' }
     function Get-RunbookCveAssessment {
         param($JsonUrl, $CurrentVersion)
         $service.compared = $CurrentVersion
@@ -43,6 +43,7 @@ $worker = {
     function Get-GitHubAppInfo {
         $name = $args[0]
         $service.reads += $name
+        if ($name -eq 'Unavailable') { return $null }
         $version = if ($name -eq $service.other) { $service.otherVersion } else { $service.version }
         $bundle = if ($name -eq 'Second') { 'test.second' } else { 'test.fixture' }
         @{ name = $name; version = $version; bundleId = $bundle; fileName = 'fixture.dmg'; url = $name }
@@ -321,7 +322,7 @@ try {
     $faults = 'content','file','encryption','storage','blocks','refused','unknown','patch','timeout'
     $blocked = 'processing','type','bundle','multiple','manual','assigned','blockedInPlace','limited','held','unpublishedOnly','sharedOlder'
     $prior = 'late','older','renamed','publishedLater'
-    $other = 'pairNoCopy','pairInPlaceUnknown','pairNoCopyUnknown','pair','pairRenamed','pairUnknown','pairInPlace','pairMultiple','pairReadError','pairDraft','pairOlderDraft','pairRenamedLatest','processingOlder','corpFirefox','assessmentError','delayed','wrongVersion','unavailable','failedPublication'
+    $other = 'pairNoCopy','pairInPlaceUnknown','pairNoCopyUnknown','pair','pairRenamed','pairUnknown','pairInPlace','pairMultiple','pairReadError','pairDraft','pairOlderDraft','pairRenamedLatest','processingOlder','corpFirefox','missingManifest','assessmentError','delayed','wrongVersion','unavailable','failedPublication'
     foreach ($case in ($faults + $blocked + $prior + $other + @('processingPublished','assign','inPlace','publishedPair','legacy','healthy','delete','secondFailure','onlyOlder','onlyOlderInPlace'))) {
         $service = New-Service
         $issues = [Collections.Generic.List[string]]::new()
@@ -463,10 +464,24 @@ try {
                 Check-Blocked
             }
         }
+        elseif ($case -eq 'missingManifest') {
+            $service.catalog = [ordered]@{ missing = 'Unavailable'; malformed = 'Invalid' }
+            $log = Invoke-Fixture
+            Check (!$service.writes.Count -and $log -match 'Apps skipped during discovery:' -and
+                $log -match 'Failed to fetch app info for Unavailable' -and $log -match 'Invalid URL format' -and
+                $log -notmatch 'No updates available|All operations completed successfully') 'missing manifest summary'
+            Add-SecondApp
+            $log = Invoke-Fixture
+            Check ($log -match 'Successfully processed Second' -and $log -match 'Apps skipped during discovery:' -and
+                $log -match 'Failed to fetch app info for Unavailable' -and
+                $log -notmatch 'All operations completed successfully') 'partial catalog summary'
+        }
         elseif ($case -eq 'assessmentError') {
             $service.failAssessment = 'Fixture'
             Add-SecondApp
             $log = Invoke-Fixture
+            Check ($log -match 'Apps skipped during discovery:' -and $log -match 'Error fetching Intune app info for .Fixture.' -and
+                $log -notmatch 'All operations completed successfully') 'discovery error summary'
             Check (($service.reads -join ',') -eq 'Fixture,Second') 'manifest read order'
             Check ($log -match 'Successfully processed Second' -and 'Second' -in $service.files.Values.source) 'other update'
             Check ((Get-Snapshot $service.apps.old) -ceq $old -and (Get-Snapshot $service.assignments.old) -ceq $assignments -and
