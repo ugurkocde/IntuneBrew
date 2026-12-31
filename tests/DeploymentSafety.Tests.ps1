@@ -14,8 +14,13 @@ function Invoke-MgGraphRequest {
     param($Method, $Uri)
     if ($Method -ne 'GET') { throw 'Unexpected write' }
     $script:reads++
-    if ($script:reads -gt 61) { throw 'Exceeded polling budget' }
+    if ($script:reads -gt 90) { throw 'Exceeded polling budget' }
     if ($scenario -eq 'unavailable') { throw 'Read unavailable' }
+    if ($scenario -in 'slowCommit','extendedCommit') {
+        $finish = if ($scenario -eq 'slowCommit') { 36 } else { 75 }
+        if ($script:reads -eq $finish) { return @{ uploadState='commitFileSuccess'; isCommitted=$true } }
+        return @{ uploadState='commitFilePending'; isCommitted=$false }
+    }
     if ($scenario -eq 'delayed') {
         if ($script:reads -eq 1) { return @{ publishingState='processing'; committedContentVersion='42' } }
         if ($script:reads -eq 2) { return @{ publishingState='published'; committedContentVersion='41' } }
@@ -29,16 +34,22 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $states = switch ($stage) {
             Publication { 'delayed','published','processing','failed','unavailable' }
             Storage { 'azureStorageUriRequestFailed','azureStorageUriRequestTimedOut','azureStorageUriRequestPending','error' }
-            Commit { 'commitFileTimedOut','commitFilePending','error' }
+            Commit { 'commitFileTimedOut','commitFilePending','error','unknown','slowCommit','extendedCommit' }
         }
         foreach ($scenario in $states) {
             $script:reads = 0
             $message = ''
-            try { Wait-IntuneUpload fixture $stage -ExpectedVersion 42 }
+            try { $result = Wait-IntuneUpload fixture $stage -ExpectedVersion 42 }
             catch { $message = $_.Exception.Message }
             if ($scenario -eq 'delayed') {
                 if ($message -or $script:reads -ne 3) { throw 'Published the wrong content.' }
-            } elseif ($message -notmatch "$stage unresolved" -or $script:reads -gt 60 -or
+            } elseif ($scenario -in 'slowCommit','extendedCommit') {
+                $expected = if ($scenario -eq 'slowCommit') { 36 } else { 75 }
+                if ($message -or !$result.isCommitted -or $script:reads -ne $expected) { throw "Early commit timeout $file $scenario" }
+            } elseif ($message -notmatch "$stage unresolved" -or
+                ($scenario -eq 'commitFilePending' -and $script:reads -ne 90) -or
+                ($scenario -eq 'unknown' -and $script:reads -ne 60) -or
+                ($scenario -ne 'commitFilePending' -and $script:reads -gt 60) -or
                 ($scenario -match 'failed|timedout|error' -and $script:reads -ne 1)) { throw "$file $stage $scenario $message" }
         }
     }

@@ -324,7 +324,9 @@ function Wait-IntuneUpload {
         [string]$ExpectedVersion,
         [string]$CommitBody
     )
-    $seconds = if ($Stage -eq 'Storage') { 60 } else { 300 }
+    # Commit polling starts only after Graph has accepted the request. As in
+    # the web worker, allow extra time only while it is still pending.
+    $seconds = switch ($Stage) { Storage { 60 } Commit { 900 } Publication { 300 } }
     $interval = if ($Stage -eq 'Commit') { 10 } else { 5 }
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $retries = 0
@@ -358,6 +360,8 @@ function Wait-IntuneUpload {
                 if ($status.isCommitted -is [bool] -and !$status.isCommitted) { break }
                 return $status
             }
+            if ($last -ne 'commitFilePending' -and
+                ($timer.Elapsed.TotalSeconds -ge 600 -or ($poll + 1) * $interval -ge 600)) { break }
             if ($last -eq 'commitFileFailed') {
                 if ($null -ne $status.isCommitted -and ($status.isCommitted -isnot [bool] -or $status.isCommitted)) { break }
                 # Only a final observed refusal with an explicit false flag permits cleanup.
