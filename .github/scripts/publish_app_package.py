@@ -16,6 +16,9 @@ import xml.etree.ElementTree as ET
 
 
 PACKAGE_ROOT = 'https://intunebrew.blob.core.windows.net/pkg/'
+# Bump when changing which payload identities are accepted. Keep the
+# concurrent catalog merge guard in commit_catalog.py in sync.
+PACKAGE_INSPECTOR = 'pkgutil-v1'
 # Reviewed main apps. Keep the keys in sync with update-bundle-ids.js.
 EXPECTED_IDS = {
     'acronis_true_image': 'com.acronis.CyberProtectHomeOffice',
@@ -272,7 +275,7 @@ def inspect_identity(app_key, package, manifest):
 
 def record_identity(data, identity, url, sha):
     data['bundleId'] = identity['bundleId']
-    data['bundleIdEvidence'] = dict(identity, inspector='pkgutil-v1', url=url, artifactSha256=sha)
+    data['bundleIdEvidence'] = dict(identity, inspector=PACKAGE_INSPECTOR, url=url, artifactSha256=sha)
 
 
 def publish(package, manifest, bundle_id):

@@ -38,6 +38,85 @@ class CachedPackageTests(unittest.TestCase):
         self.inspect = inspector.start()
         self.addCleanup(inspector.stop)
 
+    def immutable_fixture(self):
+        sha = hashlib.sha256(PAYLOAD).hexdigest()
+        url = MODULE.PACKAGE_ROOT + f'packages/{sha}/app_2.pkg'
+        current = dict(version='2', homebrew_cask='app', type='app', bundleId='example.app',
+                       url='https://vendor.invalid/app.zip', sha='a' * 64)
+        previous = dict(current, url=url, vendor_url=current['url'], sha=sha, fileName='app_2.pkg')
+        self.inspect.return_value['appVersion'] = '2'
+        MODULE.record_identity(previous, self.inspect.return_value, url, sha)
+        return current, previous
+
+    def range_session(self):
+        session = session_for(PAYLOAD[:28])
+        response = session.get.return_value.__enter__.return_value
+        response.iter_content.return_value = iter([PAYLOAD[:28]])
+        response.status_code = 206
+        response.headers = {'Content-Range': f'bytes 0-27/{len(PAYLOAD)}'}
+        return session, response
+
+    def test_immutable_reuse_preserves_committed_proof_and_limits_read(self):
+        current, previous = self.immutable_fixture()
+        current.update(description='new', bundleIdEvidence={'inspector': 'untrusted'})
+        session, response = self.range_session()
+        result = MODULE.update_cached_package(current, previous, previous['url'], session)
+        self.assertEqual(result, dict(previous, description='new'))
+        session.get.assert_called_once_with(previous['url'], headers={
+            'Range': 'bytes=0-27', 'Accept-Encoding': 'identity'},
+            stream=True, allow_redirects=False, timeout=(5, 10))
+        response.iter_content.assert_called_once_with(28)
+        self.inspect.assert_not_called()
+
+    def test_inspector_upgrade_requires_one_full_reinspection(self):
+        current, previous = self.immutable_fixture()
+        with patch.object(MODULE.publish_app_package, 'PACKAGE_INSPECTOR', 'next'):
+            updated = MODULE.update_cached_package(current, previous, previous['url'], session_for())
+            self.assertEqual(updated['bundleIdEvidence']['inspector'], 'next')
+            session, _ = self.range_session()
+            self.assertEqual(MODULE.update_cached_package(current, updated, updated['url'], session), updated)
+        self.inspect.assert_called_once()
+
+    def test_incomplete_or_unbound_proof_requires_full_inspection(self):
+        current, previous = self.immutable_fixture()
+        proof = previous['bundleIdEvidence']
+        for field in proof:
+            for replacement in [dict(proof, **{field: 'wrong'}), {k: v for k, v in proof.items() if k != field}]:
+                with self.subTest(field=field, missing=field not in replacement):
+                    self.inspect.reset_mock()
+                    prior = dict(previous, bundleIdEvidence=replacement)
+                    result = MODULE.update_cached_package(current, prior, prior['url'], session_for())
+                    self.assertEqual(result, previous)
+                    self.inspect.assert_called_once()
+
+    def test_legacy_and_changed_product_or_recipe_cannot_use_proof(self):
+        current, previous = self.immutable_fixture()
+        legacy = dict(previous, url=URL, bundleIdEvidence=dict(previous['bundleIdEvidence'], url=URL))
+        for collected, prior in [(current, legacy), (dict(current, homebrew_cask='other'), previous),
+                                 (dict(current, packaging_recipe='new'), previous),
+                                 (dict(current, url='https://vendor.invalid/other'), previous),
+                                 (current, dict(previous, bundleIdEvidence=None))]:
+            self.inspect.reset_mock()
+            MODULE.update_cached_package(collected, prior, prior['url'], session_for())
+            self.inspect.assert_called_once()
+        with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+            MODULE.update_cached_package(dict(current, bundleId='other'), previous, previous['url'], session_for())
+
+    def test_invalid_range_never_accepted(self):
+        current, previous = self.immutable_fixture()
+        for status, content_range, data in [(200, '', PAYLOAD), (206, 'bytes 1-28/120', PAYLOAD[:28]),
+                                            (206, 'bytes 0-27/120', b'xar!'),
+                                            (206, 'bytes 0-27/120', b'?' * 28)]:
+            session, response = self.range_session()
+            response.status_code = status
+            response.headers['Content-Range'] = content_range
+            response.iter_content.return_value = iter([data])
+            with self.assertRaises(ValueError):
+                MODULE.update_cached_package(current, previous, previous['url'], session)
+            if status == 200:
+                response.iter_content.assert_not_called()
+        self.inspect.assert_not_called()
+
     def test_hash_matched_package_with_wrong_identity_is_held(self):
         previous = dict(version='2', url=URL, fileName='app_2.pkg', sha=hashlib.sha256(PAYLOAD).hexdigest(),
                         bundleId='wrong.app', type='app')
