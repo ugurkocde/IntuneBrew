@@ -4224,6 +4224,32 @@ def main():
                         app_info["sha"] = new_sha
                     app_info["previous_version"] = previous_version
 
+            # PopSQL closed its S3 bucket (403). Remove this block as soon as
+            # Homebrew has a stable URL. Never publish the moving redirect.
+            if cask_token == "popsql":
+                version = app_info["version"]
+                closed = f"https://popsql-releases.s3.amazonaws.com/mac/PopSQL-{version}-arm64.dmg"
+                parsed = urlparse(app_info["url"])
+                if app_info["url"] != closed:
+                    print("::warning::PopSQL Homebrew URL changed. Verify it and remove the PopSQL workaround.")
+                    if parsed.scheme != "https" or parsed.query or parsed.fragment or parsed.username:
+                        raise CatalogVersionHold("POPSQL_UNSTABLE_URL")
+                if not app_info.get("sha"):
+                    raise CatalogVersionHold("POPSQL_CHECKSUM_REQUIRED")
+                if app_info["url"] == closed or parsed.hostname == "get.popsql.com":
+                    # Cache reuse checks version and source URL, not the vendor digest.
+                    prior = existing_data or {}
+                    if (prior.get("type") == "app" and prior.get("version") == version
+                            and prior.get("vendor_sha256") != app_info["sha"]):
+                        raise CatalogVersionHold("POPSQL_SAME_VERSION_CHECKSUM_CHANGED")
+                    vendor = "https://get.popsql.com/download/dmg_arm64"
+                    app_info.update(type="app", url=vendor, vendor_url=vendor,
+                                    vendor_sha256=app_info.pop("sha"))
+                    Path(file_path).write_text(json.dumps(app_info, indent=2))
+                    apps_info.append(app_info)
+                    continue
+            # End PopSQL workaround.
+
             source_url = app_info["url"]
             observed_sha = _source_checksum_evidence(app_info, raw_cask)
             discovery = observe_bundle_identity(app_info, existing_data, raw_cask, cask_token)

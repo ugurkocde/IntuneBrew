@@ -255,6 +255,134 @@ def run_collector(work_dir, cask_urls, session=None, app_urls=None):
         os.chdir(previous_dir)
 
 
+class PopSQLTests(unittest.TestCase):
+    source = "https://formulae.brew.sh/api/cask/popsql.json"
+    closed = "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-{}-arm64.dmg"
+    vendor = "https://get.popsql.com/download/dmg_arm64"
+    digest = hashlib.sha256(b"release").hexdigest()
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.path = self.root / "Apps/popsql.json"
+        self.path.parent.mkdir()
+        self.path.write_text(json.dumps(dict(name="PopSQL", homebrew_cask="popsql",
+            version="1.0.135", bundleId="org.electron.popsql", sha=self.digest,
+            url=self.closed.format("1.0.135"), fileName="PopSQL-1.0.135-arm64.dmg")))
+
+    def collect(self, version="1.0.135", url=None, sha=None):
+        token = collect_app_info.get_cask_token(self.source)
+        data = dict(name=["PopSQL" if token == "popsql" else "Other"], token=token, desc="SQL editor", homepage="https://popsql.com/",
+                    version=version, url=url or self.closed.format(version), sha256=sha or self.digest)
+        session = CountingSession({self.source: cask_response(data)})
+        with run_collector(self.root, [self.source], session) as output:
+            collect_app_info.calculate_file_hash.return_value = self.digest
+            collect_app_info.main()
+        self.log = output.getvalue()
+        return json.loads(self.path.read_text())
+
+    def test_nightly_reuses_only_published_version_and_source(self):
+        self.check_nightly_package(url=None)
+
+    def test_vendor_host_warns_and_reuses_only_the_published_version(self):
+        self.check_nightly_package(url=self.vendor)
+        self.assertIn("::warning::PopSQL Homebrew URL changed", self.log)
+
+    def test_vendor_paths_use_the_canonical_arm64_source(self):
+        for url in (self.vendor + "/", "https://get.popsql.com/download/dmg"):
+            with self.subTest(url=url):
+                staged = self.collect(url=url)
+                self.assertIn("::warning::PopSQL Homebrew URL changed", self.log)
+                self.assertEqual((staged["type"], staged["url"], staged["vendor_sha256"]),
+                                 ("app", self.vendor, self.digest))
+
+    def test_vendor_without_checksum_holds(self):
+        original = self.path.read_bytes()
+        self.collect(url=self.vendor, sha="no_check")
+        self.assertIn("::warning::PopSQL Homebrew URL changed", self.log)
+        self.assertIn("POPSQL_CHECKSUM_REQUIRED", self.log)
+        self.assertEqual(self.path.read_bytes(), original)
+
+    def check_nightly_package(self, url):
+        from publish_app_package import publish
+        from reuse_cached_package import published_package_url
+        from publish_catalog import valid_package
+        self.assertIn(self.source, collect_app_info.homebrew_cask_urls)
+        staged = self.collect(url=url)
+        self.assertEqual(staged["type"], "app")
+        self.assertEqual(staged["url"], self.vendor)
+        self.assertEqual(staged["vendor_sha256"], self.digest)
+        self.assertNotIn("sha", staged)
+        self.assertFalse(valid_package(staged))
+        package = self.root / "popsql_1.0.135.pkg"
+        package.write_bytes(b"fixture package")
+        with patch("publish_app_package.subprocess.run", return_value=Mock(returncode=0)):
+            publish(package, self.path, None)
+        published = json.loads(self.path.read_text())
+        self.assertTrue(valid_package(published))
+        self.assertEqual(published["vendor_url"], self.vendor)
+        self.assertEqual(published["sha"], hashlib.sha256(package.read_bytes()).hexdigest())
+        self.assertEqual(self.collect(url=url, sha="a" * 64), published)
+        self.assertIn("POPSQL_SAME_VERSION_CHECKSUM_CHANGED", self.log)
+        refreshed = self.collect(url=url)
+        self.assertEqual(published_package_url(refreshed, published, "popsql"), published["url"])
+        updated = self.collect("1.0.136", url=url, sha="b" * 64)
+        self.assertEqual((updated["version"], updated["url"], updated["vendor_sha256"]),
+                         ("1.0.136", self.vendor, "b" * 64))
+        self.assertIsNone(published_package_url(updated, published, "popsql"))
+
+    def test_changed_homebrew_url_warns_and_returns_to_direct_download(self):
+        url = "https://example.org/PopSQL-1.0.136-arm64.dmg"
+        result = self.collect("1.0.136", url)
+        self.assertIn("::warning::PopSQL Homebrew URL changed", self.log)
+        self.assertEqual((result["url"], result["sha"], result["version"]), (url, self.digest, "1.0.136"))
+        self.assertNotIn("type", result)
+        self.assertNotIn("vendor_sha256", result)
+
+    def test_missing_pin_and_signed_source_hold_without_disclosure(self):
+        original = self.path.read_bytes()
+        self.collect(sha="no_check")
+        self.assertEqual(self.path.read_bytes(), original)
+        self.collect(url="https://example.org/app.dmg?signature=temporary-fixture")
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertNotIn("temporary-fixture", self.log)
+        for path in self.root.rglob("*.json"):
+            self.assertNotIn("temporary-fixture", path.read_text())
+
+    def test_other_token_keeps_its_url(self):
+        self.source = self.source.replace("popsql.json", "other.json")
+        self.path = self.path.with_name("other.json")
+        result = self.collect()
+        self.assertEqual(result["url"], self.closed.format("1.0.135"))
+        self.assertNotIn("type", result)
+
+    def test_moving_download_mismatch_restores_previous_entry(self):
+        import publish_catalog
+        original = self.path.read_bytes()
+        staged = self.collect()
+        script = self.root / ".github/scripts/download_vendor.sh"
+        script.parent.mkdir(parents=True)
+        script.write_bytes((ROOT / ".github/scripts/download_vendor.sh").read_bytes())
+        curl = self.root / "curl"
+        curl.write_text("""#!/bin/bash
+while [ "$1" != "-o" ]; do shift; done
+printf newer > "$2"
+""")
+        curl.chmod(0o755)
+        result = subprocess.run(["bash", str(script), staged["url"], "installer"], cwd=self.root,
+                                env=dict(os.environ, PATH=f"{self.root}:{os.environ['PATH']}"),
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse((self.root / "installer").exists())
+        (self.root / "packaging-failed-apps.txt").write_text("popsql\n")
+        (self.path.parent / "other.json").write_text('{"bundleId":"org.example.other","name":"Other"}')
+        with contextlib.chdir(self.root), patch.object(
+                publish_catalog, "original", side_effect=lambda path: original if path.name == self.path.name else None):
+            publish_catalog.publish()
+        self.assertEqual(self.path.read_bytes(), original)
+
+
 class OpenVpnPkgMigrationTests(unittest.TestCase):
     source = "https://formulae.brew.sh/api/cask/openvpn-connect.json"
     vendor = "https://packages.openvpn.net/connect/v3/OpenVPN_Connect_3_9_0(6050)_arm64_Installer_signed.pkg"
