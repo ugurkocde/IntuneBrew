@@ -1093,7 +1093,19 @@ function Get-GitHubAppInfo {
     }
 
     try {
-        $response = Invoke-RestMethod -Uri $jsonUrl -Method Get
+        $timeouts = @{ TimeoutSec = 30 }
+        if ($PSVersionTable.PSVersion -ge [version]'7.4') { $timeouts.OperationTimeoutSeconds = 30 }
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            try {
+                $response = Invoke-RestMethod -Uri $jsonUrl -Method Get @timeouts -ErrorAction Stop
+                break
+            }
+            catch {
+                $status = [int]$_.Exception.Response.StatusCode
+                if ($attempt -eq 3 -or ($status -and $status -notin 408,429 -and $status -lt 500)) { throw }
+                Start-Sleep -Seconds $attempt
+            }
+        }
         return @{
             name        = $response.name
             description = $response.description
