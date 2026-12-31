@@ -22,7 +22,7 @@ $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($sourcePath, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw ($errors | Out-String) }
 if ('DryRun' -notin $ast.ParamBlock.Parameters.Name.VariablePath.UserPath) { throw 'DryRun parameter is missing.' }
-$requiredFunctions = @('Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Select-LatestAppRecord', 'Test-NewerVersion')
+$requiredFunctions = @('Convert-VersionToSortable', 'Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Select-LatestAppRecord', 'Test-NewerVersion')
 $functions = foreach ($name in $requiredFunctions) {
     $definition = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true)
     if (-not $definition) { throw "Required function not found: $name" }
@@ -170,3 +170,35 @@ Write-Host 'SETUP_COMPLETED'
     }
 }
 Write-Host 'Dry-run selection, filtering, holds, deployment isolation, lookup failures, and setup failure exits passed.'
+
+$fetch = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-GitHubAppInfo' }, $true)
+$command = @"
+`$ErrorActionPreference = 'Stop'
+`$UpdateAll = `$DryRun = `$true
+`$githubJsonUrls = @('https://example.test/down.json','https://example.test/reader.json')
+function Test-ValidUrl { `$true }
+function Start-Sleep {}
+function Invoke-RestMethod {
+    param(`$Uri,`$TimeoutSec)
+    if (`$TimeoutSec -ne 30) { throw 'Missing timeout' }
+    if (`$Uri -like '*/down.json') { `$script:down++; throw 'offline' }
+    if (++`$script:reader -lt 3) { throw 'transient' }
+    @{ name='Reader'; version='26.3'; bundleId='com.adobe.Reader' }
+}
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    @{ value=@(@{ id='current'; displayName='Reader'; primaryBundleVersion='26.2'; primaryBundleId='com.adobe.Reader'; publishingState='published' }) }
+}
+function Get-AppCveInfo { @{ vulnerabilities=@() } }
+function Get-CveUpdateImpact { @{ Held=`$false } }
+function Write-CveUpdateImpact {}
+function Disconnect-MgGraph { Write-Host "Attempts `$script:down/`$script:reader" }
+$($functions -join "`n")
+$($fetch.Extent.Text)
+$($lookup.Extent.Text)
+$tail
+"@
+$result = Invoke-GeneratedScript -Command $command
+foreach ($expected in 'Reader: 26.2 -> 26.3','Attempts 3/3','Skipped unresolved apps','down.json','1 available update(s)') {
+    if ($result.ExitCode -or !$result.Output.Contains($expected)) { throw "Partial dry run missing $expected`n$($result.Output)" }
+}

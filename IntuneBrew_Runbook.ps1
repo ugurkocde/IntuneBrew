@@ -1595,6 +1595,13 @@ function Get-IntuneApps {
     # Pin every manifest before eligibility, holds or the per-run limit can hide a channel.
     $catalog = @{}
     $channels = @{}
+    # Append-only historical collisions, shared with assignment-source.mjs.
+    $sharedBundles = @(
+        'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
+        'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
+        'com.github.copilotforxcode', 'com.microsoft.autoupdate2', 'com.openai.chat',
+        'com.openai.codex', 'org.chromium.chromium', 'org.mozilla.firefox', 'org.qgis.qgis3'
+    )
     $catalogNames = @{}
     $complete = $true
     foreach ($url in $githubJsonUrls) {
@@ -1642,10 +1649,8 @@ function Get-IntuneApps {
                 })
             }
 
-            # Copilot for Xcode formerly used GitHub Copilot for Xcode's ID.
-            # Even a complete current catalog cannot disambiguate a renamed copy.
             if ($bundleMatches.Count -and (!$complete -or $channels[$appInfo.bundleId].Count -ne 1 -or
-                $appInfo.bundleId -eq 'com.github.CopilotForXcode' -or
+                $appInfo.bundleId -in $sharedBundles -or
                 @($bundleMatches | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count)) {
                 $unmapped = @($bundleMatches | Where-Object { $_.displayName -notin $channels[$appInfo.bundleId] })
                 if ($unmapped.Count) {
@@ -1671,6 +1676,19 @@ function Get-IntuneApps {
             }
 
             $records = $named + $bundleMatches
+            # A corrected bundle can coexist with older same-name publications.
+            # Keep drafts for the safety checks, but never transfer from a stale ID.
+            if ($appInfo.bundleId -and @($records | Where-Object {
+                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+            }).Count) {
+                $records = @($records | Where-Object {
+                    $_.publishingState -ne 'published' -or $_.primaryBundleId -eq $appInfo.bundleId
+                })
+                if (!@($records | Where-Object publishingState -eq 'published').Count) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. The display name matches but the bundle ID conflicts with the catalog."
+                    continue
+                }
+            }
             if ($records.Count) {
                 $published = @($records | Where-Object $isPublished)
                 $latestAppEntry = Select-LatestAppRecord @($published | Sort-Object id)
@@ -1699,22 +1717,17 @@ function Get-IntuneApps {
                     }
                 }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
-                if ($appInfo.bundleId -and @($named | Where-Object {
-                    $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
-                }).Count) {
-                    $script:unpublishedWarnings += "$appName is NOT updated. The display name matches but the bundle ID conflicts with the catalog."
-                    continue
-                }
 
                 # Reuse the newest publication in place. A different publication
                 # may be the only one with assignments to transfer to a new app.
                 $githubVersion = $appInfo.version
                 $needsUpdate = Is-NewerVersion $githubVersion $intuneVersion
                 $intuneAppId = $null
-                if ($published.Count -eq 1) {
+                $resolveSource = $CopyAssignments -eq $true -and !$UseExistingIntuneApp
+                if ($resolveSource -and $published.Count -eq 1) {
                     if ($latestAppEntry.isAssigned -ne $false) { $intuneAppId = $latestAppEntry.id }
                 }
-                elseif ($needsUpdate) {
+                elseif ($resolveSource -and $needsUpdate) {
                     try {
                         $assigned = @($published | Where-Object {
                             if ($_.isAssigned -is [bool]) { $_.isAssigned }

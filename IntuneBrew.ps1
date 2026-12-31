@@ -2070,7 +2070,19 @@ function Get-GitHubAppInfo {
             }
         }
         else {
-            $response = Invoke-RestMethod -Uri $jsonUrl -Method Get
+            $timeouts = @{ TimeoutSec = 30 }
+            if ($PSVersionTable.PSVersion -ge [version]'7.4') { $timeouts.OperationTimeoutSeconds = 30 }
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+                try {
+                    $response = Invoke-RestMethod -Uri $jsonUrl -Method Get @timeouts -ErrorAction Stop
+                    break
+                }
+                catch {
+                    $status = [int]$_.Exception.Response.StatusCode
+                    if ($attempt -eq 3 -or ($status -and $status -notin 408,429 -and $status -lt 500)) { throw }
+                    Start-Sleep -Seconds $attempt
+                }
+            }
         }
         
         return @{
@@ -2536,8 +2548,16 @@ function Get-IntuneApp {
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
 
     $script:unresolvedApps = @()
+    $availableManifests = 0
     $catalog = @{}
     $channels = @{}
+    # Append-only historical collisions, shared with assignment-source.mjs.
+    $sharedBundles = @(
+        'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
+        'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
+        'com.github.copilotforxcode', 'com.microsoft.autoupdate2', 'com.openai.chat',
+        'com.openai.codex', 'org.chromium.chromium', 'org.mozilla.firefox', 'org.qgis.qgis3'
+    )
     $catalogNames = @{}
     $indexed = $false
     $complete = $true
@@ -2545,20 +2565,18 @@ function Get-IntuneApp {
     foreach ($jsonUrl in $githubJsonUrls) {
         $currentApp++
         
-        # Check if the URL is valid
-        if (-not (Test-ValidUrl $jsonUrl)) {
-            if ($NonInteractive -or $DryRun) { throw "App metadata is unavailable for '$jsonUrl'." }
+        $appInfo = $null
+        if (Test-ValidUrl $jsonUrl) {
+            if (!$catalog.ContainsKey($jsonUrl)) { $catalog[$jsonUrl] = Get-GitHubAppInfo $jsonUrl }
+            $appInfo = $catalog[$jsonUrl]
+        }
+        if ([string]::IsNullOrWhiteSpace($appInfo.name) -or [string]::IsNullOrWhiteSpace($appInfo.version)) {
+            $complete = $false
+            if (!$UpdateAll -or $Upload -or $BulkUpload) { throw "App metadata is unavailable for '$jsonUrl'." }
+            $script:unresolvedApps += "metadata unavailable for '$jsonUrl'"
             continue
         }
-
-        # Fetch GitHub app info
-        if (!$catalog.ContainsKey($jsonUrl)) { $catalog[$jsonUrl] = Get-GitHubAppInfo $jsonUrl }
-        $appInfo = $catalog[$jsonUrl]
-        if ($null -eq $appInfo) {
-            Write-Host "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -ForegroundColor Yellow
-            if ($NonInteractive -or $DryRun) { throw "App metadata is unavailable for '$jsonUrl'." }
-            continue
-        }
+        $availableManifests++
 
         $securityImpact = $null
         $originalAppName = $appInfo.name
@@ -2571,13 +2589,6 @@ function Get-IntuneApp {
                 $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
             }
             $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
-            if ($appInfo.bundleId -and @($records | Where-Object {
-                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
-            }).Count) {
-                $script:unresolvedApps += $formattedAppName
-                Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog."
-                continue
-            }
             # A renamed copy may carry the assignments even when a named copy exists.
             $renamed = @($inventory | Where-Object {
                 $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $formattedAppName
@@ -2590,22 +2601,34 @@ function Get-IntuneApp {
                         if (!(Test-ValidUrl $url)) { $complete = $false; continue }
                         if (!$catalog.ContainsKey($url)) { $catalog[$url] = Get-GitHubAppInfo $url }
                         $entry = $catalog[$url]
-                        if (!$entry.name) { $complete = $false; continue }
+                        if ([string]::IsNullOrWhiteSpace($entry.name) -or [string]::IsNullOrWhiteSpace($entry.version)) { $complete = $false; continue }
                         $catalogNames[$entry.name] = $true
                         if ($entry.bundleId) { $channels[$entry.bundleId] += @($entry.name) }
                     }
                     $indexed = $true
                 }
                 $names = $channels[$appInfo.bundleId]
-                # Copilot for Xcode formerly used GitHub Copilot for Xcode's ID.
-                # Even a complete current catalog cannot disambiguate a renamed copy.
-                $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -ne 'com.github.CopilotForXcode'
+                $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -notin $sharedBundles
                 if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count) {
                     $records += $renamed
                 }
                 elseif (@($renamed | Where-Object { $_.displayName -notin $names }).Count) {
                     $script:unresolvedApps += $formattedAppName
                     Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)'. Use an exact channel name."
+                    continue
+                }
+            }
+            # A corrected bundle can coexist with older same-name publications.
+            # Keep drafts for the safety checks, but never transfer from a stale ID.
+            if ($appInfo.bundleId -and @($records | Where-Object {
+                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+            }).Count) {
+                $records = @($records | Where-Object {
+                    $_.publishingState -ne 'published' -or $_.primaryBundleId -eq $appInfo.bundleId
+                })
+                if (!@($records | Where-Object publishingState -eq 'published').Count) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog."
                     continue
                 }
             }
@@ -2724,6 +2747,9 @@ function Get-IntuneApp {
 
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host ""  # Add extra blank line for better separation
+    if ($UpdateAll -and !$availableManifests) {
+        throw "No app metadata available. $($script:unresolvedApps -join ', ')"
+    }
     return $intuneApps
 }
 
@@ -3038,6 +3064,9 @@ foreach ($held in $heldApps) {
     Write-Host "HELD: $($held.FormattedName) ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
 }
 $appsToUpload = @($appsToUpload | Where-Object { -not $_.SecurityHeld })
+if (($DryRun -or !$appsToUpload.Count) -and $script:unresolvedApps.Count) {
+    Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')."
+}
 if ($DryRun) {
     Write-Host "`nDry run: $($appsToUpload.Count) available update(s), $($heldApps.Count) held by security policy." -ForegroundColor Cyan
     foreach ($app in $appsToUpload) {
@@ -3056,10 +3085,7 @@ if (-not $appsToUpload.Count -and $heldApps.Count) {
 }
 
 if ($appsToUpload.Count -eq 0) {
-    if ($script:unresolvedApps.Count) {
-        Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', '). Check Intune before retrying."
-    }
-    else { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
+    if (!$script:unresolvedApps.Count) { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 0
@@ -3710,6 +3736,7 @@ if ($updateSummaries.Count -gt 0) {
     Write-Host "---------------------------------------------------" -ForegroundColor Yellow
 }
 
+if ($script:unresolvedApps.Count) { Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')." }
 if ($script:assignmentWarnings.Count) {
     Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Set missing assignments manually in Intune. The next run will not retry for versions that are already current."
 }
@@ -3724,7 +3751,6 @@ if ($heldApps.Count) {
     Write-Host "$($heldApps.Count) app updates held by security policy; other selected updates completed." -ForegroundColor Yellow
     exit 2
 }
-if ($script:unresolvedApps.Count) { Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')." }
 if (!$script:assignmentWarnings.Count) {
     if (!$script:unresolvedApps.Count) { Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green }
 }

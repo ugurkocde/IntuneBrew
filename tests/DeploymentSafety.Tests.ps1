@@ -96,6 +96,7 @@ $old.publishingState = 'processing'
 $inventoryFixture = @($old)
 if (@(Get-IntuneApp 6>$null).Count) { throw 'Processing-only app dispatched' }
 
+$CopyAssignments = $true
 $manifestFixture = @{
     standard = @{ name='Mozilla Firefox'; bundleId='org.mozilla.firefox'; version='162.0.2' }
     esr = @{ name='Mozilla Firefox ESR'; bundleId='org.mozilla.firefox'; version='153.9.0' }
@@ -191,3 +192,54 @@ foreach ($githubJsonUrls in @('mozilla_firefox','mozilla_firefox_esr'),@('mozill
     }
 }
 Write-Host 'Publication, storage, commit, version, assignment and channel checks passed.'
+
+$manifestFixture = @{ reader=@{ name='Adobe Acrobat Reader'; bundleId='com.adobe.Reader'; version='26.3' } }
+$supportedApps = [pscustomobject]@{ reader='reader' }
+$githubJsonUrls = @('reader')
+$reader = @{ displayName='Adobe Acrobat Reader'; primaryBundleId='com.adobe.Reader'; primaryBundleVersion='26.2'
+    publishingState='published'; isAssigned=$true; id='reader' }
+$helper = $reader.Clone()
+$helper.id = 'helper'
+$helper.primaryBundleId = 'com.adobe.helper'
+$draft = $reader.Clone()
+$draft.id = 'draft'
+$draft.primaryBundleVersion = '26.3'
+$draft.publishingState = 'processing'
+foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
+    foreach ($helperVersion in '26.1','99') {
+        $helper.primaryBundleVersion = $helperVersion
+        foreach ($inventoryFixture in @($helper,$reader),@($reader,$helper)) {
+            $rows = @(& $lookup 6>$null)
+            if ($rows.Count -ne 1 -or $rows[0].LatestAppId -ne 'reader' -or $rows[0].IntuneAppId -ne 'reader' -or
+                $rows[0].IntuneVersion -ne '26.2' -or $rows[0].GitHubVersion -ne '26.3') { throw "$lookup mixed Reader identities" }
+        }
+    }
+    foreach ($inventoryFixture in @($helper),@($helper,$draft),@($helper,$reader,$draft)) {
+        if (@(& $lookup 6>$null | Where-Object { !$_.DraftBlocked }).Count) { throw "$lookup unsafe Reader selection" }
+    }
+}
+$inventoryFixture = @($reader)
+$supportedApps = [pscustomobject]@{ reader='reader'; missing='missing' }
+foreach ($githubJsonUrls in @('reader','missing'),@('missing','reader')) {
+    $reader.displayName = 'Adobe Acrobat Reader'
+    if ((Get-IntuneApp 6>$null).LatestAppId -ne 'reader' -or !($script:unresolvedApps -match 'missing')) {
+        throw 'Partial catalog lost an exact match or skip'
+    }
+    $reader.displayName = 'Company Reader'
+    if (@(Get-IntuneApp 6>$null).Count) { throw 'Partial catalog allowed a rename' }
+}
+$UpdateAll = $false
+$githubJsonUrls = @('missing')
+try { Get-IntuneApp 6>$null; throw 'Missing request succeeded' }
+catch { if ($_ -notmatch 'metadata is unavailable') { throw } }
+
+$UpdateAll = $true
+$githubJsonUrls = @('reader')
+$supportedApps = [pscustomobject]@{ reader='reader' }
+foreach ($bundle in 'org.mozilla.firefox','com.microsoft.autoupdate2','com.ableton.live','org.qgis.qgis3') {
+    $reader.primaryBundleId = $manifestFixture.reader.bundleId = $bundle
+    foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
+        if (@(& $lookup 6>$null | Where-Object LatestAppId).Count) { throw "$lookup accepted historical rename $bundle" }
+    }
+}
+Write-Host 'Corrected identities, historical collisions and incomplete catalogs passed.'
