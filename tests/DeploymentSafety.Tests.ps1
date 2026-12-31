@@ -135,4 +135,59 @@ foreach ($githubJsonUrls in @('standard','esr'),@('esr','standard')) {
         }
     }
 }
+
+# Exercise the shipped product names, including the former ID of Copilot for Xcode.
+$manifestFixture = @{}
+foreach ($key in 'copilot_for_xcode','github_copilot_for_xcode','mozilla_firefox','mozilla_firefox_esr') {
+    $manifestFixture[$key] = Get-Content (Join-Path $PSScriptRoot "../Apps/$key.json") -Raw | ConvertFrom-Json -AsHashtable
+}
+$legacy = 'com.github.CopilotForXcode'
+foreach ($githubJsonUrls in @('copilot_for_xcode','github_copilot_for_xcode'),@('github_copilot_for_xcode','copilot_for_xcode')) {
+    $supportedApps = [pscustomobject]@{ first=$githubJsonUrls[0]; second=$githubJsonUrls[1] }
+    foreach ($scenario in 'legacy','renamedLegacy','conflictingName','exact','uniqueRename') {
+        $entry = @{ id='source'; displayName='Copilot for Xcode'; primaryBundleId=$legacy
+            primaryBundleVersion='0.1'; isAssigned=$true; publishingState='published' }
+        $expected = ''
+        switch ($scenario) {
+            renamedLegacy { $entry.displayName = 'Company extension' }
+            conflictingName {
+                $entry.displayName = 'GitHub Copilot for Xcode'
+                $entry.primaryBundleId = $manifestFixture.copilot_for_xcode.bundleId
+            }
+            exact { $entry.displayName = $expected = 'GitHub Copilot for Xcode' }
+            uniqueRename {
+                $entry.displayName = 'Company extension'
+                $entry.primaryBundleId = $manifestFixture.copilot_for_xcode.bundleId
+                $expected = 'Copilot for Xcode'
+            }
+        }
+        $inventoryFixture = @($entry)
+        foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
+            $script:unpublishedWarnings = @()
+            $rows = @(& $lookup 6>$null | Where-Object { $_.IntuneVersion -ne 'Not in Intune' })
+            if (($rows.Name -join ',') -ne $expected -or ($expected -and
+                ($rows[0].LatestAppId -ne 'source' -or $rows[0].IntuneAppId -ne 'source'))) {
+                throw "$lookup $scenario selected '$($rows.Name)'"
+            }
+        }
+    }
+}
+
+foreach ($githubJsonUrls in @('mozilla_firefox','mozilla_firefox_esr'),@('mozilla_firefox_esr','mozilla_firefox')) {
+    $supportedApps = [pscustomobject]@{ first=$githubJsonUrls[0]; second=$githubJsonUrls[1] }
+    $esrOld = @{ displayName='Mozilla Firefox ESR'; primaryBundleId='org.mozilla.firefox'
+        primaryBundleVersion='152'; publishingState='published'; id='assigned'; isAssigned=$true }
+    $esrNew = $esrOld.Clone()
+    $esrNew.primaryBundleVersion = '153'
+    $esrNew.isAssigned = $false
+    $esrNew.id = 'latest'
+    foreach ($inventoryFixture in @($esrOld,$esrNew),@($esrNew,$esrOld)) {
+        foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
+            $rows = @(& $lookup 6>$null | Where-Object LatestAppId)
+            if ($rows.Count -ne 1 -or $rows[0].Name -ne 'Mozilla Firefox ESR' -or
+                $rows[0].IntuneVersion -ne '153' -or $rows[0].LatestAppId -ne 'latest' -or
+                $rows[0].IntuneAppId -ne 'assigned') { throw "$lookup selected the wrong ESR copy" }
+        }
+    }
+}
 Write-Host 'Publication, storage, commit, version, assignment and channel checks passed.'

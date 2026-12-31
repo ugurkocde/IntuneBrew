@@ -2538,6 +2538,7 @@ function Get-IntuneApp {
     $script:unresolvedApps = @()
     $catalog = @{}
     $channels = @{}
+    $catalogNames = @{}
     $indexed = $false
     $complete = $true
     $inventory = $null
@@ -2570,6 +2571,13 @@ function Get-IntuneApp {
                 $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
             }
             $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
+            if ($appInfo.bundleId -and @($records | Where-Object {
+                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+            }).Count) {
+                $script:unresolvedApps += $formattedAppName
+                Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog."
+                continue
+            }
             # A renamed copy may carry the assignments even when a named copy exists.
             $renamed = @($inventory | Where-Object {
                 $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $formattedAppName
@@ -2583,12 +2591,18 @@ function Get-IntuneApp {
                         if (!$catalog.ContainsKey($url)) { $catalog[$url] = Get-GitHubAppInfo $url }
                         $entry = $catalog[$url]
                         if (!$entry.name) { $complete = $false; continue }
+                        $catalogNames[$entry.name] = $true
                         if ($entry.bundleId) { $channels[$entry.bundleId] += @($entry.name) }
                     }
                     $indexed = $true
                 }
                 $names = $channels[$appInfo.bundleId]
-                if ($complete -and $names.Count -eq 1) { $records += $renamed }
+                # Copilot for Xcode formerly used GitHub Copilot for Xcode's ID.
+                # Even a complete current catalog cannot disambiguate a renamed copy.
+                $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -ne 'com.github.CopilotForXcode'
+                if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count) {
+                    $records += $renamed
+                }
                 elseif (@($renamed | Where-Object { $_.displayName -notin $names }).Count) {
                     $script:unresolvedApps += $formattedAppName
                     Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)'. Use an exact channel name."

@@ -225,11 +225,8 @@ $script:metadataReads = 0
 function Get-GitHubAppInfo { param($jsonUrl); $script:metadataReads++; return $script:manifest }
 function Invoke-MgGraphRequest {
     param($Uri, $Method)
-    if ($Uri.Contains('displayName')) {
-        if ($script:byBundle) { return @{ value = @() } }
-        return @{ value = @(@{ id = 'fake-app'; publishingState = 'published'; primaryBundleVersion = '1' }) }
-    }
-    return @{ value = @(@{ id = 'fake-app'; publishingState = 'published'; primaryBundleVersion = '1'; primaryBundleId = 'invalid.fixture'; displayName = 'Renamed fixture' }) }
+    $displayName = if ($script:byBundle) { 'Renamed fixture' } else { 'Fixture' }
+    return @{ value = @(@{ id = 'fake-app'; publishingState = 'published'; primaryBundleVersion = '1'; primaryBundleId = 'invalid.fixture'; displayName = $displayName }) }
 }
 $githubJsonUrls = @($url)
 foreach ($mode in @($false, $true)) {
