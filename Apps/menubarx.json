@@ -11,7 +11,7 @@
   "sha": "ff1b4f7454ba643e9c06d10accd0f1e8ff6c5aef23b971c9f6206faf017a7b5b",
   "category": "Browsers",
   "publisher": "MenubarX",
-  "previous_version": "1.7.6",
+  "previous_version": "1.7.8",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "ff1b4f7454ba643e9c06d10accd0f1e8ff6c5aef23b971c9f6206faf017a7b5b",

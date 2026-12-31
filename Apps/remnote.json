@@ -11,7 +11,7 @@
   "sha": "618c2fa5f7ab97baf0b306758a065bf60d2faee0a90ade151bd128c88c895282",
   "category": "Productivity",
   "publisher": "RemNote",
-  "previous_version": "1.30.24",
+  "previous_version": "1.30.29",
   "homebrew_cask": "remnote",
   "vendor_sha256": "de638e8bd242a86f6b9dd5eb668d216b42310c2e8e6ab557b8a4180fe6d78f5d"
 }

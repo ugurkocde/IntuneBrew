@@ -1,17 +1,17 @@
 {
   "name": "MacPacker",
   "description": "Archive manager",
-  "version": "1.4.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9ac9c90e965eb205b91598c08bb377847ddcbc36d09668f65f89afb8890c274c/macpacker_1.4.0.pkg",
-  "vendor_url": "https://github.com/sarensw/MacPacker/releases/download/v1.4.0/MacPacker_v1.4.0.zip",
+  "version": "1.5.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b2442ebca4aa8501abb584812460cbf61c8a654fbd2d1baae77af8fdaa94caab/macpacker_1.5.0.pkg",
+  "vendor_url": "https://github.com/sarensw/MacPacker/releases/download/v1.5.0/MacPacker_v1.5.0.zip",
   "bundleId": "com.sarensx.MacPacker",
   "homepage": "https://macpacker.app/",
-  "fileName": "macpacker_1.4.0.pkg",
+  "fileName": "macpacker_1.5.0.pkg",
   "type": "app",
-  "sha": "9ac9c90e965eb205b91598c08bb377847ddcbc36d09668f65f89afb8890c274c",
+  "sha": "b2442ebca4aa8501abb584812460cbf61c8a654fbd2d1baae77af8fdaa94caab",
   "category": "Utilities",
   "publisher": "MacPacker",
   "previous_version": "1.4.0",
   "homebrew_cask": "macpacker",
-  "vendor_sha256": "3427070585a3aa1d63d42a06f6b4be2da134c30a30c974d379c7cabc039c7014"
+  "vendor_sha256": "948d13c4cf927315754d0f9c0d75ce30480318780f23fa61a4dac0749980522b"
 }

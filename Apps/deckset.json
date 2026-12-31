@@ -1,22 +1,15 @@
 {
   "name": "Deckset",
   "description": "Presentations from Markdown",
-  "version": "2.1.1",
-  "url": "https://dl.decksetapp.com/Deckset%2B2.1.1%2B(2836).dmg",
-  "vendor_url": "https://dl.decksetapp.com/Deckset%2B2.1.1%2B(2836).dmg",
+  "version": "2.1.2",
+  "url": "https://dl.decksetapp.com/Deckset%2B2.1.2%2B(2846).dmg",
+  "vendor_url": "https://dl.decksetapp.com/Deckset%2B2.1.2%2B(2846).dmg",
   "bundleId": "com.unsignedinteger.Deckset-Paddle",
   "homepage": "https://www.decksetapp.com/",
   "homebrew_cask": "deckset",
-  "fileName": "Deckset+2.1.1+(2836).dmg",
-  "sha": "6a2657bc2ba1dd7843c8c93701cfce436a6795283597121c76a006da588af7ff",
+  "fileName": "Deckset+2.1.2+(2846).dmg",
+  "sha": "5e7b018f90eaaafa148ad8f5112fe190b90911a02339ecf8c9bf575b0cecbe7a",
   "category": "Design",
   "publisher": "Deckset",
-  "previous_version": "2.1.1",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "6a2657bc2ba1dd7843c8c93701cfce436a6795283597121c76a006da588af7ff",
-    "url": "https://dl.decksetapp.com/Deckset%2B2.1.1%2B(2836).dmg",
-    "appName": "Deckset.app",
-    "bundleId": "com.unsignedinteger.Deckset-Paddle"
-  }
+  "previous_version": "2.1.1"
 }

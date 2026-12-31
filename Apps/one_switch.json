@@ -1,17 +1,17 @@
 {
   "name": "One Switch",
   "description": "All system and utility switches in one place",
-  "version": "2.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7eeb94c97e40e661d49e66e2b9055af4e134d4df18fc10c6214fd37e99790577/one_switch_2.1.pkg",
-  "vendor_url": "https://fireball.studio/api/release_manager/downloads/studio.fireball.OneSwitchOfficial/486.zip",
+  "version": "2.2.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d2810964db19017f0a357c60cd3c3eb952f66060c2c7e1ab7bbca95be555b44b/one_switch_2.2.1.pkg",
+  "vendor_url": "https://fireball.studio/api/release_manager/downloads/studio.fireball.OneSwitchOfficial/495.zip",
   "bundleId": "studio.fireball.OneSwitch",
   "homepage": "https://fireball.studio/oneswitch",
   "homebrew_cask": "one-switch",
-  "fileName": "one_switch_2.1.pkg",
-  "sha": "7eeb94c97e40e661d49e66e2b9055af4e134d4df18fc10c6214fd37e99790577",
+  "fileName": "one_switch_2.2.1.pkg",
+  "sha": "d2810964db19017f0a357c60cd3c3eb952f66060c2c7e1ab7bbca95be555b44b",
   "category": "Utilities",
   "publisher": "Fireball Studio",
   "previous_version": "2.1",
   "type": "app",
-  "vendor_sha256": "19b4104e987e0d29f9e6aec3f624427da5ccb77fa3b1f2e4569dfb617afbbe4b"
+  "vendor_sha256": "b2dc79dcf4068ccd65cf09dbb7e7fd900a71625ae029774ef47c2145428d222e"
 }

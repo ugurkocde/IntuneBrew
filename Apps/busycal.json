@@ -2,14 +2,14 @@
   "name": "BusyCal",
   "description": "Calendar software focusing on flexibility and reliability",
   "version": "2027.1.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a059850cb73f6ec9cedbdcfc15b8b98f9584d5c046f217d452d6742cd2c54567/busycal_2027.1.1.pkg",
-  "vendor_url": "https://downloads.busymac.com/bcl-2027.1.1-2026-12-29-19-17-52.zip",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8dc81a2912a28858fe42b6cafa5454887625eb2f34773952eb8e45b0c3fd7b58/busycal_2027.1.1.pkg",
+  "vendor_url": "https://downloads.busymac.com/bcl-2027.1.1-2026-12-30-09-31-41.zip",
   "bundleId": "com.busymac.busycal3",
   "homepage": "https://busymac.com/busycal/index.html",
   "fileName": "busycal_2027.1.1.pkg",
   "type": "app",
-  "sha": "a059850cb73f6ec9cedbdcfc15b8b98f9584d5c046f217d452d6742cd2c54567",
-  "previous_version": "2026.4.9",
+  "sha": "8dc81a2912a28858fe42b6cafa5454887625eb2f34773952eb8e45b0c3fd7b58",
+  "previous_version": "2027.1.1",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:45:22Z",
     "qa_result": "Installation successful and verified",
@@ -23,5 +23,5 @@
   "category": "Productivity",
   "publisher": "BusyMac",
   "homebrew_cask": "busycal",
-  "vendor_sha256": "65ca52233f0d7992561b560ef8d9629f94eeaf43cb0290382a43a8931b6198ef"
+  "vendor_sha256": "3b4e0602320d831d630e82d819499fe9d072a8893ba4f96b3988c1cf4d098268"
 }

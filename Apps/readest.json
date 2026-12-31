@@ -1,21 +1,21 @@
 {
   "name": "Readest",
   "description": "Ebook reader",
-  "version": "0.12.26",
-  "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
-  "vendor_url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
+  "version": "0.12.36",
+  "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_universal.dmg",
+  "vendor_url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_universal.dmg",
   "bundleId": "com.bilingify.readest",
   "homepage": "https://readest.com/",
   "homebrew_cask": "readest",
-  "fileName": "Readest_0.12.26_universal.dmg",
-  "sha": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
+  "fileName": "Readest_0.12.36_universal.dmg",
+  "sha": "57f31344839b3934af7abcda9b7ad558c493dfe3a005ab848992860630019880",
   "category": "Media",
   "publisher": "Readest",
   "previous_version": "0.12.26",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437",
-    "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
+    "artifactSha256": "57f31344839b3934af7abcda9b7ad558c493dfe3a005ab848992860630019880",
+    "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_universal.dmg",
     "appName": "Readest.app",
     "bundleId": "com.bilingify.readest"
   }

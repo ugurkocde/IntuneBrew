@@ -9,7 +9,7 @@
   "fileName": "asana_2.13.0.pkg",
   "type": "app",
   "sha": "c6afefb716402ef62bd997629c779ea158c77913db165719715c07a232d71d28",
-  "previous_version": "2.12.1",
+  "previous_version": "2.13.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:33:56Z",
     "qa_result": "Installation successful and verified",

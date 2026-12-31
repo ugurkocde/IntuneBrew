@@ -1,17 +1,17 @@
 {
   "name": "Vivaldi",
   "description": "Web browser with built-in email client focusing on customization and control",
-  "version": "8.3.4191.64",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e8ad60cd7697aab9469c366375c2e19b8ced7fad3c7c6393964ca1756e19f848/vivaldi_8.3.4191.64.pkg",
-  "vendor_url": "https://downloads.vivaldi.com/stable-auto/Vivaldi.8.3.4191.64.universal.tar.xz",
+  "version": "8.3.4191.69",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0e9dc7bdf123573ce064b8730a139db3042fa65c660df93d70911ea39749a17a/vivaldi_8.3.4191.69.pkg",
+  "vendor_url": "https://downloads.vivaldi.com/stable-auto/Vivaldi.8.3.4191.69.universal.tar.xz",
   "bundleId": "com.vivaldi.Vivaldi",
   "homepage": "https://vivaldi.com/",
-  "fileName": "vivaldi_8.3.4191.64.pkg",
+  "fileName": "vivaldi_8.3.4191.69.pkg",
   "type": "app",
-  "sha": "e8ad60cd7697aab9469c366375c2e19b8ced7fad3c7c6393964ca1756e19f848",
+  "sha": "0e9dc7bdf123573ce064b8730a139db3042fa65c660df93d70911ea39749a17a",
   "previous_version": "8.3.4191.64",
   "category": "Browsers",
   "publisher": "Vivaldi Technologies",
   "homebrew_cask": "vivaldi",
-  "vendor_sha256": "48b6ae4b323dccb0d9b37b49e78c5c25d4510815c4ca2622135bf85bc18cb9fc"
+  "vendor_sha256": "f9661e45160834c89c3a275dde1bce032dfc788d1468c65b6f3508c19f0bd864"
 }

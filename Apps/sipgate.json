@@ -11,7 +11,7 @@
   "sha": "5c32aa1877705ac51d95cae110a6a677dba792519208d701099bc91ef6fc48f0",
   "category": "Communication",
   "publisher": "sipgate GmbH",
-  "previous_version": "2.46.2",
+  "previous_version": "2.46.6",
   "homebrew_cask": "sipgate",
   "vendor_sha256": "de86ebfefe1264199374734152f380da14113e4e48c7fd852c7ff41cc561575d"
 }

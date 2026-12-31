@@ -11,7 +11,7 @@
   "sha": "13206f01848cc72b965d19f7ff93077053b34da128ca3336637c99cdcbf37ab1",
   "category": "Developer Tools",
   "publisher": "OpenCode",
-  "previous_version": "2.6.7",
+  "previous_version": "2.7.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "13206f01848cc72b965d19f7ff93077053b34da128ca3336637c99cdcbf37ab1",
