@@ -1595,7 +1595,7 @@ function Get-IntuneApps {
     # Pin every manifest before eligibility, holds or the per-run limit can hide a channel.
     $catalog = @{}
     $channels = @{}
-    # Append-only historical collisions, shared with assignment-source.mjs.
+    # Append-only historical collisions, shared with shared-bundles.mjs.
     $sharedBundles = @(
         'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
         'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
@@ -1725,13 +1725,14 @@ function Get-IntuneApps {
                 $intuneAppId = $null
                 $resolveSource = $CopyAssignments -eq $true -and !$UseExistingIntuneApp
                 if ($resolveSource -and $published.Count -eq 1) {
-                    if ($latestAppEntry.isAssigned -ne $false) { $intuneAppId = $latestAppEntry.id }
+                    # The assignment overview will read the only candidate directly.
+                    $intuneAppId = $latestAppEntry.id
                 }
                 elseif ($resolveSource -and $needsUpdate) {
                     try {
+                        # The inventory's isAssigned flag can lag a ring change.
                         $assigned = @($published | Where-Object {
-                            if ($_.isAssigned -is [bool]) { $_.isAssigned }
-                            else { @(Get-IntuneAppAssignments -AppId $_.id).Count -gt 0 }
+                            @(Get-IntuneAppAssignments -AppId $_.id).Count -gt 0
                         })
                     }
                     catch {

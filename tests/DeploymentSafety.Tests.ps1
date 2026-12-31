@@ -97,6 +97,8 @@ $inventoryFixture = @($old)
 if (@(Get-IntuneApp 6>$null).Count) { throw 'Processing-only app dispatched' }
 
 $CopyAssignments = $true
+function Get-IntuneAppAssignment { param($AppId) if ($AppId -eq 'assigned') { @{ id='group' } } }
+function Get-IntuneAppAssignments { param($AppId) Get-IntuneAppAssignment -AppId $AppId }
 $manifestFixture = @{
     standard = @{ name='Mozilla Firefox'; bundleId='org.mozilla.firefox'; version='162.0.2' }
     esr = @{ name='Mozilla Firefox ESR'; bundleId='org.mozilla.firefox'; version='153.9.0' }
@@ -177,10 +179,11 @@ foreach ($githubJsonUrls in @('copilot_for_xcode','github_copilot_for_xcode'),@(
 foreach ($githubJsonUrls in @('mozilla_firefox','mozilla_firefox_esr'),@('mozilla_firefox_esr','mozilla_firefox')) {
     $supportedApps = [pscustomobject]@{ first=$githubJsonUrls[0]; second=$githubJsonUrls[1] }
     $esrOld = @{ displayName='Mozilla Firefox ESR'; primaryBundleId='org.mozilla.firefox'
-        primaryBundleVersion='152'; publishingState='published'; id='assigned'; isAssigned=$true }
+        primaryBundleVersion='152'; publishingState='published'; id='assigned'; isAssigned=$false }
     $esrNew = $esrOld.Clone()
     $esrNew.primaryBundleVersion = '153'
-    $esrNew.isAssigned = $false
+    # The assignment collection has already moved but the inventory still points here.
+    $esrNew.isAssigned = $true
     $esrNew.id = 'latest'
     foreach ($inventoryFixture in @($esrOld,$esrNew),@($esrNew,$esrOld)) {
         foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {

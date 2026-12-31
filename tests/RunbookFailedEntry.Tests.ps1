@@ -504,9 +504,11 @@ try {
                 $service.apps.extra.id = 'extra'
                 $service.apps.extra.primaryBundleVersion = '153'
                 $service.assignments.extra = @()
+                if ($case -eq 'pairMultiple') { $service.assignments.extra = @(@{ id='other-ring' }) }
                 if ($case -notlike '*Unknown' -and $case -ne 'pairReadError') {
-                    $service.apps.old.isAssigned = $true
-                    $service.apps.extra.isAssigned = $case -in 'pairMultiple','pairNoCopy','pairInPlace'
+                    # Stale flags can mask a second ring or point at the wrong copy.
+                    $service.apps.old.isAssigned = $case -ne 'pair'
+                    $service.apps.extra.isAssigned = $case -in 'pair','pairNoCopy','pairInPlace'
                 }
                 if ($case -eq 'pairRenamedLatest') { $service.apps.extra.displayName = 'Corporate ESR' }
                 if ($case -in 'pairRenamed','pairDraft','pairOlderDraft') { $service.apps.old.displayName = 'Corporate ESR' }

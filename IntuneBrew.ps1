@@ -2551,7 +2551,7 @@ function Get-IntuneApp {
     $availableManifests = 0
     $catalog = @{}
     $channels = @{}
-    # Append-only historical collisions, shared with assignment-source.mjs.
+    # Append-only historical collisions, shared with shared-bundles.mjs.
     $sharedBundles = @(
         'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
         'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
@@ -2653,19 +2653,21 @@ function Get-IntuneApp {
                     Write-Warning "$formattedAppName automatic upload blocked until the unresolved entry is checked in Intune."
                 }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
+                $githubVersion = $appInfo.version
+                $needsUpdate = Test-NewerVersion $githubVersion $intuneVersion
+                # Graph's list can report stale isAssigned values after a ring
+                # change. Only select a transfer source from current assignments.
+                $resolveSource = $needsUpdate -and !$blocked -and !$DryRun -and !$UseExistingIntuneApp -and
+                    ($CopyAssignments -or $PreserveAssignments -or !$NonInteractive)
                 $assigned = @($published | Where-Object {
-                    if ($_.isAssigned -is [bool]) { $_.isAssigned }
-                    elseif ($published.Count -gt 1 -and !$DryRun -and ($CopyAssignments -or $PreserveAssignments -or !$NonInteractive)) {
+                    if ($resolveSource -and $published.Count -gt 1) {
                         @(Get-IntuneAppAssignment -AppId $_.id).Count -gt 0
                     }
+                    elseif ($_.isAssigned -is [bool]) { $_.isAssigned }
                 })
                 $intuneAppId = if ($assigned.Count -eq 1) { $assigned[0].id }
-                    elseif (!$assigned.Count -and $published.Count -eq 1 -and $null -eq $published[0].isAssigned) { $latestAppEntry.id }
+                    elseif ($published.Count -eq 1 -and ($resolveSource -or $null -eq $published[0].isAssigned)) { $latestAppEntry.id }
                 if ($assigned.Count -gt 1) { Write-Warning "$formattedAppName has multiple assigned copies. Assignments will be left unchanged." }
-                $githubVersion = $appInfo.version
-                
-                # Check if GitHub version is newer
-                $needsUpdate = Test-NewerVersion $githubVersion $intuneVersion
                 
                 if ($needsUpdate) {
                     # Improved version check output for updates
