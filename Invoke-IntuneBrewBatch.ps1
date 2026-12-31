@@ -65,6 +65,7 @@ $results = @($approved | ForEach-Object -Parallel {
     }
     $exitCode = 1
     $assignmentWarning = $false
+    $skippedApps = $false
     $process = $null
     try {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
@@ -96,6 +97,7 @@ $results = @($approved | ForEach-Object -Parallel {
             $line = $read.Result
             if ($null -eq $line) { break }
             if ($line -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+            if ($line -like '*Skipped unresolved apps: *') { $skippedApps = $true }
         }
         while (-not $discard.Wait(100)) { Assert-TenantDeadline }
         while (-not $process.WaitForExit(100)) { Assert-TenantDeadline }
@@ -117,7 +119,12 @@ $results = @($approved | ForEach-Object -Parallel {
     }
     [PSCustomObject]@{
         Tenant = $tenant.Name
-        Status = $(if ($exitCode -ne 0) { 'Failed' } elseif ($assignmentWarning) { 'Assignment warning' } else { 'Succeeded' })
+        Status = $(if ($exitCode -ne 0) { 'Failed' }
+            elseif ($skippedApps) { 'Incomplete' }
+            elseif ($assignmentWarning) { 'Assignment warning' }
+            else { 'Succeeded' })
+        SkippedApps = $skippedApps
+        AssignmentWarning = $assignmentWarning
         ExitCode = $exitCode
         DurationSeconds = [math]::Round(([DateTime]::UtcNow - $started).TotalSeconds, 1)
     }
@@ -126,6 +133,10 @@ $results = @($results | Sort-Object Tenant)
 @{ schemaVersion = 1; completedAt = [DateTime]::UtcNow.ToString('o'); tenants = $results } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $summaryFile
 $results | Format-Table Tenant, Status, ExitCode, DurationSeconds
+foreach ($result in $results) {
+    if ($result.SkippedApps) { Write-Warning "$($result.Tenant) skipped unresolved apps. Check discovery with this tenant's configuration." }
+    if ($result.AssignmentWarning) { Write-Warning "$($result.Tenant) has assignment warnings. Check the assignments in Intune." }
+}
 if ($results.Status -contains 'Failed') {
     Write-Warning 'Some tenants failed. Re-run IntuneBrew with the affected configuration to inspect its diagnostics.'
     exit 1

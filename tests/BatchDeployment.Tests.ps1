@@ -14,7 +14,7 @@ function Trace-Step($message) { [IO.File]::AppendAllText($trace, "$message`n") }
 try {
     Trace-Step 'started'
     if ($env:DOTNET_MultiCoreJitMinNumCpus -cne '65535') { throw 'Missing child startup workaround.' }
-    if (-not $NonInteractive -or $Upload.Count -ne 2) { Trace-Step 'invalid arguments, exit 4'; exit 4 }
+    if (-not $NonInteractive -or (!$UpdateAll -and $Upload.Count -ne 2)) { Trace-Step 'invalid arguments, exit 4'; exit 4 }
     if ((Split-Path (Get-Location) -Leaf) -notlike 'IntuneBrewBatch-*') { Trace-Step 'invalid directory, exit 5'; exit 5 }
     $config = Get-Content $ConfigFile -Raw | ConvertFrom-Json
     Trace-Step 'config read'
@@ -34,6 +34,9 @@ try {
     Trace-Step 'lock created'
     Start-Sleep -Milliseconds 100
     Write-Output 'sensitive child output must not be aggregated'
+    if ($UpdateAll) {
+        Write-Warning 'Skipped unresolved apps: sensitive child details.'
+    }
     if ($ConfigFile -like '*tenant 3.json') {
         [Console]::Out.WriteLine('sensitive child' * 65536)
         [Console]::Error.WriteLine('sensitive child' * 65536)
@@ -113,6 +116,24 @@ exit ($codes | Measure-Object -Maximum).Maximum
     if ((Get-Content $summary -Raw) -match 'sensitive child|test-only') { throw 'Private child output leaked into summary.' }
     if ($output -notmatch 'Tenant 3\s+Assignment warning') { throw 'Missing assignment warning in table.' }
     if (($result.tenants | Where-Object Tenant -eq 'Tenant 2').ExitCode -ne 7) { throw 'Child failure code was lost.' }
+    $report = & (Get-Process -Id $PID).Path -NoProfile -File $batch -TenantManifest $manifest -UpdateAll -IntuneBrewPath $stub -SummaryPath $summary 2>&1 | Out-String
+    $batchExit = $LASTEXITCODE
+    $json = Get-Content $summary -Raw
+    $rows = ($json | ConvertFrom-Json).tenants
+    if ($batchExit -ne 1 -or $rows.Count -ne 3 -or ($rows.Status -join ',') -ne 'Incomplete,Failed,Incomplete' -or
+        ($rows.ExitCode -join ',') -ne '0,7,0' -or @($rows | Where-Object SkippedApps).Count -ne 3 -or
+        $rows[0].AssignmentWarning -or !$rows[2].AssignmentWarning) {
+        throw 'Skipped apps must remain visible alongside assignment warnings and failures.'
+    }
+    if ($report -notmatch 'Tenant 1\s+Incomplete' -or $report -notmatch 'Tenant 3.*assignment warning' -or
+        ($report + $json) -match 'sensitive child|test-only') {
+        throw 'The batch hid a warning or exposed private tenant output.'
+    }
+    @{ tenants = @($tenants[0]) } | ConvertTo-Json -Depth 4 | Set-Content $manifest
+    & (Get-Process -Id $PID).Path -NoProfile -File $batch -TenantManifest $manifest -UpdateAll -IntuneBrewPath $stub -SummaryPath $summary *> $null
+    if ($LASTEXITCODE -ne 0 -or (Get-Content $summary -Raw | ConvertFrom-Json).tenants[0].Status -ne 'Incomplete') {
+        throw 'Skipped apps alone must not fail the batch or count as a complete scan.'
+    }
     $config = Get-Content (Join-Path $root 'tenant 2.json') -Raw | ConvertFrom-Json
     $config.testExitCode = 0
     $config | ConvertTo-Json | Set-Content (Join-Path $root 'tenant 2.json')
