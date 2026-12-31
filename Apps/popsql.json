@@ -2,21 +2,16 @@
   "name": "PopSQL",
   "description": "Collaborative SQL editor",
   "version": "1.0.135",
-  "url": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
-  "vendor_url": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/378a62325d8436dc486d5a0c6b183f8e5250be965c3189e4b6891dd9442bebc9/popsql_1.0.135.pkg",
+  "vendor_url": "https://get.popsql.com/download/dmg_arm64",
   "bundleId": "org.electron.popsql",
   "homepage": "https://popsql.com/",
   "homebrew_cask": "popsql",
-  "fileName": "PopSQL-1.0.135-arm64.dmg",
-  "sha": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
+  "fileName": "popsql_1.0.135.pkg",
   "category": "Developer Tools",
   "publisher": "PopSQL",
   "previous_version": "1.0.135",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
-    "url": "https://popsql-releases.s3.amazonaws.com/mac/PopSQL-1.0.135-arm64.dmg",
-    "appName": "PopSQL.app",
-    "bundleId": "org.electron.popsql"
-  }
+  "type": "app",
+  "vendor_sha256": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
+  "sha": "378a62325d8436dc486d5a0c6b183f8e5250be965c3189e4b6891dd9442bebc9"
 }

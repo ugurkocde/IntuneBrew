@@ -11,7 +11,7 @@
   "sha": "56d78401e2d257be20d8d635e45752a583c02fa08e68397c5436a984d290aba6",
   "category": "Developer Tools",
   "publisher": "Sindre Sorhus",
-  "previous_version": "0.0.79",
+  "previous_version": "0.0.80",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "56d78401e2d257be20d8d635e45752a583c02fa08e68397c5436a984d290aba6",

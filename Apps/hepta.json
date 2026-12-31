@@ -11,7 +11,7 @@
   "sha": "1dde234aa2d36aa21c9f962c3282b41e6dd7481b660635bd96fe6324a1baaf55",
   "category": "Productivity",
   "publisher": "Heptabase",
-  "previous_version": "1.120.2",
+  "previous_version": "1.120.3",
   "homebrew_cask": "heptabase",
   "vendor_sha256": "2fcef8f61d5f6bac06a77a772890e475f8cb94baa51879e9aadf33ad593d9351"
 }

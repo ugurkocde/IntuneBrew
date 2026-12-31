@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -721,41 +721,15 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-31T00:44:34.146032Z*
+*Last checked: 2026-12-31T08:04:43.679063Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| altserver | 1.8.7 | 1.8.8 |
-| amie | 261223.1.0 | 261230.3.0 |
-| bettertouchtool | 6.1265 | 6.1267 |
-| claude | 20.3155.1 | 20.10192.1 |
-| deckset | 2.1.1 | 2.1.2 |
-| devknife | 1.20.0 | 1.21.0 |
-| electron cash | 4.4.6 | 4.4.7 |
-| enclave | 2026.12.20 | 2026.12.30 |
-| hepta | 1.120.2 | 1.120.3 |
-| kiro | 1.7.76 | 1.7.115 |
-| krisp | 3.21.4 | 3.22.6 |
-| macpacker | 1.4.0 | 1.5.0 |
-| magnific desktop | 2.0.9 | 2.0.10 |
-| markdown preview | 0.0.79 | 0.0.80 |
-| milanote | 3.18.161 | 3.18.163 |
-| motrix | 2.7.2 | 2.7.3 |
-| obs | 33.0.3 | 33.1.0 |
-| one switch | 2.1 | 2.2.1 |
-| paseo | 0.23.0 | 0.23.2 |
-| pitch | 2.159.0-stable.5 | 2.160.0-stable.1 |
-| pritunl | 1.4.4823.50 | 1.4.4856.96 |
-| qoder | 0.6.12 | 0.6.13 |
-| readest | 0.12.26 | 0.12.36 |
-| sabnzbd | 5.2.0 | 5.2.1 |
-| simpledemviewer | 8.7.1 | 8.7.2 |
-| tuple | 4.0.10 | 4.0.11 |
-| unsloth desktop | 0.1.943-beta | 0.1.944-beta |
-| vivaldi | 8.3.4191.64 | 8.3.4191.69 |
-| zotero | 11.0 | 11.0.1 |
+| kiro | 1.7.115 | 1.7.124 |
+| openwork | 0.18.84 | 0.18.85 |
 
 15 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
@@ -1233,7 +1207,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/keycastr.png' width='32' height='32'> KeyCastr | 0.11.1 |
 | <img src='Logos/keyclu.png' width='32' height='32'> KeyClu | 0.33 |
 | <img src='Logos/keystore_explorer.png' width='32' height='32'> KeyStore Explorer | 5.7.1 |
-| <img src='Logos/kiro.png' width='32' height='32'> kiro | 1.7.115 |
+| <img src='Logos/kiro.png' width='32' height='32'> kiro | 1.7.124 |
 | <img src='Logos/kitty.png' width='32' height='32'> kitty | 0.51.1 |
 | <img src='Logos/klokki.png' width='32' height='32'> Klokki | 1.3.7 |
 | <img src='Logos/knockknock.png' width='32' height='32'> KnockKnock | 4.1.0 |
@@ -1442,7 +1416,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/openrefine.png' width='32' height='32'> OpenRefine | 3.10.1 |
 | <img src='Logos/openvpn_connect_client.png' width='32' height='32'> OpenVPN Connect client | 3.9.2 |
 | <img src='Logos/openwhispr.png' width='32' height='32'> OpenWhispr | 1.12.8 |
-| <img src='Logos/openwork.png' width='32' height='32'> OpenWork | 0.18.84 |
+| <img src='Logos/openwork.png' width='32' height='32'> OpenWork | 0.18.85 |
 | <img src='Logos/opera.png' width='32' height='32'> Opera | 142.0 |
 | <img src='Logos/opera_gx.png' width='32' height='32'> Opera GX | 142.0 |
 | <img src='Logos/optimus_player.png' width='32' height='32'> Optimus Player | 1.5 |

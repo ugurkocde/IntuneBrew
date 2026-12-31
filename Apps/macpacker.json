@@ -11,7 +11,7 @@
   "sha": "b2442ebca4aa8501abb584812460cbf61c8a654fbd2d1baae77af8fdaa94caab",
   "category": "Utilities",
   "publisher": "MacPacker",
-  "previous_version": "1.4.0",
+  "previous_version": "1.5.0",
   "homebrew_cask": "macpacker",
   "vendor_sha256": "948d13c4cf927315754d0f9c0d75ce30480318780f23fa61a4dac0749980522b"
 }

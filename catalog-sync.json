@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-31T00:44:34.146032Z",
-  "lastFullSyncAt": "2026-12-31T00:44:34.146032Z",
+  "lastPublishedAt": "2026-12-31T08:04:43.679063Z",
+  "lastFullSyncAt": "2026-12-31T08:04:43.679063Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -67,7 +67,7 @@
     }
   ],
   "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52869696099",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52926359134",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -1456,8 +1456,8 @@
         "date": "2026-12-24T00:48:32.579046Z"
       },
       "kiro": {
-        "sha": "420d8ceb42301169fe513532a595f16c47e256cfd82d7ba86f703de5f99a84a8",
-        "date": "2026-12-31T00:22:40.464783Z"
+        "sha": "315889a0ec5709cfded40efbfa416533de25b68331e67ac2a3fd16bc0975ecc8",
+        "date": "2026-12-31T07:50:58.356929Z"
       },
       "kitty": {
         "sha": "7a1c492103d7e5ff825351bdda1833bdf6f95d33da9e1ae22e52f61cc5ec013e",
@@ -1912,8 +1912,8 @@
         "date": "2026-12-27T00:37:16.241735Z"
       },
       "openwork": {
-        "sha": "d2ae1f619152ed7b09488311ced15c903425484d1e35eba042a7c2237c96c22a",
-        "date": "2026-12-30T00:24:50.690287Z"
+        "sha": "71200163f86aef85fdd6acc0be22e93af8b2f0d923d55640f0a99338c4c0db8d",
+        "date": "2026-12-31T07:51:45.673885Z"
       },
       "opera": {
         "sha": "041df96fb7b9632e03d8cdd4ed615062e1180f03ec7de33295c2c123b98dd25b",
@@ -2026,10 +2026,6 @@
       "podman-desktop": {
         "sha": "ac35c0adf00c526852a6a5dfe4838eaad5b3413262452dbb31b6dededa5cf596",
         "date": "2026-12-28T00:37:34.628642Z"
-      },
-      "popsql": {
-        "sha": "2a1e9af94cb191b80771c8bbb1952a85b628402fd6e783d91b2231d48236ae00",
-        "date": "2026-12-28T00:37:39.464470Z"
       },
       "postico": {
         "sha": "8843d9cf44201004adc3f5bc05d85ae60741bc5978afe53520922205e4066995",
@@ -2601,7 +2597,7 @@
       }
     },
     "lastSwept": "vanilla",
-    "verifiedCount": 57,
+    "verifiedCount": 4,
     "deferredCount": 0
   }
 }

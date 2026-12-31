@@ -12,7 +12,7 @@
   "changelog": "https://github.com/obsproject/obs-studio/releases",
   "category": "Media",
   "publisher": "OBS Project",
-  "previous_version": "33.0.3",
+  "previous_version": "33.1.0",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2",

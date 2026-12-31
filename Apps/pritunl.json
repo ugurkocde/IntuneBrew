@@ -11,7 +11,7 @@
   "sha": "530d11dfda52d45ea89edce807371999ebecfbac53f42f0df5a948ea18e4a064",
   "category": "Security",
   "publisher": "Pritunl, Inc.",
-  "previous_version": "1.4.4823.50",
+  "previous_version": "1.4.4856.96",
   "homebrew_cask": "pritunl",
   "vendor_sha256": "d49ef2e0dd17c150a4c587e7fb8d1b0ac8a98b97ab8f89aa4950be4c01b1f2e6"
 }
