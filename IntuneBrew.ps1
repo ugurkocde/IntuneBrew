@@ -2539,6 +2539,9 @@ function Write-CveUpdateImpact {
 
 # Retrieves and compares app versions between Intune and GitHub
 function Get-IntuneApp {
+    param($CatalogTimer = [Diagnostics.Stopwatch]::StartNew())
+    $limitDiscovery = $UpdateAll -and !$Upload -and !$BulkUpload
+    $limitReached = $false
     $intuneApps = @()
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
@@ -2567,7 +2570,16 @@ function Get-IntuneApp {
         
         $appInfo = $null
         if (Test-ValidUrl $jsonUrl) {
-            if (!$catalog.ContainsKey($jsonUrl)) { $catalog[$jsonUrl] = Get-GitHubAppInfo $jsonUrl }
+            if (!$catalog.ContainsKey($jsonUrl)) {
+                # Keep processing already inspected manifests, including those
+                # fetched by the channel index, but bound new UpdateAll lookups.
+                if ($limitDiscovery -and $CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+                    $limitReached = $true
+                    $complete = $false
+                    continue
+                }
+                $catalog[$jsonUrl] = Get-GitHubAppInfo $jsonUrl
+            }
             $appInfo = $catalog[$jsonUrl]
         }
         if ([string]::IsNullOrWhiteSpace($appInfo.name) -or [string]::IsNullOrWhiteSpace($appInfo.version)) {
@@ -2599,7 +2611,14 @@ function Get-IntuneApp {
                     # cannot establish that an identifier belongs to only one channel.
                     foreach ($url in $supportedApps.PSObject.Properties.Value) {
                         if (!(Test-ValidUrl $url)) { $complete = $false; continue }
-                        if (!$catalog.ContainsKey($url)) { $catalog[$url] = Get-GitHubAppInfo $url }
+                        if (!$catalog.ContainsKey($url)) {
+                            if ($limitDiscovery -and $CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+                                $limitReached = $true
+                                $complete = $false
+                                break
+                            }
+                            $catalog[$url] = Get-GitHubAppInfo $url
+                        }
                         $entry = $catalog[$url]
                         if ([string]::IsNullOrWhiteSpace($entry.name) -or [string]::IsNullOrWhiteSpace($entry.version)) { $complete = $false; continue }
                         $catalogNames[$entry.name] = $true
@@ -2749,6 +2768,9 @@ function Get-IntuneApp {
 
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host ""  # Add extra blank line for better separation
+    if ($limitReached) {
+        $script:unresolvedApps += 'catalog discovery reached 15 minutes, run again to check remaining entries'
+    }
     if ($UpdateAll -and !$availableManifests) {
         throw "No app metadata available. $($script:unresolvedApps -join ', ')"
     }

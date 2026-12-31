@@ -246,3 +246,35 @@ foreach ($bundle in 'org.mozilla.firefox','com.microsoft.autoupdate2','com.ablet
     }
 }
 Write-Host 'Corrected identities, historical collisions and incomplete catalogs passed.'
+
+
+# Both the outer loop and the lazy channel index must honor the same deadline.
+$githubJsonUrls = @('reader','cached','late')
+$supportedApps = [pscustomobject]@{ reader='reader'; cached='cached'; late='late' }
+$manifestFixture = @{
+    reader=@{ name='Reader'; version='2'; bundleId='test.reader' }
+    cached=@{ name='Cached'; version='2'; bundleId='test.cached' }
+    late=@{ name='Late'; version='2'; bundleId='test.late' }
+}
+$cached = @{ displayName='Cached'; primaryBundleId='test.cached'; primaryBundleVersion='1'
+    publishingState='published'; isAssigned=$true; id='cached' }
+$reader = $cached.Clone()
+$reader.primaryBundleId='test.reader'
+$reader.id='reader'
+$inventoryFixture = @($reader,$cached)
+function Get-GitHubAppInfo {
+    $script:reads += $args[0]
+    if ($args[0] -eq 'cached') { $clock.Elapsed = [TimeSpan]::FromMinutes(15) }
+    $manifestFixture[$args[0]]
+}
+foreach ($display in 'Reader','Company Reader') {
+    $reader.displayName=$display
+    $clock = @{ Elapsed = [TimeSpan]::FromMinutes(14) }
+    $script:reads = @()
+    $rows = @(Get-IntuneApp -CatalogTimer $clock 6>$null)
+    $expected = if ($display -eq 'Reader') { 'reader,cached' } else { 'cached' }
+    if (($script:reads -join ',') -ne 'reader,cached' -or ($rows.LatestAppId -join ',') -ne $expected -or
+        @($script:unresolvedApps -match '15 minutes').Count -ne 1) {
+        throw "Unexpected timed discovery for $display"
+    }
+}

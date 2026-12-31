@@ -77,3 +77,18 @@ $apps = @(Get-IntuneApps -CatalogTimer $timer | Where-Object { $_ -isnot [string
 if ($apps.Count -or !($script:unpublishedWarnings -match 'Ambiguous bundle ID')) {
     throw 'The deadline allowed a renamed match in an incomplete catalog.'
 }
+
+# A shared inventory failure is one failed read, regardless of catalog size.
+$script:inventoryReads = 0
+function Get-AllMacOsApps {
+    $script:inventoryReads++
+    $failure = [Exception]::new('Access denied')
+    $failure | Add-Member NoteProperty Response @{ StatusCode = 403 }
+    throw $failure
+}
+$script:unpublishedWarnings = @()
+$apps = @(Get-IntuneApps | Where-Object { $_ -isnot [string] })
+if ($apps.Count -or $script:inventoryReads -ne 1 -or $script:unpublishedWarnings.Count -ne 1 -or
+    $script:unpublishedWarnings[0] -notlike '*inventory*HTTP 403*Skipping all*') {
+    throw 'Inventory failure was retried or its cause was hidden.'
+}

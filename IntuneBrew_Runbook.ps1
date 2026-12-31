@@ -1634,9 +1634,14 @@ function Get-IntuneApps {
             continue
         }
         $manifest = Get-GitHubAppInfo $url
-        if (!$manifest.name) {
+        if (!$manifest) {
             $complete = $false
             $script:unpublishedWarnings += "[$currentApp/$totalApps] Failed to fetch app info for $url. Skipping."
+            continue
+        }
+        if ([string]::IsNullOrWhiteSpace($manifest.name) -or [string]::IsNullOrWhiteSpace($manifest.version)) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Missing name or version in $url. Skipping."
             continue
         }
         $catalog[$url] = $manifest
@@ -1645,6 +1650,19 @@ function Get-IntuneApps {
     }
 
     Write-Log "Checking app versions in Intune..."
+    if (!$catalog.Count) { return $intuneApps }
+    # The inventory is shared. A failed read must not be retried for every
+    # manifest or treated as an empty inventory.
+    try {
+        $inventory = @(Get-AllMacOsApps)
+    }
+    catch {
+        $status = $_.Exception.Response.StatusCode
+        if (!$status) { $status = $_.Exception.ResponseStatusCode }
+        $cause = if ($status) { "HTTP $([int]$status)" } else { $_.Exception.Message }
+        $script:unpublishedWarnings += "Unable to read the Intune app inventory ($cause). Skipping all app checks."
+        return $intuneApps
+    }
     $totalApps = $catalog.Count
     $currentApp = 0
     foreach ($jsonUrl in $catalog.Keys) {
@@ -1657,7 +1675,6 @@ function Get-IntuneApps {
         $escapedName = $appName.Replace("'", "''")
 
         try {
-            $inventory = @(Get-AllMacOsApps)
             $named = @($inventory | Where-Object displayName -eq $appName)
             $bundleMatches = @()
             if ($appInfo.bundleId) {
@@ -1799,7 +1816,7 @@ function Get-IntuneApps {
             }
         }
         catch {
-            $script:unpublishedWarnings += "Error fetching Intune app info for '$appName'. Skipping this app."
+            $script:unpublishedWarnings += "Error fetching Intune app info for '$appName'. Skipping this app. $($_.Exception.Message)"
         }
     }
 

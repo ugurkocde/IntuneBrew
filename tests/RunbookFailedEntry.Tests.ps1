@@ -44,6 +44,8 @@ $worker = {
         $name = $args[0]
         $service.reads += $name
         if ($name -eq 'Unavailable') { return $null }
+        if ($name -eq 'Incomplete') { return @{ name = 'Fixture'; bundleId = 'test.fixture' } }
+        if ($name -eq 'Blank') { return @{ name = '  '; version = '2'; bundleId = 'test.fixture' } }
         $version = if ($name -eq $service.other) { $service.otherVersion } else { $service.version }
         $bundle = if ($name -eq 'Second') { 'test.second' } else { 'test.fixture' }
         @{ name = $name; version = $version; bundleId = $bundle; fileName = 'fixture.dmg'; url = $name }
@@ -465,10 +467,11 @@ try {
             }
         }
         elseif ($case -eq 'missingManifest') {
-            $service.catalog = [ordered]@{ missing = 'Unavailable'; malformed = 'Invalid' }
+            $service.catalog = [ordered]@{ missing = 'Unavailable'; malformed = 'Invalid'; incomplete = 'Incomplete'; blank = 'Blank' }
             $log = Invoke-Fixture
             Check (!$service.writes.Count -and $log -match 'Apps skipped during discovery:' -and
                 $log -match 'Failed to fetch app info for Unavailable' -and $log -match 'Invalid URL format' -and
+                $log -match 'Missing name or version in Incomplete' -and $log -match 'Missing name or version in Blank' -and
                 $log -notmatch 'No updates available|All operations completed successfully') 'missing manifest summary'
             Add-SecondApp
             $log = Invoke-Fixture
