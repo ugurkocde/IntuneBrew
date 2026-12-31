@@ -66,7 +66,7 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1053,
+  "appCount": 1051,
   "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52926359134",
   "withdrawnApps": [
     {
@@ -132,6 +132,10 @@
     {
       "app": "android_studio",
       "name": "Android Studio"
+    },
+    {
+      "app": "appgate_sdp_client_for_macos",
+      "name": "AppGate SDP Client for macOS"
     },
     {
       "app": "axure_rp",
@@ -376,6 +380,10 @@
     {
       "app": "orka_cli",
       "name": "Orka CLI"
+    },
+    {
+      "app": "oversight",
+      "name": "OverSight"
     },
     {
       "app": "packages",

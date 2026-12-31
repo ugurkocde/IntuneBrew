@@ -4,7 +4,7 @@
   "version": "0.2.2",
   "url": "https://intunebrew.blob.core.windows.net/pkg/locationsimulator_0.2.2.pkg",
   "vendor_url": "https://github.com/Schlaubischlump/LocationSimulator/releases/download/v0.2.2/LocationSimulator.app.zip",
-  "bundleId": "com.schlaubi.LocationSimulator",
+  "bundleId": "de.davidklopp.locationsimulator",
   "homepage": "https://github.com/Schlaubischlump/LocationSimulator",
   "fileName": "locationsimulator_0.2.2.pkg",
   "type": "app",
@@ -13,5 +13,13 @@
   "publisher": "Schlaubischlump",
   "previous_version": "0.2.2",
   "homebrew_cask": "locationsimulator",
-  "vendor_sha256": "867941213a23e23c22a3e868e0fa5fec443d1e597e912eca8a1e97f68e7dbb08"
+  "vendor_sha256": "867941213a23e23c22a3e868e0fa5fec443d1e597e912eca8a1e97f68e7dbb08",
+  "bundleIdEvidence": {
+    "appName": "LocationSimulator.app",
+    "installPath": "/Applications/LocationSimulator.app",
+    "bundleId": "de.davidklopp.locationsimulator",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/locationsimulator_0.2.2.pkg",
+    "artifactSha256": "6e288abc60701e6edb70f55973c6fe7f8f35c9ede609050d60dac6ba8a476e74"
+  }
 }

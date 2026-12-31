@@ -4,7 +4,7 @@
   "version": "3.2.1",
   "url": "https://intunebrew.blob.core.windows.net/pkg/overflow_3.2.1.pkg",
   "vendor_url": "https://stunt.s3.amazonaws.com/overflow_3.2.1.zip",
-  "bundleId": "io.overflow.mac.app",
+  "bundleId": "com.stuntsoftware.Overflow3",
   "homepage": "https://stuntsoftware.com/overflow/",
   "fileName": "overflow_3.2.1.pkg",
   "type": "app",
@@ -13,5 +13,13 @@
   "category": "Productivity",
   "publisher": "Stunt Software",
   "homebrew_cask": "overflow",
-  "vendor_sha256": "61c40e5d497a0f0e26dfb4062fbb958cbb9a0ea7895a7fcff64edca3e265f034"
+  "vendor_sha256": "61c40e5d497a0f0e26dfb4062fbb958cbb9a0ea7895a7fcff64edca3e265f034",
+  "bundleIdEvidence": {
+    "appName": "Overflow 3.app",
+    "installPath": "/Applications/Overflow 3.app",
+    "bundleId": "com.stuntsoftware.Overflow3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/overflow_3.2.1.pkg",
+    "artifactSha256": "ffc26e025f0b63a2773600bd6ee71b5a266628c2ab4e266c3b25cf834c402378"
+  }
 }

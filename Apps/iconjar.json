@@ -4,7 +4,7 @@
   "version": "2.11.4",
   "url": "https://intunebrew.blob.core.windows.net/pkg/iconjar_2.11.4.pkg",
   "vendor_url": "https://geticonjar.com/releases/IconJar.app.50604.zip",
-  "bundleId": "com.iconjar.iconjar",
+  "bundleId": "com.iconjar.iconjar2",
   "homepage": "https://geticonjar.com/",
   "fileName": "iconjar_2.11.4.pkg",
   "type": "app",
@@ -13,5 +13,13 @@
   "category": "Design",
   "publisher": "IconJar",
   "homebrew_cask": "iconjar",
-  "vendor_sha256": "ee4b02ded14fb84e0d75ac7314f5336401f12f924d1b67410d7a541dc328d8df"
+  "vendor_sha256": "ee4b02ded14fb84e0d75ac7314f5336401f12f924d1b67410d7a541dc328d8df",
+  "bundleIdEvidence": {
+    "appName": "IconJar.app",
+    "installPath": "/Applications/IconJar.app",
+    "bundleId": "com.iconjar.iconjar2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/iconjar_2.11.4.pkg",
+    "artifactSha256": "1c76b2e4887af40b8798881e94af8172e2a28227d6241e53dd8acc788a40edfb"
+  }
 }

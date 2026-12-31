@@ -782,10 +782,14 @@
       "name": "Carbon Copy Cloner"
     },
     "castr": {
-      "last_checked": "2026-01-17T08:37:42.061Z",
-      "bundle_id": "io.castr.app",
+      "last_checked": "2026-12-31T14:35:02.972Z",
+      "bundle_id": "com.todesktop.210610elr9v3cm6",
+      "previous_bundle_id": "io.castr.app",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "castr"
     },
     "charles": {
@@ -963,10 +967,14 @@
       "name": "Cool Retro Term"
     },
     "copilot_for_xcode": {
-      "last_checked": "2026-01-15T13:30:06.596Z",
-      "bundle_id": "com.github.CopilotForXcode",
+      "last_checked": "2026-12-31T14:35:02.973Z",
+      "bundle_id": "com.intii.CopilotForXcode",
+      "previous_bundle_id": "com.github.CopilotForXcode",
       "status": "verified",
-      "source": "api",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Copilot for Xcode"
     },
     "copyclip": {
@@ -3487,11 +3495,14 @@
       "name": "GraphQL Playground"
     },
     "grids": {
-      "last_checked": "2026-01-16T13:47:20.894Z",
-      "bundle_id": "com.thinktimecreations.GridsLite",
-      "previous_bundle_id": "com.thinktimecreations.Grids",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-31T14:42:10.863Z",
+      "bundle_id": "com.thinktimecreations.Grids",
+      "previous_bundle_id": "com.thinktimecreations.GridsLite",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Grids"
     },
     "guilded": {
@@ -3710,10 +3721,14 @@
       "name": "Icon Composer"
     },
     "iconjar": {
-      "last_checked": "2026-01-17T00:35:19.737Z",
-      "bundle_id": "com.iconjar.iconjar",
+      "last_checked": "2026-12-31T14:17:28.709Z",
+      "bundle_id": "com.iconjar.iconjar2",
+      "previous_bundle_id": "com.iconjar.iconjar",
       "status": "verified",
-      "source": "api",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "IconJar"
     },
     "iconset": {
@@ -4317,10 +4332,14 @@
       "name": "LocalSend"
     },
     "locationsimulator": {
-      "last_checked": "2026-01-17T08:37:42.121Z",
-      "bundle_id": "com.schlaubi.LocationSimulator",
+      "last_checked": "2026-12-31T14:40:51.618Z",
+      "bundle_id": "de.davidklopp.locationsimulator",
+      "previous_bundle_id": "com.schlaubi.LocationSimulator",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "LocationSimulator"
     },
     "logitech_g_hub": {
@@ -4632,10 +4651,14 @@
       "name": "Mattermost"
     },
     "medis": {
-      "last_checked": "2026-01-17T08:37:42.128Z",
-      "bundle_id": "li.zihua.medis",
+      "last_checked": "2026-12-31T14:41:22.362Z",
+      "bundle_id": "li.zihua.medis2",
+      "previous_bundle_id": "li.zihua.medis",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Medis"
     },
     "meetingbar": {
@@ -4695,10 +4718,14 @@
       "name": "Memory Cleaner"
     },
     "memory_tracker_by_timely": {
-      "last_checked": "2026-01-17T08:37:42.129Z",
-      "bundle_id": "com.timelyapp.memory",
+      "last_checked": "2026-12-31T14:44:40.062Z",
+      "bundle_id": "com.timeapp.devlpmp.Timely-Mac-Tracker",
+      "previous_bundle_id": "com.timelyapp.memory",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Memory Tracker by Timely"
     },
     "mendeley_reference_manager": {
@@ -5360,10 +5387,14 @@
       "name": "Notesnook"
     },
     "notesollama": {
-      "last_checked": "2026-01-17T10:34:29.123Z",
-      "bundle_id": "com.notesollama.NotesOllama",
+      "last_checked": "2026-12-31T14:17:28.528Z",
+      "bundle_id": "app.smallest.NotesOllama",
+      "previous_bundle_id": "com.notesollama.NotesOllama",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "NotesOllama"
     },
     "notion": {
@@ -5744,10 +5775,14 @@
       "name": "outset"
     },
     "overflow": {
-      "last_checked": "2026-01-17T08:37:42.149Z",
-      "bundle_id": "io.overflow.mac.app",
+      "last_checked": "2026-12-31T14:44:40.061Z",
+      "bundle_id": "com.stuntsoftware.Overflow3",
+      "previous_bundle_id": "io.overflow.mac.app",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Overflow"
     },
     "oversight": {
@@ -7389,10 +7424,14 @@
       "name": "Stellarium"
     },
     "stillcolor": {
-      "last_checked": "2026-01-17T08:37:42.179Z",
-      "bundle_id": "com.nicola.StillColor",
+      "last_checked": "2026-12-31T14:17:28.470Z",
+      "bundle_id": "com.makkuk.Stillcolor",
+      "previous_bundle_id": "com.nicola.StillColor",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Stillcolor"
     },
     "stoplight_studio": {
@@ -8535,10 +8574,14 @@
       "name": "Wondershare Filmora"
     },
     "wordservice": {
-      "last_checked": "2026-01-17T08:38:03.496Z",
-      "bundle_id": "com.devon-technologies.osx.WordService",
+      "last_checked": "2026-12-31T14:17:28.546Z",
+      "bundle_id": "org.grunenberg.WordService",
+      "previous_bundle_id": "com.devon-technologies.osx.WordService",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "WordService"
     },
     "workflowy": {
@@ -8916,13 +8959,13 @@
       "name": "WinZip"
     },
     "battery": {
-      "last_checked": "2026-03-30T20:06:40.016Z",
-      "bundle_id": "cn.better365.Battery",
-      "previous_bundle_id": null,
-      "status": "updated",
-      "source": "mac_app_store",
+      "last_checked": "2026-12-31T14:17:28.457Z",
+      "bundle_id": "co.palokaj.battery",
+      "previous_bundle_id": "cn.better365.Battery",
+      "status": "verified",
+      "source": "pkgutil",
       "methods_tried": [
-        "mac_app_store"
+        "pkgutil"
       ],
       "name": "Battery"
     },

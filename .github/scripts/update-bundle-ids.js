@@ -28,6 +28,18 @@ const TEMP_DIR = path.join(__dirname, '../temp');
 const REVIEWED_PKG_APPS = new Set([
   'acronis_true_image',
   'adobe_acrobat_reader',
+  'battery',
+  'stillcolor',
+  'notesollama',
+  'wordservice',
+  'castr',
+  'copilot_for_xcode',
+  'locationsimulator',
+  'medis',
+  'grids',
+  'overflow',
+  'memory_tracker_by_timely',
+  'iconjar',
   'blurscreen',
   'dingtalk',
   'gpg_suite',
@@ -59,26 +71,21 @@ function isValidBundleId(bundleId) {
 }
 
 function loadOverrides() {
-  try {
-    if (fs.existsSync(OVERRIDES_FILE)) {
-      const data = JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'));
-      return data.overrides || {};
-    }
-  } catch (error) {
-    console.error('Error loading overrides:', error.message);
-  }
-  return {};
+  const { overrides } = JSON.parse(fs.readFileSync(OVERRIDES_FILE, 'utf8'));
+  if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)
+      || !Object.values(overrides).every(isValidBundleId)) throw new Error('Invalid overrides');
+  return overrides;
 }
 
 function loadCache() {
-  try {
-    if (fs.existsSync(CACHE_FILE)) {
-      return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
-    }
-  } catch (error) {
-    console.error('Error loading cache:', error.message);
+  if (!fs.existsSync(CACHE_FILE)) {
+    return { version: 1, description: 'Bundle ID verification cache', last_full_scan: null, apps: {} };
   }
-  return { version: 1, description: 'Bundle ID verification cache', last_full_scan: null, apps: {} };
+  const cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8'));
+  if (!cache.apps || typeof cache.apps !== 'object' || Array.isArray(cache.apps)) {
+    throw new Error('Invalid bundle ID cache');
+  }
+  return cache;
 }
 
 function saveCache(cache) {
@@ -723,6 +730,7 @@ async function processApps() {
   let unknown = 0;
   let fromOverride = 0;
   const unknownApps = [];
+  const changed = [];
   const methodStats = {};
 
   for (const file of files) {
@@ -737,6 +745,15 @@ async function processApps() {
     try {
       const content = fs.readFileSync(filePath, 'utf8');
       const appData = JSON.parse(content);
+
+      // Package detection belongs to the macOS builder, including legacy
+      // packages without evidence. Name searches cannot verify a payload.
+      if (['app', 'pkg_in_pkg', 'pkg_in_dmg'].includes(appData.type)
+          || appData.url?.startsWith('https://intunebrew.blob.core.windows.net/pkg/')
+          || appData.bundleIdEvidence) {
+        skipped++;
+        continue;
+      }
 
       // Check if we need to verify this app
       const checkResult = needsCheck(cache, appKey, appData.bundleId, forceRecheck);
@@ -822,6 +839,7 @@ async function processApps() {
 
         appData.bundleId = newBundleId;
         fs.writeFileSync(filePath, JSON.stringify(appData, null, 2) + '\n');
+        changed.push(file);
         updated++;
 
         cache.apps[appKey] = {
@@ -864,6 +882,8 @@ async function processApps() {
     // Ignore cleanup errors
   }
 
+  if (errors) throw new Error(`Failed to process ${errors} app files`);
+
   // Update cache timestamp
   cache.last_full_scan = new Date().toISOString();
   saveCache(cache);
@@ -894,6 +914,14 @@ async function processApps() {
   const unknownAppsFile = path.join(__dirname, '../data/unknown-apps.json');
   fs.writeFileSync(unknownAppsFile, JSON.stringify(unknownApps, null, 2) + '\n');
   console.log(`\nUnknown apps written to: ${unknownAppsFile}`);
+  if (process.env.BUNDLE_RESULT) {
+    fs.writeFileSync(process.env.BUNDLE_RESULT, JSON.stringify({
+      processed, updated, fromOverride, synced, skipped, unknown, errors, changed
+    }), { flag: 'wx' });
+  }
 }
 
-processApps().catch(console.error);
+processApps().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -221,3 +221,24 @@ test('a non-JSON 502 keeps versions pending and fails the run', async t => {
   assert.deepEqual(pendingRows.map(row => row.notification_sent_at), [null, null]);
   assert.equal(rows.length, 4);
 });
+
+const retired = {
+  success: false, digestComplete: true, permanentFailures: 2,
+  results: [{success: true}, {success: false, permanent: true}],
+  webhookResults: {sent: 1, rejected: 1, total: 2}
+};
+
+test('a completed digest with permanent rejections retires pending versions and reports failure', async t => {
+  const {run, pendingRows} = notificationRun(t, Response.json(retired, {status: 207}));
+  await assert.rejects(run, /digest retired with 2 permanent rejection/);
+  assert.ok(pendingRows.every(row => row.notification_sent_at));
+});
+
+for (const partial of [{digestComplete:false}, {permanentFailures:1}, {results:[{success:false}]},
+    {webhookResults:{sent:1,rejected:1,total:3}}]) {
+  test(`an inconsistent 207 keeps the digest pending: ${JSON.stringify(partial)}`, async t => {
+    const {run, pendingRows} = notificationRun(t, Response.json({...retired, ...partial}, {status:207}));
+    await assert.rejects(run, /pending updates retained/);
+    assert.ok(pendingRows.every(row => row.notification_sent_at === null));
+  });
+}

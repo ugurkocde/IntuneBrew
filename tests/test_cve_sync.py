@@ -23,25 +23,60 @@ class FakeDatabase:
         self.operations = []
         self.failure = None
 
+        self.batches = {}
+
     def table(self, name):
+        assert name == "cve_snapshot_batches"
         database = self
+
         class Operation:
-            def upsert(self, value, **kwargs):
-                self.action, self.value, self.key = 'upsert', value, value['app_key']; return self
             def delete(self):
-                self.action = 'delete'; return self
-            def eq(self, column, key):
-                assert column == 'app_key'; self.key = key; return self
-            def insert(self, rows):
-                self.action, self.value = 'insert', rows
-                self.key = rows[0]['app_key']; return self
+                self.action = "cleanup"
+                return self
+
+            def eq(self, column, value):
+                assert column == "snapshot_id"
+                self.snapshot_id = value
+                return self
+
+            def insert(self, item, returning):
+                assert returning == "minimal"
+                self.action = "stage"
+                self.item = item
+                return self
+
             def execute(self):
-                database.operations.append((name,self.action,self.key))
-                if database.failure == self.action:raise RuntimeError('fake database failure')
-                if self.action == 'upsert':database.summaries[self.key] = copy.deepcopy(self.value)
-                elif self.action == 'delete':database.entries[self.key] = []
-                else:database.entries[self.key].extend(copy.deepcopy(self.value))
+                if self.action == "cleanup":
+                    database.batches.pop(self.snapshot_id, None)
+                    return
+                item = self.item
+                if database.failure == item["batch_index"]:
+                    raise RuntimeError("batch failed")
+                batches = database.batches.setdefault(item["snapshot_id"], [])
+                assert item["batch_index"] == len(batches)
+                batches.append(item["entries"])
         return Operation()
+
+    def rpc(self, name, args):
+        assert name == "publish_cve_snapshot"
+        database = self
+
+        class Publication:
+            def execute(self):
+                batches = database.batches.get(args["p_snapshot_id"], [])
+                assert len(batches) == args["p_batch_count"]
+                summary = args["p_summary"]
+                key = summary["app_key"]
+                entries = [item for batch in batches for item in batch]
+                assert len(entries) == summary["total_cves"]
+                if database.failure == "publish":
+                    raise RuntimeError("publish failed")
+                database.operations.append((name, "publish", key))
+                database.summaries[key] = copy.deepcopy(summary)
+                database.entries[key] = copy.deepcopy(entries)
+                database.batches.pop(args["p_snapshot_id"], None)
+                return types.SimpleNamespace(data=len(entries))
+        return Publication()
 
 
 class ManifestSyncTests(unittest.TestCase):
@@ -102,7 +137,7 @@ class ManifestSyncTests(unittest.TestCase):
         self.main()
         self.assertEqual(self.db.summaries['good_0']['total_cves'],0)
         self.assertEqual(self.db.entries['good_0'],[])
-        self.assertNotIn(('cve_entries','insert','good_0'),self.db.operations)
+        self.assertIn(('publish_cve_snapshot','publish','good_0'),self.db.operations)
 
     def test_unlisted_corrupt_files_ignored(self):
         (self.cves/'unlisted.json').write_text('bad JSON')
@@ -132,11 +167,28 @@ class ManifestSyncTests(unittest.TestCase):
     def test_count_mismatch_even_with_correct_hash(self):
         path=self.cves/'good_0.json';data=json.loads(path.read_text());data['total_cves']=1;path.write_text(json.dumps(data));self.manifest['validated'][0]['sha256']=hashlib.sha256(path.read_bytes()).hexdigest();self.save_manifest();self.rejected_before_client()
     def test_database_errors_are_failure(self):
-        for failure in ['upsert','delete','insert']:
+        for failure in ['publish', 0]:
             with self.subTest(failure=failure):
                 self.db.failure=failure
                 with self.assertRaises(SystemExit) as result:self.main()
                 self.assertEqual(result.exception.code,1)
+    def test_failed_first_or_later_batch_and_publication_keep_previous_snapshot(self):
+        rows = [{"cve_id": f"CVE-2099-000{i}", "severity": "HIGH"} for i in range(3)]
+        data = {"good_1": {"app_name": "App", "cves": rows, "last_updated": "2026-01-01"}}
+        before = copy.deepcopy((self.db.summaries, self.db.entries))
+        for failure in (0, 1, "publish"):
+            with self.subTest(failure=failure):
+                self.db.failure = failure
+                stats = self.module.sync_to_supabase(self.db, data, {}, batch_size=2)
+                self.assertEqual((stats["apps_synced"], stats["cves_synced"], stats["errors"]), (0, 0, 1))
+                self.assertEqual((self.db.summaries, self.db.entries), before)
+                self.assertEqual(self.db.batches, {})
+        self.db.failure = None
+        stats = self.module.sync_to_supabase(self.db, data, {}, batch_size=2)
+        self.assertEqual((stats["apps_synced"], stats["cves_synced"], stats["errors"]), (1, 3, 0))
+        self.assertEqual(len(self.db.entries["good_1"]), 3)
+        self.assertEqual(self.db.summaries["good_1"]["total_cves"], 3)
+
     def test_synced_count_must_equal_validated_count(self):
         with mock.patch.object(self.module,'sync_to_supabase',return_value={'apps_synced':8,'cves_synced':0,'apps_with_recent_cves':0,'errors':0}):
             with self.assertRaises(SystemExit):self.main()

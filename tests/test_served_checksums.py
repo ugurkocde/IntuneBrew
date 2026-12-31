@@ -137,6 +137,7 @@ class ServedChecksumTests(unittest.TestCase):
         self.assertEqual(len(additions), 86)
         self.assertTrue(expected.isdisjoint(additions))
         expected.update(additions)
+        expected.update({"appgate-sdp-client", "oversight"})
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
         def withdrawn(urls):
@@ -146,13 +147,14 @@ class ServedChecksumTests(unittest.TestCase):
         dmg = withdrawn(c.pkg_in_dmg_urls)
         pkg = withdrawn(c.pkg_in_pkg_urls)
         direct = withdrawn(c.pkg_urls)
-        sources = regular + dmg + pkg + direct
+        archives = withdrawn(c.app_urls)
+        sources = regular + dmg + pkg + direct + archives
         self.assertCountEqual([data["token"] for data in sources],
                               expected - {"rhino", "cncnet", "qlvideo", "starface"})
         paths = {data["token"]: self.write_prior(data) for data in sources}
         self.write_prior(self.cask("healthy"))
         for _ in range(2):
-            with self.collector(regular, pkgs=direct, pkg_in_dmg=dmg, pkg_in_pkg=pkg) as download:
+            with self.collector(regular, pkgs=direct, app=archives, pkg_in_dmg=dmg, pkg_in_pkg=pkg) as download:
                 c.main()
                 download.assert_not_called()
             self.assertEqual(self.report()["failures"], [])

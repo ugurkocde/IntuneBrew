@@ -5,6 +5,18 @@
     "git_gui": "com.intunebrew.git_gui",
     "logitech_options": "com.logi.optionsplus",
     "abstract": "com.elasticprojects.Abstract",
-    "linear": "com.linear"
+    "linear": "com.linear",
+    "battery": "co.palokaj.battery",
+    "stillcolor": "com.makkuk.Stillcolor",
+    "notesollama": "app.smallest.NotesOllama",
+    "wordservice": "org.grunenberg.WordService",
+    "iconjar": "com.iconjar.iconjar2",
+    "castr": "com.todesktop.210610elr9v3cm6",
+    "copilot_for_xcode": "com.intii.CopilotForXcode",
+    "locationsimulator": "de.davidklopp.locationsimulator",
+    "medis": "li.zihua.medis2",
+    "grids": "com.thinktimecreations.Grids",
+    "overflow": "com.stuntsoftware.Overflow3",
+    "memory_tracker_by_timely": "com.timeapp.devlpmp.Timely-Mac-Tracker"
   }
 }

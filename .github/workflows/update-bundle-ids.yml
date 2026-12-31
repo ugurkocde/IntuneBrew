@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install -y p7zip-full
 
       - name: Install Node.js dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
 
       - name: Update bundle IDs
         id: update
@@ -52,17 +52,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_RECHECK: ${{ github.event.inputs.force_recheck || 'false' }}
           MAX_APPS: ${{ github.event.inputs.max_apps || '50' }}
+        shell: bash
         run: |
-          node .github/scripts/update-bundle-ids.js | tee output.log
-
-          # Extract stats from output
-          PROCESSED=$(grep -oP 'Apps processed: \K\d+' output.log || echo "0")
-          UPDATED=$(grep -oP 'Updated: \K\d+' output.log || echo "0")
-          FROM_OVERRIDES=$(grep -oP 'From overrides: \K\d+' output.log || echo "0")
-          SYNCED=$(grep -oP 'Cache synced.*: \K\d+' output.log || echo "0")
-          SKIPPED=$(grep -oP 'Skipped.*: \K\d+' output.log || echo "0")
-          UNKNOWN=$(grep -oP 'Unknown: \K\d+' output.log || echo "0")
-          ERRORS=$(grep -oP 'Errors: \K\d+' output.log || echo "0")
+          set -euo pipefail
+          export BUNDLE_RESULT="$RUNNER_TEMP/bundle-result.json"
+          rm -f "$BUNDLE_RESULT"
+          node .github/scripts/update-bundle-ids.js
+          jq -e '
+            ([.processed,.updated,.fromOverride,.synced,.skipped,.unknown,.errors]
+              | all(type == "number" and . >= 0 and floor == .)) and
+            .errors == 0 and (.changed | type == "array") and
+            (.changed | unique | length) == .updated and
+            (.changed | all(test("^[a-zA-Z0-9_-]+[.]json$")))
+          ' "$BUNDLE_RESULT" >/dev/null
+          read -r PROCESSED UPDATED FROM_OVERRIDES SYNCED SKIPPED UNKNOWN ERRORS < <(
+            jq -r '[.processed,.updated,.fromOverride,.synced,.skipped,.unknown,.errors] | @tsv' "$BUNDLE_RESULT"
+          )
 
           # Write summary
           echo "## Bundle ID Update Results" >> $GITHUB_STEP_SUMMARY
@@ -92,13 +97,19 @@ jobs:
             fi
           fi
 
-          rm output.log
+          echo "complete=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit changes
+        if: success() && steps.update.outputs.complete == 'true'
+        shell: bash
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add -A
+          git add -- .github/data/bundle-id-cache.json .github/data/unknown-apps.json
+          jq -r '.changed[]' "$RUNNER_TEMP/bundle-result.json" > "$RUNNER_TEMP/changed-apps"
+          while IFS= read -r file; do
+            git add -- "Apps/$file"
+          done < "$RUNNER_TEMP/changed-apps"
 
           if git diff --staged --quiet; then
             echo "No changes to commit"

@@ -13,5 +13,7 @@
   "category": "Security",
   "publisher": "Objective-See",
   "homebrew_cask": "oversight",
-  "vendor_sha256": "2352214830d0c6c827b8e010d8dea59351dcba15019683a6e4686119174b99b9"
+  "vendor_sha256": "2352214830d0c6c827b8e010d8dea59351dcba15019683a6e4686119174b99b9",
+  "deprecated": true,
+  "deprecation_reason": "The published file contains an installer but no copy of the app itself."
 }

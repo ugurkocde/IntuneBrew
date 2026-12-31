@@ -20,6 +20,10 @@ import reuse_cached_package
 
 class ImmutablePackagePublicationTests(unittest.TestCase):
     def setUp(self):
+        inspector = patch.object(publish_app_package, 'inspect_identity', return_value={
+            'bundleId': 'app.new', 'appName': 'Example.app', 'installPath': '/Applications/Example.app'})
+        inspector.start()
+        self.addCleanup(inspector.stop)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
@@ -110,6 +114,16 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
                 replacement_url = publish_app_package.PACKAGE_ROOT + f'packages/{self.sha}/{previous["fileName"]}'
                 replacement = {**previous, 'url': replacement_url, 'sha': self.sha}
                 self.assertEqual(reuse_cached_package.published_package_url(current, replacement, key), replacement_url)
+
+    def test_concurrent_edit_cannot_separate_package_identity_from_evidence(self):
+        base = dict(self.previous, bundleId='app.new')
+        generated = dict(base, bundleIdEvidence=dict(inspector='pkgutil-v1', bundleId='app.new',
+                                                     url=base['url'], artifactSha256=base['sha']))
+        for key in ('bundleId', 'sha', 'url'):
+            current = {**base, key: 'other'}
+            with self.assertRaisesRegex(ValueError, 'package identity'):
+                commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                             json.dumps(current))
 
     def test_catalog_merge_cannot_attach_a_concurrent_checksum_to_new_url(self):
         generated = {**self.previous, 'url': self.url}

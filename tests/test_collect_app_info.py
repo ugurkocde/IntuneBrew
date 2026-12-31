@@ -317,7 +317,19 @@ class PopSQLTests(unittest.TestCase):
         self.assertFalse(valid_package(staged))
         package = self.root / "popsql_1.0.135.pkg"
         package.write_bytes(b"fixture package")
-        with patch("publish_app_package.subprocess.run", return_value=Mock(returncode=0)):
+        def package_command(command, **kwargs):
+            if command[:2] == ["pkgutil", "--expand-full"]:
+                import plistlib
+                contents = Path(command[-1]) / "Payload/Applications/PopSQL.app/Contents"
+                contents.mkdir(parents=True)
+                (contents / "Info.plist").write_bytes(plistlib.dumps({
+                    "CFBundleIdentifier": "org.electron.popsql",
+                    "CFBundleShortVersionString": "1.0.135",
+                }))
+            else:
+                self.assertEqual(command[:4], ["az", "storage", "blob", "upload"])
+            return Mock(returncode=0)
+        with patch("publish_app_package.subprocess.run", side_effect=package_command):
             publish(package, self.path, None)
         published = json.loads(self.path.read_text())
         self.assertTrue(valid_package(published))

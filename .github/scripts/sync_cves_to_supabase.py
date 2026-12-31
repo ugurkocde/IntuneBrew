@@ -17,6 +17,7 @@ import os
 import sys
 import json
 import argparse
+from uuid import uuid4
 import hashlib
 import re
 from datetime import datetime
@@ -274,6 +275,8 @@ def sync_to_supabase(
         'errors': 0,
     }
 
+    if batch_size <= 0:
+        raise ValueError('Batch size must be positive')
     for app_key, app_data in cve_data.items():
         print('SYNC_APP ' + app_key)
         app_name = app_data['app_name']
@@ -291,7 +294,6 @@ def sync_to_supabase(
         recent_summary = calculate_recent_summary(cves, latest_version)
 
         if recent_summary['recent_total_cves'] > 0:
-            stats['apps_with_recent_cves'] += 1
             print(f"  Recent CVEs: {recent_summary['recent_total_cves']} (Critical: {recent_summary['recent_critical_count']}, KEV: {recent_summary['recent_kev_count']})")
 
         # Use last_updated from file or current timestamp
@@ -325,73 +327,70 @@ def sync_to_supabase(
             'last_updated': last_updated,
         }
 
+        cve_records = []
+        for cve in cves:
+            # Convert date strings to ISO format
+            published_date = cve.get('published_date')
+            if published_date and 'T' not in published_date:
+                published_date = f"{published_date}T00:00:00Z"
+            last_modified = cve.get('last_modified_date')
+            if last_modified and 'T' not in last_modified:
+                last_modified = f"{last_modified}T00:00:00Z"
+            record = {
+                'app_key': app_key,
+                'cve_id': cve.get('cve_id'),
+                'published_date': published_date,
+                'last_modified_date': last_modified,
+                'description': cve.get('description'),
+                'base_score': cve.get('base_score'),
+                'severity': cve.get('severity'),
+                'cvss_version': cve.get('cvss_version'),
+                'cvss_vector': cve.get('cvss_vector'),
+                'affected_version_start': cve.get('affected_version_start'),
+                'affected_version_start_type': cve.get('affected_version_start_type'),
+                'affected_version_end': cve.get('affected_version_end'),
+                'affected_version_end_type': cve.get('affected_version_end_type'),
+                'fixed_version': cve.get('fixed_version'),
+                'is_kev': cve.get('is_kev', False),
+                'kev_date_added': cve.get('kev_date_added'),
+                'kev_due_date': cve.get('kev_due_date'),
+                'kev_ransomware_use': cve.get('kev_ransomware_use'),
+                'vendor': cve.get('vendor'),
+                'product': cve.get('product'),
+            }
+            cve_records.append(record)
+        # Upload bounded batches under a fresh id. The RPC validates and
+        # publishes the complete snapshot in one transaction, including empty
+        # feeds. Never fall back to deleting live rows if migration is missing.
+        snapshot_id = str(uuid4())
         try:
-            # Upsert summary
-            supabase.table('app_cve_summaries').upsert(
-                summary_record,
-                on_conflict='app_key'
-            ).execute()
-            print(f"  Summary updated")
-        except Exception as e:
-            print(f"  Error upserting summary: {e}")
+            batches = 0
+            for offset in range(0, len(cve_records), batch_size):
+                supabase.table('cve_snapshot_batches').insert({
+                    'snapshot_id': snapshot_id,
+                    'batch_index': batches,
+                    'entries': cve_records[offset:offset + batch_size],
+                }, returning='minimal').execute()
+                batches += 1
+            published = supabase.rpc('publish_cve_snapshot', {
+                'p_snapshot_id': snapshot_id,
+                'p_summary': summary_record,
+                'p_batch_count': batches,
+            }).execute()
+            if type(published.data) is not int or published.data != len(cve_records):
+                raise ValueError('Missing or inconsistent published row count')
+        except Exception as exc:
+            print(f"  Snapshot publication failed for {app_key} ({type(exc).__name__})")
             stats['errors'] += 1
+            try:
+                supabase.table('cve_snapshot_batches').delete().eq('snapshot_id', snapshot_id).execute()
+            except Exception:
+                print("  Staging cleanup deferred to the next successful sync")
             continue
 
-        # Delete existing CVE entries for this app
-        try:
-            supabase.table('cve_entries').delete().eq('app_key', app_key).execute()
-        except Exception as e:
-            print(f"  Error deleting old CVE entries: {e}")
-            stats['errors'] += 1
-            continue
-
-        # Insert new CVE entries in batches
-        if cves:
-            cve_records = []
-            for cve in cves:
-                # Convert date strings to ISO format
-                published_date = cve.get('published_date')
-                if published_date and 'T' not in published_date:
-                    published_date = f"{published_date}T00:00:00Z"
-
-                last_modified = cve.get('last_modified_date')
-                if last_modified and 'T' not in last_modified:
-                    last_modified = f"{last_modified}T00:00:00Z"
-
-                record = {
-                    'app_key': app_key,
-                    'cve_id': cve.get('cve_id'),
-                    'published_date': published_date,
-                    'last_modified_date': last_modified,
-                    'description': cve.get('description'),
-                    'base_score': cve.get('base_score'),
-                    'severity': cve.get('severity'),
-                    'cvss_version': cve.get('cvss_version'),
-                    'cvss_vector': cve.get('cvss_vector'),
-                    'affected_version_start': cve.get('affected_version_start'),
-                    'affected_version_start_type': cve.get('affected_version_start_type'),
-                    'affected_version_end': cve.get('affected_version_end'),
-                    'affected_version_end_type': cve.get('affected_version_end_type'),
-                    'fixed_version': cve.get('fixed_version'),
-                    'is_kev': cve.get('is_kev', False),
-                    'kev_date_added': cve.get('kev_date_added'),
-                    'kev_due_date': cve.get('kev_due_date'),
-                    'kev_ransomware_use': cve.get('kev_ransomware_use'),
-                    'vendor': cve.get('vendor'),
-                    'product': cve.get('product'),
-                }
-                cve_records.append(record)
-
-            # Insert in batches
-            for i in range(0, len(cve_records), batch_size):
-                batch = cve_records[i:i + batch_size]
-                try:
-                    supabase.table('cve_entries').insert(batch).execute()
-                    stats['cves_synced'] += len(batch)
-                except Exception as e:
-                    print(f"  Error inserting batch: {e}")
-                    stats['errors'] += 1
-
+        stats['cves_synced'] += len(cve_records)
+        if recent_summary['recent_total_cves'] > 0:
+            stats['apps_with_recent_cves'] += 1
         stats['apps_synced'] += 1
         print(f"  Done ({len(cves)} CVEs synced)")
 

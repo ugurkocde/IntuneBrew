@@ -4,7 +4,7 @@
   "version": "8.5.8",
   "url": "https://intunebrew.blob.core.windows.net/pkg/grids_8.5.8.pkg",
   "vendor_url": "https://gridsapp.net/bin/Grids_8.5.8.zip",
-  "bundleId": "com.thinktimecreations.GridsLite",
+  "bundleId": "com.thinktimecreations.Grids",
   "homepage": "https://gridsapp.net/",
   "fileName": "grids_8.5.8.pkg",
   "type": "app",
@@ -13,5 +13,13 @@
   "publisher": "Grids",
   "previous_version": "8.5.8",
   "homebrew_cask": "grids",
-  "vendor_sha256": "61522452b57cfe5cfd023b4c01cdd5d3a8a491535fc9a15ea2940fe974c468c9"
+  "vendor_sha256": "61522452b57cfe5cfd023b4c01cdd5d3a8a491535fc9a15ea2940fe974c468c9",
+  "bundleIdEvidence": {
+    "appName": "Grids.app",
+    "installPath": "/Applications/Grids.app",
+    "bundleId": "com.thinktimecreations.Grids",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/grids_8.5.8.pkg",
+    "artifactSha256": "defb9737a7834e66d528855827158713c6c932e68078288e9c0a6f46a89794f7"
+  }
 }

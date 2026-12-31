@@ -6,6 +6,7 @@ import json
 import pathlib
 import re
 import subprocess
+import tempfile
 import time
 import sys
 from urllib.parse import quote, unquote, urlsplit
@@ -15,7 +16,7 @@ import requests
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'lib'))
 from font_payload import FONT_RECIPE
-from publish_app_package import EXPECTED_IDS, PACKAGE_ROOT
+from publish_app_package import EXPECTED_IDS, PACKAGE_ROOT, inspect_identity, record_identity
 from request_sources import required_recipe, source_token
 
 
@@ -140,35 +141,37 @@ def _verify_cached_package(manifest, previous, package_url, filename, session):
     trusted = (previous.get('url') == package_url and previous.get('fileName') == filename
                and previous.get('version') == manifest.get('version')
                and isinstance(checksum, str) and re.fullmatch(r'[a-fA-F0-9]{64}', checksum))
-    if trusted:
-        with session.get(package_url, headers={"Range": "bytes=0-27"}, stream=True, timeout=(20, 120)) as response:
-            response.raise_for_status()
-            prefix = b""
-            for chunk in response.iter_content(28):
-                prefix += chunk
-                if len(prefix) >= 28:
-                    break
-            if len(prefix) < 28 or not prefix.startswith(b"xar!"):
-                raise ValueError("Cached artifact is not a PKG archive.")
-    else:
-        digest = hashlib.sha256()
-        first = True
-        size = 0
-        with session.get(package_url, stream=True, timeout=(20, 120)) as response:
+    suffix = f"_{manifest['version']}.pkg"
+    if not filename.endswith(suffix):
+        raise ValueError('Package name does not match version')
+    key = filename[:-len(suffix)]
+    digest = hashlib.sha256()
+    with tempfile.TemporaryDirectory() as directory:
+        package = pathlib.Path(directory) / 'cached.pkg'
+        with session.get(package_url, stream=True, timeout=(20, 120)) as response, package.open('wb') as target:
             response.raise_for_status()
             for chunk in response.iter_content(1024 * 1024):
-                if not chunk:
-                    continue
-                if first and not chunk.startswith(b'xar!'):
-                    raise ValueError('Cached artifact is not a PKG archive.')
-                first = False
+                if target.tell() + len(chunk) > 8 * 1024 ** 3:
+                    raise ValueError('Cached package exceeds size bound')
                 digest.update(chunk)
-                size += len(chunk)
-        if size < 28:
-            raise ValueError('Cached package is empty or truncated.')
-        checksum = digest.hexdigest()
+                target.write(chunk)
+        with package.open('rb') as source:
+            if package.stat().st_size < 28 or source.read(4) != b'xar!':
+                raise ValueError('Cached artifact is not a PKG archive.')
+        actual = digest.hexdigest()
+        if package_url.startswith(PACKAGE_ROOT + 'packages/') and package_url != (
+                PACKAGE_ROOT + quote(f'packages/{actual}/{filename}')):
+            raise ValueError('Package content address mismatch')
+        if trusted and actual != checksum.lower():
+            raise ValueError('Cached package checksum mismatch')
+        checksum = actual
+        identity = inspect_identity(key, package, manifest)
+        if identity['bundleId'] != manifest.get('bundleId') or (
+                trusted and identity['bundleId'] != previous.get('bundleId')):
+            raise ValueError(f"Package identity mismatch: {identity['bundleId']}")
     result = dict(manifest)
-    result.update(url=package_url, fileName=filename, sha=checksum.lower())
+    result.update(url=package_url, fileName=filename, sha=checksum)
+    record_identity(result, identity, package_url, checksum)
     if not result.get('vendor_url') and manifest.get('url') != package_url:
         result['vendor_url'] = manifest.get('url')
     return result
@@ -201,6 +204,8 @@ def main():
                 return 10
         elif package_url is None:
             parser.error('Package URL is required')
+        if unquote(package_url.rsplit('/', 1)[-1]) != f"{path.stem}_{current['version']}.pkg":
+            raise ValueError('Cached package does not match manifest key and version')
         try:
             updated = update_cached_package(current, previous, package_url)
         except requests.HTTPError as error:

@@ -81,12 +81,26 @@ function appDeliverySucceeded(data, updateCount) {
       [alerts?.scanned, alerts?.alertsSent, alerts?.errors].every(count => Number.isSafeInteger(count) && count >= 0));
 }
 
+// A terminal rejection is visible to the workflow, but replaying a completed
+// digest cannot deliver it. Fail closed on inconsistent or partial responses.
+function completedWithRejections(data) {
+  if (data?.digestComplete !== true || data.success !== false || !Array.isArray(data.results)) return false;
+  const { sent, rejected, total } = data.webhookResults ?? {};
+  if (![sent, rejected, total].every(n => Number.isSafeInteger(n) && n >= 0) || sent + rejected !== total) return false;
+  if (!data.results.every(r => r?.success === true || (r?.success === false && r.permanent === true))) return false;
+  const count = rejected + data.results.filter(r => !r.success).length;
+  return count > 0 && count === data.permanentFailures;
+}
+
 export async function sendNotifications(updates) {
   const response = await fetch(process.env.NOTIFICATIONS_API_URL || 'https://www.intunebrew.com/api/notifications/send', {
     method:'POST', redirect:'error', headers:{'Content-Type':'application/json', Authorization:`Bearer ${process.env.NOTIFICATIONS_API_KEY}`},
     body:JSON.stringify({updates}), signal:AbortSignal.timeout(330_000)
   });
   const data = await response.json().catch(() => null);
+  if (response.status === 207 && updates.length && completedWithRejections(data)) {
+    return new Error(`Notification delivery failed (207); digest retired with ${data.permanentFailures} permanent rejection(s)`);
+  }
   if ((response.status === 200 || response.status === 502) && appDeliverySucceeded(data, updates.length)) {
     if (response.status === 200) return;
     // Let synchronization acknowledge the app digest before reporting the HTTP failure.
