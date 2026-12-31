@@ -118,8 +118,8 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
     def test_concurrent_edit_cannot_separate_package_identity_from_evidence(self):
         base = dict(self.previous, bundleId='app.new')
         generated = dict(base, bundleIdEvidence=dict(inspector='pkgutil-v1', bundleId='app.new',
-                                                     url=base['url'], artifactSha256=base['sha']))
-        for key in ('bundleId', 'sha', 'url'):
+                                                     url=base['url'], appVersion='1', artifactSha256=base['sha']))
+        for key in ('bundleId', 'sha', 'url', 'version'):
             current = {**base, key: 'other'}
             with self.assertRaisesRegex(ValueError, 'package identity'):
                 commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),

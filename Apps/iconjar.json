@@ -20,6 +20,7 @@
     "bundleId": "com.iconjar.iconjar2",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/iconjar_2.11.4.pkg",
-    "artifactSha256": "1c76b2e4887af40b8798881e94af8172e2a28227d6241e53dd8acc788a40edfb"
+    "artifactSha256": "1c76b2e4887af40b8798881e94af8172e2a28227d6241e53dd8acc788a40edfb",
+    "appVersion": "2.11.4"
   }
 }

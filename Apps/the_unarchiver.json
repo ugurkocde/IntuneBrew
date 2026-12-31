@@ -4,14 +4,23 @@
   "version": "4.3.9",
   "url": "https://intunebrew.blob.core.windows.net/pkg/the_unarchiver_4.3.9.pkg",
   "vendor_url": "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip",
-  "bundleId": "cx.c3.theunarchiver",
+  "bundleId": "com.macpaw.site.theunarchiver",
   "homepage": "https://theunarchiver.com/",
   "fileName": "the_unarchiver_4.3.9.pkg",
   "type": "app",
   "previous_version": "4.3.9",
   "sha": "012babd65ce9821d1d50978dc5d90bc3e3de86f001d4a71a24950eb3c3a4a528",
   "category": "Utilities",
-  "publisher": "Dag \u00c5gren",
+  "publisher": "Dag Ågren",
   "homebrew_cask": "the-unarchiver",
-  "vendor_sha256": "d0d8dd2e028519ece5eeb0f018b3392f67e1c85053472ccbbaee64e87f173a28"
+  "vendor_sha256": "d0d8dd2e028519ece5eeb0f018b3392f67e1c85053472ccbbaee64e87f173a28",
+  "bundleIdEvidence": {
+    "appName": "The Unarchiver.app",
+    "installPath": "/Applications/The Unarchiver.app",
+    "bundleId": "com.macpaw.site.theunarchiver",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/the_unarchiver_4.3.9.pkg",
+    "artifactSha256": "012babd65ce9821d1d50978dc5d90bc3e3de86f001d4a71a24950eb3c3a4a528",
+    "appVersion": "4.3.9"
+  }
 }

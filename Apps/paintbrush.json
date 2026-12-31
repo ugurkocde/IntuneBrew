@@ -13,5 +13,7 @@
   "category": "Design",
   "publisher": "The Paintbrush Team",
   "homebrew_cask": "paintbrush",
-  "vendor_sha256": "9d12b754ec65edc77fa51d3a3c8a0b08ac863e10fd530bff219f9f22bb9dba3a"
+  "vendor_sha256": "9d12b754ec65edc77fa51d3a3c8a0b08ac863e10fd530bff219f9f22bb9dba3a",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

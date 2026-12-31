@@ -4,7 +4,7 @@
   "version": "5.2.4",
   "url": "https://intunebrew.blob.core.windows.net/pkg/subethaedit_5.2.4.pkg",
   "vendor_url": "https://subethaedit.net/Releases/SubEthaEdit-5.2.4.zip",
-  "bundleId": "de.codingmonkeys.SubEthaEdit",
+  "bundleId": "de.codingmonkeys.SubEthaEdit.MacFULL",
   "homepage": "https://subethaedit.net/",
   "fileName": "subethaedit_5.2.4.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "publisher": "The Coding Monkeys",
   "previous_version": "5.2.4",
   "homebrew_cask": "subethaedit",
-  "vendor_sha256": "11f9cce3e33988a912f9c1df085ebd0d58b65fc856dc7806041b70bcd30c5043"
+  "vendor_sha256": "11f9cce3e33988a912f9c1df085ebd0d58b65fc856dc7806041b70bcd30c5043",
+  "bundleIdEvidence": {
+    "appName": "SubEthaEdit.app",
+    "installPath": "/Applications/SubEthaEdit.app",
+    "bundleId": "de.codingmonkeys.SubEthaEdit.MacFULL",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/subethaedit_5.2.4.pkg",
+    "artifactSha256": "f5f7b1d658385514516a558d0623e9121c8b339c9e92e50670d36926a9fd02c3",
+    "appVersion": "5.2.4"
+  }
 }

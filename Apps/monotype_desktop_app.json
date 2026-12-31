@@ -13,5 +13,14 @@
   "category": "Design",
   "publisher": "Monotype",
   "previous_version": "7.8.2",
-  "vendor_sha256": "57221f0ae804fb7486795dd6169614d978e8ae8285546e986f526990a44d7ead"
+  "vendor_sha256": "57221f0ae804fb7486795dd6169614d978e8ae8285546e986f526990a44d7ead",
+  "bundleIdEvidence": {
+    "appName": "Monotype Fonts.app",
+    "installPath": "/Applications/Monotype Fonts/Application/Monotype Fonts.app",
+    "bundleId": "com.monotype.monotype-fonts",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/monotype_desktop_app_7.8.2.pkg",
+    "artifactSha256": "ad6fd5295bb9612e06be06430ac4537c161325373feb3f4b7c20f6bb7258bd2f",
+    "appVersion": "7.8.2"
+  }
 }

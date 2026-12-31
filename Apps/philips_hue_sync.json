@@ -13,5 +13,7 @@
   "sha": "227ca7aecb287cfdd7575e60857b89b7c018e2f842a589597ec433c51f81243d",
   "category": "Utilities",
   "publisher": "Signify Netherlands B.V.",
-  "previous_version": "1.13.1.83"
+  "previous_version": "1.13.1.83",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

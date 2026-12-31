@@ -20,6 +20,7 @@
     "bundleId": "org.grunenberg.WordService",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/wordservice_2.8.3.pkg",
-    "artifactSha256": "9afa7936f6c438a717944300f89f5e8b2f295d72499754d13ee8ef3d9a2de41c"
+    "artifactSha256": "9afa7936f6c438a717944300f89f5e8b2f295d72499754d13ee8ef3d9a2de41c",
+    "appVersion": "2.8.3"
   }
 }

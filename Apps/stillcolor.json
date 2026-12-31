@@ -20,6 +20,7 @@
     "bundleId": "com.makkuk.Stillcolor",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/stillcolor_1.1.pkg",
-    "artifactSha256": "9d7691b6a236550c5448dbcc9f4f11b7b257ed382df4507aad34a17b07f3c10a"
+    "artifactSha256": "9d7691b6a236550c5448dbcc9f4f11b7b257ed382df4507aad34a17b07f3c10a",
+    "appVersion": "1.1"
   }
 }

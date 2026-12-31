@@ -20,6 +20,7 @@
     "bundleId": "com.stuntsoftware.Overflow3",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/overflow_3.2.1.pkg",
-    "artifactSha256": "ffc26e025f0b63a2773600bd6ee71b5a266628c2ab4e266c3b25cf834c402378"
+    "artifactSha256": "ffc26e025f0b63a2773600bd6ee71b5a266628c2ab4e266c3b25cf834c402378",
+    "appVersion": "3.2.1"
   }
 }

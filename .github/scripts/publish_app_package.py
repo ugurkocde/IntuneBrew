@@ -27,6 +27,13 @@ EXPECTED_IDS = {
     'grids': 'com.thinktimecreations.Grids',
     'overflow': 'com.stuntsoftware.Overflow3',
     'memory_tracker_by_timely': 'com.timeapp.devlpmp.Timely-Mac-Tracker',
+    'prizmo': 'com.creaceed.prizmo2',
+    'scrivener': 'com.literatureandlatte.scrivener3',
+    'subethaedit': 'de.codingmonkeys.SubEthaEdit.MacFULL',
+    'the_unarchiver': 'com.macpaw.site.theunarchiver',
+    'tripmode': 'ch.tripmode.TripMode',
+    'wacom_tablet': 'com.wacom.WacomCenter',
+    'monotype_desktop_app': 'com.monotype.monotype-fonts',
     'iconjar': 'com.iconjar.iconjar2',
     'battery': 'co.palokaj.battery',
     'stillcolor': 'com.makkuk.Stillcolor',
@@ -82,7 +89,7 @@ def app_versions(root, expected):
             path = installed_path(bundle, root)
             if path is None or any(parent.suffix.lower() == '.app' for parent in path.parents):
                 continue
-            yield path, identifier if expected is None else data.get('CFBundleShortVersionString')
+            yield path, identifier, data.get('CFBundleShortVersionString')
 
 
 class VerificationError(ValueError):
@@ -138,6 +145,15 @@ def read_manifest(raw):
     return data
 
 
+def require_version(app_key, version, manifest):
+    catalog = manifest.get('version') if manifest is not None else None
+    if not isinstance(version, str) or not version or (manifest is not None and version != catalog):
+        raise VerificationError(
+            f'Cannot verify version for {app_key}: catalog {display_version(catalog)}, '
+            f'package {display_version(version)}.'
+        )
+
+
 def verify(app_key, package, manifest=None, *, include_path=False):
     expected = EXPECTED_IDS[app_key]
     try:
@@ -146,7 +162,7 @@ def verify(app_key, package, manifest=None, *, include_path=False):
             subprocess.run(['pkgutil', '--expand-full', package, root],
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
             # Finish reading every plist even if an earlier app matched.
-            matches = list(app_versions(root, expected))
+            matches = [(path, version) for path, _, version in app_versions(root, expected)]
             count = len(matches)
             if app_key == 'omnissa_horizon_client':
                 # Distribution selects this app. The optional Client Next preview
@@ -175,12 +191,7 @@ def verify(app_key, package, manifest=None, *, include_path=False):
         raise VerificationError(
             f'Cannot verify package bundle ID for {app_key} (expected {expected}).'
         ) from error
-    catalog = manifest.get('version') if manifest is not None else None
-    if not isinstance(version, str) or not version or (manifest is not None and version != catalog):
-        raise VerificationError(
-            f'Cannot verify version for {app_key}: catalog {display_version(catalog)}, '
-            f'package {display_version(version)}.'
-        )
+    require_version(app_key, version, manifest)
     return (selected, version) if include_path else version
 
 
@@ -198,8 +209,9 @@ def checksum(stream, max_size=None):
 def inspect_identity(app_key, package, manifest):
     """Read the built payload. Never select a helper by filename length or scan order."""
     if app_key in EXPECTED_IDS:
-        path, _ = verify(app_key, package, manifest, include_path=True)
-        return {'appName': path.name, 'installPath': str(path), 'bundleId': EXPECTED_IDS[app_key]}
+        path, version = verify(app_key, package, manifest, include_path=True)
+        return {'appName': path.name, 'installPath': str(path), 'bundleId': EXPECTED_IDS[app_key],
+                'appVersion': version}
 
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory) / 'expanded'
@@ -214,7 +226,7 @@ def inspect_identity(app_key, package, manifest):
         if app_key == 'logitech_options':
             if (manifest.get('packaging_recipe') != 'logi-options-silent-v1'
                     or receipt != 'com.intunebrew.logitech_options'
-                    or list(app_versions(root, None)) != [
+                    or [(path, identifier) for path, identifier, _ in app_versions(root, None)] != [
                         (Path('/usr/local/lib/intunebrew/logitech_options/logioptionsplus_installer.app'),
                          'com.logi.optionsplus.installer')]):
                 raise VerificationError('Unrecognized Logitech installer recipe')
@@ -223,6 +235,24 @@ def inspect_identity(app_key, package, manifest):
         apps = list(app_versions(root, None))
         if not apps:
             # CLI and receipt-only packages have no application plist.
+            # Vagrant distributes its CLI in one referenced component. The
+            # distribution itself has no PackageInfo at its root.
+            if app_key == 'vagrant':
+                component = root / 'core.pkg'
+                metadata = component / 'PackageInfo'
+                distribution = root / 'Distribution'
+                if (component.is_symlink() or metadata.is_symlink() or distribution.is_symlink()
+                        or not metadata.is_file() or not distribution.is_file()):
+                    raise VerificationError('Missing Vagrant component')
+                details = ET.parse(metadata).getroot()
+                refs = list(ET.parse(distribution).getroot().iter('pkg-ref'))
+                receipt = details.get('identifier')
+                if (receipt != 'com.vagrant.vagrant' or receipt != manifest.get('bundleId')
+                        or not manifest.get('version') or details.get('version') != manifest['version']
+                        or {ref.get('id') for ref in refs} != {receipt}
+                        or {ref.text.strip().lstrip('#') for ref in refs if (ref.text or '').strip()} != {'core.pkg'}):
+                    raise VerificationError('Unrecognized Vagrant package or version')
+                return {'packageIdentifier': receipt, 'bundleId': receipt}
             if receipt and receipt == manifest.get('bundleId') and (
                     receipt == manifest.get('packageIdentifier')
                     or manifest.get('type') in ('pkg_in_pkg', 'pkg_in_dmg')):
@@ -230,12 +260,14 @@ def inspect_identity(app_key, package, manifest):
             raise VerificationError('No main app or matching package receipt')
         if len(apps) != 1:
             raise VerificationError(f'{len(apps)} main apps require a reviewed selection')
-        path, identifier = apps[0]
+        path, identifier, version = apps[0]
         if app_key == 'oversight' and identifier != 'com.objective-see.oversight':
             raise VerificationError('OverSight package contains the installer instead of the main app')
         if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,255}', identifier):
             raise VerificationError('Invalid or missing main app identifier')
-        return {'appName': path.name, 'installPath': str(path), 'bundleId': identifier}
+        require_version(app_key, version, manifest)
+        return {'appName': path.name, 'installPath': str(path), 'bundleId': identifier,
+                'appVersion': version}
 
 
 def record_identity(data, identity, url, sha):

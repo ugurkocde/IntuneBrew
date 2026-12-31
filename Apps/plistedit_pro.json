@@ -13,5 +13,7 @@
   "category": "Developer Tools",
   "publisher": "Fat Cat Software",
   "homebrew_cask": "plistedit-pro",
-  "vendor_sha256": "0ad2f7a4066945b5a67db0667e946748cc4f33858f786554779c54f1a6608c4e"
+  "vendor_sha256": "0ad2f7a4066945b5a67db0667e946748cc4f33858f786554779c54f1a6608c4e",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

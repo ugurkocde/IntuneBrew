@@ -66,7 +66,7 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1051,
+  "appCount": 1036,
   "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52926359134",
   "withdrawnApps": [
     {
@@ -190,6 +190,10 @@
       "name": "Claude Code"
     },
     {
+      "app": "clickshare",
+      "name": "ClickShare"
+    },
+    {
       "app": "cloudcompare",
       "name": "CloudCompare"
     },
@@ -198,12 +202,20 @@
       "name": "CnCNet: Classic Command & Conquer"
     },
     {
+      "app": "crossover",
+      "name": "CrossOver"
+    },
+    {
       "app": "datagraph",
       "name": "DataGraph"
     },
     {
       "app": "defold",
       "name": "Defold"
+    },
+    {
+      "app": "devtoys",
+      "name": "DevToys"
     },
     {
       "app": "disk_drill",
@@ -238,6 +250,14 @@
       "name": "Eclipse Modeling Tools"
     },
     {
+      "app": "elan",
+      "name": "ELAN"
+    },
+    {
+      "app": "etrecheck",
+      "name": "EtreCheck"
+    },
+    {
       "app": "eudic",
       "name": "Eudic"
     },
@@ -260,6 +280,10 @@
     {
       "app": "free_download_manager",
       "name": "Free Download Manager"
+    },
+    {
+      "app": "freemacsoft_appcleaner",
+      "name": "FreeMacSoft AppCleaner"
     },
     {
       "app": "garmin_express",
@@ -302,8 +326,16 @@
       "name": "Insta360 Studio"
     },
     {
+      "app": "istats_menus",
+      "name": "iStats Menus"
+    },
+    {
       "app": "jellyfin",
       "name": "Jellyfin"
+    },
+    {
+      "app": "jump_desktop",
+      "name": "Jump Desktop"
     },
     {
       "app": "keybase",
@@ -328,6 +360,10 @@
     {
       "app": "macfuse",
       "name": "macFUSE"
+    },
+    {
+      "app": "mailmate",
+      "name": "MailMate"
     },
     {
       "app": "meld_for_macos",
@@ -390,8 +426,32 @@
       "name": "Packages"
     },
     {
+      "app": "paintbrush",
+      "name": "Paintbrush"
+    },
+    {
+      "app": "parallels_client",
+      "name": "Parallels Client"
+    },
+    {
+      "app": "philips_hue_sync",
+      "name": "Philips Hue Sync"
+    },
+    {
       "app": "piriform_ccleaner",
       "name": "Piriform CCleaner"
+    },
+    {
+      "app": "plex_htpc",
+      "name": "Plex HTPC"
+    },
+    {
+      "app": "plistedit_pro",
+      "name": "PlistEdit Pro"
+    },
+    {
+      "app": "private_internet_access",
+      "name": "Private Internet Access"
     },
     {
       "app": "prusaslicer",

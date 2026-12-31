@@ -333,6 +333,11 @@ class VendorPackageTests(unittest.TestCase):
                 ('grids', 'Grids.app', 'com.thinktimecreations.Grids'),
                 ('overflow', 'Overflow 3.app', 'com.stuntsoftware.Overflow3'),
                 ('memory_tracker_by_timely', 'Memory.app', 'com.timeapp.devlpmp.Timely-Mac-Tracker'),
+                ('prizmo', 'Prizmo.app', 'com.creaceed.prizmo2'),
+                ('scrivener', 'Scrivener.app', 'com.literatureandlatte.scrivener3'),
+                ('subethaedit', 'SubEthaEdit.app', 'de.codingmonkeys.SubEthaEdit.MacFULL'),
+                ('the_unarchiver', 'The Unarchiver.app', 'com.macpaw.site.theunarchiver'),
+                ('tripmode', 'TripMode.app', 'ch.tripmode.TripMode'),
                 ('iconjar', 'IconJar.app', 'com.iconjar.iconjar2')]:
             data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
             self.assertEqual(overrides[key], identifier)
@@ -342,6 +347,43 @@ class VendorPackageTests(unittest.TestCase):
                 identity = publish_app_package.inspect_identity(key, 'input.pkg', data)
             self.assertEqual(data['bundleIdEvidence'], dict(identity, inspector='pkgutil-v1',
                              artifactSha256=data['sha'], url=data['url']))
+
+    def test_reviewed_application_in_multi_app_payload(self):
+        for key, path, other, identifier in [
+                ('wacom_tablet', 'Applications/Wacom Tablet.localized/Wacom Center.app',
+                 'Library/PrivilegedHelperTools/Wacom_IOManager.app', 'com.wacom.IOManager'),
+                ('monotype_desktop_app', 'Applications/Monotype Fonts/Application/Monotype Fonts.app',
+                 'Applications/Monotype Fonts/.Components/Manager/Monotype Fonts Manager.app',
+                 'com.monotype.uninstaller')]:
+            data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
+            self.app('Payload/' + other, identifier, data['version'])
+            with patch.object(subprocess, 'run', side_effect=self.expand):
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity(key, 'input.pkg', data)
+                self.app('Payload/' + path, data['bundleId'], data['version'])
+                identity = publish_app_package.inspect_identity(key, 'input.pkg', data)
+            self.assertEqual(identity['installPath'], '/' + path)
+            self.assertEqual(data['bundleIdEvidence'], dict(identity, inspector='pkgutil-v1',
+                             artifactSha256=data['sha'], url=data['url']))
+
+    def test_vagrant_requires_referenced_component_and_matching_version(self):
+        data = json.loads((ROOT / 'Apps/vagrant.json').read_text())
+        metadata = self.payload / 'core.pkg/PackageInfo'
+        metadata.parent.mkdir()
+        metadata.write_text(f'<pkg-info identifier="com.vagrant.vagrant" version="{data["version"]}"/>')
+        distribution = self.payload / 'Distribution'
+        with patch.object(subprocess, 'run', side_effect=self.expand):
+            for reference in ('other.pkg', 'core.pkg'):
+                distribution.write_text(f'<installer-gui-script><pkg-ref id="com.vagrant.vagrant">#{reference}</pkg-ref></installer-gui-script>')
+                if reference == 'other.pkg':
+                    with self.assertRaises(publish_app_package.VerificationError):
+                        publish_app_package.inspect_identity('vagrant', 'input.pkg', data)
+            identity = publish_app_package.inspect_identity('vagrant', 'input.pkg', data)
+            self.assertEqual(data['bundleIdEvidence'], dict(identity, inspector='pkgutil-v1',
+                             artifactSha256=data['sha'], url=data['url']))
+            for changed in [dict(data, version='0'), dict(data, bundleId='other.id')]:
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity('vagrant', 'input.pkg', changed)
 
     def test_installer_only_oversight_is_withdrawn_until_rebuilt(self):
         manifest = json.loads((ROOT / 'Apps/oversight.json').read_text())
@@ -361,7 +403,7 @@ class VendorPackageTests(unittest.TestCase):
         converted = plistlib.dumps({'CFBundleIdentifier': EXPECTED_IDS['grids']})
         with patch.object(subprocess, 'run', return_value=MagicMock(stdout=converted)) as native:
             self.assertEqual(list(publish_app_package.app_versions(self.payload, None)),
-                             [(Path('/Applications/Grids.app'), EXPECTED_IDS['grids'])])
+                             [(Path('/Applications/Grids.app'), EXPECTED_IDS['grids'], None)])
         self.assertEqual(native.call_args.args[0], ['/usr/bin/plutil', '-convert', 'xml1', '-o', '-', info])
         self.assertEqual(info.read_bytes(), original)
 
@@ -369,7 +411,11 @@ class VendorPackageTests(unittest.TestCase):
         supported = json.loads((ROOT / 'supported_apps.json').read_text())
         state = json.loads((ROOT / 'catalog-sync.json').read_text())
         self.assertEqual(state['appCount'], len(supported))
-        for key in ('appgate_sdp_client_for_macos', 'oversight'):
+        for key in """
+            appgate_sdp_client_for_macos clickshare crossover devtoys elan etrecheck
+            freemacsoft_appcleaner istats_menus jump_desktop mailmate oversight paintbrush
+            parallels_client philips_hue_sync plex_htpc plistedit_pro private_internet_access
+        """.split():
             data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
             self.assertEqual(data['deprecation_reason'], collect_app_info.WITHDRAWN_CASKS[data['homebrew_cask']])
             self.assertTrue(data['deprecated'])
@@ -401,6 +447,27 @@ class VendorPackageTests(unittest.TestCase):
         self.app('Payload/Applications/Long Name.app', 'main.id')
         self.app('Payload/Applications/H.app', 'helper.id')
         self.build('unlisted', error='2 main apps require a reviewed selection')
+
+    def test_unlisted_requires_matching_version_before_publish(self):
+        self.app('Payload/Applications/Example.app', 'org.example.app', '0.9')
+        self.build('unlisted', error='Cannot verify version for unlisted')
+
+    def test_unlisted_wrong_version_refused_on_cache_hit_and_audit(self):
+        from audit_package_identity import audit
+        self.app('Payload/Applications/Example.app', 'org.example.app', '0.9')
+        package = self.root / 'example_1.pkg'
+        raw = b'xar!' + b'0' * 64
+        package.write_bytes(raw)
+        url = publish_app_package.PACKAGE_ROOT + package.name
+        data = dict(fileName=package.name, version='1', bundleId='org.example.app',
+                    url=url, sha=hashlib.sha256(raw).hexdigest())
+        session = MagicMock()
+        session.get.return_value.__enter__.return_value.iter_content.return_value = [raw]
+        with patch.object(subprocess, 'run', side_effect=self.expand):
+            with self.assertRaisesRegex(publish_app_package.VerificationError, 'Cannot verify version'):
+                audit(self.root / 'example.json', data, self.root)
+            with self.assertRaisesRegex(publish_app_package.VerificationError, 'Cannot verify version'):
+                reuse_cached_package.update_cached_package(data, data, url, session)
 
     def test_cache_requires_matching_previous_and_collected_ids(self):
         key = 'blurscreen'

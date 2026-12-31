@@ -137,7 +137,11 @@ class ServedChecksumTests(unittest.TestCase):
         self.assertEqual(len(additions), 86)
         self.assertTrue(expected.isdisjoint(additions))
         expected.update(additions)
-        expected.update({"appgate-sdp-client", "oversight"})
+        expected.update("""
+            appcleaner appgate-sdp-client clickshare crossover devtoys elan etrecheckpro istat-menus
+            jump-desktop mailmate oversight paintbrush parallels-client philips-hue-sync plex-htpc
+            plistedit-pro private-internet-access
+        """.split())
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
         def withdrawn(urls):

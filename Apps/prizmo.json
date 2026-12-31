@@ -4,7 +4,7 @@
   "version": "4.7.1",
   "url": "https://intunebrew.blob.core.windows.net/pkg/prizmo_4.7.1.pkg",
   "vendor_url": "https://creaceed.s3.amazonaws.com/downloads/prizmo4_4.7.1.zip",
-  "bundleId": "com.creaceed.prizmo4",
+  "bundleId": "com.creaceed.prizmo2",
   "homepage": "https://creaceed.com/prizmo",
   "fileName": "prizmo_4.7.1.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "publisher": "Creaceed",
   "previous_version": "4.7.1",
   "homebrew_cask": "prizmo",
-  "vendor_sha256": "71f085b54ec6dde38a25675a81a9e799661fcd82b27629b28bbf8e88907d6456"
+  "vendor_sha256": "71f085b54ec6dde38a25675a81a9e799661fcd82b27629b28bbf8e88907d6456",
+  "bundleIdEvidence": {
+    "appName": "Prizmo.app",
+    "installPath": "/Applications/Prizmo.app",
+    "bundleId": "com.creaceed.prizmo2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/prizmo_4.7.1.pkg",
+    "artifactSha256": "74314ef0685cbd5e68e3be8f9160b96b6657d547b9bbba3969f87eae338613a8",
+    "appVersion": "4.7.1"
+  }
 }

@@ -13,5 +13,13 @@
   "sha": "d98cb357048154f813d83ee077f87438ac2b26ffbd6db77f5dd6eff2996d6b44",
   "category": "Developer Tools",
   "publisher": "HashiCorp",
-  "previous_version": "2.4.9"
+  "previous_version": "2.4.9",
+  "packageIdentifier": "com.vagrant.vagrant",
+  "bundleIdEvidence": {
+    "packageIdentifier": "com.vagrant.vagrant",
+    "bundleId": "com.vagrant.vagrant",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/vagrant_2.4.9.pkg",
+    "artifactSha256": "d98cb357048154f813d83ee077f87438ac2b26ffbd6db77f5dd6eff2996d6b44"
+  }
 }

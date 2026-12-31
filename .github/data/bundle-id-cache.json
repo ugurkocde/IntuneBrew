@@ -6185,10 +6185,14 @@
       "name": "Privileges"
     },
     "prizmo": {
-      "last_checked": "2026-01-17T08:37:42.156Z",
-      "bundle_id": "com.creaceed.prizmo4",
+      "last_checked": "2026-12-31T14:54:03.759Z",
+      "bundle_id": "com.creaceed.prizmo2",
+      "previous_bundle_id": "com.creaceed.prizmo4",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Prizmo"
     },
     "processing": {
@@ -6878,10 +6882,14 @@
       "name": "Scribus"
     },
     "scrivener": {
-      "last_checked": "2026-01-17T08:37:42.170Z",
-      "bundle_id": "com.literatureandlatte.scrivener",
+      "last_checked": "2026-12-31T14:54:03.760Z",
+      "bundle_id": "com.literatureandlatte.scrivener3",
+      "previous_bundle_id": "com.literatureandlatte.scrivener",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Scrivener"
     },
     "scroll_reverser": {
@@ -7477,10 +7485,14 @@
       "name": "Studio 3T"
     },
     "subethaedit": {
-      "last_checked": "2026-01-17T08:37:42.180Z",
-      "bundle_id": "de.codingmonkeys.SubEthaEdit",
+      "last_checked": "2026-12-31T14:54:03.760Z",
+      "bundle_id": "de.codingmonkeys.SubEthaEdit.MacFULL",
+      "previous_bundle_id": "de.codingmonkeys.SubEthaEdit",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "SubEthaEdit"
     },
     "sublime_merge": {
@@ -7840,10 +7852,14 @@
       "name": "TextMate"
     },
     "the_unarchiver": {
-      "last_checked": "2026-01-17T08:37:42.184Z",
-      "bundle_id": "cx.c3.theunarchiver",
+      "last_checked": "2026-12-31T14:54:03.761Z",
+      "bundle_id": "com.macpaw.site.theunarchiver",
+      "previous_bundle_id": "cx.c3.theunarchiver",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "The Unarchiver"
     },
     "thonny": {
@@ -8056,10 +8072,14 @@
       "name": "Tribler"
     },
     "tripmode": {
-      "last_checked": "2026-01-17T08:38:03.486Z",
-      "bundle_id": "ch.tripmode.nke.TripMode",
+      "last_checked": "2026-12-31T14:54:03.761Z",
+      "bundle_id": "ch.tripmode.TripMode",
+      "previous_bundle_id": "ch.tripmode.nke.TripMode",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "TripMode"
     },
     "tumult_hype": {
@@ -8823,10 +8843,14 @@
       "name": "BoltAI 2"
     },
     "wacom_tablet": {
-      "last_checked": "2026-07-29T17:08:46.949Z",
-      "bundle_id": "com.wacom.IOManager",
+      "last_checked": "2026-12-31T14:54:28.522Z",
+      "bundle_id": "com.wacom.WacomCenter",
+      "previous_bundle_id": "com.wacom.IOManager",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Wacom Tablet"
     },
     "linear": {

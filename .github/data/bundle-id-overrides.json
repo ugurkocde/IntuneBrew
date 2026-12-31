@@ -17,6 +17,12 @@
     "medis": "li.zihua.medis2",
     "grids": "com.thinktimecreations.Grids",
     "overflow": "com.stuntsoftware.Overflow3",
-    "memory_tracker_by_timely": "com.timeapp.devlpmp.Timely-Mac-Tracker"
+    "memory_tracker_by_timely": "com.timeapp.devlpmp.Timely-Mac-Tracker",
+    "prizmo": "com.creaceed.prizmo2",
+    "scrivener": "com.literatureandlatte.scrivener3",
+    "subethaedit": "de.codingmonkeys.SubEthaEdit.MacFULL",
+    "the_unarchiver": "com.macpaw.site.theunarchiver",
+    "tripmode": "ch.tripmode.TripMode",
+    "wacom_tablet": "com.wacom.WacomCenter"
   }
 }

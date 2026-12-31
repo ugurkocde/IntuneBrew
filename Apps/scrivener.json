@@ -4,7 +4,7 @@
   "version": "3.5.2",
   "url": "https://intunebrew.blob.core.windows.net/pkg/scrivener_3.5.2.pkg",
   "vendor_url": "https://scrivener.s3.amazonaws.com/mac_updates/Scrivener_11_17487.zip",
-  "bundleId": "com.literatureandlatte.scrivener",
+  "bundleId": "com.literatureandlatte.scrivener3",
   "homepage": "https://www.literatureandlatte.com/scrivener/overview",
   "fileName": "scrivener_3.5.2.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "publisher": "Literature & Latte, Ltd.",
   "previous_version": "3.5.2",
   "homebrew_cask": "scrivener",
-  "vendor_sha256": "c925c4d3c44da3be479248603a42e2811352d21c97317c1324c1f7f707725758"
+  "vendor_sha256": "c925c4d3c44da3be479248603a42e2811352d21c97317c1324c1f7f707725758",
+  "bundleIdEvidence": {
+    "appName": "Scrivener.app",
+    "installPath": "/Applications/Scrivener.app",
+    "bundleId": "com.literatureandlatte.scrivener3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/scrivener_3.5.2.pkg",
+    "artifactSha256": "e2a7b6208e1e9b7a5fa5c0ddd280285b8670624186bc499a3dec1dcddc7f4149",
+    "appVersion": "3.5.2"
+  }
 }
