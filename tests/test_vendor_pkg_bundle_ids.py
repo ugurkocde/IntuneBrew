@@ -414,7 +414,8 @@ class VendorPackageTests(unittest.TestCase):
         for key in """
             appgate_sdp_client_for_macos clickshare crossover devtoys elan etrecheck
             freemacsoft_appcleaner istats_menus jump_desktop mailmate oversight paintbrush
-            parallels_client philips_hue_sync plex_htpc plistedit_pro private_internet_access
+            parallels_client philips_hue_sync plex plex_htpc plistedit_pro private_internet_access
+            sublime_merge sublime_text syncmate tabula vpn_tracker_365 wezterm
         """.split():
             data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
             self.assertEqual(data['deprecation_reason'], collect_app_info.WITHDRAWN_CASKS[data['homebrew_cask']])

@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1036-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1029-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -1446,7 +1446,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/piphero.png' width='32' height='32'> PiPHero | 1.2.0 |
 | <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.160.0-stable.1 |
 | <img src='Logos/pixelsnap.png' width='32' height='32'> PixelSnap | 2.6.5 |
-| <img src='Logos/plex.png' width='32' height='32'> Plex | 1.115.0.426 |
 | <img src='Logos/plex_media_server.png' width='32' height='32'> Plex Media Server | 1.43.6.11212 |
 | <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 5.0.2 |
 | <img src='Logos/plezy.png' width='32' height='32'> Plezy | 2.26.0 |
@@ -1626,8 +1625,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/studio.png' width='32' height='32'> Studio | 2.26.11 |
 | <img src='Logos/studio_3t.png' width='32' height='32'> Studio 3T | 2026.17.0 |
 | <img src='Logos/subethaedit.png' width='32' height='32'> SubEthaEdit | 5.2.4 |
-| <img src='Logos/sublime_merge.png' width='32' height='32'> Sublime Merge | 2136 |
-| <img src='Logos/sublime_text.png' width='32' height='32'> Sublime Text | 4215 |
 | <img src='Logos/sunsama.png' width='32' height='32'> Sunsama | 3.5.28 |
 | <img src='Logos/supercollider.png' width='32' height='32'> SuperCollider | 3.14.1 |
 | <img src='Logos/superhuman.png' width='32' height='32'> Superhuman | 1045.0.13 |
@@ -1647,7 +1644,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/swinsian.png' width='32' height='32'> Swinsian | 3.1.0 |
 | <img src='Logos/swish.png' width='32' height='32'> Swish | 1.13.4 |
 | <img src='Logos/sync.png' width='32' height='32'> Sync | 2.2.66.2 |
-| <img src='Logos/syncmate.png' width='32' height='32'> SyncMate | 8.11.604 |
 | <img src='Logos/syncovery.png' width='32' height='32'> Syncovery | 12.12.5 |
 | <img src='Logos/syntax_highlight.png' width='32' height='32'> Syntax Highlight | 2.1.32 |
 | <img src='Logos/systhist.png' width='32' height='32'> SystHist | 1.22 |
@@ -1659,7 +1655,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/tableau_reader.png' width='32' height='32'> Tableau Reader | 2026.3.3 |
 | <img src='Logos/tableplus.png' width='32' height='32'> TablePlus | 27.6.2 |
 | <img src='Logos/tabtab.png' width='32' height='32'> TabTab | 2.2.9 |
-| <img src='Logos/tabula.png' width='32' height='32'> Tabula | 1.2.1 |
 | <img src='Logos/taccy.png' width='32' height='32'> Taccy | 1.15 |
 | <img src='Logos/tailscale.png' width='32' height='32'> Tailscale | 1.106.7 |
 | <img src='Logos/taskade.png' width='32' height='32'> Taskade | 4.7.4 |
@@ -1736,7 +1731,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/vlc_media_player.png' width='32' height='32'> VLC media player | 3.0.24 |
 | <img src='Logos/vorssaint.png' width='32' height='32'> Vorssaint | 3.4.7 |
 | <img src='Logos/vox.png' width='32' height='32'> VOX | 3.8.2 |
-| <img src='Logos/vpn_tracker_365.png' width='32' height='32'> VPN Tracker 365 | 26.9 |
 | <img src='Logos/vscodium.png' width='32' height='32'> VSCodium | 1.143.17232 |
 | <img src='Logos/vuescan.png' width='32' height='32'> VueScan | 9.8.60 |
 | <img src='Logos/vyprvpn.png' width='32' height='32'> VyprVPN | 6.0.4.11438 |
@@ -1751,7 +1745,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/webcatalog.png' width='32' height='32'> WebCatalog | 85.5.0 |
 | <img src='Logos/webex.png' width='32' height='32'> Webex | 46.12.0.36362 |
 | <img src='Logos/webstorm.png' width='32' height='32'> WebStorm | 2026.3.2 |
-| <img src='Logos/wezterm.png' width='32' height='32'> WezTerm | 20240203-110809 |
 | <img src='Logos/whatcable.png' width='32' height='32'> WhatCable | 1.5.1 |
 | <img src='Logos/whatroute.png' width='32' height='32'> WhatRoute | 2.8.2 |
 | <img src='Logos/whatsapp.png' width='32' height='32'> WhatsApp | 27.1.19 |

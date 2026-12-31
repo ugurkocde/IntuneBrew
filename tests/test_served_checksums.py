@@ -139,8 +139,9 @@ class ServedChecksumTests(unittest.TestCase):
         expected.update(additions)
         expected.update("""
             appcleaner appgate-sdp-client clickshare crossover devtoys elan etrecheckpro istat-menus
-            jump-desktop mailmate oversight paintbrush parallels-client philips-hue-sync plex-htpc
-            plistedit-pro private-internet-access
+            jump-desktop mailmate oversight paintbrush parallels-client philips-hue-sync plex plex-htpc
+            plistedit-pro private-internet-access sublime-merge sublime-text syncmate tabula
+            vpn-tracker-365 wezterm
         """.split())
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)
 
