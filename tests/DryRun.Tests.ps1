@@ -120,6 +120,29 @@ $tail
     $expected = if ($scenario -in @('invalid-url', 'metadata')) { 'https://example.test/fixture.json' } else { 'Simulated Graph lookup failure' }
     if (-not $output.Contains($expected)) { throw "Lookup error context missing for ${scenario}:`n$output" }
 }
+# A shared inventory failure must also stop interactive UpdateAll. Continuing
+# through the catalog would report a successful run after a failed lookup.
+$command = @"
+`$ErrorActionPreference = 'Continue'
+`$UpdateAll = `$true; `$DryRun = `$NonInteractive = `$false
+`$githubJsonUrls = @('first', 'second', 'third')
+function Test-ValidUrl { `$true }
+function Get-GitHubAppInfo { @{ name = `$args[0]; version = '2.0' } }
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    Write-Host 'INVENTORY_READ'
+    throw 'Simulated inventory failure'
+}
+function Disconnect-MgGraph {}
+$($lookup.Extent.Text)
+$tail
+"@
+$result = Invoke-GeneratedScript -Command $command
+if ($result.ExitCode -eq 0 -or $result.Output -match 'All apps are up-to-date' -or
+    !$result.Output.Contains('Simulated inventory failure') -or
+    [regex]::Matches($result.Output, 'INVENTORY_READ').Count -ne 1) {
+    throw "Interactive UpdateAll did not stop after the first inventory failure: $($result.Output)"
+}
 $authStart = $source.IndexOf('$authenticated = $false')
 $authEnd = $source.IndexOf('# Authentication END', $authStart)
 if ($authStart -lt 0 -or $authEnd -lt 0) { throw 'Authentication test boundary not found.' }

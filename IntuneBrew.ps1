@@ -2596,10 +2596,12 @@ function Get-IntuneApp {
         
         # Fetch Intune app info
         $escapedAppName = $formattedAppName.Replace("'", "''")
+        # A failed shared inventory read invalidates the entire scan. Keep it
+        # outside the interactive handler for individual app failures.
+        if ($null -eq $inventory) {
+            $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
+        }
         try {
-            if ($null -eq $inventory) {
-                $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
-            }
             $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
             # A renamed copy may carry the assignments even when a named copy exists.
             $renamed = @($inventory | Where-Object {
