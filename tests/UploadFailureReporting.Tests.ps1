@@ -40,6 +40,10 @@ $script:ExpectedPreference = [string]$ErrorActionPreference
 $NonInteractive = $Scenario -like 'noninteractive*'
 $heldApps = if ($Scenario -in @('held', 'failure-held')) { @('Fake held app') } else { @() }
 $copyAssignments = $false
+if ($Scenario -eq 'discovery-failure') {
+    $script:discoveryFailed = $true
+    $script:unresolvedApps = @('Skipped app')
+}
 if ($Scenario -in 'mixed', 'held') { $script:assignmentWarnings = @('Fixture app') }
 $updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed')
 $ScopeTagIds = @()
@@ -155,7 +159,7 @@ try {
     $executable = (Get-Process -Id $PID).Path
     foreach ($scenario in @('create-rejection','missing-app-id','missing-version-id','missing-file-id',
         'content-error','existing-content-error','commit-error','commit-state-failure','poll-error','post-commit-poll-error','patch-error','mixed',
-        'missing-second-id','success','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
+        'missing-second-id','success','discovery-failure','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
         'final-failed-uncommitted','final-existing-failed','final-failed-committed','final-pending','final-timedout',
         'final-read-error','final-missing','final-null','final-string-false','final-numeric-zero',
         'final-success','final-success-false','final-success-no-flag','final-cleanup-error')) {
@@ -185,6 +189,10 @@ try {
         if ($scenario -in @('commit-error','poll-error') -and @($receipt.Calls | Where-Object Method -eq 'GET').Count -ne 1) { throw "$scenario continued polling after a rejected critical request." }
         if ($scenario -eq 'commit-state-failure' -and @($receipt.Calls | Where-Object Uri -Match '/commit$').Count -ne 11) { throw 'Existing commit retry bound changed.' }
         if ($scenario -eq 'missing-second-id' -and ($receipt.Finalized -join ',') -ne 'Fake app 1') { throw 'Second app reused a stale ID.' }
+        if ($scenario -eq 'discovery-failure' -and ($receipt.Finalized.Count -ne 1 -or
+            !$output.Contains('Skipped unresolved apps: Skipped app') -or !$output.Contains('Fake app 1 (version 1.0) was uploaded'))) {
+            throw 'An earlier discovery failure or the completed upload was lost in the summary.'
+        }
         if ($scenario -eq 'success' -and ($receipt.Finalized.Count -ne 1 -or -not $output.Contains('All operations completed successfully!'))) { throw 'Successful upload reporting regressed.' }
         if ($scenario -eq 'noninteractive' -and $receipt.FilesStarted -ne 1) { throw 'Noninteractive failure did not stop immediately.' }
         if ($scenario -like 'noninteractive*' -and -not $receipt.Disconnected) { throw 'Noninteractive failure skipped disconnect.' }
@@ -203,6 +211,6 @@ try {
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }
-    Write-Host 'Catalog upload failure-reporting regression tests passed (33 child scenarios plus unsupported guard).'
+    Write-Host 'Catalog upload failure-reporting regression tests passed (34 child scenarios plus unsupported guard).'
 }
 finally { Remove-Item -LiteralPath $root -Recurse -Force }

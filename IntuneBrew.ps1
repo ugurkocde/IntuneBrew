@@ -2413,6 +2413,8 @@ function Format-TimeSpanForSummary {
 # Graph may return an empty page with a nextLink; always follow it.
 function Get-IntuneAppCollection {
     param([string]$Filter, [string]$Uri)
+    # A failed request must stop the loop before it can reuse the previous page.
+    $ErrorActionPreference = 'Stop'
     if (!$Uri) {
         $Uri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=' + [Uri]::EscapeDataString($Filter)
     }
@@ -2551,6 +2553,7 @@ function Get-IntuneApp {
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
 
     $script:unresolvedApps = @()
+    $script:discoveryFailed = $false
     $availableManifests = 0
     $catalog = @{}
     $channels = @{}
@@ -2678,8 +2681,9 @@ function Get-IntuneApp {
                 $needsUpdate = Test-NewerVersion $githubVersion $intuneVersion
                 # Graph's list can report stale isAssigned values after a ring
                 # change. Only select a transfer source from current assignments.
+                $canPromptForCopy = !$NonInteractive -and !$Upload -and !$UpdateAll
                 $resolveSource = $needsUpdate -and !$blocked -and !$DryRun -and !$UseExistingIntuneApp -and
-                    ($CopyAssignments -or $PreserveAssignments -or !$NonInteractive)
+                    ($CopyAssignments -or $PreserveAssignments -or $canPromptForCopy)
                 $assigned = @($published | Where-Object {
                     if ($resolveSource -and $published.Count -gt 1) {
                         @(Get-IntuneAppAssignment -AppId $_.id).Count -gt 0
@@ -2765,6 +2769,8 @@ function Get-IntuneApp {
         catch {
             Write-Host "`nError fetching Intune app info for '$formattedAppName': $_" -ForegroundColor Red
             if ($NonInteractive -or $DryRun) { throw }
+            $script:unresolvedApps += $formattedAppName
+            $script:discoveryFailed = $true
         }
     }
 
@@ -3104,22 +3110,16 @@ if ($DryRun) {
     exit 0
 }
 
-if (-not $appsToUpload.Count -and $heldApps.Count) {
+if (!$appsToUpload.Count -and ($script:discoveryFailed -or $heldApps.Count)) {
     Disconnect-MgGraph > $null 2>&1
+    if ($script:discoveryFailed) { exit 1 }
     Write-Host "$($heldApps.Count) app updates held by security policy." -ForegroundColor Red
     exit 2
 }
 
+# Check if there are apps to process
 if ($appsToUpload.Count -eq 0) {
     if (!$script:unresolvedApps.Count) { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
-    Disconnect-MgGraph > $null 2>&1
-    Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
-    exit 0
-}
-
-# Check if there are apps to process
-if (($appsToUpload.Count) -eq 0) {
-    Write-Host "`nNo new or updatable apps found. Exiting..." -ForegroundColor Yellow
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 0
@@ -3768,6 +3768,8 @@ if ($script:assignmentWarnings.Count) {
 }
 if ($uploadFailures.Count) {
     Write-Host "`n❌ $($uploadFailures.Count) app uploads failed: $($uploadFailures -join ', '). Successful uploads are listed above." -ForegroundColor Red
+}
+if ($uploadFailures.Count -or $script:discoveryFailed) {
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 1

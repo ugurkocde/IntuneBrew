@@ -143,6 +143,47 @@ if ($result.ExitCode -eq 0 -or $result.Output -match 'All apps are up-to-date' -
     [regex]::Matches($result.Output, 'INVENTORY_READ').Count -ne 1) {
     throw "Interactive UpdateAll did not stop after the first inventory failure: $($result.Output)"
 }
+# A failed assignment lookup must not hide an update or produce a clean scan.
+# Only requested copying and the interactive copy prompt need a live source.
+foreach ($mode in 'update-all','upload','copy','preserve','prompt') {
+    $command = @"
+`$ErrorActionPreference = 'Continue'
+`$NonInteractive = `$DryRun = `$false
+`$UpdateAll = '$mode' -in 'update-all','copy','preserve'
+if ('$mode' -eq 'upload') { `$Upload = @('reader') }
+`$CopyAssignments = [switch]('$mode' -eq 'copy')
+`$PreserveAssignments = [switch]('$mode' -eq 'preserve')
+`$githubJsonUrls = @('reader')
+function Test-ValidUrl { `$true }
+function Get-GitHubAppInfo { @{ name='Reader'; version='3.0' } }
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    @{ value=@(
+        @{ displayName='Reader'; id='old'; primaryBundleVersion='1.0'; publishingState='published' }
+        @{ displayName='Reader'; id='new'; primaryBundleVersion='2.0'; publishingState='published' }
+    ) }
+}
+function Get-IntuneAppAssignment { throw 'Assignment read failed' }
+function Get-AppCveInfo { @{ vulnerabilities=@() } }
+function Get-CveUpdateImpact { @{ Held=`$true } }
+function Write-CveUpdateImpact {}
+function Disconnect-MgGraph {}
+$($functions -join "`n")
+$($lookup.Extent.Text)
+$tail
+"@
+    $result = Invoke-GeneratedScript -Command $command
+    if ($mode -in 'update-all','upload') {
+        if ($result.ExitCode -ne 2 -or !$result.Output.Contains('HELD: Reader') -or $result.Output.Contains('Assignment read failed')) {
+            throw "$mode without copying did not reach the security hold: $($result.Output)"
+        }
+    }
+    elseif ($result.ExitCode -ne 1 -or !$result.Output.Contains('Assignment read failed') -or
+        !$result.Output.Contains('Skipped unresolved apps: Reader') -or $result.Output.Contains('All apps are up-to-date')) {
+        throw "$mode lost the assignment failure: $($result.Output)"
+    }
+}
+
 $authStart = $source.IndexOf('$authenticated = $false')
 $authEnd = $source.IndexOf('# Authentication END', $authStart)
 if ($authStart -lt 0 -or $authEnd -lt 0) { throw 'Authentication test boundary not found.' }

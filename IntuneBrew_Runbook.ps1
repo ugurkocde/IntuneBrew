@@ -1577,6 +1577,8 @@ function New-RunbookAppCandidate {
 
 function Get-IntuneAppCollection {
     param([string]$Uri)
+    # A failed request must stop the loop before it can reuse the previous page.
+    $ErrorActionPreference = 'Stop'
     $items = @()
     while ($Uri) {
         if (-not $Uri.StartsWith('https://graph.microsoft.com/beta/')) { throw 'Unexpected Graph paging URL.' }
