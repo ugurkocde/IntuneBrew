@@ -7,8 +7,10 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 (Join-Path $PSScriptRoot "../$file"), [ref]$null, [ref]$null)
             foreach ($fn in $ast.FindAll({ param($n)
                 $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and
-                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log)$'
+                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Get-AssignmentFailure|Invoke-AssignmentRead|Write-AssignmentMoveWarning)$'
             }, $true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
+
+            function Start-Sleep { param($Seconds) $state.pauses += @($Seconds) }
 
             # Run the production prefetch and post-upload conditions with a fake Graph endpoint.
             $conditions = $ast.FindAll({ param($n)
@@ -431,7 +433,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 if ($state.items.Count -ne $expectedLeft -or $state.items[-1].id -notin 'a7', 'a8' -or
                     $calls -like 'DELETE */a8' -or ($case -ne 'delete failure' -and $calls -like 'DELETE */a7') -or
                     ($partial -and $case -ne 'second inclusion' -and $state.read -ne 5) -or
-                    ($case -eq 'second inclusion' -and ($state.read -ne 4 -or $state.checked -notcontains 'a7')) -or
+                    ($case -eq 'second inclusion' -and ($state.read -ne 5 -or $state.checked -notcontains 'a7')) -or
                     ($case -eq 'wrong ID' -and $output -notmatch 'Unexpected assignment ID') -or
                     ($case -eq 'page failure' -and $output -notmatch 'Unreadable page') -or
                     ($case -eq 'delete failure' -and $output -notmatch 'Second deletion failed') -or
@@ -467,7 +469,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                     default { 'changed' }
                 }
                 $expectedDeletes = if ($change -eq 'edit exclusion') { 1 } else { 0 }
-                if ($state.read -ne 3 -or $calls.Count -ne (1 + $expectedDeletes) -or $calls -like 'DELETE */a6' -or
+                if ($state.read -ne (3 + $expectedDeletes) -or $calls.Count -ne (1 + $expectedDeletes) -or $calls -like 'DELETE */a6' -or
                     $output -notmatch $reason -or $output -notmatch 'assignment warnings for Sample' -or
                     $output -match 'All operations completed successfully' -or
                     ($change -eq 'all gone' -and ($output -match 'Exclusions kept' -or $output -notmatch '0 assignments remain')) -or
