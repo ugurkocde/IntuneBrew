@@ -4,7 +4,7 @@
   "version": "26334.2006.5488.1498",
   "url": "https://statics.teams.cdn.office.net/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg",
   "vendor_url": "https://statics.teams.cdn.office.net/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg",
-  "bundleId": "com.microsoft.autoupdate2",
+  "bundleId": "com.microsoft.teams2",
   "homepage": "https://www.microsoft.com/en/microsoft-teams/group-chat-software/",
   "homebrew_cask": "microsoft-teams",
   "fileName": "MicrosoftTeams.pkg",

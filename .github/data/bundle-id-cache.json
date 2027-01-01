@@ -4838,8 +4838,8 @@
       "name": "Microsoft PowerPoint"
     },
     "microsoft_teams": {
-      "last_checked": "2026-01-17T08:37:42.131Z",
-      "bundle_id": "com.microsoft.autoupdate2",
+      "last_checked": "2027-01-01T03:30:00.000Z",
+      "bundle_id": "com.microsoft.teams2",
       "status": "verified",
       "source": "file",
       "name": "Microsoft Teams"

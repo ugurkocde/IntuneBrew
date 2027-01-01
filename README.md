@@ -1105,12 +1105,12 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/gifox.png' width='32' height='32'> gifox | 2.11.0 |
 | <img src='Logos/gimp.png' width='32' height='32'> GIMP | 3.2.8 |
 | <img src='Logos/git_credential_manager.png' width='32' height='32'> Git Credential Manager | 3.0.2 |
-| ❌ Git GUI | 2.98.0 |
+| <img src='Logos/git_gui.png' width='32' height='32'> Git GUI | 2.98.0 |
 | <img src='Logos/gitbutler.png' width='32' height='32'> GitButler | 0.23.8 |
 | <img src='Logos/gitfinder.png' width='32' height='32'> GitFinder | 1.7.12 |
 | <img src='Logos/gitfox.png' width='32' height='32'> Gitfox | 5.4.4 |
 | <img src='Logos/github_copilot.png' width='32' height='32'> GitHub Copilot | 1.8.0 |
-| ❌ GitHub Copilot CLI | 1.0.129 |
+| <img src='Logos/github_copilot_cli.png' width='32' height='32'> GitHub Copilot CLI | 1.0.129 |
 | <img src='Logos/github_copilot_for_xcode.png' width='32' height='32'> GitHub Copilot for Xcode | 0.52.0 |
 | <img src='Logos/gitify.png' width='32' height='32'> Gitify | 8.4.0 |
 | <img src='Logos/gitkraken.png' width='32' height='32'> GitKraken | 12.8.0 |
