@@ -16,7 +16,9 @@ function Get-MgContext {
 }
 function Invoke-MgGraphRequest {
     param($Method, $Uri, $Body)
+    if ($env:EMPTY_INSTALLER -and $Method -ne 'GET') { Write-Host 'Graph write' }
     if ($Uri -like '*/files') {
+        $script:committed = $false
         $request = $Body | ConvertFrom-Json
         if ($request.size -ne 8 -or $request.sizeEncrypted -ne 64) { Write-Host 'Invalid upload sizes' }
         if ($request.name -ceq 'fixture[1].pkg') { Write-Host 'Bracket request' }
@@ -93,6 +95,7 @@ function Invoke-WebRequest {
         return
     }
     if ($Uri -eq 'https://127.0.0.1/installer') {
+        if ($env:EMPTY_INSTALLER) { return }
         [IO.File]::WriteAllText($OutFile, 'original')
         $leaf = [IO.Path]::GetFileName($OutFile)
         if ($leaf -eq 'link.pkg') { $null = [IO.File]::CreateSymbolicLink("$OutFile.bin", $env:FIXTURE_ORIGINAL) }
@@ -105,6 +108,46 @@ function Invoke-WebRequest {
     throw 'Offline fixture'
 }
 $options = @{ NonInteractive = $true; ConfigFile = Join-Path $PSScriptRoot 'config.json'; LocalJsonDirectory = Join-Path $PSScriptRoot 'manifests' }
+if ($env:FIXTURE_CASE -eq 'https') {
+    $env:EMPTY_INSTALLER = '1'
+    function Read-Host($Prompt) {
+        Write-Host 'Unexpected prompt'
+        if ($Prompt) { return 'y' }
+        return 'n'
+    }
+    $empty = Join-Path $PSScriptRoot 'empty.pkg'
+    [IO.File]::WriteAllBytes($empty, @())
+    $manifest = @{ name = 'Empty'; bundleId = 'test.empty'; version = '1'; fileName = 'empty.pkg'
+        url = [uri]::new($empty, [UriKind]::Absolute).AbsoluteUri; sha = (Get-FileHash -LiteralPath $empty).Hash }
+    $picker = Join-Path $PSScriptRoot 'picker.ps1'
+    (Get-Content -LiteralPath $Source -Raw).Replace('$localFilePath = Show-FilePickerDialog', '$localFilePath = $empty #') | Set-Content $picker
+    $failed = @()
+    foreach ($emptyCase in 'picker','file','download','wrong','missing') {
+        $scriptPath = $Source
+        $params = @{ ConfigFile = $options.ConfigFile }
+        if ($emptyCase -eq 'picker') {
+            $scriptPath = $picker
+            $params.LocalFile = $true
+        }
+        else {
+            if ($emptyCase -ne 'file') { $manifest.url = 'https://127.0.0.1/installer' }
+            if ($emptyCase -eq 'wrong') { $manifest.sha = '0' * 64 }
+            if ($emptyCase -eq 'missing') { $manifest.Remove('sha') }
+            $manifest | ConvertTo-Json | Set-Content (Join-Path $options.LocalJsonDirectory 'empty.json')
+            $params += @{ Upload = 'empty'; LocalJsonDirectory = $options.LocalJsonDirectory; NonInteractive = $emptyCase -eq 'file' }
+        }
+        $LASTEXITCODE = 0
+        $result = & $scriptPath @params 6>&1 | Out-String
+        if ($LASTEXITCODE -ne 1 -or $result -notmatch 'empty\.pkg.*is empty' -or
+            $result -match 'Graph write|Unexpected prompt' -or (Get-Item -LiteralPath $empty).Length -ne 0 -or
+            (Get-ChildItem -Force -Filter 'IntuneBrew-*')) {
+            $failed += "$emptyCase (exit $LASTEXITCODE)"
+        }
+    }
+    $LASTEXITCODE = 0
+    $env:EMPTY_INSTALLER = $null
+    if ($failed) { throw "Empty installer checks failed: $failed" }
+}
 if ($env:FIXTURE_CASE -eq 'missing') {
     foreach ($hashCase in 'correct','wrong') {
         $result = & $Source -Upload $hashCase @options 6>&1 | Out-String
@@ -264,7 +307,7 @@ exit $LASTEXITCODE
             throw 'First attempt failed'
         }
         if ($Uri -ne $url -and $Uri -ne 'https://127.0.0.1/next') { $script:unsafeRequest = $true; throw 'Unexpected target' }
-        if ((Split-Path $OutFile -Leaf) -in 'download.pkg','fixture.pkg',$colonName,'Eclipse-IDE-for-C-C++-Developers-4.42.dmg') { [IO.File]::WriteAllText($OutFile, 'original') }
+        if ((Split-Path $OutFile -Leaf) -in 'download.pkg','.hidden.pkg','fixture.pkg',$colonName,'Eclipse-IDE-for-C-C++-Developers-4.42.dmg') { [IO.File]::WriteAllText($OutFile, 'original') }
     }
     function New-FixtureRequest {
         $request = [pscustomobject]@{ AllowAutoRedirect = $false; Method = ''; Timeout = 0 }
@@ -297,6 +340,64 @@ exit $LASTEXITCODE
         }
         return $client
     }
+    $tiny = Join-Path $root 'tiny.pkg'
+    [IO.File]::WriteAllBytes($tiny, @())
+    $message = ''
+    try { New-LocalUploadInfo -Path $tiny -Name 'Tiny' -Version '1' -BundleId 'test.tiny' | Out-Null }
+    catch { $message = "$_" }
+    if ($message -notmatch 'tiny\.pkg.*is empty' -or (Get-Item -LiteralPath $tiny).Length -ne 0) {
+        $failures += 'Empty LocalFilePath was not rejected before sign-in'
+    }
+    [IO.File]::WriteAllBytes($tiny, @(1))
+    $info = New-LocalUploadInfo -Path $tiny -Name 'Tiny' -Version '1' -BundleId 'test.tiny'
+    $copy = Get-AppFile $info.url $info.fileName $info.sha $root
+    if ((Get-Item -LiteralPath $copy).Length -ne 1) { $failures += 'One-byte installer changed' }
+    Remove-LocalAppFile $copy
+    # Run picker validation up to the first metadata prompt.
+    $pickerCheck = Join-Path $root 'check-picker.ps1'
+    $startPicker = $ast.Extent.Text.IndexOf('$localFilePath = Show-FilePickerDialog')
+    $endPicker = $ast.Extent.Text.IndexOf('$originalAppDisplayName = Read-Host', $startPicker)
+    $ast.Extent.Text.Substring($startPicker, $endPicker - $startPicker) + 'exit 0' | Set-Content $pickerCheck
+    function Test-InstallerLink($path, $emptyTarget, $windowsEntry) {
+        function Show-FilePickerDialog { $path }
+        if ($windowsEntry) {
+            # Windows reports zero for the link itself even when its target has data.
+            function Get-Item($LiteralPath) {
+                Microsoft.PowerShell.Management\Get-Item -LiteralPath $LiteralPath |
+                    Select-Object *, @{ Name = 'Length'; Expression = { 0 } } -ExcludeProperty Length
+            }
+        }
+        $message = ''
+        try { $null = New-LocalUploadInfo -Path $path -Name 'Tiny' -Version '1' -BundleId 'test.tiny' }
+        catch { $message = "$_" }
+        $result = & $pickerCheck 6>&1 | Out-String
+        $expected = [regex]::Escape([IO.Path]::GetFileName($path)) + '.*is empty'
+        if ($emptyTarget) {
+            if ($message -notmatch $expected) { $script:failures += 'Empty link passed LocalFilePath' }
+            if ($LASTEXITCODE -ne 1 -or $result -notmatch $expected) { $script:failures += 'Empty link passed picker' }
+        }
+        else {
+            if ($message) { $script:failures += "LocalFilePath rejected content (Windows entry $windowsEntry): $message" }
+            if ($LASTEXITCODE -ne 0) { $script:failures += "Picker rejected content (Windows entry $windowsEntry): $result" }
+        }
+    }
+    Test-InstallerLink $tiny $false $true
+    $linkPath = Join-Path $root 'linked.pkg'
+    try { $null = [IO.File]::CreateSymbolicLink($linkPath, $tiny) }
+    catch {
+        if (!$IsWindows -or ($_.Exception.GetBaseException().HResult -band 0xffff) -notin 5,1314) { throw }
+        Write-Warning 'Skipping real installer links because Windows denied link creation.'
+    }
+    if ([IO.File]::Exists($linkPath)) {
+        Test-InstallerLink $linkPath $false $false
+        [IO.File]::WriteAllBytes($tiny, @())
+        Test-InstallerLink $linkPath $true $false
+    }
+    try {
+        $copy = Get-AppFile $url '.hidden.pkg' $sha
+        Remove-LocalAppFile $copy
+    }
+    catch { $failures += "Dot-prefixed download failed: $_" }
     foreach ($bad in '',$null,'  ','./fixture.pkg','C:\fixture.pkg','\\server\share\fixture.pkg','http://127.0.0.1','ftp://127.0.0.1','data:,abc','https://'," $url"," $fileUri") {
         $calls = 0
         $message = ''
