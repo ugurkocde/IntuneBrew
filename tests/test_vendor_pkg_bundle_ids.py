@@ -439,19 +439,70 @@ class VendorPackageTests(unittest.TestCase):
 
     def test_receipt_only_and_bootstrap_recipes(self):
         info = self.payload / 'PackageInfo'
-        info.write_text('<pkg-info identifier="org.example.cli"/>')
+        for key in ('1password_cli', 'android_sdk_commandline_tools', 'android_sdk_platformtools',
+                    'azure_cli', 'codex_cli', 'git_gui', 'github_copilot_cli', 'sentinel',
+                    'logitech_options'):
+            data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
+            receipt = data.get('packageIdentifier')
+            if key == 'logitech_options':
+                receipt = 'com.intunebrew.logitech_options'
+                self.app('Payload/usr/local/lib/intunebrew/logitech_options/logioptionsplus_installer.app',
+                         'com.logi.optionsplus.installer', 'different-bootstrap-version')
+            with self.subTest(key=key), patch.object(subprocess, 'run', side_effect=self.expand):
+                info.unlink(missing_ok=True)
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity(key, 'input.pkg', data)
+                for attrs in [f'identifier="{receipt}"', f'identifier="{receipt}" version=""',
+                              f'identifier="{receipt}" version="1.0"', f'version="{data["version"]}"',
+                              f'identifier="wrong" version="{data["version"]}"']:
+                    info.write_text(f'<pkg-info {attrs}/>')
+                    with self.assertRaises(publish_app_package.VerificationError):
+                        publish_app_package.inspect_identity(key, 'input.pkg', data)
+                info.write_text(f'<other identifier="{receipt}" version="{data["version"]}"/>')
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity(key, 'input.pkg', data)
+                info.write_text(f'<pkg-info identifier="{receipt}" version="{data["version"]}"/>')
+                wrong = dict(data, packaging_recipe='wrong') if key == 'logitech_options' else dict(
+                    data, packageIdentifier='wrong')
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity(key, 'input.pkg', wrong)
+                identity = publish_app_package.inspect_identity(key, 'input.pkg', data)
+                self.assertEqual(identity['packageVersion'], data['version'])
+                self.assertEqual(data['bundleIdEvidence'], dict(identity, inspector='pkgutil-v1',
+                                 artifactSha256=data['sha'], url=data['url']))
+                with self.assertRaises(publish_app_package.VerificationError):
+                    publish_app_package.inspect_identity(key, 'input.pkg', dict(data, version=None))
+
+    @unittest.skipUnless(shutil.which('pkgbuild') and shutil.which('pkgutil'), 'requires macOS package tools')
+    def test_real_cli_receipt_version_checked_after_checksum(self):
+        from audit_package_identity import audit
+        data = json.loads((ROOT / 'Apps/azure_cli.json').read_text())
+        package = self.root / data['fileName']
+        payload = self.root / 'cli'
+        payload.mkdir()
+        (payload / 'az').write_text('fixture')
+        for version in ('1.0', data['version']):
+            subprocess.run(['pkgbuild', '--root', payload, '--identifier', data['packageIdentifier'],
+                            '--version', version, package], check=True, stdout=subprocess.PIPE)
+            data['sha'] = hashlib.sha256(package.read_bytes()).hexdigest()
+            data['url'] = publish_app_package.PACKAGE_ROOT + f'packages/{data["sha"]}/{package.name}'
+            if version == data['version']:
+                self.assertEqual(audit(Path('azure_cli.json'), data, self.root)['packageVersion'], version)
+            else:
+                with self.assertRaisesRegex(publish_app_package.VerificationError, 'Cannot verify version'):
+                    audit(Path('azure_cli.json'), data, self.root)
+
+    def test_main_app_cannot_replace_cli_receipt(self):
+        data = json.loads((ROOT / 'Apps/azure_cli.json').read_text())
+        self.app('Payload/Applications/Azure.app', data['bundleId'], data['version'])
         with patch.object(subprocess, 'run', side_effect=self.expand):
-            cli = dict(type='app', bundleId='org.example.cli', packageIdentifier='org.example.cli')
-            self.assertEqual(publish_app_package.inspect_identity('cli', 'input.pkg', cli)['bundleId'],
-                             'org.example.cli')
             with self.assertRaises(publish_app_package.VerificationError):
-                publish_app_package.inspect_identity('cli', 'input.pkg', dict(cli, packageIdentifier='wrong'))
-            info.write_text('<pkg-info identifier="com.intunebrew.logitech_options"/>')
-            self.app('Payload/usr/local/lib/intunebrew/logitech_options/logioptionsplus_installer.app',
-                     'com.logi.optionsplus.installer')
-            logi = dict(packaging_recipe='logi-options-silent-v1')
-            self.assertEqual(publish_app_package.inspect_identity('logitech_options', 'input.pkg', logi)['bundleId'],
-                             'com.logi.optionsplus')
+                publish_app_package.inspect_identity('azure_cli', 'input.pkg', data)
+        previous = dict(data)
+        app = dict(bundleId=data['bundleId'], appName='Azure.app',
+                   installPath='/Applications/Azure.app', appVersion=data['version'])
+        publish_app_package.record_identity(previous, app, data['url'], data['sha'])
+        self.assertFalse(reuse_cached_package.reusable_app_evidence(data, previous, 'azure_cli', data['url']))
 
     def test_unlisted_uses_payload_and_ignores_nested_helpers(self):
         self.app('Payload/Applications/Long Name.app', 'main.id')

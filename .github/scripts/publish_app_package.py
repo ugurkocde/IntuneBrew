@@ -216,6 +216,21 @@ def checksum(stream, max_size=None):
     return digest.hexdigest()
 
 
+def requires_receipt(app_key, manifest):
+    # Reviewed main apps such as FreeFileSync also carry packageIdentifier.
+    return app_key in ('logitech_options', 'vagrant') or (
+        app_key not in EXPECTED_IDS and 'packageIdentifier' in manifest)
+
+
+def receipt_identity(app_key, details, manifest, bundle_id):
+    if details.tag != 'pkg-info':
+        raise VerificationError('Invalid package receipt')
+    version = details.get('version')
+    require_version(app_key, version, manifest)
+    return {'packageIdentifier': details.get('identifier'), 'packageVersion': version,
+            'bundleId': bundle_id}
+
+
 def inspect_identity(app_key, package, manifest):
     """Read the built payload. Never select a helper by filename length or scan order."""
     if app_key in EXPECTED_IDS:
@@ -228,9 +243,8 @@ def inspect_identity(app_key, package, manifest):
         subprocess.run(['pkgutil', '--expand-full', package, root], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
         info = root / 'PackageInfo'
-        receipt = None
-        if info.is_file() and not info.is_symlink():
-            receipt = ET.parse(info).getroot().get('identifier')
+        details = ET.parse(info).getroot() if info.is_file() and not info.is_symlink() else None
+        receipt = details.get('identifier') if details is not None else None
         # This wrapper runs the vendor installer at install time. Its embedded
         # installer is not the installed app. Preserve the reviewed recipe ID.
         if app_key == 'logitech_options':
@@ -240,9 +254,11 @@ def inspect_identity(app_key, package, manifest):
                         (Path('/usr/local/lib/intunebrew/logitech_options/logioptionsplus_installer.app'),
                          'com.logi.optionsplus.installer')]):
                 raise VerificationError('Unrecognized Logitech installer recipe')
-            return {'packageIdentifier': receipt, 'bundleId': 'com.logi.optionsplus'}
+            return receipt_identity(app_key, details, manifest, 'com.logi.optionsplus')
 
         apps = list(app_versions(root, None))
+        if apps and requires_receipt(app_key, manifest):
+            raise VerificationError('Unexpected main app in receipt-only package')
         if not apps:
             # CLI and receipt-only packages have no application plist.
             # Vagrant distributes its CLI in one referenced component. The
@@ -258,15 +274,14 @@ def inspect_identity(app_key, package, manifest):
                 refs = list(ET.parse(distribution).getroot().iter('pkg-ref'))
                 receipt = details.get('identifier')
                 if (receipt != 'com.vagrant.vagrant' or receipt != manifest.get('bundleId')
-                        or not manifest.get('version') or details.get('version') != manifest['version']
                         or {ref.get('id') for ref in refs} != {receipt}
                         or {ref.text.strip().lstrip('#') for ref in refs if (ref.text or '').strip()} != {'core.pkg'}):
                     raise VerificationError('Unrecognized Vagrant package or version')
-                return {'packageIdentifier': receipt, 'bundleId': receipt}
+                return receipt_identity(app_key, details, manifest, receipt)
             if receipt and receipt == manifest.get('bundleId') and (
                     receipt == manifest.get('packageIdentifier')
                     or manifest.get('type') in ('pkg_in_pkg', 'pkg_in_dmg')):
-                return {'packageIdentifier': receipt, 'bundleId': receipt}
+                return receipt_identity(app_key, details, manifest, receipt)
             raise VerificationError('No main app or matching package receipt')
         if len(apps) != 1:
             raise VerificationError(f'{len(apps)} main apps require a reviewed selection')

@@ -17,6 +17,7 @@
   "packageIdentifier": "com.vagrant.vagrant",
   "bundleIdEvidence": {
     "packageIdentifier": "com.vagrant.vagrant",
+    "packageVersion": "2.4.9",
     "bundleId": "com.vagrant.vagrant",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/vagrant_2.4.9.pkg",

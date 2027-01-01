@@ -151,7 +151,7 @@ def reusable_app_evidence(manifest, previous, key, url):
             or not isinstance(version, str) or not version or proof.get('appVersion') != version
             or not isinstance(bundle, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,255}', bundle)
             or proof.get('bundleId') != bundle or previous.get('bundleId') != bundle
-            or 'packageIdentifier' in proof or key == 'logitech_options'
+            or 'packageIdentifier' in proof or publish_app_package.requires_receipt(key, manifest)
             or (key == 'oversight' and bundle != 'com.objective-see.oversight')):
         return False
     path = proof.get('installPath')

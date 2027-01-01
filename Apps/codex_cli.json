@@ -17,6 +17,7 @@
   "vendor_sha256": "5f97f7d00c22de7823bfd2da5561a0f76c444749b7b0917fd6ffaa33831934b1",
   "bundleIdEvidence": {
     "packageIdentifier": "com.intunebrew.codex_cli",
+    "packageVersion": "0.180.0",
     "bundleId": "com.intunebrew.codex_cli",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9b6971ba8a5b91339c383dec9148fd3706af105075871489d528725aa8e6485a/codex_cli_0.180.0.pkg",
