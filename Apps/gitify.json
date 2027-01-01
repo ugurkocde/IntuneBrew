@@ -13,5 +13,14 @@
   "publisher": "gitify-app",
   "previous_version": "8.4.0",
   "homebrew_cask": "gitify",
-  "vendor_sha256": "8638d60eefc0e4a280cc7452adc83045d1b3155ad2fb37cd0226ea00dbae376d"
+  "vendor_sha256": "8638d60eefc0e4a280cc7452adc83045d1b3155ad2fb37cd0226ea00dbae376d",
+  "bundleIdEvidence": {
+    "appName": "Gitify.app",
+    "installPath": "/Applications/Gitify.app",
+    "bundleId": "com.electron.gitify",
+    "appVersion": "8.4.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/80a5c0dbabf21dbb0714c50a8fadeb36ed3efdedd91fb93890a5692903361370/gitify_8.4.0.pkg",
+    "artifactSha256": "80a5c0dbabf21dbb0714c50a8fadeb36ed3efdedd91fb93890a5692903361370"
+  }
 }

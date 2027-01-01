@@ -22,7 +22,7 @@ $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($sourcePath, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw ($errors | Out-String) }
 if ('DryRun' -notin $ast.ParamBlock.Parameters.Name.VariablePath.UserPath) { throw 'DryRun parameter is missing.' }
-$requiredFunctions = @('Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Select-LatestAppRecord', 'Test-NewerVersion')
+$requiredFunctions = @('Convert-VersionToSortable', 'Compare-VersionSegments', 'ConvertTo-UnraidRevisionVersion', 'ConvertTo-NumericBundleVersion', 'Compare-NumericBundleVersion', 'Select-LatestAppRecord', 'Test-NewerVersion')
 $functions = foreach ($name in $requiredFunctions) {
     $definition = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true)
     if (-not $definition) { throw "Required function not found: $name" }
@@ -89,7 +89,7 @@ $failurePolicy = $ast.EndBlock.Statements | Where-Object {
     $_ -is [System.Management.Automation.Language.IfStatementAst] -and $_.Extent.Text.Contains('$ErrorActionPreference = "Stop"')
 } | Select-Object -First 1
 if (-not $failurePolicy) { throw 'Error handling policy not found.' }
-foreach ($scenario in @('invalid-url', 'metadata', 'graph', 'vpp', 'graph-nonterminating')) {
+foreach ($scenario in @('invalid-url', 'metadata', 'graph', 'graph-nonterminating')) {
     $command = @"
 `$ErrorActionPreference = 'Continue'
 `$UpdateAll = `$true; `$DryRun = `$true; `$NonInteractive = `$false
@@ -103,7 +103,6 @@ function Get-GitHubAppInfo {
 function Get-FormattedAppName { param(`$BaseName) `$BaseName }
 function Get-IntuneAppCollection {
     param(`$Filter)
-    if ('$scenario' -eq 'vpp' -and `$Filter -notmatch 'macOsVppApp') { return @{ value = @() } }
     if ('$scenario' -eq 'graph-nonterminating') {
         Write-Error 'Simulated Graph lookup failure'
         return @{ value = @() }
@@ -121,6 +120,70 @@ $tail
     $expected = if ($scenario -in @('invalid-url', 'metadata')) { 'https://example.test/fixture.json' } else { 'Simulated Graph lookup failure' }
     if (-not $output.Contains($expected)) { throw "Lookup error context missing for ${scenario}:`n$output" }
 }
+# A shared inventory failure must also stop interactive UpdateAll. Continuing
+# through the catalog would report a successful run after a failed lookup.
+$command = @"
+`$ErrorActionPreference = 'Continue'
+`$UpdateAll = `$true; `$DryRun = `$NonInteractive = `$false
+`$githubJsonUrls = @('first', 'second', 'third')
+function Test-ValidUrl { `$true }
+function Get-GitHubAppInfo { @{ name = `$args[0]; version = '2.0' } }
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    Write-Host 'INVENTORY_READ'
+    throw 'Simulated inventory failure'
+}
+function Disconnect-MgGraph {}
+$($lookup.Extent.Text)
+$tail
+"@
+$result = Invoke-GeneratedScript -Command $command
+if ($result.ExitCode -eq 0 -or $result.Output -match 'All apps are up-to-date' -or
+    !$result.Output.Contains('Simulated inventory failure') -or
+    [regex]::Matches($result.Output, 'INVENTORY_READ').Count -ne 1) {
+    throw "Interactive UpdateAll did not stop after the first inventory failure: $($result.Output)"
+}
+# A failed assignment lookup must not hide an update or produce a clean scan.
+# Only requested copying and the interactive copy prompt need a live source.
+foreach ($mode in 'update-all','upload','copy','preserve','prompt') {
+    $command = @"
+`$ErrorActionPreference = 'Continue'
+`$NonInteractive = `$DryRun = `$false
+`$UpdateAll = '$mode' -in 'update-all','copy','preserve'
+if ('$mode' -eq 'upload') { `$Upload = @('reader') }
+`$CopyAssignments = [switch]('$mode' -eq 'copy')
+`$PreserveAssignments = [switch]('$mode' -eq 'preserve')
+`$githubJsonUrls = @('reader')
+function Test-ValidUrl { `$true }
+function Get-GitHubAppInfo { @{ name='Reader'; version='3.0' } }
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    @{ value=@(
+        @{ displayName='Reader'; id='old'; primaryBundleVersion='1.0'; publishingState='published' }
+        @{ displayName='Reader'; id='new'; primaryBundleVersion='2.0'; publishingState='published' }
+    ) }
+}
+function Get-IntuneAppAssignment { throw 'Assignment read failed' }
+function Get-AppCveInfo { @{ vulnerabilities=@() } }
+function Get-CveUpdateImpact { @{ Held=`$true } }
+function Write-CveUpdateImpact {}
+function Disconnect-MgGraph {}
+$($functions -join "`n")
+$($lookup.Extent.Text)
+$tail
+"@
+    $result = Invoke-GeneratedScript -Command $command
+    if ($mode -in 'update-all','upload') {
+        if ($result.ExitCode -ne 2 -or !$result.Output.Contains('HELD: Reader') -or $result.Output.Contains('Assignment read failed')) {
+            throw "$mode without copying did not reach the security hold: $($result.Output)"
+        }
+    }
+    elseif ($result.ExitCode -ne 1 -or !$result.Output.Contains('Assignment read failed') -or
+        !$result.Output.Contains('Skipped unresolved apps: Reader') -or $result.Output.Contains('All apps are up-to-date')) {
+        throw "$mode lost the assignment failure: $($result.Output)"
+    }
+}
+
 $authStart = $source.IndexOf('$authenticated = $false')
 $authEnd = $source.IndexOf('# Authentication END', $authStart)
 if ($authStart -lt 0 -or $authEnd -lt 0) { throw 'Authentication test boundary not found.' }
@@ -171,3 +234,35 @@ Write-Host 'SETUP_COMPLETED'
     }
 }
 Write-Host 'Dry-run selection, filtering, holds, deployment isolation, lookup failures, and setup failure exits passed.'
+
+$fetch = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-GitHubAppInfo' }, $true)
+$command = @"
+`$ErrorActionPreference = 'Stop'
+`$UpdateAll = `$DryRun = `$true
+`$githubJsonUrls = @('https://example.test/down.json','https://example.test/reader.json')
+function Test-ValidUrl { `$true }
+function Start-Sleep {}
+function Invoke-RestMethod {
+    param(`$Uri,`$TimeoutSec)
+    if (`$TimeoutSec -ne 30) { throw 'Missing timeout' }
+    if (`$Uri -like '*/down.json') { `$script:down++; throw 'offline' }
+    if (++`$script:reader -lt 3) { throw 'transient' }
+    @{ name='Reader'; version='26.3'; bundleId='com.adobe.Reader' }
+}
+function Get-FormattedAppName { param(`$BaseName) `$BaseName }
+function Get-IntuneAppCollection {
+    @{ value=@(@{ id='current'; displayName='Reader'; primaryBundleVersion='26.2'; primaryBundleId='com.adobe.Reader'; publishingState='published' }) }
+}
+function Get-AppCveInfo { @{ vulnerabilities=@() } }
+function Get-CveUpdateImpact { @{ Held=`$false } }
+function Write-CveUpdateImpact {}
+function Disconnect-MgGraph { Write-Host "Attempts `$script:down/`$script:reader" }
+$($functions -join "`n")
+$($fetch.Extent.Text)
+$($lookup.Extent.Text)
+$tail
+"@
+$result = Invoke-GeneratedScript -Command $command
+foreach ($expected in 'Reader: 26.2 -> 26.3','Attempts 3/3','Skipped unresolved apps','down.json','1 available update(s)') {
+    if ($result.ExitCode -or !$result.Output.Contains($expected)) { throw "Partial dry run missing $expected`n$($result.Output)" }
+}

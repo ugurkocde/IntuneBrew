@@ -14,5 +14,7 @@
   "category": "Developer Tools",
   "publisher": "mitmproxy",
   "homebrew_cask": "mitmproxy",
-  "vendor_sha256": "4ed01ce49be12ba56c0f07f209fd720bfaeab97309e8567709b02078b2971bd8"
+  "vendor_sha256": "4ed01ce49be12ba56c0f07f209fd720bfaeab97309e8567709b02078b2971bd8",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

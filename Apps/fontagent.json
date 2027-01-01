@@ -12,5 +12,14 @@
   "type": "pkg_in_dmg",
   "publisher": "Insider Software",
   "custom_source": "fontagent",
-  "category": "Design"
+  "category": "Design",
+  "bundleIdEvidence": {
+    "appName": "FontAgent.app",
+    "installPath": "/Applications/FontAgent 10/FontAgent.app",
+    "bundleId": "com.insidersoftware.v9.fontagent",
+    "appVersion": "10.5.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fec9414a70bf5ce4e674d0a4af9e411ee99fac73186befc16db1843d96537e83/fontagent_10.5.0.pkg",
+    "artifactSha256": "fec9414a70bf5ce4e674d0a4af9e411ee99fac73186befc16db1843d96537e83"
+  }
 }

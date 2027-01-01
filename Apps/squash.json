@@ -13,5 +13,14 @@
   "publisher": "Realmac Software",
   "previous_version": "4.0.10",
   "homebrew_cask": "squash",
-  "vendor_sha256": "c90042eece79cfcea119ff797065d18b0d798b1c776c2767b841ee05d39ec6e8"
+  "vendor_sha256": "c90042eece79cfcea119ff797065d18b0d798b1c776c2767b841ee05d39ec6e8",
+  "bundleIdEvidence": {
+    "appName": "Squash.app",
+    "installPath": "/Applications/Squash.app",
+    "bundleId": "com.realmacsoftware.squash3",
+    "appVersion": "4.0.10",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c91e60ed71c745df12cec630a9ab4d1840ba170dda0a6fb45caff084267694d3/squash_4.0.10.pkg",
+    "artifactSha256": "c91e60ed71c745df12cec630a9ab4d1840ba170dda0a6fb45caff084267694d3"
+  }
 }

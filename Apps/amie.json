@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Amie",
   "homebrew_cask": "amie",
-  "vendor_sha256": "3f35268269785b7452e480efce93cca244dde7a85ea1a201868e5568044faca0"
+  "vendor_sha256": "3f35268269785b7452e480efce93cca244dde7a85ea1a201868e5568044faca0",
+  "bundleIdEvidence": {
+    "appName": "Amie.app",
+    "installPath": "/Applications/Amie.app",
+    "bundleId": "so.amie.electron-app",
+    "appVersion": "261230.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7ff259e2b375e2cdec2ced35084c3618e66e688aaffc589e2761e8bb2bb28ad4/amie_261230.3.0.pkg",
+    "artifactSha256": "7ff259e2b375e2cdec2ced35084c3618e66e688aaffc589e2761e8bb2bb28ad4"
+  }
 }

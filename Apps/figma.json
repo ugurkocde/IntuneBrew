@@ -24,5 +24,14 @@
   "category": "Design",
   "publisher": "Figma, Inc.",
   "homebrew_cask": "figma",
-  "vendor_sha256": "1a79d5ba9ee81b4a5c0be6c0df990804f6b73a93e338b9eb305d55b357fb4f44"
+  "vendor_sha256": "1a79d5ba9ee81b4a5c0be6c0df990804f6b73a93e338b9eb305d55b357fb4f44",
+  "bundleIdEvidence": {
+    "appName": "Figma.app",
+    "installPath": "/Applications/Figma.app",
+    "bundleId": "com.figma.Desktop",
+    "appVersion": "126.13.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/36e11bb998887ec250c290101a0b8f9f6f59e2d5e97c99daa21718957daa9648/figma_126.13.7.pkg",
+    "artifactSha256": "36e11bb998887ec250c290101a0b8f9f6f59e2d5e97c99daa21718957daa9648"
+  }
 }

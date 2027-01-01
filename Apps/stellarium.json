@@ -12,5 +12,7 @@
   "category": "Utilities",
   "publisher": "The Stellarium Project",
   "previous_version": "26.4",
-  "homebrew_cask": "stellarium"
+  "homebrew_cask": "stellarium",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

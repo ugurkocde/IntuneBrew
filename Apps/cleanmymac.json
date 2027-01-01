@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "MacPaw",
   "homebrew_cask": "cleanmymac",
-  "vendor_sha256": "30917b692e2c8e9e53b3853262254c61a2590acc22420b0dba3ccc7721e0e54d"
+  "vendor_sha256": "30917b692e2c8e9e53b3853262254c61a2590acc22420b0dba3ccc7721e0e54d",
+  "bundleIdEvidence": {
+    "appName": "CleanMyMac_5.app",
+    "installPath": "/Applications/CleanMyMac_5.app",
+    "bundleId": "com.macpaw.CleanMyMac5",
+    "appVersion": "5.8.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8cb29b052b53e37a92f764fdbb99d113e6221ebd7e87b9bc415c6304a5efb562/cleanmymac_5.8.0.pkg",
+    "artifactSha256": "8cb29b052b53e37a92f764fdbb99d113e6221ebd7e87b9bc415c6304a5efb562"
+  }
 }

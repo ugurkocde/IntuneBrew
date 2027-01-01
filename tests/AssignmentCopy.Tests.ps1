@@ -7,7 +7,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 (Join-Path $PSScriptRoot "../$file"), [ref]$null, [ref]$null)
             foreach ($fn in $ast.FindAll({ param($n)
                 $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and
-                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-IntuneAppCollection|Write-Log)$'
+                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log)$'
             }, $true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
 
             # Run the production prefetch and post-upload conditions with a fake Graph endpoint.
@@ -96,6 +96,20 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                         }
                         return $current
                     }
+                    if ($Uri -like '*/mobileApps/new/assignments') {
+                        $state.destinationReads++
+                        if ($scenario -eq 'destination denied') { throw 'Read denied' }
+                        if ($scenario -eq 'destination empty') { return @{ value = @() } }
+                        if ($scenario -like 'destination drift*' -and $state.destinationReads -gt 2) {
+                            return @{ value = @($state.destination[0]) }
+                        }
+                        return @{ value = @($state.destination[0]); '@odata.nextLink' = 'https://graph.microsoft.com/beta/new-next' }
+                    }
+                    if ($Uri -eq 'https://graph.microsoft.com/beta/new-next') {
+                        if ($scenario -eq 'destination page error') { throw 'Destination page unavailable' }
+                        if ($scenario -eq 'destination malformed') { return @{} }
+                        return @{ value = @($state.destination | Select-Object -Skip 1) }
+                    }
                     if ($Uri -like '*/assignments') {
                         $state.read++
                         $state.trace += 'list'
@@ -123,6 +137,33 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 if ($Method -eq 'POST') {
                     $requests.Add(($Body | ConvertFrom-Json))
                     if ($refuse) { throw 'Graph refused exclusion' }
+                    # Persist the wire payload independently, with new IDs and a different order.
+                    $state.destinationReads = 0
+                    $state.destination = ($Body | ConvertFrom-Json).mobileAppAssignments
+                    [array]::Reverse($state.destination)
+                    $index = 0
+                    foreach ($row in $state.destination) {
+                        $row | Add-Member NoteProperty id "new-$index"
+                        $index++
+                    }
+                    $first = $state.destination[0]
+                    switch ($scenario) {
+                        'destination partial' { $state.destination = @($first) }
+                        'destination extra' { $state.destination += @{ id = 'extra'; intent = 'required'; target = $first.target } }
+                        'destination duplicate' {
+                            $state.destination[1] = $first | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+                            $state.destination[1].id = 'another'
+                        }
+                        'destination missing ID' { $first.id = $null }
+                        'destination intent' { $first.intent = 'available' }
+                        'destination target' { $first.target.'@odata.type' = '#microsoft.graph.allDevicesAssignmentTarget' }
+                        'destination group' { $first.target.groupId = 'changed' }
+                        'destination filter' { $first.target.deviceAndAppManagementAssignmentFilterId = 'other' }
+                        'destination mode' { $first.target.deviceAndAppManagementAssignmentFilterType = 'exclude' }
+                        'destination settings' { $first.settings.nested.enabled = $true }
+                        'destination type' { $first.settings.'@odata.type' = '#microsoft.graph.otherSettings' }
+                        'destination array' { $first.settings.nested.values = @(2,1) }
+                    }
                     # Simulate a PATCH after assign, without mutating the list already read.
                     if ($scenario -like 'edit *' -or $scenario -eq 'reordered') {
                         $state.items = @($state.items | ConvertTo-Json -Depth 20 | ConvertFrom-Json)
@@ -198,7 +239,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 $state.checked = @()
                 $state.items = @($data)
                 if ($scenario) { $state.items = @($data[0], $data[6]) }
-                if ($scenario -in 'edit filter', 'edit filter mode') { $state.items = @($data[1], $data[6]) }
+                if ($scenario -in 'edit filter', 'edit filter mode', 'destination filter', 'destination mode') { $state.items = @($data[1], $data[6]) }
                 if ($scenario -eq 'add exclusion') { $state.items = @($data[0]) }
                 if ($scenario -like 'after assign*' -or $scenario -like 'after delete*') {
                     $state.items = @($data[0], $data[1])
@@ -214,7 +255,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                             '@odata.type' = '#microsoft.graph.exclusionGroupAssignmentTarget'; groupId = 'group8' } }
                     }
                 }
-                if ($scenario -eq 'only inclusions') { $state.items = @($data[0], $data[1]) }
+                if ($scenario -in 'only inclusions','destination drift inclusions') { $state.items = @($data[0], $data[1]) }
                 if ($scenario -like 'lost exclusion*') { $state.items += $data[7] }
                 if ($scenario -eq 'conflicting') { $state.items += @{ id = 'a6'; target = $data[0].target; intent = 'required' } }
                 if ($scenario -eq 'duplicate') { $state.items += $data[6] }
@@ -253,6 +294,22 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
             }
             $data[0].target.deviceAndAppManagementAssignmentFilterId = [guid]::Empty.ToString()
             $data[0].settings.nested.values = @(1,2)
+            foreach ($case in 'denied','empty','page error','malformed','partial','extra','duplicate','missing ID',
+                'intent','target','group','filter','mode','settings','type','array') {
+                $output = Invoke-Copy "destination $case" *>&1 | Out-String
+                if ($calls.Count -ne 1 -or $calls[0] -notlike 'POST */new/assign' -or $state.items.Count -ne 2 -or
+                    $output -match 'Copied 2 assignments' -or $output -notmatch 'Old assignments kept' -or
+                    $output -notmatch 'manually' -or $output -notmatch 'assignment warnings for Sample') {
+                    throw "Unsafe destination $case handling: $calls $output"
+                }
+            }
+            foreach ($case in 'destination drift','destination drift inclusions') {
+                $output = Invoke-Copy $case *>&1 | Out-String
+                if ($calls.Count -ne 2 -or $calls[1] -notlike 'DELETE */a0' -or $state.items.Count -ne 1 -or
+                    $output -notmatch 'Cleanup stopped' -or $output -notmatch 'assignment warnings for Sample') {
+                    throw "$case failed to protect the remaining assignment"
+                }
+            }
             function Invoke-SharedUpdates([string[]]$Modes) {
                 $appsToUpload = @(for ($n = 0; $n -lt $Modes.Count; $n++) {
                     @{ Name = "Shared$n"; IntuneAppId = 'shared' }
@@ -394,7 +451,9 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
             # Run cleanup on its own. Only the Runbook logger may emit success-stream records.
             $remove = $set -replace '^Set-', 'Remove-'
             $state.items = @($data[0], $data[6])
-            $records = @(& $remove -OldAppId old -AssignmentsToRemove $state.items 6>$null)
+            if (!(& $set -NewAppId new -Assignments $state.items)) { throw 'Cleanup fixture copy failed' }
+            $records = @(& $remove -OldAppId old -NewAppId new -AssignmentsToRemove $state.items 6>$null)
+            if ($state.items.Count) { throw 'Standalone cleanup did not remove the verified assignments' }
             if (@($records | Where-Object { $file -eq 'IntuneBrew.ps1' -or $_ -isnot [string] -or $_ -notmatch '\[Info\]' }).Count) {
                 throw 'Cleanup leaked nested function output'
             }

@@ -13,5 +13,14 @@
   "publisher": "Serif (Europe) Ltd",
   "previous_version": "3.3.4",
   "homebrew_cask": "affinity",
-  "vendor_sha256": "651b21c9de61fdd9403f0ce766fd03ea964a66d7bde96d3d5f0743857ec20f4c"
+  "vendor_sha256": "651b21c9de61fdd9403f0ce766fd03ea964a66d7bde96d3d5f0743857ec20f4c",
+  "bundleIdEvidence": {
+    "appName": "Affinity.app",
+    "installPath": "/Applications/Affinity.app",
+    "bundleId": "com.canva.affinity",
+    "appVersion": "3.3.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/294a6382baa00859c96ab3a147ba9253484cde09b0c1fe931b59ed34eb90059a/affinity_3.3.4.pkg",
+    "artifactSha256": "294a6382baa00859c96ab3a147ba9253484cde09b0c1fe931b59ed34eb90059a"
+  }
 }

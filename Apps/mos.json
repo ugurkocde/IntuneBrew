@@ -13,5 +13,14 @@
   "publisher": "Caldis",
   "previous_version": "4.4.1",
   "type": "app",
-  "vendor_sha256": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35"
+  "vendor_sha256": "afe26832ecc154bf85d7c44e112f6c2baf3d6a42adcea9fed3e2603b0caf6c35",
+  "bundleIdEvidence": {
+    "appName": "Mos.app",
+    "installPath": "/Applications/Mos.app",
+    "bundleId": "com.caldis.Mos",
+    "appVersion": "4.4.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/63a180f49756e2dd70cd91e886a4883893fc097edf01e07e679c66d4a3c6404f/mos_4.4.1.pkg",
+    "artifactSha256": "63a180f49756e2dd70cd91e886a4883893fc097edf01e07e679c66d4a3c6404f"
+  }
 }

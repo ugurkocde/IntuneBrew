@@ -13,5 +13,14 @@
   "sha": "3e5a2df634e5dee62a4765824809579a2eb2b4d8b5c790219e214bcfec492b56",
   "category": "Design",
   "publisher": "Loupedeck",
-  "previous_version": "6.5.0.429"
+  "previous_version": "6.5.0.429",
+  "bundleIdEvidence": {
+    "appName": "Loupedeck.app",
+    "installPath": "/Applications/Loupedeck.app",
+    "bundleId": "com.loupedeck.loupedeckApp",
+    "appVersion": "6.5.0.429",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/3e5a2df634e5dee62a4765824809579a2eb2b4d8b5c790219e214bcfec492b56/loupdeck_6.5.0.429.pkg",
+    "artifactSha256": "3e5a2df634e5dee62a4765824809579a2eb2b4d8b5c790219e214bcfec492b56"
+  }
 }

@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "PingPlotter, LLC",
   "previous_version": "5.28.3",
-  "homebrew_cask": "pingplotter"
+  "homebrew_cask": "pingplotter",
+  "bundleIdEvidence": {
+    "appName": "PingPlotter.app",
+    "installPath": "/Applications/PingPlotter.app",
+    "bundleId": "com.pingman.pingplotter.mac",
+    "appVersion": "5.28.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b05791c17e18954563c48a709cf21f9d974bc9105ba3c101ece0a3bfa96133a7/pingplotter_5.28.3.pkg",
+    "artifactSha256": "b05791c17e18954563c48a709cf21f9d974bc9105ba3c101ece0a3bfa96133a7"
+  }
 }

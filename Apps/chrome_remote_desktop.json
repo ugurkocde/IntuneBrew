@@ -23,5 +23,7 @@
   },
   "category": "Utilities",
   "publisher": "Google LLC",
-  "previous_version": "160.0.8195.14"
+  "previous_version": "160.0.8195.14",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

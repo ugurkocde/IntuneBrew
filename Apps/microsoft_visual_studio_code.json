@@ -13,5 +13,14 @@
   "previous_version": "1.151.1",
   "category": "Developer Tools",
   "publisher": "Microsoft Corporation",
-  "homebrew_cask": "visual-studio-code"
+  "homebrew_cask": "visual-studio-code",
+  "bundleIdEvidence": {
+    "appName": "Visual Studio Code.app",
+    "installPath": "/Applications/Visual Studio Code.app",
+    "bundleId": "com.microsoft.VSCode",
+    "appVersion": "1.151.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a042202664f677b2bb591735e7ac7fbb72b3919ff7837d5ffded8284b8057049/microsoft_visual_studio_code_1.151.1.pkg",
+    "artifactSha256": "a042202664f677b2bb591735e7ac7fbb72b3919ff7837d5ffded8284b8057049"
+  }
 }

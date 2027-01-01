@@ -71,7 +71,7 @@ $script:manifestFixture = @{ name = 'Fixture'; version = '2'; url = 'https://exa
 $script:metadataReads = 0
 function Test-ValidUrl { return $true }
 function Get-GitHubAppInfo { $script:metadataReads++; return $script:manifestFixture }
-function Get-IntuneAppCollection { return @{ value = @(@{ id = 'fixture'; primaryBundleVersion = '1' }) } }
+function Get-IntuneAppCollection { return @{ value = @(@{ id = 'fixture'; displayName = 'Fixture'; publishingState = 'published'; primaryBundleVersion = '1' }) } }
 function Get-AppCveInfo { return @{ vulnerabilities = @() } }
 $githubJsonUrls = @('https://example.invalid/fixture.json')
 $SecurityHoldLevel = 'High'

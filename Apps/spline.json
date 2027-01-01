@@ -13,5 +13,14 @@
   "category": "Design",
   "publisher": "Spline",
   "homebrew_cask": "spline",
-  "vendor_sha256": "938edfc0731e1d2dc1eb14ca167ed7df9cd7fad1c1f6e90d3acfcf1ab6773be9"
+  "vendor_sha256": "938edfc0731e1d2dc1eb14ca167ed7df9cd7fad1c1f6e90d3acfcf1ab6773be9",
+  "bundleIdEvidence": {
+    "appName": "Spline.app",
+    "installPath": "/Applications/Spline.app",
+    "bundleId": "com.design.spline",
+    "appVersion": "0.20.53",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8c617a269a3996878cdc48a33385e2b7491147fb4f4760432ae1a202229a21d7/spline_0.20.53.pkg",
+    "artifactSha256": "8c617a269a3996878cdc48a33385e2b7491147fb4f4760432ae1a202229a21d7"
+  }
 }

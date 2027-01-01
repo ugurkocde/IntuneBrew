@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -15,10 +16,39 @@ import xml.etree.ElementTree as ET
 
 
 PACKAGE_ROOT = 'https://intunebrew.blob.core.windows.net/pkg/'
+# Bump when changing which payload identities are accepted. Keep the
+# concurrent catalog merge guard in commit_catalog.py in sync.
+PACKAGE_INSPECTOR = 'pkgutil-v1'
 # Reviewed main apps. Keep the keys in sync with update-bundle-ids.js.
 EXPECTED_IDS = {
     'acronis_true_image': 'com.acronis.CyberProtectHomeOffice',
+    'adobe_acrobat_pro_dc': 'com.adobe.Acrobat.Pro',
+    'amazon_workspaces': 'com.amazon.workspaces',
+    'aws_client_vpn': 'com.amazonaws.acvc.osx',
+    'crashplan': 'com.crashplan.desktop',
+    'fontagent': 'com.insidersoftware.v9.fontagent',
+    'freefilesync': 'org.freefilesync.FreeFileSync',
+    'nota_gyazo_gif': 'com.gyazo.mac',
     'adobe_acrobat_reader': 'com.adobe.Reader',
+    'castr': 'com.todesktop.210610elr9v3cm6',
+    'copilot_for_xcode': 'com.intii.CopilotForXcode',
+    'locationsimulator': 'de.davidklopp.locationsimulator',
+    'medis': 'li.zihua.medis2',
+    'grids': 'com.thinktimecreations.Grids',
+    'overflow': 'com.stuntsoftware.Overflow3',
+    'memory_tracker_by_timely': 'com.timeapp.devlpmp.Timely-Mac-Tracker',
+    'prizmo': 'com.creaceed.prizmo2',
+    'scrivener': 'com.literatureandlatte.scrivener3',
+    'subethaedit': 'de.codingmonkeys.SubEthaEdit.MacFULL',
+    'the_unarchiver': 'com.macpaw.site.theunarchiver',
+    'tripmode': 'ch.tripmode.TripMode',
+    'wacom_tablet': 'com.wacom.WacomCenter',
+    'monotype_desktop_app': 'com.monotype.monotype-fonts',
+    'iconjar': 'com.iconjar.iconjar2',
+    'battery': 'co.palokaj.battery',
+    'stillcolor': 'com.makkuk.Stillcolor',
+    'wordservice': 'org.grunenberg.WordService',
+    'notesollama': 'app.smallest.NotesOllama',
     'blurscreen': 'com.sanskar.blurscreen',
     'dingtalk': 'com.alibaba.DingTalkMac',
     'gpg_suite': 'org.gpgtools.gpgkeychain',
@@ -50,15 +80,26 @@ def app_versions(root, expected):
         plist = contents / 'Info.plist'
         if plist.is_symlink():
             raise ValueError('Unexpected Info.plist symlink')
-        with plist.open('rb') as stream:
-            data = plistlib.load(stream)
+        try:
+            with plist.open('rb') as stream:
+                data = plistlib.load(stream)
+        except plistlib.InvalidFileException:
+            # Some vendors ship an OpenStep plist. Let the native macOS parser
+            # convert it in memory, without modifying the expanded payload.
+            converted = subprocess.run(
+                ['/usr/bin/plutil', '-convert', 'xml1', '-o', '-', plist],
+                check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15)
+            data = plistlib.loads(converted.stdout)
+        if not isinstance(data, dict):
+            raise ValueError('Invalid application plist')
         identifier = data.get('CFBundleIdentifier')
         if identifier is not None and not isinstance(identifier, str):
             raise ValueError('Invalid bundle identifier')
-        if identifier == expected:
+        if expected is None or identifier == expected:
             path = installed_path(bundle, root)
-            if path is not None:
-                yield path, data.get('CFBundleShortVersionString')
+            if path is None or any(parent.suffix.lower() == '.app' for parent in path.parents):
+                continue
+            yield path, identifier, data.get('CFBundleShortVersionString')
 
 
 class VerificationError(ValueError):
@@ -114,15 +155,24 @@ def read_manifest(raw):
     return data
 
 
-def verify(app_key, package, manifest=None):
+def require_version(app_key, version, manifest):
+    catalog = manifest.get('version') if manifest is not None else None
+    if not isinstance(version, str) or not version or (manifest is not None and version != catalog):
+        raise VerificationError(
+            f'Cannot verify version for {app_key}: catalog {display_version(catalog)}, '
+            f'package {display_version(version)}.'
+        )
+
+
+def verify(app_key, package, manifest=None, *, include_path=False):
     expected = EXPECTED_IDS[app_key]
     try:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'expanded'
             subprocess.run(['pkgutil', '--expand-full', package, root],
-                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
             # Finish reading every plist even if an earlier app matched.
-            matches = list(app_versions(root, expected))
+            matches = [(path, version) for path, _, version in app_versions(root, expected)]
             count = len(matches)
             if app_key == 'omnissa_horizon_client':
                 # Distribution selects this app. The optional Client Next preview
@@ -143,7 +193,7 @@ def verify(app_key, package, manifest=None):
                 )
             if not expected or not matches:
                 raise ValueError('Missing expected application')
-            _, version = matches[0]
+            selected, version = matches[0]
     except VerificationError:
         raise
     except Exception as error:
@@ -151,13 +201,8 @@ def verify(app_key, package, manifest=None):
         raise VerificationError(
             f'Cannot verify package bundle ID for {app_key} (expected {expected}).'
         ) from error
-    catalog = manifest.get('version') if manifest is not None else None
-    if not isinstance(version, str) or not version or (manifest is not None and version != catalog):
-        raise VerificationError(
-            f'Cannot verify version for {app_key}: catalog {display_version(catalog)}, '
-            f'package {display_version(version)}.'
-        )
-    return version
+    require_version(app_key, version, manifest)
+    return (selected, version) if include_path else version
 
 
 def checksum(stream, max_size=None):
@@ -171,14 +216,94 @@ def checksum(stream, max_size=None):
     return digest.hexdigest()
 
 
+def requires_receipt(app_key, manifest):
+    # Reviewed main apps such as FreeFileSync also carry packageIdentifier.
+    return app_key in ('logitech_options', 'vagrant') or (
+        app_key not in EXPECTED_IDS and 'packageIdentifier' in manifest)
+
+
+def receipt_identity(app_key, details, manifest, bundle_id):
+    if details.tag != 'pkg-info':
+        raise VerificationError('Invalid package receipt')
+    version = details.get('version')
+    require_version(app_key, version, manifest)
+    return {'packageIdentifier': details.get('identifier'), 'packageVersion': version,
+            'bundleId': bundle_id}
+
+
+def inspect_identity(app_key, package, manifest):
+    """Read the built payload. Never select a helper by filename length or scan order."""
+    if app_key in EXPECTED_IDS:
+        path, version = verify(app_key, package, manifest, include_path=True)
+        return {'appName': path.name, 'installPath': str(path), 'bundleId': EXPECTED_IDS[app_key],
+                'appVersion': version}
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory) / 'expanded'
+        subprocess.run(['pkgutil', '--expand-full', package, root], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        info = root / 'PackageInfo'
+        details = ET.parse(info).getroot() if info.is_file() and not info.is_symlink() else None
+        receipt = details.get('identifier') if details is not None else None
+        # This wrapper runs the vendor installer at install time. Its embedded
+        # installer is not the installed app. Preserve the reviewed recipe ID.
+        if app_key == 'logitech_options':
+            if (manifest.get('packaging_recipe') != 'logi-options-silent-v1'
+                    or receipt != 'com.intunebrew.logitech_options'
+                    or [(path, identifier) for path, identifier, _ in app_versions(root, None)] != [
+                        (Path('/usr/local/lib/intunebrew/logitech_options/logioptionsplus_installer.app'),
+                         'com.logi.optionsplus.installer')]):
+                raise VerificationError('Unrecognized Logitech installer recipe')
+            return receipt_identity(app_key, details, manifest, 'com.logi.optionsplus')
+
+        apps = list(app_versions(root, None))
+        if apps and requires_receipt(app_key, manifest):
+            raise VerificationError('Unexpected main app in receipt-only package')
+        if not apps:
+            # CLI and receipt-only packages have no application plist.
+            # Vagrant distributes its CLI in one referenced component. The
+            # distribution itself has no PackageInfo at its root.
+            if app_key == 'vagrant':
+                component = root / 'core.pkg'
+                metadata = component / 'PackageInfo'
+                distribution = root / 'Distribution'
+                if (component.is_symlink() or metadata.is_symlink() or distribution.is_symlink()
+                        or not metadata.is_file() or not distribution.is_file()):
+                    raise VerificationError('Missing Vagrant component')
+                details = ET.parse(metadata).getroot()
+                refs = list(ET.parse(distribution).getroot().iter('pkg-ref'))
+                receipt = details.get('identifier')
+                if (receipt != 'com.vagrant.vagrant' or receipt != manifest.get('bundleId')
+                        or {ref.get('id') for ref in refs} != {receipt}
+                        or {ref.text.strip().lstrip('#') for ref in refs if (ref.text or '').strip()} != {'core.pkg'}):
+                    raise VerificationError('Unrecognized Vagrant package or version')
+                return receipt_identity(app_key, details, manifest, receipt)
+            if receipt and receipt == manifest.get('bundleId') and (
+                    receipt == manifest.get('packageIdentifier')
+                    or manifest.get('type') in ('pkg_in_pkg', 'pkg_in_dmg')):
+                return receipt_identity(app_key, details, manifest, receipt)
+            raise VerificationError('No main app or matching package receipt')
+        if len(apps) != 1:
+            raise VerificationError(f'{len(apps)} main apps require a reviewed selection')
+        path, identifier, version = apps[0]
+        if app_key == 'oversight' and identifier != 'com.objective-see.oversight':
+            raise VerificationError('OverSight package contains the installer instead of the main app')
+        if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,255}', identifier):
+            raise VerificationError('Invalid or missing main app identifier')
+        require_version(app_key, version, manifest)
+        return {'appName': path.name, 'installPath': str(path), 'bundleId': identifier,
+                'appVersion': version}
+
+
+def record_identity(data, identity, url, sha):
+    data['bundleId'] = identity['bundleId']
+    data['bundleIdEvidence'] = dict(identity, inspector=PACKAGE_INSPECTOR, url=url, artifactSha256=sha)
+
+
 def publish(package, manifest, bundle_id):
     original = manifest.read_bytes()
-    if manifest.stem in EXPECTED_IDS:
-        data = read_manifest(original)
-        verify(manifest.stem, package, data)
-        bundle_id = EXPECTED_IDS[manifest.stem]
-    else:
-        data = json.loads(original)
+    data = read_manifest(original)
+    identity = inspect_identity(manifest.stem, package, data)
     with package.open('rb') as source:
         sha = checksum(source)
     blob = f'packages/{sha}/{package.name}'
@@ -200,8 +325,7 @@ def publish(package, manifest, bundle_id):
         raise ValueError('Catalog entry changed during package upload')
     data.setdefault('vendor_url', data['url'])
     data.update(url=url, fileName=package.name, sha=sha)
-    if bundle_id:
-        data['bundleId'] = bundle_id
+    record_identity(data, identity, url, sha)
     with tempfile.NamedTemporaryFile(mode='w', dir=manifest.parent, delete=False) as target:
         temporary = Path(target.name)
     try:
@@ -234,7 +358,7 @@ def main():
     except VerificationError as error:
         print(error, file=sys.stderr)
         return 1
-    except (OSError, ValueError):
+    except (OSError, ValueError, subprocess.SubprocessError, ET.ParseError, plistlib.InvalidFileException):
         print('Package upload or catalog entry update failed.', file=sys.stderr)
         return 1
 

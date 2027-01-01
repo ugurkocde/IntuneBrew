@@ -13,5 +13,14 @@
   "category": "Communication",
   "publisher": "Basecamp, LLC",
   "homebrew_cask": "hey-desktop",
-  "vendor_sha256": "1d9e557fcc38d24ce1b8d161ae188e8dc963098437f719f7e7f146ebd433d721"
+  "vendor_sha256": "1d9e557fcc38d24ce1b8d161ae188e8dc963098437f719f7e7f146ebd433d721",
+  "bundleIdEvidence": {
+    "appName": "HEY.app",
+    "installPath": "/Applications/HEY.app",
+    "bundleId": "com.hey.app.desktop",
+    "appVersion": "1.3.11",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9905268baa8aba811da31277cde7d2639d87b02c4b4d20647b5141ab35bfc870/hey_1.3.11.pkg",
+    "artifactSha256": "9905268baa8aba811da31277cde7d2639d87b02c4b4d20647b5141ab35bfc870"
+  }
 }

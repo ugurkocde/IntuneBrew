@@ -13,5 +13,7 @@
   "category": "Productivity",
   "publisher": "Jump Desktop",
   "homebrew_cask": "jump-desktop",
-  "vendor_sha256": "6e4db1e0ae5bb2f8a6f2829273a5947be1502d3fea651e7c317614b6e1a173c0"
+  "vendor_sha256": "6e4db1e0ae5bb2f8a6f2829273a5947be1502d3fea651e7c317614b6e1a173c0",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

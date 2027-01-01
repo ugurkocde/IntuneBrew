@@ -12,5 +12,14 @@
   "sha": "c8d1ed44111ce14c3be62e9b8dbb0a7a650fb78d7298c73fd8a6775dd29c8e66",
   "category": "Utilities",
   "publisher": "Sony Interactive Entertainment",
-  "previous_version": "9.5.1"
+  "previous_version": "9.5.1",
+  "bundleIdEvidence": {
+    "appName": "RemotePlay.app",
+    "installPath": "/Applications/RemotePlay.app",
+    "bundleId": "com.playstation.RemotePlay",
+    "appVersion": "9.5.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c8d1ed44111ce14c3be62e9b8dbb0a7a650fb78d7298c73fd8a6775dd29c8e66/ps_remote_play_9.5.1.pkg",
+    "artifactSha256": "c8d1ed44111ce14c3be62e9b8dbb0a7a650fb78d7298c73fd8a6775dd29c8e66"
+  }
 }

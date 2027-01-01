@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Native Instruments",
   "previous_version": "3.27.1",
-  "homebrew_cask": "native-access"
+  "homebrew_cask": "native-access",
+  "bundleIdEvidence": {
+    "appName": "Native Access.app",
+    "installPath": "/Applications/Native Access.app",
+    "bundleId": "com.native-instruments.nativeaccess2",
+    "appVersion": "3.27.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2e07af3a0a220b59d28eda637413cecd970de283fd1e236b9164417f2a5c80d1/native_access_3.27.1.pkg",
+    "artifactSha256": "2e07af3a0a220b59d28eda637413cecd970de283fd1e236b9164417f2a5c80d1"
+  }
 }

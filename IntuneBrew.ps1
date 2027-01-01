@@ -161,10 +161,10 @@ param(
     [switch]$CopyAssignments,
     
     [Parameter(Mandatory = $false, Position = 1)]
-    [string]$PreInstallScriptPath,
+    [ValidateNotNullOrEmpty()][string]$PreInstallScriptPath,
     
     [Parameter(Mandatory = $false, Position = 2)]
-    [string]$PostInstallScriptPath,
+    [ValidateNotNullOrEmpty()][string]$PostInstallScriptPath,
 
     [Parameter(Mandatory = $false)]
     [switch]$UseExistingIntuneApp,
@@ -283,6 +283,24 @@ Write-Host ""
 Write-Host "This is a preview version. If you have any feedback, please open an issue at https://github.com/ugurkocde/IntuneBrew/issues. Thank you!" -ForegroundColor Cyan
 Write-Host "You can sponsor the development of this project at https://github.com/sponsors/ugurkocde" -ForegroundColor Red
 Write-Host ""
+
+function Get-InstallScripts {
+    param([string]$Pre, [string]$Post)
+    $scripts = @{}
+    foreach ($key in 'preInstallScript','postInstallScript') {
+        $path = if ($key -eq 'preInstallScript') { $Pre } else { $Post }
+        if (!$path) { continue }
+        $content = Get-Content -LiteralPath $path -Raw -ErrorAction Stop
+        if ([string]::IsNullOrWhiteSpace($content)) { throw "Empty install script: $path" }
+        $scripts[$key] = @{
+            '@odata.type' = 'microsoft.graph.macOSAppScript'
+            scriptContent = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($content))
+        }
+    }
+    return $scripts
+}
+
+$installScripts = Get-InstallScripts $PreInstallScriptPath $PostInstallScriptPath
 
 # Define GitHub repository to check for supported apps
 $gitHubRespositoryRawUrl = "https://raw.githubusercontent.com/ugurkocde/IntuneBrew"
@@ -655,15 +673,78 @@ else {
 # Import required modules
 Import-Module Microsoft.Graph.Authentication
 
+# Keep this helper identical in the standalone CLI and Automation runbook.
+function Wait-IntuneUpload {
+    param(
+        [string]$Uri,
+        [ValidateSet('Storage','Commit','Publication')][string]$Stage,
+        [string]$ExpectedVersion,
+        [string]$CommitBody
+    )
+    # Commit polling starts only after Graph has accepted the request. As in
+    # the web worker, allow extra time only while it is still pending.
+    $seconds = switch ($Stage) { Storage { 60 } Commit { 900 } Publication { 300 } }
+    $interval = if ($Stage -eq 'Commit') { 10 } else { 5 }
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $retries = 0
+    $last = 'unavailable'
+    for ($poll = 0; $poll -lt ($seconds / $interval); $poll++) {
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -ne 'Publication' -or $poll) { Start-Sleep -Seconds $interval }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        try { $status = Invoke-MgGraphRequest -Method GET -Uri $Uri -ErrorAction Stop }
+        catch {
+            if ($Stage -ne 'Publication') { throw }
+            $last = 'read-back unavailable'
+            continue
+        }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -eq 'Publication') {
+            $last = "$($status.publishingState), committed version '$($status.committedContentVersion)' (expected '$ExpectedVersion')"
+            if ($status.publishingState -eq 'published' -and $ExpectedVersion -and
+                [string]$status.committedContentVersion -ceq $ExpectedVersion) { return }
+            if ($status.publishingState -match 'failed|error|timedout') { break }
+            continue
+        }
+
+        $last = [string]$status.uploadState
+        if ($Stage -eq 'Storage' -and $last -eq 'azureStorageUriRequestSuccess') {
+            if (!$status.azureStorageUri) { throw 'Storage allocation returned no upload URI.' }
+            return $status
+        }
+        if ($Stage -eq 'Commit') {
+            if ($last -eq 'commitFileSuccess') {
+                if ($status.isCommitted -is [bool] -and !$status.isCommitted) { break }
+                return $status
+            }
+            if ($last -eq 'commitFilePending') { continue }
+            if ($timer.Elapsed.TotalSeconds -ge 600 -or ($poll + 1) * $interval -ge 600) { break }
+            if ($last -eq 'commitFileFailed') {
+                if ($null -ne $status.isCommitted -and ($status.isCommitted -isnot [bool] -or $status.isCommitted)) { break }
+                # Only a final observed refusal with an explicit false flag permits cleanup.
+                if ($retries -ge 10) {
+                    if ($status.isCommitted -is [bool]) { return $status }
+                    break
+                }
+                Invoke-MgGraphRequest -Method POST -Uri "$Uri/commit" -Body $CommitBody -ErrorAction Stop | Out-Null
+                $retries++
+                continue
+            }
+        }
+        if ($retries -ge 10 -or $last -match 'failed|error|timedout|cancel') { break }
+    }
+    throw "$Stage unresolved at $Uri (last status: $last). Check Intune before retrying."
+}
+
 # Encrypts app file using AES encryption for Intune upload
-function EncryptFile($sourceFile, $installerCopy) {
+function EncryptFile($sourceFile, $installerCopy, $targetFile, $ownedFiles) {
     function GenerateKey() {
         $aesSp = [System.Security.Cryptography.AesCryptoServiceProvider]::new()
         $aesSp.GenerateKey()
         return $aesSp.Key
     }
 
-    $targetFile = "$sourceFile.bin"
+    if (!$targetFile) { $targetFile = "$sourceFile.bin" }
     $sha256 = [System.Security.Cryptography.SHA256]::Create()
     $aes = [System.Security.Cryptography.Aes]::Create()
     $aes.Key = GenerateKey
@@ -677,6 +758,7 @@ function EncryptFile($sourceFile, $installerCopy) {
     }
     $sourceStream = $cryptoStream = $null
     try {
+        if ($null -ne $ownedFiles) { $ownedFiles[$targetFile] = $true }
         if ($installerCopy) { $script:LocalInstallerDirectories[$installerCopy][$targetFile] = $true }
         $sourceStream = [IO.File]::OpenRead($sourceFile)
         $sourceSha256 = $sha256.ComputeHash($sourceStream)
@@ -916,9 +998,10 @@ function Add-IntuneAppLogo {
     Write-Host "`n🖼️  Adding app logo..." -ForegroundColor Yellow
     
     try {
+        $downloadedLogo = $null
         $tempLogoPath = $null
 
-        if ($localLogoPath -and (Test-Path $localLogoPath)) {
+        if ($localLogoPath -and (Test-Path -LiteralPath $localLogoPath)) {
             # Use the provided local logo file
             $tempLogoPath = $localLogoPath
             Write-Host "Using local logo file: $localLogoPath" -ForegroundColor Gray
@@ -930,7 +1013,8 @@ function Add-IntuneAppLogo {
             Write-Host "Downloading logo from: $logoUrl" -ForegroundColor Gray
             
             # Download the logo
-            $tempLogoPath = Join-Path $PWD "temp_logo.png"
+            $downloadedLogo = [IO.Path]::GetTempFileName()
+            $tempLogoPath = $downloadedLogo
             try {
                 Invoke-WebRequest -Uri $logoUrl -OutFile $tempLogoPath
             }
@@ -954,7 +1038,7 @@ function Add-IntuneAppLogo {
             }
         }
 
-        if (-not $tempLogoPath -or -not (Test-Path $tempLogoPath)) {
+        if (-not $tempLogoPath -or -not (Test-Path -LiteralPath $tempLogoPath)) {
             Write-Host "ℹ️ No valid logo file available" -ForegroundColor Cyan
             Write-Host "   • The app will be deployed without a logo" -ForegroundColor Gray
             return
@@ -980,15 +1064,14 @@ function Add-IntuneAppLogo {
         Invoke-MgGraphRequest -Method PATCH -Uri $logoUri -Body ($updateBody | ConvertTo-Json -Depth 10)
         Write-Host "✅ Logo added successfully" -ForegroundColor Green
 
-        # Cleanup
-        if (Test-Path $tempLogoPath) {
-            Remove-Item $tempLogoPath -Force
-        }
     }
     catch {
         Write-Host "ℹ️ Could not add app logo" -ForegroundColor Cyan
         Write-Host "   • Error: $($_.Exception.Message)" -ForegroundColor Gray
         Write-Host "   • The app will be deployed without a logo" -ForegroundColor Gray
+    }
+    finally {
+        if ($downloadedLogo) { Remove-Item -LiteralPath $downloadedLogo -Force -ErrorAction SilentlyContinue }
     }
 }
 # Function to get assignments for a specific Intune app
@@ -1014,6 +1097,77 @@ function Get-IntuneAppAssignment {
         $item
     }
     return $items
+}
+
+function Get-AssignmentSnapshot {
+    param($Assignment)
+
+    # Graph returns dictionaries or custom objects. Compare nested settings by
+    # value, preserving array order but ignoring property order and annotations.
+    function ConvertTo-ComparableSettings {
+        param($Value)
+
+        if ($Value -is [System.Collections.IList]) {
+            $entries = [object[]]::new($Value.Count)
+            for ($index = 0; $index -lt $Value.Count; $index++) {
+                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
+            }
+            return ,$entries
+        }
+        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
+        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
+        else { return $Value }
+
+        $result = [ordered]@{}
+        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
+            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        }
+        return $result
+    }
+
+    $target = $Assignment.target
+    $filterType = $target.deviceAndAppManagementAssignmentFilterType
+    $filterId = $target.deviceAndAppManagementAssignmentFilterId
+    if ((!$filterType -or $filterType -eq 'none') -and
+        ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
+        $filterType = $null
+        $filterId = $null
+    }
+    # Only compare the assignment fields that determine its behavior.
+    $snapshot = [ordered]@{
+        intent = $Assignment.intent
+        targetType = $target.'@odata.type'
+        groupId = $target.groupId
+        filterType = $filterType
+        filterId = $filterId
+        settingsType = $Assignment.settings.'@odata.type'
+        settings = ConvertTo-ComparableSettings $Assignment.settings
+    }
+    return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
+}
+
+function Assert-DestinationAssignments {
+    param([string]$NewAppId, [array]$Expected)
+
+    # Graph assigns new IDs and may reorder the list. Count identical snapshots
+    # separately so duplicate rows cannot mask a missing target.
+    $actual = @(Get-IntuneAppAssignment -AppId $NewAppId)
+    if ($actual.Count -ne $Expected.Count) {
+        throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+    }
+    $counts = [System.Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+    foreach ($item in $Expected) {
+        $key = Get-AssignmentSnapshot $item
+        if (!$counts.ContainsKey($key)) { $counts[$key] = 0 }
+        $counts[$key]++
+    }
+    foreach ($item in $actual) {
+        $key = Get-AssignmentSnapshot $item
+        if ([string]::IsNullOrWhiteSpace($item.id) -or !$counts.ContainsKey($key) -or !$counts[$key]) {
+            throw "Destination app $NewAppId did not return the expected assignment set."
+        }
+        $counts[$key]--
+    }
 }
 
 function Set-IntuneAppAssignment {
@@ -1073,6 +1227,7 @@ function Set-IntuneAppAssignment {
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
+        Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments
         return $true
     }
     catch {
@@ -1086,7 +1241,8 @@ function Remove-IntuneAppAssignment {
     param (
         [string]$OldAppId,
         [array]$AssignmentsToRemove,
-        [string]$AppName = $OldAppId
+        [string]$AppName = $OldAppId,
+        [string]$NewAppId
     )
 
     if ([string]::IsNullOrEmpty($OldAppId)) {
@@ -1105,51 +1261,17 @@ function Remove-IntuneAppAssignment {
     $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
 
-    # Graph returns dictionaries or custom objects. Compare nested settings by
-    # value, preserving array order but ignoring property order and annotations.
-    function ConvertTo-ComparableSettings {
-        param($Value)
-
-        if ($Value -is [System.Collections.IList]) {
-            $entries = [object[]]::new($Value.Count)
-            for ($index = 0; $index -lt $Value.Count; $index++) {
-                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
-            }
-            return ,$entries
+    # Stop on the first destination failure. Keep the source checks closest
+    # to DELETE so a new inclusion can still block removal of an exclusion.
+    function Test-DestinationCopy {
+        try {
+            Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove
+            return $true
         }
-        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
-        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
-        else { return $Value }
-
-        $result = [ordered]@{}
-        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
-            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        catch {
+            $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
+            return $false
         }
-        return $result
-    }
-
-    function Get-AssignmentSnapshot {
-        param($Assignment)
-
-        $target = $Assignment.target
-        $filterType = $target.deviceAndAppManagementAssignmentFilterType
-        $filterId = $target.deviceAndAppManagementAssignmentFilterId
-        if ((!$filterType -or $filterType -eq 'none') -and
-            ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
-            $filterType = $null
-            $filterId = $null
-        }
-        # Only compare the assignment fields that determine its behavior.
-        $snapshot = [ordered]@{
-            intent = $Assignment.intent
-            targetType = $target.'@odata.type'
-            groupId = $target.groupId
-            filterType = $filterType
-            filterId = $filterId
-            settingsType = $Assignment.settings.'@odata.type'
-            settings = ConvertTo-ComparableSettings $Assignment.settings
-        }
-        return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
     }
 
     function Test-CopiedAssignment {
@@ -1214,6 +1336,7 @@ function Remove-IntuneAppAssignment {
     $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
     $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
     foreach ($inclusion in $inclusions) {
+        if (!(Test-DestinationCopy)) { break }
         if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
     }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
@@ -1260,6 +1383,7 @@ function Remove-IntuneAppAssignment {
         }
 
         if ($deletedExclusions -eq $exclusions.Count) { break }
+        if (!(Test-DestinationCopy)) { break }
         $exclusion = $exclusions[$deletedExclusions]
         if (!(Test-CopiedAssignment $exclusion)) {
             if ($alreadyGone.Contains($exclusion.id)) {
@@ -1327,6 +1451,58 @@ function Remove-IntuneAppAssignment {
 
 
 
+function Remove-LocalAppFile {
+    param([string]$Path, $Files, [string]$FileOnly)
+    function Test-InstallerLink($entry) {
+        # Synced files can be reparse points without being links.
+        if (!($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $false }
+        $type = $entry.PSObject.Properties['LinkType']
+        if (!$type) { throw 'Cannot check for links because LinkType is unavailable.' }
+        return [bool]$type.Value
+    }
+
+    if (!$Path) { return }
+    if ($null -eq $Files) {
+        if (!$script:LocalInstallerDirectories -or !$script:LocalInstallerDirectories.ContainsKey($Path)) { return }
+        $Files = $script:LocalInstallerDirectories[$Path]
+        if (!$FileOnly) { $script:LocalInstallerDirectories.Remove($Path) }
+    }
+    $directory = [IO.DirectoryInfo]::new([IO.Path]::GetDirectoryName($Path))
+    if (!$directory.Exists) { return }
+    $reason = $null
+    try {
+        if (Test-InstallerLink $directory) { throw 'The folder is a link.' }
+        $paths = if ($FileOnly) { $FileOnly } else { @($Files.Keys) }
+        foreach ($file in $paths) {
+            if (!$Files.ContainsKey($file)) { continue }
+            try {
+                $item = [IO.FileInfo]::new($file)
+                if ($item.Exists -and !(Test-InstallerLink $item)) {
+                    Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+                }
+                $Files.Remove($file)
+            }
+            catch {
+                if ($FileOnly) { throw }
+                $reason = $_.Exception.Message
+            }
+        }
+        if ($FileOnly) { return }
+        if (!$reason) {
+            try { $directory.Delete(); return }
+            catch [IO.IOException] {
+                if (!$directory.GetFileSystemInfos().Length) { throw }
+                $reason = 'The folder is not empty.'
+            }
+        }
+    }
+    catch {
+        if ($FileOnly) { throw }
+        $reason = $_.Exception.Message
+    }
+    Write-Warning "Could not remove $directory. Remaining items were left in place. $reason"
+}
+
 # Handle local file upload if -LocalFile parameter is used
 if ($LocalFile) {
     Write-Host "`nLocal File Upload Mode" -ForegroundColor Cyan
@@ -1347,6 +1523,8 @@ if ($LocalFile) {
         Write-Host "Invalid file type. Only .pkg and .dmg files are supported." -ForegroundColor Red
         if ($NonInteractive) { exit 1 }; exit
     }
+
+    if ($installScripts.Count -and $fileExtension -ne '.pkg') { throw 'Install scripts require a PKG installer.' }
 
     # Get app details from user
     Write-Host "`nPlease provide the following application details:" -ForegroundColor Cyan
@@ -1428,90 +1606,71 @@ if ($LocalFile) {
     Set-IntuneVersionDetection -Payload $app -Options $PSBoundParameters -Manifest $null
 
     $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
-    $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($app | ConvertTo-Json -Depth 10)
+    $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($app | ConvertTo-Json -Depth 10) -ErrorAction Stop
+    if (!$newApp.id) { throw "Missing newApp ID." }
     Write-Host "✅ App created successfully (ID: $($newApp.id))" -ForegroundColor Green
     
     Write-Host "`n🔒 Processing content version..." -ForegroundColor Yellow
     $contentVersionUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions"
-    $contentVersion = Invoke-MgGraphRequest -Method POST -Uri $contentVersionUri -Body "{}"
+    $contentVersion = Invoke-MgGraphRequest -Method POST -Uri $contentVersionUri -Body "{}" -ErrorAction Stop
+    if (!$contentVersion.id) { throw "Missing contentVersion ID." }
     Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
     
     Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
-    $encryptedFilePath = "$localFilePath.bin"
-    if (Test-Path -LiteralPath $encryptedFilePath) {
-        Remove-Item -LiteralPath $encryptedFilePath -Force
-    }
-    $fileEncryptionInfo = EncryptFile $localFilePath
-    Write-Host "✅ Encryption complete" -ForegroundColor Green
-    
-    Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
-    $fileContent = @{
-        "@odata.type" = "#microsoft.graph.mobileAppContentFile"
-        name          = $fileName
-        size          = (Get-Item -LiteralPath $localFilePath).Length
-        sizeEncrypted = (Get-Item -LiteralPath "$localFilePath.bin").Length
-        isDependency  = $false
-    }
-    
-    $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
-    $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json)
-    
-    do {
-        Start-Sleep -Seconds 5
-        $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-        $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-    } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
-    
-    UploadFileToAzureStorage $fileStatus.azureStorageUri "$localFilePath.bin"
-    Write-Host "✅ Upload completed successfully" -ForegroundColor Green
-    
-    Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
-    $commitData = @{
-        fileEncryptionInfo = $fileEncryptionInfo
-    }
-    $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
-    Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json)
-    
-    $retryCount = 0
-    $maxRetries = 10
-    do {
-        Start-Sleep -Seconds 10
-        $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-        $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-        if ($fileStatus.uploadState -eq "commitFileFailed") {
-            # Execute the request without storing the unused response
-            Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) | Out-Null
-            $retryCount++
+    $stage = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrew-' + [guid]::NewGuid())
+    $encryptedFilePath = Join-Path $stage 'installer.bin'
+    $ownedFiles = @{}
+    $null = New-Item -ItemType Directory -Path $stage -ErrorAction Stop
+    try {
+        $fileEncryptionInfo = EncryptFile $localFilePath $null $encryptedFilePath $ownedFiles
+        Write-Host "✅ Encryption complete" -ForegroundColor Green
+
+        Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
+        $fileContent = @{
+            "@odata.type" = "#microsoft.graph.mobileAppContentFile"
+            name          = $fileName
+            size          = (Get-Item -LiteralPath $localFilePath).Length
+            sizeEncrypted = (Get-Item -LiteralPath $encryptedFilePath).Length
+            isDependency  = $false
         }
-    } while ($fileStatus.uploadState -ne "commitFileSuccess" -and $retryCount -lt $maxRetries)
-    
-    if ($fileStatus.uploadState -eq "commitFileSuccess") {
-        Write-Host "✅ File committed successfully" -ForegroundColor Green
+
+        $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
+        $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json) -ErrorAction Stop
+        if (!$contentFile.id) { throw "Missing contentFile ID." }
+
+        $fileStatusUri = "$contentFileUri/$($contentFile.id)"
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
+        UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
+        Write-Host "✅ Upload completed successfully" -ForegroundColor Green
+
+        Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
+        $commitData = @{
+            fileEncryptionInfo = $fileEncryptionInfo
+        }
+        $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
+        Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
+
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -CommitBody ($commitData | ConvertTo-Json)
+        if ($fileStatus.uploadState -ne 'commitFileSuccess') { throw 'File commit failed.' }
+
+        $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)"
+        $updateData = @{
+            "@odata.type"           = "#microsoft.graph.$appType"
+            committedContentVersion = $contentVersion.id
+        }
+        $updateData += $installScripts
+        Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $null
+        Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
+        Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
+
+        # Add logo if one was selected
+        if ($logoPath) {
+            Add-IntuneAppLogo -appId $newApp.id -appName $originalAppDisplayName -appType $appType -localLogoPath $logoPath
+        }
+
     }
-    else {
-        Write-Host "Failed to commit file after $maxRetries attempts."
-        exit 1
-    }
-    
-    $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)"
-    $updateData = @{
-        "@odata.type"           = "#microsoft.graph.$appType"
-        committedContentVersion = $contentVersion.id
-    }
-    Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $null
-    Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json)
-    
-    # Add logo if one was selected
-    if ($logoPath) {
-        Add-IntuneAppLogo -appId $newApp.id -appName $originalAppDisplayName -appType $appType -localLogoPath $logoPath
-    }
-    
-    Write-Host "`n🧹 Cleaning up temporary files..." -ForegroundColor Yellow
-    if (Test-Path -LiteralPath "$localFilePath.bin") {
-        Remove-Item -LiteralPath "$localFilePath.bin" -Force
-    }
-    Write-Host "✅ Cleanup complete" -ForegroundColor Green
-    
+    finally { Remove-LocalAppFile -Path $encryptedFilePath -Files $ownedFiles }
+
     Write-Host "`n✨ Successfully uploaded $appDisplayName" -ForegroundColor Cyan
     Write-Host "🔗 Intune Portal URL: https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/$($newApp.id)" -ForegroundColor Cyan
     
@@ -1519,28 +1678,6 @@ if ($LocalFile) {
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 0
-}
-
-# Function to encode script files to base64 for Intune
-function Convert-ScriptToBase64 {
-    param (
-        [string]$ScriptPath
-    )
-    
-    if (-not (Test-Path $ScriptPath)) {
-        Write-Host "❌ Script file not found at path: $ScriptPath" -ForegroundColor Red
-        return $null
-    }
-    
-    try {
-        $scriptContent = Get-Content -Path $ScriptPath -Raw
-        $encodedContent = [System.Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($scriptContent))
-        return $encodedContent
-    }
-    catch {
-        Write-Host "❌ Error encoding script file: $_" -ForegroundColor Red
-        return $null
-    }
 }
 
 # Function for fuzzy search matching
@@ -1643,31 +1780,6 @@ if ($LocalJsonDirectory -and (Test-Path $LocalJsonDirectory)) {
     }
 }
 
-# For -UpdateAll we only care about apps the tenant already has. Rather than walking the
-# entire IntuneBrew catalogue (1000+ GitHub fetches plus a Graph lookup per app), ask Intune
-# once for the macOS PKG/DMG apps it actually contains. Returns the distinct set of display
-# names, or $null if the enumeration failed so the caller can fall back to a full scan.
-function Get-TenantMacAppNames {
-    $names = New-Object 'System.Collections.Generic.HashSet[string]'
-    $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))&`$select=id,displayName&`$top=100"
-    try {
-        while (-not [string]::IsNullOrEmpty($uri)) {
-            $response = Invoke-MgGraphRequest -Uri $uri -Method Get
-            foreach ($app in $response.value) {
-                if (-not [string]::IsNullOrWhiteSpace($app.displayName)) {
-                    [void]$names.Add($app.displayName)
-                }
-            }
-            $uri = $response.'@odata.nextLink'
-        }
-    }
-    catch {
-        Write-Host "Warning: Could not enumerate existing Intune apps ($_)." -ForegroundColor Yellow
-        return $null
-    }
-    return , $names
-}
-
 try {
     # Fetch the supported apps JSON
     $supportedApps = Invoke-RestMethod -Uri $supportedAppsUrl -Method Get
@@ -1725,58 +1837,8 @@ try {
     elseif ($UpdateAll) {
         Write-Host "`nChecking existing Intune applications for available updates..." -ForegroundColor Cyan
 
-        $tenantAppNames = Get-TenantMacAppNames
-
-        if ($null -eq $tenantAppNames) {
-            # Enumeration failed (transient Graph error) — fall back to the full catalogue
-            # scan so we never silently skip updates.
-            Write-Host "(Falling back to full catalogue scan)" -ForegroundColor Yellow
-            $githubJsonUrls = $supportedApps.PSObject.Properties.Value
-        }
-        elseif ($tenantAppNames.Count -eq 0) {
-            Write-Host "No IntuneBrew-managed macOS apps found in Intune. Nothing to update." -ForegroundColor Yellow
-            $githubJsonUrls = @()
-        }
-        else {
-            # Build a normalized index of the catalogue (compact key -> JSON url), then map each
-            # existing Intune app back to its catalogue entry. This limits the version check to
-            # just the apps the tenant actually has, instead of the whole catalogue.
-            $catalogIndex = @{}
-            foreach ($prop in $supportedApps.PSObject.Properties) {
-                $compactKey = $prop.Name.ToLower() -replace '[^0-9\p{L}]', ''
-                if (-not [string]::IsNullOrEmpty($compactKey) -and -not $catalogIndex.ContainsKey($compactKey)) {
-                    $catalogIndex[$compactKey] = $prop.Value
-                }
-            }
-
-            $matchedUrls = New-Object 'System.Collections.Generic.List[string]'
-            $seenUrls = New-Object 'System.Collections.Generic.HashSet[string]'
-            $prefix = if ($null -ne $AppNamePrefix) { $AppNamePrefix.Trim() } else { '' }
-            $suffix = if ($null -ne $AppNameSuffix) { $AppNameSuffix.Trim() } else { '' }
-
-            foreach ($displayName in $tenantAppNames) {
-                # Strip the configured prefix/suffix so custom-named apps still resolve to the
-                # right catalogue entry (mirrors Get-FormattedAppName).
-                $baseName = $displayName
-                if ($prefix -and $baseName.StartsWith($prefix)) {
-                    $baseName = $baseName.Substring($prefix.Length)
-                }
-                if ($suffix -and $baseName.EndsWith($suffix)) {
-                    $baseName = $baseName.Substring(0, $baseName.Length - $suffix.Length)
-                }
-
-                $compactName = $baseName.Trim().ToLower() -replace '[^0-9\p{L}]', ''
-                if ($catalogIndex.ContainsKey($compactName)) {
-                    $url = $catalogIndex[$compactName]
-                    if ($seenUrls.Add($url)) {
-                        [void]$matchedUrls.Add($url)
-                    }
-                }
-            }
-
-            $githubJsonUrls = $matchedUrls.ToArray()
-            Write-Host "Found $($tenantAppNames.Count) macOS app(s) in Intune; $($githubJsonUrls.Count) match the IntuneBrew catalogue and will be checked for updates." -ForegroundColor Yellow
-        }
+        # Catalog keys need not resemble manifest names or renamed Intune entries.
+        $githubJsonUrls = $supportedApps.PSObject.Properties.Value
     }
     else {
         # Allow user to select which apps to process
@@ -2014,58 +2076,6 @@ function Get-LocalAppFile {
     }
 }
 
-function Remove-LocalAppFile {
-    param([string]$Path, $Files, [string]$FileOnly)
-    function Test-InstallerLink($entry) {
-        # Synced files can be reparse points without being links.
-        if (!($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $false }
-        $type = $entry.PSObject.Properties['LinkType']
-        if (!$type) { throw 'Cannot check for links because LinkType is unavailable.' }
-        return [bool]$type.Value
-    }
-
-    if (!$Path) { return }
-    if ($null -eq $Files) {
-        if (!$script:LocalInstallerDirectories -or !$script:LocalInstallerDirectories.ContainsKey($Path)) { return }
-        $Files = $script:LocalInstallerDirectories[$Path]
-        if (!$FileOnly) { $script:LocalInstallerDirectories.Remove($Path) }
-    }
-    $directory = [IO.DirectoryInfo]::new([IO.Path]::GetDirectoryName($Path))
-    if (!$directory.Exists) { return }
-    $reason = $null
-    try {
-        if (Test-InstallerLink $directory) { throw 'The folder is a link.' }
-        $paths = if ($FileOnly) { $FileOnly } else { @($Files.Keys) }
-        foreach ($file in $paths) {
-            if (!$Files.ContainsKey($file)) { continue }
-            try {
-                $item = [IO.FileInfo]::new($file)
-                if ($item.Exists -and !(Test-InstallerLink $item)) {
-                    Remove-Item -LiteralPath $file -Force -ErrorAction Stop
-                }
-                $Files.Remove($file)
-            }
-            catch {
-                if ($FileOnly) { throw }
-                $reason = $_.Exception.Message
-            }
-        }
-        if ($FileOnly) { return }
-        if (!$reason) {
-            try { $directory.Delete(); return }
-            catch [IO.IOException] {
-                if (!$directory.GetFileSystemInfos().Length) { throw }
-                $reason = 'The folder is not empty.'
-            }
-        }
-    }
-    catch {
-        if ($FileOnly) { throw }
-        $reason = $_.Exception.Message
-    }
-    Write-Warning "Could not remove $directory. Remaining items were left in place. $reason"
-}
-
 function New-InstallerFile($files, $path) {
     [IO.File]::Open($path, 'CreateNew').Dispose()
     $files[$path] = $true
@@ -2101,7 +2111,19 @@ function Get-GitHubAppInfo {
             }
         }
         else {
-            $response = Invoke-RestMethod -Uri $jsonUrl -Method Get
+            $timeouts = @{ TimeoutSec = 30 }
+            if ($PSVersionTable.PSVersion -ge [version]'7.4') { $timeouts.OperationTimeoutSeconds = 30 }
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+                try {
+                    $response = Invoke-RestMethod -Uri $jsonUrl -Method Get @timeouts -ErrorAction Stop
+                    break
+                }
+                catch {
+                    $status = [int]$_.Exception.Response.StatusCode
+                    if ($attempt -eq 3 -or ($status -and $status -notin 408,429 -and $status -lt 500)) { throw }
+                    Start-Sleep -Seconds $attempt
+                }
+            }
         }
         
         return @{
@@ -2432,6 +2454,8 @@ function Format-TimeSpanForSummary {
 # Graph may return an empty page with a nextLink; always follow it.
 function Get-IntuneAppCollection {
     param([string]$Filter, [string]$Uri)
+    # A failed request must stop the loop before it can reuse the previous page.
+    $ErrorActionPreference = 'Stop'
     if (!$Uri) {
         $Uri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=' + [Uri]::EscapeDataString($Filter)
     }
@@ -2558,6 +2582,9 @@ function Write-CveUpdateImpact {
 
 # Retrieves and compares app versions between Intune and GitHub
 function Get-IntuneApp {
+    param($CatalogTimer = [Diagnostics.Stopwatch]::StartNew())
+    $limitDiscovery = $UpdateAll -and !$Upload -and !$BulkUpload
+    $limitReached = $false
     $intuneApps = @()
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
@@ -2566,44 +2593,152 @@ function Get-IntuneApp {
     Write-Host "      Checking App Versions in Intune..." -ForegroundColor Cyan
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
 
+    $script:unresolvedApps = @()
+    $script:discoveryFailed = $false
+    $availableManifests = 0
+    $catalog = @{}
+    $channels = @{}
+    # Append-only historical collisions, shared with shared-bundles.mjs.
+    $sharedBundles = @(
+        'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
+        'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
+        'com.github.copilotforxcode', 'com.microsoft.autoupdate2', 'com.openai.chat',
+        'com.openai.codex', 'org.chromium.chromium', 'org.mozilla.firefox', 'org.qgis.qgis3'
+    )
+    $catalogNames = @{}
+    $indexed = $false
+    $complete = $true
+    $inventory = $null
     foreach ($jsonUrl in $githubJsonUrls) {
         $currentApp++
         
-        # Check if the URL is valid
-        if (-not (Test-ValidUrl $jsonUrl)) {
-            if ($NonInteractive -or $DryRun) { throw "App metadata is unavailable for '$jsonUrl'." }
+        $appInfo = $null
+        if (Test-ValidUrl $jsonUrl) {
+            if (!$catalog.ContainsKey($jsonUrl)) {
+                # Keep processing already inspected manifests, including those
+                # fetched by the channel index, but bound new UpdateAll lookups.
+                if ($limitDiscovery -and $CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+                    $limitReached = $true
+                    $complete = $false
+                    continue
+                }
+                $catalog[$jsonUrl] = Get-GitHubAppInfo $jsonUrl
+            }
+            $appInfo = $catalog[$jsonUrl]
+        }
+        if ([string]::IsNullOrWhiteSpace($appInfo.name) -or [string]::IsNullOrWhiteSpace($appInfo.version)) {
+            $complete = $false
+            if (!$UpdateAll -or $Upload -or $BulkUpload) { throw "App metadata is unavailable for '$jsonUrl'." }
+            $script:unresolvedApps += "metadata unavailable for '$jsonUrl'"
             continue
         }
-
-        # Fetch GitHub app info
-        $appInfo = Get-GitHubAppInfo $jsonUrl
-        if ($null -eq $appInfo) {
-            Write-Host "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -ForegroundColor Yellow
-            if ($NonInteractive -or $DryRun) { throw "App metadata is unavailable for '$jsonUrl'." }
-            continue
-        }
+        $availableManifests++
 
         $securityImpact = $null
         $originalAppName = $appInfo.name
         $formattedAppName = Get-FormattedAppName -BaseName $originalAppName -Prefix $AppNamePrefix -Suffix $AppNameSuffix
-        # We'll modify the output format but keep the check logic the same
         
         # Fetch Intune app info
         $escapedAppName = $formattedAppName.Replace("'", "''")
-        $intuneFilter = "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$escapedAppName'"
-
+        # A failed shared inventory read invalidates the entire scan. Keep it
+        # outside the interactive handler for individual app failures.
+        if ($null -eq $inventory) {
+            $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
+        }
         try {
-            $response = Get-IntuneAppCollection -Filter $intuneFilter
-            if ($response.value.Count -gt 0) {
-                # Find the latest version among potentially multiple entries
-                $latestAppEntry = Select-LatestAppRecord $response.value
-                
+            $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
+            # A renamed copy may carry the assignments even when a named copy exists.
+            $renamed = @($inventory | Where-Object {
+                $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $formattedAppName
+            })
+            if ($renamed.Count -and !$AppNamePrefix -and !$AppNameSuffix) {
+                if (!$indexed) {
+                    # Scan once, only when bundle fallback is needed. A partial catalog
+                    # cannot establish that an identifier belongs to only one channel.
+                    foreach ($url in $supportedApps.PSObject.Properties.Value) {
+                        if (!(Test-ValidUrl $url)) { $complete = $false; continue }
+                        if (!$catalog.ContainsKey($url)) {
+                            if ($limitDiscovery -and $CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+                                $limitReached = $true
+                                $complete = $false
+                                break
+                            }
+                            $catalog[$url] = Get-GitHubAppInfo $url
+                        }
+                        $entry = $catalog[$url]
+                        if ([string]::IsNullOrWhiteSpace($entry.name) -or [string]::IsNullOrWhiteSpace($entry.version)) { $complete = $false; continue }
+                        $catalogNames[$entry.name] = $true
+                        if ($entry.bundleId) { $channels[$entry.bundleId] += @($entry.name) }
+                    }
+                    $indexed = $true
+                }
+                $names = $channels[$appInfo.bundleId]
+                $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -notin $sharedBundles
+                if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count) {
+                    $records += $renamed
+                }
+                elseif (@($renamed | Where-Object { $_.displayName -notin $names }).Count) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)'. Use an exact channel name."
+                    continue
+                }
+            }
+            # A corrected bundle can coexist with older same-name publications.
+            # Keep drafts for the safety checks, but never transfer from a stale ID.
+            if ($appInfo.bundleId -and @($records | Where-Object {
+                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+            }).Count) {
+                $records = @($records | Where-Object {
+                    $_.publishingState -ne 'published' -or $_.primaryBundleId -eq $appInfo.bundleId
+                })
+                if (!@($records | Where-Object publishingState -eq 'published').Count) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog. Verify the product and release channel. If the ID was corrected, publish the corrected app once. Manually copy and verify assignments and exclusions before removing old assignments."
+                    continue
+                }
+            }
+            if ($records.Count) {
+                $published = @($records | Where-Object publishingState -eq 'published' | Sort-Object id)
+                $latestAppEntry = Select-LatestAppRecord $published -RequireUnique:([bool]$UseExistingIntuneApp)
+                if ($UseExistingIntuneApp -and $published.Count -gt 1 -and !$latestAppEntry) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. Cannot identify a unique latest publication for an in-place update."
+                    continue
+                }
+                $drafts = @($records | Where-Object publishingState -ne 'published')
+                $blocked = $false
+                foreach ($draft in $drafts) {
+                    Write-Warning "$formattedAppName has unresolved entry $($draft.id), state '$($draft.publishingState)', version '$($draft.primaryBundleVersion)'."
+                    if ($draft.primaryBundleVersion -notmatch '[1-9]' -or $draft.primaryBundleVersion -notmatch '^\s*[vV]?\d' -or
+                        !(Test-NewerVersion $appInfo.version $draft.primaryBundleVersion)) { $blocked = $true }
+                }
+                if (!$latestAppEntry) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. No comparable published version."
+                    continue
+                }
+
+                if ($blocked) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName automatic upload blocked until the unresolved entry is checked in Intune."
+                }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
-                $intuneAppId = $latestAppEntry.id # Get the ID of the latest version
                 $githubVersion = $appInfo.version
-                
-                # Check if GitHub version is newer
                 $needsUpdate = Test-NewerVersion $githubVersion $intuneVersion
+                # Graph's list can report stale isAssigned values after a ring
+                # change. Only select a transfer source from current assignments.
+                $canPromptForCopy = !$NonInteractive -and !$Upload -and !$UpdateAll
+                $resolveSource = $needsUpdate -and !$blocked -and !$UseExistingIntuneApp -and
+                    ($CopyAssignments -or $PreserveAssignments -or $canPromptForCopy)
+                $assigned = @($published | Where-Object {
+                    if ($resolveSource -and $published.Count -gt 1) {
+                        @(Get-IntuneAppAssignment -AppId $_.id).Count -gt 0
+                    }
+                    elseif ($_.isAssigned -is [bool]) { $_.isAssigned }
+                })
+                $intuneAppId = if ($assigned.Count -eq 1) { $assigned[0].id }
+                    elseif ($published.Count -eq 1 -and ($resolveSource -or $null -eq $published[0].isAssigned)) { $latestAppEntry.id }
+                if ($assigned.Count -gt 1) { Write-Warning "$formattedAppName has multiple assigned copies. Assignments will be left unchanged." }
                 
                 if ($needsUpdate) {
                     # Improved version check output for updates
@@ -2621,6 +2756,20 @@ function Get-IntuneApp {
                         Write-Host '   CVE data error: update held unless -IgnoreSecurityHold is explicitly selected.' -ForegroundColor Yellow
                     }
                     Write-CveUpdateImpact -Impact $securityImpact -ShowAll:$ShowAllCves
+                    if ($resolveSource -and $assigned.Count -eq 1 -and $intuneAppId -ne $latestAppEntry.id) {
+                        $sourceVersion = $assigned[0].primaryBundleVersion
+                        Write-Host "   Assignment transfer from version '$sourceVersion' to '$githubVersion'."
+                        if ($SecurityHoldLevel -and $SecurityHoldLevel -ne 'None' -and
+                            ($sourceVersion -notmatch '[1-9]' -or !(Get-CveComparableVersion $sourceVersion))) {
+                            $securityImpact.Held = -not $IgnoreSecurityHold
+                            Write-Warning 'Cannot assess the assignment source version. Update held unless -IgnoreSecurityHold is selected.'
+                        }
+                        else {
+                            $sourceImpact = Get-CveUpdateImpact -CurrentVersion $sourceVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
+                            Write-CveUpdateImpact -Impact $sourceImpact -ShowAll:$ShowAllCves
+                            $securityImpact.Held = $securityImpact.Held -or $sourceImpact.Held
+                        }
+                    }
                     if (-not $cveInfo) { Write-Host '   CVE data unavailable; exposure could not be confirmed. No automatic hold applied.' -ForegroundColor Yellow }
 
                 }
@@ -2635,12 +2784,16 @@ function Get-IntuneApp {
                     Name          = $originalAppName
                     FormattedName = $formattedAppName
                     IntuneVersion = $intuneVersion
-                    IntuneAppId   = $intuneAppId # Add the ID here
+                    IntuneAppId   = $intuneAppId
+                    LatestAppId   = $latestAppEntry.id
+                    AmbiguousAssignments = $assigned.Count -gt 1
+                    DraftBlocked  = $blocked
                     SecurityHeld  = [bool]$securityImpact.Held
                     GitHubVersion = $githubVersion
                 }
             }
             else {
+                if ($UpdateAll) { continue }
                 # Before treating the app as missing, check whether it is managed through
                 # Apple VPP, so a duplicate PKG/DMG entry is not offered next to it (Issue #204)
                 $vppFilter = "(isof('microsoft.graph.macOsVppApp')) and displayName eq '$escapedAppName'"
@@ -2676,11 +2829,19 @@ function Get-IntuneApp {
         catch {
             Write-Host "`nError fetching Intune app info for '$formattedAppName': $_" -ForegroundColor Red
             if ($NonInteractive -or $DryRun) { throw }
+            $script:unresolvedApps += $formattedAppName
+            $script:discoveryFailed = $true
         }
     }
 
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host ""  # Add extra blank line for better separation
+    if ($limitReached) {
+        $script:unresolvedApps += 'catalog discovery reached 15 minutes, run again to check remaining entries'
+    }
+    if ($UpdateAll -and !$availableManifests) {
+        throw "No app metadata available. $($script:unresolvedApps -join ', ')"
+    }
     return $intuneApps
 }
 
@@ -2777,9 +2938,42 @@ function Compare-NumericBundleVersion {
 
 # Numeric +N groups use exact updater order; canonical stable.N groups refine only legacy ties.
 function Select-LatestAppRecord {
-    param([object[]]$Apps)
+    param([object[]]$Apps, [switch]$RequireUnique)
 
     if ($null -eq $Apps -or $Apps.Count -eq 0) { return $null }
+    # Never use Graph order, IDs or a lossy display sort to select a mutation target.
+    # All competing publications must share a proven version ordering.
+    if ($RequireUnique -and $Apps.Count -gt 1) {
+        $family = $null; $best = $null; $tied = $false
+        foreach ($app in $Apps) {
+            $raw = [string]$app.primaryBundleVersion
+            if ($raw -notmatch '[1-9]') { return $null }
+            $version = ConvertTo-UnraidRevisionVersion $raw
+            if ($version) { $kind = 'unraid' }
+            elseif ($raw -cmatch '^([0-9]+\.[0-9]+\.[0-9]+)-stable\.([0-9]+)\z') {
+                $kind = 'stable'
+                $version = ConvertTo-NumericBundleVersion ($Matches[1] + '+' + $Matches[2])
+            }
+            else {
+                $kind = 'numeric'
+                if ($raw -cmatch '^[0-9]+\z') { $raw += '.0' }
+                $version = ConvertTo-NumericBundleVersion $raw
+            }
+            if (!$version -or ($family -and $kind -ne $family)) { return $null }
+            $family = $kind
+            $order = if ($best) { Compare-NumericBundleVersion $version $best } else { 1 }
+            if ($order -gt 0) {
+                $best = $version; $winner = $app; $tied = $false
+            }
+            elseif ($order -eq 0) { $tied = $true }
+        }
+        if ($tied) { return $null }
+        return $winner
+    }
+    $Apps = @($Apps | Where-Object {
+        $_.primaryBundleVersion -match '[1-9]' -and $_.primaryBundleVersion -match '^\s*[vV]?\d'
+    })
+    if (!$Apps.Count) { return $null }
     # Only a wholly canonical Unraid group changes the legacy selection path.
     $unraidVersions = [Collections.Generic.List[object]]::new()
     foreach ($app in $Apps) {
@@ -2942,6 +3136,10 @@ if (-not $UpdateAll) {
             $status = "Managed via Apple VPP (not handled by IntuneBrew)"
             $statusColor = "Cyan"
         }
+        elseif ($app.DraftBlocked) {
+            $status = "Unresolved publication - skipped"
+            $statusColor = "Yellow"
+        }
         elseif (Test-NewerVersion $app.GitHubVersion $app.IntuneVersion) {
             $status = "Update Available"
             $statusColor = "Yellow"
@@ -2971,6 +3169,7 @@ if (-not $UpdateAll) {
 
 # Filter apps that need to be uploaded
 $appsToUpload = $intuneAppVersions | Where-Object {
+    if ($_.DraftBlocked) { return $false }
     if ($UpdateAll) {
         # For UpdateAll, only include apps that are in Intune and have updates
         $_.IntuneVersion -ne 'Not in Intune' -and (Test-NewerVersion $_.GitHubVersion $_.IntuneVersion)
@@ -2986,6 +3185,9 @@ foreach ($held in $heldApps) {
     Write-Host "HELD: $($held.FormattedName) ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
 }
 $appsToUpload = @($appsToUpload | Where-Object { -not $_.SecurityHeld })
+if (($DryRun -or !$appsToUpload.Count) -and $script:unresolvedApps.Count) {
+    Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')."
+}
 if ($DryRun) {
     Write-Host "`nDry run: $($appsToUpload.Count) available update(s), $($heldApps.Count) held by security policy." -ForegroundColor Cyan
     foreach ($app in $appsToUpload) {
@@ -2997,22 +3199,16 @@ if ($DryRun) {
     exit 0
 }
 
-if (-not $appsToUpload.Count -and $heldApps.Count) {
+if (!$appsToUpload.Count -and ($script:discoveryFailed -or $heldApps.Count)) {
     Disconnect-MgGraph > $null 2>&1
+    if ($script:discoveryFailed) { exit 1 }
     Write-Host "$($heldApps.Count) app updates held by security policy." -ForegroundColor Red
     exit 2
 }
 
-if ($appsToUpload.Count -eq 0) {
-    Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green
-    Disconnect-MgGraph > $null 2>&1
-    Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
-    exit 0
-}
-
 # Check if there are apps to process
-if (($appsToUpload.Count) -eq 0) {
-    Write-Host "`nNo new or updatable apps found. Exiting..." -ForegroundColor Yellow
+if ($appsToUpload.Count -eq 0) {
+    if (!$script:unresolvedApps.Count) { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 0
@@ -3040,6 +3236,7 @@ if (($Upload -or $UpdateAll) -and $copyAssignments -and $updatableApps.Length -g
     Write-Host "      Checking Assignments for Apps:" -ForegroundColor Cyan
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
     foreach ($updApp in $updatableApps) {
+        if (!$updApp.IntuneAppId) { continue }
         try {
             $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
         }
@@ -3108,6 +3305,7 @@ if (-not $Upload -and -not $UpdateAll) {
         Write-Host "      Checking Assignments for Updated Apps:" -ForegroundColor Cyan
         Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
         foreach ($updApp in $updatableApps) {
+            if (!$updApp.IntuneAppId) { continue }
             # Use Get-IntuneAppAssignment and populate $fetchedAssignments and $assignmentsFound
             try {
                 $assignments = @(Get-IntuneAppAssignment -AppId $updApp.IntuneAppId)
@@ -3197,9 +3395,7 @@ if (-not $Upload -and -not $UpdateAll) {
 }
 
 # Add interactive script selection for when no parameters are provided
-if (-not $UpdateAll -and -not $LocalFile -and -not $Upload) {
-    $preInstallScriptPath = $null
-    $postInstallScriptPath = $null
+if (-not $UpdateAll -and -not $LocalFile -and -not $Upload -and !$installScripts.Count) {
     
     Write-Host "`nWould you like to add a pre-install script? (y/n)" -ForegroundColor Yellow
     $addPreInstallScript = Read-Host
@@ -3223,15 +3419,23 @@ if (-not $UpdateAll -and -not $LocalFile -and -not $Upload) {
         }
     }
     
-    # Remind user that scripts only work with PKG apps
-    if ($PreInstallScriptPath -or $PostInstallScriptPath) {
-        Write-Host "`nℹ️ Note: Pre-install and post-install scripts are only supported for PKG apps, not DMG apps." -ForegroundColor Cyan
+    if (($addPreInstallScript -eq 'y' -and !$PreInstallScriptPath) -or
+        ($addPostInstallScript -eq 'y' -and !$PostInstallScriptPath)) { throw 'Install script selection cancelled.' }
+    $installScripts = Get-InstallScripts $PreInstallScriptPath $PostInstallScriptPath
+}
+
+if ($installScripts.Count) {
+    foreach ($candidate in $appsToUpload) {
+        if (($candidate.Manifest.fileName -replace '\?.*$', '') -notmatch '\.pkg$') {
+            throw "Install scripts require a PKG installer for $($candidate.Name)."
+        }
     }
 }
 
 # Only the final upload selection matters. Multiple catalog entries can
 # resolve to the same old app, so there is no unambiguous destination.
 if ($copyAssignments) {
+    $script:assignmentWarnings += @($appsToUpload | Where-Object AmbiguousAssignments | ForEach-Object Name)
     $sources = $appsToUpload | Where-Object { $_.IntuneAppId } | Group-Object IntuneAppId
     foreach ($source in $sources) {
         if ($source.Count -lt 2) { continue }
@@ -3348,12 +3552,14 @@ foreach ($app in $appsToUpload) {
         throw "Unsupported installer type."
     }
 
+    if ($installScripts.Count -and $appType -ne 'macOSPkgApp') { throw 'Install scripts require a PKG installer.' }
+
     # Define the Intune app - will either be set to new or existing Intune app ID
     $intuneAppId = $null
 
     # If app already exists in Intune and -UseExistingIntuneApp was supplied, use existing app id
-    if ($updateExistingIntuneApp -and $app.IntuneAppId) {
-        $intuneAppId = $app.IntuneAppId;
+    if ($updateExistingIntuneApp -and $app.LatestAppId) {
+        $intuneAppId = $app.LatestAppId
         Write-Host "✅ Updating Existing Intune App (ID: $($intuneAppId))" -ForegroundColor Green
     } else {
         # Set minimum required details initially
@@ -3428,11 +3634,8 @@ foreach ($app in $appsToUpload) {
         $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json) -ErrorAction Stop
         if ([string]::IsNullOrWhiteSpace([string]$contentFile.id)) { throw "Content file creation returned no ID." }
 
-        do {
-            Start-Sleep -Seconds 5
-            $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-            $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri -ErrorAction Stop
-        } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
+        $fileStatusUri = "$contentFileUri/$($contentFile.id)"
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
 
         UploadFileToAzureStorage $fileStatus.azureStorageUri "$appFilePath.bin"
         Write-Host "✅ Upload completed successfully" -ForegroundColor Green
@@ -3445,45 +3648,12 @@ foreach ($app in $appsToUpload) {
         $uploadStage = 'commit-requested'
         Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
 
-        $retryCount = 0
-        $maxRetries = 10
-        do {
-            Start-Sleep -Seconds 10
-            $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-            $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri -ErrorAction Stop
-            if ($fileStatus.uploadState -eq "commitFileFailed") {
-                # Execute the request without storing the unused response
-                Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop | Out-Null
-                $retryCount++
-            }
-        } while ($fileStatus.uploadState -ne "commitFileSuccess" -and $retryCount -lt $maxRetries)
-
-        # The last retry has not been observed yet. Read once more without
-        # submitting another commit; the API exposes no commit-generation ID.
-        if ($fileStatus.uploadState -ne "commitFileSuccess") {
-            Start-Sleep -Seconds 10
-            $latestFileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri -ErrorAction Stop
-            if ($latestFileStatus.uploadState -ceq 'commitFileSuccess' -and
-                ($latestFileStatus.isCommitted -isnot [bool] -or $latestFileStatus.isCommitted)) {
-                $fileStatus = $latestFileStatus
-            }
-            elseif ($latestFileStatus.uploadState -ceq 'commitFileFailed' -and
-                $latestFileStatus.isCommitted -is [bool] -and -not $latestFileStatus.isCommitted) {
-                $uploadStage = 'commit-failed'
-                throw "Latest observed status failed and the file is not committed."
-            }
-            else {
-                throw "Commit status could not be confirmed; the app was retained."
-            }
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -CommitBody ($commitData | ConvertTo-Json)
+        if ($fileStatus.uploadState -ne 'commitFileSuccess') {
+            $uploadStage = 'commit-failed'
+            throw 'Latest observed status failed and the file is not committed.'
         }
-
-        if ($fileStatus.uploadState -eq "commitFileSuccess") {
-            $uploadStage = 'committed'
-            Write-Host "✅ File committed successfully" -ForegroundColor Green
-        }
-        else {
-            throw "Failed to commit file after $maxRetries attempts."
-        }
+        $uploadStage = 'committed'
     }
     catch {
         if ($appWasCreatedThisRun -and $intuneAppId -and $uploadStage -in @('created', 'commit-failed')) {
@@ -3534,40 +3704,12 @@ foreach ($app in $appsToUpload) {
             }
         )
         
-        # Only add scripts for PKG apps
-        if ($appType -eq "macOSPkgApp") {
-            # Add pre-install script if provided
-            if ($PreInstallScriptPath) {
-                $preInstallScriptContent = Convert-ScriptToBase64 -ScriptPath $PreInstallScriptPath
-                if ($preInstallScriptContent) {
-                    Write-Host "✅ Pre-install script encoded successfully" -ForegroundColor Green
-                    $updateData["preInstallScript"] = @{
-                        "@odata.type"   = "microsoft.graph.macOSAppScript"
-                        "scriptContent" = $preInstallScriptContent
-                    }
-                }
-            }
-
-            # Add post-install script if provided
-            if ($PostInstallScriptPath) {
-                $postInstallScriptContent = Convert-ScriptToBase64 -ScriptPath $PostInstallScriptPath
-                if ($postInstallScriptContent) {
-                    Write-Host "✅ Post-install script encoded successfully" -ForegroundColor Green
-                    $updateData["postInstallScript"] = @{
-                        "@odata.type"   = "microsoft.graph.macOSAppScript"
-                        "scriptContent" = $postInstallScriptContent
-                    }
-                }
-            }
-        }
     }
-    # Check if scripts are provided for DMG apps
-    elseif (($PreInstallScriptPath -or $PostInstallScriptPath) -and $appType -eq "macOSDmgApp") {
-        Write-Host "⚠️ Warning: Pre-install and post-install scripts are only supported for PKG apps. Scripts will be ignored for $appDisplayName." -ForegroundColor Yellow
-    }
+    if ($installScripts.Count) { $updateData += $installScripts }
 
     Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $appInfo
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
+    Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
     $uploadStage = 'finalized'
 
     if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
@@ -3609,7 +3751,7 @@ foreach ($app in $appsToUpload) {
                 $message = "Copied $count $label to $appDisplayName"
                 if ($details.Count) { $message += " including $($details -join ' and ')" }
                 Write-Host "$message." -ForegroundColor Green
-                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName
+                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName -NewAppId $intuneAppId
             }
             else {
                 $script:assignmentWarnings += $appDisplayName
@@ -3684,6 +3826,9 @@ foreach ($app in $appsToUpload) {
         Write-Host "`n❌ Upload failed for $appDisplayName : $_" -ForegroundColor Red
         if ($uploadStage -in @('commit-requested', 'committed')) {
             Write-Warning "Commit or finalization status is incomplete for app ID $intuneAppId; the app was retained for inspection."
+            if ($appWasCreatedThisRun) {
+                Write-Warning "Assignments were not moved. If this app publishes later, you may need to set assignments manually in Intune."
+            }
         }
         if ($NonInteractive) { break }
     }
@@ -3709,11 +3854,14 @@ if ($updateSummaries.Count -gt 0) {
     Write-Host "---------------------------------------------------" -ForegroundColor Yellow
 }
 
+if ($script:unresolvedApps.Count) { Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')." }
 if ($script:assignmentWarnings.Count) {
     Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Set missing assignments manually in Intune. The next run will not retry for versions that are already current."
 }
 if ($uploadFailures.Count) {
     Write-Host "`n❌ $($uploadFailures.Count) app uploads failed: $($uploadFailures -join ', '). Successful uploads are listed above." -ForegroundColor Red
+}
+if ($uploadFailures.Count -or $script:discoveryFailed) {
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 1
@@ -3724,7 +3872,7 @@ if ($heldApps.Count) {
     exit 2
 }
 if (!$script:assignmentWarnings.Count) {
-    Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green
+    if (!$script:unresolvedApps.Count) { Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green }
 }
 Disconnect-MgGraph > $null 2>&1
 Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green

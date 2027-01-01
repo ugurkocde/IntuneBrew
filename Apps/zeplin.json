@@ -12,5 +12,14 @@
   "category": "Design",
   "publisher": "Zeplin Ltd",
   "previous_version": "10.34.0",
-  "homebrew_cask": "zeplin"
+  "homebrew_cask": "zeplin",
+  "bundleIdEvidence": {
+    "appName": "Zeplin.app",
+    "installPath": "/Applications/Zeplin.app",
+    "bundleId": "io.zeplin.osx",
+    "appVersion": "10.34.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c5eca44ee87197dcb96665a6f9d8727241e541d6216cefbbbf7dae03b573627b/zeplin_10.34.0.pkg",
+    "artifactSha256": "c5eca44ee87197dcb96665a6f9d8727241e541d6216cefbbbf7dae03b573627b"
+  }
 }

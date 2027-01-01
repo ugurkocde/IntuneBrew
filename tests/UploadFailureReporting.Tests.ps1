@@ -16,7 +16,8 @@ $initializers = foreach ($name in @('existingAssignments', 'updateSummaries', 'u
         $_.Left.VariablePath.UserPath -eq $name -and $_.Extent.StartOffset -lt $loop.Extent.StartOffset
     } | Select-Object -Last 1
 }
-$production = (@($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
+$wait = $statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -eq 'Wait-IntuneUpload' }
+$production = (@($wait) + @($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
     ForEach-Object { $_.Extent.Text }) -join "`n"
 
 # The renaming logic normally normalizes unknown extensions before this branch.
@@ -39,6 +40,10 @@ $script:ExpectedPreference = [string]$ErrorActionPreference
 $NonInteractive = $Scenario -like 'noninteractive*'
 $heldApps = if ($Scenario -in @('held', 'failure-held')) { @('Fake held app') } else { @() }
 $copyAssignments = $false
+if ($Scenario -eq 'discovery-failure') {
+    $script:discoveryFailed = $true
+    $script:unresolvedApps = @('Skipped app')
+}
 if ($Scenario -in 'mixed', 'held') { $script:assignmentWarnings = @('Fixture app') }
 $updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed')
 $ScopeTagIds = @()
@@ -48,6 +53,7 @@ $script:CommitPolls = 0; $script:UploadCalls = 0; $script:SleepSeconds = @()
 $appsToUpload = @(foreach ($index in 1..$(if ($Scenario -eq 'noninteractive-second-failure') { 3 } elseif ($Scenario -in @('mixed', 'missing-second-id', 'noninteractive')) { 2 } else { 1 })) {
     $name = "Fake app $index"
     [pscustomobject]@{ Name=$name; FormattedName=$name; IntuneVersion='Not in Intune';
+        LatestAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
         IntuneAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
         Manifest=@{name=$name; version='1.0'; bundleId='com.example.fake'; fileName="fake-$index.dmg";
             url='https://example.invalid/fake.dmg'; sha=('f'*64); description='Fake';
@@ -90,6 +96,9 @@ function Invoke-MgGraphRequest {
         if ($Scenario -eq 'commit-error') { Write-Error 'FAKE commit rejected'; return }
         $script:Committed = $true; return
     }
+    if ($Method -eq 'GET' -and $Uri -match '/mobileApps/[^/]+$') {
+        return @{ publishingState='published'; committedContentVersion='fake-version' }
+    }
     if ($Method -eq 'GET') {
         if ($Scenario -eq 'poll-error' -or ($Scenario -eq 'post-commit-poll-error' -and $script:Committed)) { Write-Error 'FAKE poll rejected'; return }
         if ($script:Committed -and $Scenario -like 'final-*') {
@@ -100,6 +109,10 @@ function Invoke-MgGraphRequest {
                 'final-success' { return @{uploadState='commitFileSuccess'; isCommitted=$true} }
                 'final-success-no-flag' { return @{uploadState='commitFileSuccess'} }
                 'final-success-false' { return @{uploadState='commitFileSuccess'; isCommitted=$false} }
+                'final-pending-success' {
+                    if ($script:CommitPolls -eq 11) { return @{uploadState='commitFilePending'; isCommitted=$false} }
+                    return @{uploadState='commitFileSuccess'; isCommitted=$true}
+                }
                 'final-pending' { return @{uploadState='commitFilePending'; isCommitted=$false} }
                 'final-timedout' { return @{uploadState='commitFileTimedOut'; isCommitted=$false} }
                 'final-failed-committed' { return @{uploadState='commitFileFailed'; isCommitted=$true} }
@@ -122,7 +135,7 @@ function Invoke-MgGraphRequest {
 }
 function EncryptFile { param($sourceFile); [IO.File]::WriteAllText("$sourceFile.bin", 'fake encrypted bytes'); return @{fake='encryption'} }
 function UploadFileToAzureStorage { param($sasUri,$filepath); $script:UploadCalls++ }
-function Start-Sleep { param($Seconds); $script:Sleeps++; $script:SleepSeconds += $Seconds; if ($script:Sleeps -gt 25) { throw 'Fake poll bound exceeded.' } }
+function Start-Sleep { param($Seconds); $script:Sleeps++; $script:SleepSeconds += $Seconds; if ($script:Sleeps -gt 25 -and ($Scenario -ne 'final-pending' -or $script:Sleeps -gt 91)) { throw 'Fake poll bound exceeded.' } }
 function Remove-LocalAppFile { param($Path); $script:LocalCleanup += $Path }
 function Disconnect-MgGraph { $script:Disconnected = $true }
 function Format-TimeSpanForSummary { param($TimeSpan); return '0 seconds' }
@@ -150,8 +163,8 @@ try {
     $executable = (Get-Process -Id $PID).Path
     foreach ($scenario in @('create-rejection','missing-app-id','missing-version-id','missing-file-id',
         'content-error','existing-content-error','commit-error','commit-state-failure','poll-error','post-commit-poll-error','patch-error','mixed',
-        'missing-second-id','success','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
-        'final-failed-uncommitted','final-existing-failed','final-failed-committed','final-pending','final-timedout',
+        'missing-second-id','success','discovery-failure','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
+        'final-failed-uncommitted','final-existing-failed','final-failed-committed','final-pending','final-pending-success','final-timedout',
         'final-read-error','final-missing','final-null','final-string-false','final-numeric-zero',
         'final-success','final-success-false','final-success-no-flag','final-cleanup-error')) {
         $directory = Join-Path $root $scenario
@@ -159,7 +172,7 @@ try {
         $output = & $executable -NoLogo -NoProfile -File $child -Scenario $scenario -FixtureDirectory $directory 2>&1 | Out-String
         $code = $LASTEXITCODE
         $receipt = Get-Content -LiteralPath (Join-Path $directory 'receipt.json') -Raw | ConvertFrom-Json
-        $expected = if ($scenario -in @('success','optional-error','final-success','final-success-no-flag')) { 0 } elseif ($scenario -eq 'held') { 2 } else { 1 }
+        $expected = if ($scenario -in @('success','optional-error','final-success','final-success-no-flag','final-pending-success')) { 0 } elseif ($scenario -eq 'held') { 2 } else { 1 }
         if ($code -ne $expected) { throw "$scenario exit $code instead of $expected : $output" }
         if ($scenario -in 'mixed', 'held' -and $output -notmatch 'assignment warnings for Fixture app') {
             throw "$scenario lost the assignment summary before exiting."
@@ -180,24 +193,32 @@ try {
         if ($scenario -in @('commit-error','poll-error') -and @($receipt.Calls | Where-Object Method -eq 'GET').Count -ne 1) { throw "$scenario continued polling after a rejected critical request." }
         if ($scenario -eq 'commit-state-failure' -and @($receipt.Calls | Where-Object Uri -Match '/commit$').Count -ne 11) { throw 'Existing commit retry bound changed.' }
         if ($scenario -eq 'missing-second-id' -and ($receipt.Finalized -join ',') -ne 'Fake app 1') { throw 'Second app reused a stale ID.' }
+        if ($scenario -eq 'discovery-failure' -and ($receipt.Finalized.Count -ne 1 -or
+            !$output.Contains('Skipped unresolved apps: Skipped app') -or !$output.Contains('Fake app 1 (version 1.0) was uploaded'))) {
+            throw 'An earlier discovery failure or the completed upload was lost in the summary.'
+        }
         if ($scenario -eq 'success' -and ($receipt.Finalized.Count -ne 1 -or -not $output.Contains('All operations completed successfully!'))) { throw 'Successful upload reporting regressed.' }
         if ($scenario -eq 'noninteractive' -and $receipt.FilesStarted -ne 1) { throw 'Noninteractive failure did not stop immediately.' }
         if ($scenario -like 'noninteractive*' -and -not $receipt.Disconnected) { throw 'Noninteractive failure skipped disconnect.' }
         if ($scenario -eq 'noninteractive-second-failure' -and ($receipt.FilesStarted -ne 2 -or ($receipt.Finalized -join ',') -ne 'Fake app 1' -or -not $output.Contains('Fake app 1 (version 1.0) was uploaded'))) { throw 'Noninteractive failure lost the earlier successful summary or processed another app.' }
         if ($scenario -eq 'failure-held' -and $output.Contains('other selected updates completed')) { throw 'Held message masked a failed upload.' }
         if ($scenario -like 'final-*') {
+            # Include the storage lookup, then observe pending commits without resubmitting.
+            $expectedReads = switch ($scenario) { 'final-pending' { 91 } 'final-pending-success' { 13 } default { 12 } }
             if (@($receipt.Calls | Where-Object Uri -Match '/commit$').Count -ne 11 -or
-                @($receipt.Calls | Where-Object Method -eq 'GET').Count -ne 12 -or
-                @($receipt.Calls | Where-Object Method -eq 'GET' | Select-Object -ExpandProperty Uri -Unique).Count -ne 1 -or
+                @($receipt.Calls | Where-Object Method -eq 'GET' | Where-Object Uri -Match '/files/').Count -ne $expectedReads -or
+                @($receipt.Calls | Where-Object Method -eq 'GET' | Where-Object Uri -Match '/files/' | Select-Object -ExpandProperty Uri -Unique).Count -ne 1 -or
                 $receipt.UploadCalls -ne 1 -or $receipt.SleepSeconds[11] -ne 10) {
-                throw "$scenario changed the commit budget or the single delayed reconciliation read."
+                throw "$scenario changed the commit budget or the expected reconciliation reads."
             }
             if ($expected -eq 0 -and $receipt.Finalized.Count -ne 1) { throw "$scenario failed to finalize observed success." }
             if ($expected -ne 0 -and $receipt.Finalized.Count) { throw "$scenario finalized unconfirmed content." }
         }
+        if ($scenario -in 'patch-error','final-pending' -and
+            $output -notmatch 'Assignments were not moved.*publishes later.*manually') { throw "$scenario missing assignment advice." }
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }
-    Write-Host 'Catalog upload failure-reporting regression tests passed (33 child scenarios plus unsupported guard).'
+    Write-Host 'Catalog upload failure-reporting regression tests passed (35 child scenarios plus unsupported guard).'
 }
 finally { Remove-Item -LiteralPath $root -Recurse -Force }

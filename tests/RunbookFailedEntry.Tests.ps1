@@ -25,14 +25,15 @@ $worker = {
     $createdHere = @{}
     $MaxAppsPerRun = $service.limit
     $UseExistingIntuneApp = $service.inPlace
-    $CopyAssignments = $true
+    $CopyAssignments = !$service.noCopy
     function Disconnect-MgGraph {}
     function Clear-MemoryAggressively {}
     function Add-IntuneAppLogo {}
     function Start-Sleep {}
-    function Is-ValidUrl { $true }
+    function Is-ValidUrl { $args[0] -ne 'Invalid' }
     function Get-RunbookCveAssessment {
-        param($JsonUrl)
+        param($JsonUrl, $CurrentVersion)
+        $service.compared = $CurrentVersion
         $service.assessed += $JsonUrl
         if ($service.failAssessment -eq $JsonUrl) { throw 'Assessment failed' }
         @{ Held = $service.hold -and $JsonUrl -eq 'Second' }
@@ -42,6 +43,9 @@ $worker = {
     function Get-GitHubAppInfo {
         $name = $args[0]
         $service.reads += $name
+        if ($name -eq 'Unavailable') { return $null }
+        if ($name -eq 'Incomplete') { return @{ name = 'Fixture'; bundleId = 'test.fixture' } }
+        if ($name -eq 'Blank') { return @{ name = '  '; version = '2'; bundleId = 'test.fixture' } }
         $version = if ($name -eq $service.other) { $service.otherVersion } else { $service.version }
         $bundle = if ($name -eq 'Second') { 'test.second' } else { 'test.fixture' }
         @{ name = $name; version = $version; bundleId = $bundle; fileName = 'fixture.dmg'; url = $name }
@@ -72,11 +76,21 @@ $worker = {
         if ($Uri -like "*/groups/*") { return @{ displayName = "Excluded" } }
         switch -Regex ($route) {
             '^GET (\?|$)' {
-                $items = @($service.apps.Values)
+                $items = @($service.apps.Values | Sort-Object id -Descending:([bool]$service.reverse))
                 if ($Uri -match "displayName eq '([^']+)'") { $items = @($items | Where-Object displayName -eq $Matches[1]) }
                 return @{ value = $items }
             }
-            "^GET /([^/]+)$" { return $service.apps[$Matches[1]] }
+            "^GET /([^/]+)$" {
+                $read = $service.apps[$Matches[1]].Clone()
+                $service.publicationReads++
+                switch ($fault) {
+                    'wrongVersion' { $read.committedContentVersion = 'stale' }
+                    'unavailable' { throw 'Read-back unavailable' }
+                    'failedPublication' { $read.publishingState = 'failed' }
+                    'delayed' { if ($service.publicationReads -lt 3) { $read.publishingState = 'processing' } }
+                }
+                return $read
+            }
             '^POST $' {
                 $payload = $Body | ConvertFrom-Json
                 $service.created++
@@ -149,7 +163,7 @@ $worker = {
                 $entry.publishingState = 'published'
                 return
             }
-            '^GET /([^/]+)/assignments$' { return @{ value = $service.assignments[$Matches[1]] } }
+            '^GET /([^/]+)/assignments$' { Fail-At 'sourceRead'; return @{ value = $service.assignments[$Matches[1]] } }
             '^GET /old/assignments/(.+)$' {
                 $key = $Matches[1]
                 return $service.assignments.old | Where-Object id -eq $key
@@ -162,6 +176,9 @@ $worker = {
             '^POST /([^/]+)/assign$' {
                 Fail-At 'assign'
                 $service.assignments[$Matches[1]] = @(($Body | ConvertFrom-Json).mobileAppAssignments)
+                foreach ($row in $service.assignments[$Matches[1]]) {
+                    $row | Add-Member NoteProperty id ([guid]::NewGuid().ToString())
+                }
                 return
             }
             default { $service.unexpected = $route; throw "Unexpected request $route" }
@@ -182,7 +199,7 @@ function Invoke-Fixture($fault = '') {
         if (!$job.AsyncWaitHandle.WaitOne(60000)) { $shell.Stop(); throw "$case timed out" }
         $log = $shell.EndInvoke($job) -join [Environment]::NewLine
         if ($shell.HadErrors -or $service.unexpected) { throw "$($shell.Streams.Error) $($service.unexpected) $log" }
-        if ($fault -notin 'unknown','patch','timeout' -or $service.inPlace) {
+        if ($fault -notin 'unknown','patch','timeout','wrongVersion','unavailable','failedPublication' -or $service.inPlace) {
             Check ($log -notmatch 'Kept entry') 'unexpected retention message'
         }
         $history.Add("$($service.apps.Count) apps, $($service.writes.Count) writes")
@@ -257,10 +274,15 @@ function Add-SecondApp {
 function Check-Report($log, $published = $true, $idList = @('new1','extra')) {
     $name = $service.catalog.Values[0]
     Check ($log -notmatch "No updates available|Failed uploads:|All operations completed successfully|All apps are up-to-date|$name is up to date|Successfully processed $name") 'misleading result'
-    $parts = $log -split 'Apps not updated because of unpublished entries:'
+    $parts = $log -split 'Apps skipped during discovery:'
     Check ($parts.Count -eq 2) 'summary'
     foreach ($part in $parts) {
-        if ($case -in 'unpublishedOnly','renamed','sharedOlder') {
+        if ($case -eq 'sharedOlder') {
+            Check ($part.Contains('QGIS is NOT updated.') -and $part.Contains('No published entry') -and
+                !$part.Contains('QGIS LTR is NOT updated.')) 'separate shared channels'
+            continue
+        }
+        if ($case -in 'unpublishedOnly','renamed') {
             Check ($part.Contains("$name is NOT updated.") -and $part.Contains('cannot tell which entry to use') -and
                 $part.Contains('Check the entries and assignments in Intune') -and $part -notmatch 'delete it') 'ambiguous match advice'
             foreach ($entry in $service.apps.Values) {
@@ -305,7 +327,7 @@ try {
     $faults = 'content','file','encryption','storage','blocks','refused','unknown','patch','timeout'
     $blocked = 'processing','type','bundle','multiple','manual','assigned','blockedInPlace','limited','held','unpublishedOnly','sharedOlder'
     $prior = 'late','older','renamed','publishedLater'
-    $other = 'processingOlder','corpFirefox','assessmentError'
+    $other = 'pairInPlaceTie','pairInPlaceUnordered','pairNoCopy','pairInPlaceUnknown','pairNoCopyUnknown','pair','pairRenamed','pairUnknown','pairInPlace','pairMultiple','pairReadError','pairDraft','pairOlderDraft','pairRenamedLatest','processingOlder','corpFirefox','missingManifest','assessmentError','delayed','wrongVersion','unavailable','failedPublication'
     foreach ($case in ($faults + $blocked + $prior + $other + @('processingPublished','assign','inPlace','publishedPair','legacy','healthy','delete','secondFailure','onlyOlder','onlyOlderInPlace'))) {
         $service = New-Service
         $issues = [Collections.Generic.List[string]]::new()
@@ -322,8 +344,9 @@ try {
                 Check ((Get-Snapshot $service.apps.old) -ceq $old -and
                     (Get-Snapshot $service.assignments.old) -ceq $assignments) "run $run source"
                 if ($retain) {
-                    Check ($log.Contains('Kept entry new1 for Fixture (version 2). Intune may already have accepted the file. The next run checks this entry.')) 'retention message'
-                    if ($case -eq 'timeout') { Check (@($service.writes -match '/commit$').Count -eq 11) 'timeout retries' }
+                    Check ($log.Contains('Kept entry new1 for Fixture (version 2). Intune may already have accepted the file.') -and
+                        $log -match 'Assignments were not moved.*publishes later.*manually') 'retention message'
+                    if ($case -eq 'timeout') { Check (@($service.writes -match '/commit$').Count -eq 1) 'timed-out commit was resubmitted' }
                     $draft = $service.apps.new1
                     $expected = if ($case -eq 'patch') { 'committed' } else { 'pending' }
                     Check ($service.apps.Count -eq 2 -and $service.created -eq 1 -and
@@ -345,6 +368,17 @@ try {
                 Check ($service.created -eq 3) 'unexpected creation count'
                 Check-Skip
             }
+        }
+        elseif ($case -eq 'delayed') {
+            Check-Update (Invoke-Fixture $case) 'new1'
+            Check ($service.publicationReads -eq 3) 'missing delayed read-back'
+        }
+        elseif ($case -in 'wrongVersion','unavailable','failedPublication') {
+            $log = Invoke-Fixture $case
+            Check ($log -match 'Publication unresolved' -and $log -match 'Failed uploads: Fixture' -and
+                $service.publicationReads -in 1,60 -and $service.apps.new1 -and
+                !($service.writes -match 'DELETE|/assign') -and !$service.assignments.new1.Count -and
+                (Get-Snapshot $service.assignments.old) -ceq $assignments) 'unresolved publication moved assignments or deleted app'
         }
         elseif ($case -eq 'delete') {
             $log = Invoke-Fixture 'delete'
@@ -436,10 +470,25 @@ try {
                 Check-Blocked
             }
         }
+        elseif ($case -eq 'missingManifest') {
+            $service.catalog = [ordered]@{ missing = 'Unavailable'; malformed = 'Invalid'; incomplete = 'Incomplete'; blank = 'Blank' }
+            $log = Invoke-Fixture
+            Check (!$service.writes.Count -and $log -match 'Apps skipped during discovery:' -and
+                $log -match 'Failed to fetch app info for Unavailable' -and $log -match 'Invalid URL format' -and
+                $log -match 'Missing name or version in Incomplete' -and $log -match 'Missing name or version in Blank' -and
+                $log -notmatch 'No updates available|All operations completed successfully') 'missing manifest summary'
+            Add-SecondApp
+            $log = Invoke-Fixture
+            Check ($log -match 'Successfully processed Second' -and $log -match 'Apps skipped during discovery:' -and
+                $log -match 'Failed to fetch app info for Unavailable' -and
+                $log -notmatch 'All operations completed successfully') 'partial catalog summary'
+        }
         elseif ($case -eq 'assessmentError') {
             $service.failAssessment = 'Fixture'
             Add-SecondApp
             $log = Invoke-Fixture
+            Check ($log -match 'Apps skipped during discovery:' -and $log -match 'Error fetching Intune app info for .Fixture.' -and
+                $log -notmatch 'All operations completed successfully') 'discovery error summary'
             Check (($service.reads -join ',') -eq 'Fixture,Second') 'manifest read order'
             Check ($log -match 'Successfully processed Second' -and 'Second' -in $service.files.Values.source) 'other update'
             Check ((Get-Snapshot $service.apps.old) -ceq $old -and (Get-Snapshot $service.assignments.old) -ceq $assignments -and
@@ -463,6 +512,55 @@ try {
             Check (!$service.writes.Count -and (Get-Snapshot @($service.apps, $service.assignments)) -ceq $before) 'processing entry changed'
             Check-Report $log $false @('old')
         }
+        elseif ($case -like 'pair*') {
+            foreach ($reverse in $false,$true) {
+                $service = New-Service
+                $service.reverse = $reverse
+                $service.inPlace = $case -like 'pairInPlace*'
+                $service.noCopy = $case -like 'pairNoCopy*'
+                $service.catalog = [ordered]@{ esr = 'Mozilla Firefox ESR' }
+                $service.version = '153.9.0'
+                $service.apps.old.displayName = 'Mozilla Firefox ESR'
+                $service.apps.old.primaryBundleVersion = '152'
+                $service.apps.extra = $service.apps.old.Clone()
+                $service.apps.extra.id = 'extra'
+                $service.apps.extra.primaryBundleVersion = '153'
+                $service.assignments.extra = @()
+                if ($case -eq 'pairMultiple') { $service.assignments.extra = @(@{ id='other-ring' }) }
+                if ($case -notlike '*Unknown' -and $case -ne 'pairReadError') {
+                    # Stale flags can mask a second ring or point at the wrong copy.
+                    $service.apps.old.isAssigned = $case -ne 'pair'
+                    $service.apps.extra.isAssigned = $case -in 'pair','pairNoCopy','pairInPlace'
+                }
+                if ($case -in 'pairInPlaceTie','pairInPlaceUnordered') {
+                    $service.apps.old.displayName = 'Production ESR'
+                    $service.apps.old.primaryBundleVersion = if ($case -eq 'pairInPlaceTie') { '153.0' } else { 'unknown' }
+                }
+                if ($case -eq 'pairRenamedLatest') { $service.apps.extra.displayName = 'Corporate ESR' }
+                if ($case -in 'pairRenamed','pairDraft','pairOlderDraft') { $service.apps.old.displayName = 'Corporate ESR' }
+                if ($case -in 'pairDraft','pairOlderDraft') {
+                    $service.apps.draft = $service.apps.extra.Clone()
+                    $service.apps.draft.id = 'draft'
+                    $service.apps.draft.publishingState = 'processing'
+                    $service.apps.draft.primaryBundleVersion = if ($case -eq 'pairDraft') { $service.version } else { '151' }
+                }
+                $log = if ($case -in 'pairReadError','pairNoCopyUnknown','pairInPlaceUnknown') { Invoke-Fixture 'sourceRead' } else { Invoke-Fixture }
+                if ($case -in 'pairMultiple','pairReadError','pairDraft','pairInPlaceTie','pairInPlaceUnordered') {
+                    Check (!$service.writes.Count -and $log -match 'Mozilla Firefox ESR is NOT updated') 'ambiguous source or unresolved draft dispatched'
+                } elseif ($service.noCopy) {
+                    Check ($service.files.cv1.app -eq 'new1' -and !$service.hit -and
+                        $service.assignments.old.Count -eq 2 -and !($service.writes -match '/assign')) 'no-copy publication'
+                } elseif ($service.inPlace) {
+                    Check (!$service.hit -and !$service.created -and $service.files.cv1.app -eq 'extra' -and
+                        $service.assignments.old.Count -eq 2 -and !($service.writes -match '/assign')) 'wrong in-place destination'
+                } else {
+                    Check ($service.compared -eq '153' -and
+                        $service.assignments.new1.Count -eq 2 -and !$service.assignments.old.Count -and
+                        !$service.assignments.extra.Count -and 'POST /new1/assign' -in $service.writes -and
+                        'DELETE /old/assignments/a' -in $service.writes) 'wrong comparison or assignment transfer'
+                }
+            }
+        }
         elseif ($case -eq 'corpFirefox') {
             $service.catalog = [ordered]@{ mozilla_firefox = 'Mozilla Firefox' }
             $service.apps.old.displayName = 'Corp Firefox'
@@ -475,19 +573,9 @@ try {
             $service.apps.old.publishingState = 'notPublished'
             $old = Get-Snapshot $service.apps.old
             $log = Invoke-Fixture
-            Check ($log -match 'Successfully processed Fixture' -and
-                (Get-Snapshot $service.assignments.old) -ceq $assignments) 'older entry assignments or upload'
-            if ($service.inPlace) {
-                Check (!$service.created -and $service.apps.Count -eq 1 -and $service.files.cv1.app -eq 'old' -and
-                    $service.apps.old.publishingState -eq 'published' -and $service.apps.old.primaryBundleVersion -eq '2' -and
-                    $service.apps.old.committedContentVersion -eq 'cv1') 'expected in-place publication'
-            } else {
-                Check ($service.created -eq 1 -and $service.apps.Count -eq 2 -and $service.files.cv1.app -eq 'new1' -and
-                    $service.apps.new1.publishingState -eq 'published' -and $service.apps.new1.primaryBundleVersion -eq '2' -and
-                    !$service.assignments.new1.Count -and !($service.writes -match '/old') -and
-                    (Get-Snapshot $service.apps.old) -ceq $old) 'expected independent publication'
-            }
-            Check-Skip
+            Check (!$service.writes.Count -and (Get-Snapshot $service.apps.old) -ceq $old -and
+                (Get-Snapshot $service.assignments.old) -ceq $assignments) 'draft-only inventory changed'
+            Check-Report $log $false @('old')
         }
         elseif ($case -eq 'inPlace') {
             $service.inPlace = $true
@@ -517,9 +605,14 @@ try {
             $service.apps.extra.id = 'extra'
             $service.apps.extra.primaryBundleVersion = '2'
             $service.assignments.extra = @($service.assignments.old[0])
-            if ($case -eq 'legacy') { $service.apps.extra.Remove('publishingState') }
-            Check-Skip
-            Check-Skip
+            if ($case -eq 'legacy') {
+                $service.apps.extra.Remove('publishingState')
+                $log = Invoke-Fixture
+                Check (!$service.writes.Count -and $log -match 'Fixture is NOT updated') 'unknown publication state'
+            } else {
+                Check-Skip
+                Check-Skip
+            }
         }
         Write-Host "$case | $($history -join ' -> ') | $($issues -join ', ')"
         if ($issues.Count) { $failures += $case }
@@ -546,7 +639,7 @@ function Test-Selection {
         foreach ($id in 'a','b','other') {
             foreach ($state in 'published','notPublished','processing') {
                 foreach ($version in '1','2','3') {
-                    @{ displayName = $name; primaryBundleId = $id; publishingState = $state; primaryBundleVersion = $version }
+                    @{ isAssigned = $false; displayName = $name; primaryBundleId = $id; publishingState = $state; primaryBundleVersion = $version }
                 }
             }
         }
@@ -567,28 +660,29 @@ function Test-Selection {
                         $actual = @(Get-IntuneApps)
                         foreach ($app in $githubJsonUrls) {
                             $named = $tenantEntries.Where({ $_.displayName -eq $app })
-                            $bundle = $tenantEntries.Where({ $_.primaryBundleId -eq $ids[$app] })
-                            $published = $named.Where({ $_.publishingState -eq 'published' })
-                            $pool = $published
-                            if (!$named.Count) {
-                                $pool = $bundle
-                                $hold = $bundle.Where({ $_.publishingState -ne 'published' }).Count -gt 0
-                            } elseif (!$published.Count) {
-                                $pool = $named
-                                $hold = $bundle.Where({ $_.displayName -ne $app }).Count -or
-                                    $named.Where({ $_.publishingState -eq 'processing' -or $_.primaryBundleVersion -ge '2' }).Count
+                            $otherMatches = $tenantEntries.Where({ $_.primaryBundleId -eq $ids[$app] -and $_.displayName -ne $app })
+                            $custom = $otherMatches.Where({ $_.displayName -eq 'Custom' })
+                            $published = $named.Where({ $_.publishingState -eq 'published' -and $_.primaryBundleId -eq $ids[$app] })
+                            $hold = $named.Count -and !$published.Count
+                            $pool = @($published)
+                            if ($second -eq 'a') {
+                                $hold = $hold -or $custom.Count
                             } else {
-                                $hold = !$published.Where({ $_.primaryBundleVersion -ge '2' }).Count -and
-                                    $named.Where({ $_.primaryBundleVersion -ge '2' }).Count
+                                $hold = $hold -or $otherMatches.Count -gt $custom.Count -or
+                                    $custom.Where({ $_.publishingState -ne 'published' }).Count
+                                $pool += @($custom)
                             }
+                            if (!$pool.Where({ $_.primaryBundleVersion -ge '2' }).Count -and
+                                $named.Where({ $_.publishingState -ne 'published' -and $_.primaryBundleVersion -ge '2' }).Count) { $hold = $true }
+                            if ($UseExistingIntuneApp -and $pool.Count -gt 1 -and
+                                $pool[0].primaryBundleVersion -eq $pool[1].primaryBundleVersion) { $hold = $true }
                             $result = $actual.Where({ $_.Name -eq $app })
                             $warning = $script:unpublishedWarnings -match "^$app is NOT updated"
                             $expected = Select-LatestAppRecord $pool
-                            $sourceId = if ($published.Count -or !$named.Count -or $UseExistingIntuneApp) { $expected.id } else { "" }
                             $current = if (!$hold -and $expected.primaryBundleVersion -eq '1') { "1" } else { $null }
                             if ([bool]$warning -ne [bool]$hold -or $result.Count -ne [int](!$hold) -or
                                 $assessed[$app] -ne $current -or (!$hold -and (
-                                    [string]$result[0].IntuneAppId -ne [string]$sourceId -or
+                                    $result[0].IntuneAppId -or [string]$result[0].LatestAppId -ne [string]$expected.id -or
                                     $result[0].IntuneVersion -ne $(if ($expected) { $expected.primaryBundleVersion } else { 'Not in Intune' })
                                 ))) { throw "Selection $i/$j, $app, B=$second, in-place=$UseExistingIntuneApp" }
                         }

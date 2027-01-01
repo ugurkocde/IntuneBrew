@@ -13,5 +13,14 @@
   "publisher": "DEVONtechnologies",
   "previous_version": "2.0",
   "type": "app",
-  "vendor_sha256": "803a4590c5c15a224f7418989e5c4e5bec490317b7cc9415b2a97a88cdb60ff6"
+  "vendor_sha256": "803a4590c5c15a224f7418989e5c4e5bec490317b7cc9415b2a97a88cdb60ff6",
+  "bundleIdEvidence": {
+    "appName": "Network Utility.app",
+    "installPath": "/Applications/Network Utility.app",
+    "bundleId": "com.devon-technologies.network-utility",
+    "appVersion": "2.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/dcd197cba22433e5022a31caaffc45b5088eeae77f9cd66ff94b5c5666aba74a/neo_network_utility_2.0.pkg",
+    "artifactSha256": "dcd197cba22433e5022a31caaffc45b5088eeae77f9cd66ff94b5c5666aba74a"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Black Pixel",
   "homebrew_cask": "kaleidoscope",
-  "vendor_sha256": "6e300f182b6d33ecdc382af85deadf54951eb542ed4a35557eac4250a42ed7f4"
+  "vendor_sha256": "6e300f182b6d33ecdc382af85deadf54951eb542ed4a35557eac4250a42ed7f4",
+  "bundleIdEvidence": {
+    "appName": "Kaleidoscope.app",
+    "installPath": "/Applications/Kaleidoscope.app",
+    "bundleId": "app.kaleidoscope.v4",
+    "appVersion": "7.1.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a8baf2786f080a8ff3786384e7b0ab27a325b1b43e0d6e1699ffd9e58864057d/kaleidoscope_7.1.2.pkg",
+    "artifactSha256": "a8baf2786f080a8ff3786384e7b0ab27a325b1b43e0d6e1699ffd9e58864057d"
+  }
 }

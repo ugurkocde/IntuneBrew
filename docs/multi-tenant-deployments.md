@@ -23,12 +23,14 @@ Run the same command without `-WhatIf` to deploy. Use `-UpdateAll` instead of `-
 
 Each tenant runs in a separate PowerShell process with a separate working directory and process-scoped Graph authentication. The authenticated tenant must match its configuration. The default concurrency is three tenants; `-ThrottleLimit` accepts 1–10. Duplicate tenants are rejected before any deployment starts.
 
-The command writes `intunebrew-batch-summary.json` (or `-SummaryPath`) containing friendly tenant names, success/failure, exit codes, and duration. Exit code 1 means at least one tenant failed; other tenants still finish. No automatic retries occur because deployment may have partially completed. Check the affected tenant before retrying. Child output is suppressed to keep credentials and tenant details out of aggregate logs; run IntuneBrew directly with the affected configuration for diagnostics. A failed batch is not rolled back across tenants.
+The command writes `intunebrew-batch-summary.json` (or `-SummaryPath`) with each tenant's name, status, exit code and duration. The batch exits with code 1 if any tenant failed. Other tenants still finish. Check the affected tenant before retrying because some uploads may have completed. The batch does not retry or roll back deployments. Detailed child output stays out of shared logs.
 
-A tenant counts as successful only when IntuneBrew runs to completion and returns zero. On macOS and Linux, exit codes 139 or 134 usually indicate that PowerShell itself crashed, so check the affected tenant in Intune before running the deployment again.
+Check the summary even when the batch exits with code 0. A tenant that completed with code 0 but skipped unresolved apps shows `Incomplete`. Missing manifests, a discovery cutoff or ambiguous matches can cause skips. Run `IntuneBrew -UpdateAll -DryRun -ConfigFile <path>` for that tenant to inspect discovery. The JSON flags `SkippedApps` and `AssignmentWarning` record both conditions independently, including for failed tenants.
+
+A tenant that exceeds `-TenantTimeoutSeconds` (default 14400) shows `Failed` with code 124. On macOS and Linux, exit codes 139 or 134 usually indicate that PowerShell itself crashed. Check the affected tenant in Intune before running the deployment again.
 
 Do not change assignments while an app is updating. The script rechecks assignments before removal, but it can miss edits made in those same seconds.
 
-If a tenant shows `Assignment warning`, check its app assignments manually in Intune because rerunning the batch does not repeat the copy for an app that is already current.
+If a tenant shows `Assignment warning` or its `AssignmentWarning` flag is true, check its app assignments manually in Intune because rerunning the batch does not repeat the copy for an app that is already current.
 
 This first release provides batch automation, not website tenant switching. Automated tests exercise isolated child processes and failure handling. Graph reads were verified against the lab tenant; no live cross-tenant deployments were performed as part of validation.

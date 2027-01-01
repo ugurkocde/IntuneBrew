@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Adam Maxwell",
   "homebrew_cask": "tex-live-utility",
-  "vendor_sha256": "e115514f5c2a6c152960c692f5cda8b68eb942a8373610e486f5fdff79248ad5"
+  "vendor_sha256": "e115514f5c2a6c152960c692f5cda8b68eb942a8373610e486f5fdff79248ad5",
+  "bundleIdEvidence": {
+    "appName": "TeX Live Utility.app",
+    "installPath": "/Applications/TeX Live Utility.app",
+    "bundleId": "com.googlecode.mactlmgr.tlu",
+    "appVersion": "1.61",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/412f562c7b72850c66ba6afafb74b5981a90da92b6810ec395dc8a2c0cae64c6/tex_live_utility_1.61.pkg",
+    "artifactSha256": "412f562c7b72850c66ba6afafb74b5981a90da92b6810ec395dc8a2c0cae64c6"
+  }
 }

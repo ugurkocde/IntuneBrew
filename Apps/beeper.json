@@ -23,5 +23,14 @@
   "category": "Communication",
   "publisher": "Beeper",
   "homebrew_cask": "beeper",
-  "vendor_sha256": "2886081b1a80977982ddcce00709e03e4c48220d04ab63224e70876963c09fce"
+  "vendor_sha256": "2886081b1a80977982ddcce00709e03e4c48220d04ab63224e70876963c09fce",
+  "bundleIdEvidence": {
+    "appName": "Beeper Desktop.app",
+    "installPath": "/Applications/Beeper Desktop.app",
+    "bundleId": "com.automattic.beeper.desktop",
+    "appVersion": "4.3.462",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a2a2eb7ad37d97691f1b5ecc702ca99d669e6189907dde5ccf7c2ad980356262/beeper_4.3.462.pkg",
+    "artifactSha256": "a2a2eb7ad37d97691f1b5ecc702ca99d669e6189907dde5ccf7c2ad980356262"
+  }
 }

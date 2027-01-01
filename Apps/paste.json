@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Paste",
   "homebrew_cask": "paste",
-  "vendor_sha256": "d1fcef4df7177b1821939279daa45d2214d363a40c0949eb1191e01bcc7237eb"
+  "vendor_sha256": "d1fcef4df7177b1821939279daa45d2214d363a40c0949eb1191e01bcc7237eb",
+  "bundleIdEvidence": {
+    "appName": "Paste.app",
+    "installPath": "/Applications/Paste.app",
+    "bundleId": "com.wiheads.paste-direct",
+    "appVersion": "7.2.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fb36f26b6f7f0f0e46c3e7239b45b49ccc8a2cbab181b97aaa2000807a2c79c3/paste_7.2.1.pkg",
+    "artifactSha256": "fb36f26b6f7f0f0e46c3e7239b45b49ccc8a2cbab181b97aaa2000807a2c79c3"
+  }
 }

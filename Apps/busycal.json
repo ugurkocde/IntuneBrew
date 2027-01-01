@@ -23,5 +23,14 @@
   "category": "Productivity",
   "publisher": "BusyMac",
   "homebrew_cask": "busycal",
-  "vendor_sha256": "3b4e0602320d831d630e82d819499fe9d072a8893ba4f96b3988c1cf4d098268"
+  "vendor_sha256": "3b4e0602320d831d630e82d819499fe9d072a8893ba4f96b3988c1cf4d098268",
+  "bundleIdEvidence": {
+    "appName": "BusyCal.app",
+    "installPath": "/Applications/BusyCal.app",
+    "bundleId": "com.busymac.busycal3",
+    "appVersion": "2027.1.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8dc81a2912a28858fe42b6cafa5454887625eb2f34773952eb8e45b0c3fd7b58/busycal_2027.1.1.pkg",
+    "artifactSha256": "8dc81a2912a28858fe42b6cafa5454887625eb2f34773952eb8e45b0c3fd7b58"
+  }
 }

@@ -316,8 +316,70 @@ Write-Log "All required permissions are present"
 # Import required modules
 Import-Module Microsoft.Graph.Authentication
 
+# Keep this helper identical in the standalone CLI and Automation runbook.
+function Wait-IntuneUpload {
+    param(
+        [string]$Uri,
+        [ValidateSet('Storage','Commit','Publication')][string]$Stage,
+        [string]$ExpectedVersion,
+        [string]$CommitBody
+    )
+    # Commit polling starts only after Graph has accepted the request. As in
+    # the web worker, allow extra time only while it is still pending.
+    $seconds = switch ($Stage) { Storage { 60 } Commit { 900 } Publication { 300 } }
+    $interval = if ($Stage -eq 'Commit') { 10 } else { 5 }
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $retries = 0
+    $last = 'unavailable'
+    for ($poll = 0; $poll -lt ($seconds / $interval); $poll++) {
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -ne 'Publication' -or $poll) { Start-Sleep -Seconds $interval }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        try { $status = Invoke-MgGraphRequest -Method GET -Uri $Uri -ErrorAction Stop }
+        catch {
+            if ($Stage -ne 'Publication') { throw }
+            $last = 'read-back unavailable'
+            continue
+        }
+        if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
+        if ($Stage -eq 'Publication') {
+            $last = "$($status.publishingState), committed version '$($status.committedContentVersion)' (expected '$ExpectedVersion')"
+            if ($status.publishingState -eq 'published' -and $ExpectedVersion -and
+                [string]$status.committedContentVersion -ceq $ExpectedVersion) { return }
+            if ($status.publishingState -match 'failed|error|timedout') { break }
+            continue
+        }
+
+        $last = [string]$status.uploadState
+        if ($Stage -eq 'Storage' -and $last -eq 'azureStorageUriRequestSuccess') {
+            if (!$status.azureStorageUri) { throw 'Storage allocation returned no upload URI.' }
+            return $status
+        }
+        if ($Stage -eq 'Commit') {
+            if ($last -eq 'commitFileSuccess') {
+                if ($status.isCommitted -is [bool] -and !$status.isCommitted) { break }
+                return $status
+            }
+            if ($last -eq 'commitFilePending') { continue }
+            if ($timer.Elapsed.TotalSeconds -ge 600 -or ($poll + 1) * $interval -ge 600) { break }
+            if ($last -eq 'commitFileFailed') {
+                if ($null -ne $status.isCommitted -and ($status.isCommitted -isnot [bool] -or $status.isCommitted)) { break }
+                # Only a final observed refusal with an explicit false flag permits cleanup.
+                if ($retries -ge 10) {
+                    if ($status.isCommitted -is [bool]) { return $status }
+                    break
+                }
+                Invoke-MgGraphRequest -Method POST -Uri "$Uri/commit" -Body $CommitBody -ErrorAction Stop | Out-Null
+                $retries++
+                continue
+            }
+        }
+        if ($retries -ge 10 -or $last -match 'failed|error|timedout|cancel') { break }
+    }
+    throw "$Stage unresolved at $Uri (last status: $last). Check Intune before retrying."
+}
+
 # Encrypts app file using AES encryption for Intune upload
-# Fixed with proper resource disposal to prevent memory leaks (Issue #45)
 function EncryptFile($sourceFile) {
     function GenerateKey() {
         $aesSp = [System.Security.Cryptography.AesCryptoServiceProvider]::new()
@@ -620,6 +682,77 @@ function Get-IntuneAppAssignments {
     return $items
 }
 
+function Get-AssignmentSnapshot {
+    param($Assignment)
+
+    # Graph returns dictionaries or custom objects. Compare nested settings by
+    # value, preserving array order but ignoring property order and annotations.
+    function ConvertTo-ComparableSettings {
+        param($Value)
+
+        if ($Value -is [System.Collections.IList]) {
+            $entries = [object[]]::new($Value.Count)
+            for ($index = 0; $index -lt $Value.Count; $index++) {
+                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
+            }
+            return ,$entries
+        }
+        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
+        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
+        else { return $Value }
+
+        $result = [ordered]@{}
+        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
+            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        }
+        return $result
+    }
+
+    $target = $Assignment.target
+    $filterType = $target.deviceAndAppManagementAssignmentFilterType
+    $filterId = $target.deviceAndAppManagementAssignmentFilterId
+    if ((!$filterType -or $filterType -eq 'none') -and
+        ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
+        $filterType = $null
+        $filterId = $null
+    }
+    # Only compare the assignment fields that determine its behavior.
+    $snapshot = [ordered]@{
+        intent = $Assignment.intent
+        targetType = $target.'@odata.type'
+        groupId = $target.groupId
+        filterType = $filterType
+        filterId = $filterId
+        settingsType = $Assignment.settings.'@odata.type'
+        settings = ConvertTo-ComparableSettings $Assignment.settings
+    }
+    return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
+}
+
+function Assert-DestinationAssignments {
+    param([string]$NewAppId, [array]$Expected)
+
+    # Graph assigns new IDs and may reorder the list. Count identical snapshots
+    # separately so duplicate rows cannot mask a missing target.
+    $actual = @(Get-IntuneAppAssignments -AppId $NewAppId)
+    if ($actual.Count -ne $Expected.Count) {
+        throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+    }
+    $counts = [System.Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+    foreach ($item in $Expected) {
+        $key = Get-AssignmentSnapshot $item
+        if (!$counts.ContainsKey($key)) { $counts[$key] = 0 }
+        $counts[$key]++
+    }
+    foreach ($item in $actual) {
+        $key = Get-AssignmentSnapshot $item
+        if ([string]::IsNullOrWhiteSpace($item.id) -or !$counts.ContainsKey($key) -or !$counts[$key]) {
+            throw "Destination app $NewAppId did not return the expected assignment set."
+        }
+        $counts[$key]--
+    }
+}
+
 function Set-IntuneAppAssignments {
     param (
         [string]$NewAppId,
@@ -677,6 +810,7 @@ function Set-IntuneAppAssignments {
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
+        Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments
         return $true
     }
     catch {
@@ -690,7 +824,8 @@ function Remove-IntuneAppAssignments {
     param (
         [string]$OldAppId,
         [array]$AssignmentsToRemove,
-        [string]$AppName = $OldAppId
+        [string]$AppName = $OldAppId,
+        [string]$NewAppId
     )
 
     if ([string]::IsNullOrEmpty($OldAppId)) {
@@ -709,51 +844,17 @@ function Remove-IntuneAppAssignments {
     $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
 
-    # Graph returns dictionaries or custom objects. Compare nested settings by
-    # value, preserving array order but ignoring property order and annotations.
-    function ConvertTo-ComparableSettings {
-        param($Value)
-
-        if ($Value -is [System.Collections.IList]) {
-            $entries = [object[]]::new($Value.Count)
-            for ($index = 0; $index -lt $Value.Count; $index++) {
-                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
-            }
-            return ,$entries
+    # Stop on the first destination failure. Keep the source checks closest
+    # to DELETE so a new inclusion can still block removal of an exclusion.
+    function Test-DestinationCopy {
+        try {
+            Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove
+            return $true
         }
-        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
-        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
-        else { return $Value }
-
-        $result = [ordered]@{}
-        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
-            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        catch {
+            $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
+            return $false
         }
-        return $result
-    }
-
-    function Get-AssignmentSnapshot {
-        param($Assignment)
-
-        $target = $Assignment.target
-        $filterType = $target.deviceAndAppManagementAssignmentFilterType
-        $filterId = $target.deviceAndAppManagementAssignmentFilterId
-        if ((!$filterType -or $filterType -eq 'none') -and
-            ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
-            $filterType = $null
-            $filterId = $null
-        }
-        # Only compare the assignment fields that determine its behavior.
-        $snapshot = [ordered]@{
-            intent = $Assignment.intent
-            targetType = $target.'@odata.type'
-            groupId = $target.groupId
-            filterType = $filterType
-            filterId = $filterId
-            settingsType = $Assignment.settings.'@odata.type'
-            settings = ConvertTo-ComparableSettings $Assignment.settings
-        }
-        return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
     }
 
     function Test-CopiedAssignment {
@@ -818,6 +919,7 @@ function Remove-IntuneAppAssignments {
     $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
     $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
     foreach ($inclusion in $inclusions) {
+        if (!(Test-DestinationCopy)) { break }
         if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
     }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
@@ -864,6 +966,7 @@ function Remove-IntuneAppAssignments {
         }
 
         if ($deletedExclusions -eq $exclusions.Count) { break }
+        if (!(Test-DestinationCopy)) { break }
         $exclusion = $exclusions[$deletedExclusions]
         if (!(Test-CopiedAssignment $exclusion)) {
             if ($alreadyGone.Contains($exclusion.id)) {
@@ -1031,7 +1134,19 @@ function Get-GitHubAppInfo {
     }
 
     try {
-        $response = Invoke-RestMethod -Uri $jsonUrl -Method Get
+        $timeouts = @{ TimeoutSec = 30 }
+        if ($PSVersionTable.PSVersion -ge [version]'7.4') { $timeouts.OperationTimeoutSeconds = 30 }
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            try {
+                $response = Invoke-RestMethod -Uri $jsonUrl -Method Get @timeouts -ErrorAction Stop
+                break
+            }
+            catch {
+                $status = [int]$_.Exception.Response.StatusCode
+                if ($attempt -eq 3 -or ($status -and $status -notin 408,429 -and $status -lt 500)) { throw }
+                Start-Sleep -Seconds $attempt
+            }
+        }
         return @{
             name        = $response.name
             description = $response.description
@@ -1223,9 +1338,42 @@ function Compare-NumericBundleVersion {
 
 # Numeric +N groups use exact updater order; canonical stable.N groups refine only legacy ties.
 function Select-LatestAppRecord {
-    param([object[]]$Apps)
+    param([object[]]$Apps, [switch]$RequireUnique)
 
     if ($null -eq $Apps -or $Apps.Count -eq 0) { return $null }
+    # Never use Graph order, IDs or a lossy display sort to select a mutation target.
+    # All competing publications must share a proven version ordering.
+    if ($RequireUnique -and $Apps.Count -gt 1) {
+        $family = $null; $best = $null; $tied = $false
+        foreach ($app in $Apps) {
+            $raw = [string]$app.primaryBundleVersion
+            if ($raw -notmatch '[1-9]') { return $null }
+            $version = ConvertTo-UnraidRevisionVersion $raw
+            if ($version) { $kind = 'unraid' }
+            elseif ($raw -cmatch '^([0-9]+\.[0-9]+\.[0-9]+)-stable\.([0-9]+)\z') {
+                $kind = 'stable'
+                $version = ConvertTo-NumericBundleVersion ($Matches[1] + '+' + $Matches[2])
+            }
+            else {
+                $kind = 'numeric'
+                if ($raw -cmatch '^[0-9]+\z') { $raw += '.0' }
+                $version = ConvertTo-NumericBundleVersion $raw
+            }
+            if (!$version -or ($family -and $kind -ne $family)) { return $null }
+            $family = $kind
+            $order = if ($best) { Compare-NumericBundleVersion $version $best } else { 1 }
+            if ($order -gt 0) {
+                $best = $version; $winner = $app; $tied = $false
+            }
+            elseif ($order -eq 0) { $tied = $true }
+        }
+        if ($tied) { return $null }
+        return $winner
+    }
+    $Apps = @($Apps | Where-Object {
+        $_.primaryBundleVersion -match '[1-9]' -and $_.primaryBundleVersion -match '^\s*[vV]?\d'
+    })
+    if (!$Apps.Count) { return $null }
     # Only a wholly canonical Unraid group changes the legacy selection path.
     $unraidVersions = [Collections.Generic.List[object]]::new()
     foreach ($app in $Apps) {
@@ -1430,9 +1578,13 @@ function Invoke-CveDataRequest {
 }
 
 function Get-RunbookCveAssessment {
-    param([string]$JsonUrl, [string]$CurrentVersion, [string]$TargetVersion)
+    param([string]$JsonUrl, [string]$CurrentVersion, [string]$TargetVersion, [string]$AssignmentVersion)
     if ($SecurityHoldLevel -eq 'None') {
         return [pscustomobject]@{ Held = $false; WouldHold = $false; Reason = 'disabled'; Impact = $null }
+    }
+    $checkSource = $PSBoundParameters.ContainsKey('AssignmentVersion')
+    if ($checkSource -and ($AssignmentVersion -notmatch '[1-9]' -or !(Get-CveComparableVersion $AssignmentVersion))) {
+        return [pscustomobject]@{ Held = !$IgnoreSecurityHold; WouldHold = $true; Reason = 'unknown assignment source version'; Impact = $null }
     }
     $impact = $null; $reason = 'data-error'; $wouldHold = $true; $sourceDigest = $null
     try {
@@ -1462,6 +1614,14 @@ function Get-RunbookCveAssessment {
             $impact = Get-CveUpdateImpact -CurrentVersion $CurrentVersion -TargetVersion $TargetVersion `
                 -Vulnerabilities @($dataset.vulnerabilities) -HoldLevel $SecurityHoldLevel
             $wouldHold = $impact.Held; $reason = 'assessed'
+            # The groups may still be on an older release. Evaluate both moves
+            # against the same snapshot before reserving an upload slot.
+            if ($checkSource -and !$wouldHold) {
+                $sourceImpact = Get-CveUpdateImpact -CurrentVersion $AssignmentVersion -TargetVersion $TargetVersion -Vulnerabilities @($dataset.vulnerabilities) -HoldLevel $SecurityHoldLevel
+                if ($sourceImpact.Held) {
+                    $impact = $sourceImpact; $wouldHold = $true; $reason = 'assignment source'
+                }
+            }
         }
     }
     catch { $reason = 'data-error'; $wouldHold = $true }
@@ -1470,10 +1630,12 @@ function Get-RunbookCveAssessment {
 
 # Both display-name and bundle-ID discovery paths use this gate and retain the assessed manifest.
 function New-RunbookAppCandidate {
-    param([hashtable]$Manifest, [string]$JsonUrl, [string]$IntuneVersion, [string]$IntuneAppId)
+    param([hashtable]$Manifest, [string]$JsonUrl, [string]$IntuneVersion, [string]$IntuneAppId, [string]$LatestAppId, [string]$AssignmentVersion)
     $assessment = $null
     if (Is-NewerVersion $Manifest.version $IntuneVersion) {
-        $assessment = Get-RunbookCveAssessment -JsonUrl $JsonUrl -CurrentVersion $IntuneVersion -TargetVersion $Manifest.version
+        $transfer = @{}
+        if ($IntuneAppId -and $LatestAppId -and $IntuneAppId -ne $LatestAppId) { $transfer.AssignmentVersion = $AssignmentVersion }
+        $assessment = Get-RunbookCveAssessment -JsonUrl $JsonUrl -CurrentVersion $IntuneVersion -TargetVersion $Manifest.version @transfer
         if ($assessment.WouldHold) {
             $ids = @($assessment.Impact.Records | Where-Object Hold | ForEach-Object { $_.Vulnerability.cve_id } |
                 Where-Object { $_ -cmatch '^CVE-[0-9]{4}-(?:[0-9]{4}|[1-9][0-9]{4,})\z' } | Select-Object -First 10)
@@ -1488,6 +1650,7 @@ function New-RunbookAppCandidate {
         Name = $Manifest.name
         IntuneVersion = $IntuneVersion
         IntuneAppId = $IntuneAppId
+        LatestAppId = $LatestAppId
         GitHubVersion = $Manifest.version
         JsonUrl = $JsonUrl
         Manifest = $Manifest.Clone()
@@ -1498,6 +1661,8 @@ function New-RunbookAppCandidate {
 
 function Get-IntuneAppCollection {
     param([string]$Uri)
+    # A failed request must stop the loop before it can reuse the previous page.
+    $ErrorActionPreference = 'Stop'
     $items = @()
     while ($Uri) {
         if (-not $Uri.StartsWith('https://graph.microsoft.com/beta/')) { throw 'Unexpected Graph paging URL.' }
@@ -1509,8 +1674,7 @@ function Get-IntuneAppCollection {
     return @{ value = $items }
 }
 
-# Cache of all macOS PKG/DMG apps in the tenant, used to match apps by bundle id
-# when the display name lookup finds nothing (e.g. renamed apps, Issue #217)
+# Use one paged inventory for named and renamed copies (Issue #217).
 $script:allMacOsAppsCache = $null
 function Get-AllMacOsApps {
     if ($null -ne $script:allMacOsAppsCache) {
@@ -1524,53 +1688,101 @@ function Get-AllMacOsApps {
 }
 
 function Get-IntuneApps {
+    param($CatalogTimer = [Diagnostics.Stopwatch]::StartNew())
     $intuneApps = @()
-    $isPublished = {
-        if ($_ -is [System.Collections.IDictionary]) { $hasState = $_.Contains('publishingState') }
-        else { $hasState = $null -ne $_.PSObject.Properties['publishingState'] }
-        !$hasState -or $_.publishingState -eq 'published'
-    }
+    $isPublished = { $_.publishingState -eq 'published' }
+    # Pin every manifest before eligibility, holds or the per-run limit can hide a channel.
+    $catalog = [ordered]@{}
+    $channels = @{}
+    # Append-only historical collisions, shared with shared-bundles.mjs.
+    $sharedBundles = @(
+        'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
+        'com.cmushroom.redis-pro', 'com.electron.multiviewer-for-f1', 'com.formagrid.airtable',
+        'com.github.copilotforxcode', 'com.microsoft.autoupdate2', 'com.openai.chat',
+        'com.openai.codex', 'org.chromium.chromium', 'org.mozilla.firefox', 'org.qgis.qgis3'
+    )
+    $catalogNames = @{}
+    $complete = $true
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
+    foreach ($url in $githubJsonUrls) {
+        # Reserve time for the rest of the job during a catalog outage.
+        # Finish the current lookup but do not start another after the limit.
+        if ($CatalogTimer.Elapsed.TotalMinutes -ge 15) {
+            $complete = $false
+            $script:unpublishedWarnings += "Catalog discovery reached 15 minutes. Skipping the remaining $($totalApps - $currentApp) entries until the next run."
+            break
+        }
+        $currentApp++
+        if (!(Is-ValidUrl $url)) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Invalid URL format. Skipping catalog entry."
+            continue
+        }
+        $manifest = Get-GitHubAppInfo $url
+        if (!$manifest) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Failed to fetch app info for $url. Skipping."
+            continue
+        }
+        if ([string]::IsNullOrWhiteSpace($manifest.name) -or [string]::IsNullOrWhiteSpace($manifest.version)) {
+            $complete = $false
+            $script:unpublishedWarnings += "[$currentApp/$totalApps] Missing name or version in $url. Skipping."
+            continue
+        }
+        $catalog[$url] = $manifest
+        $catalogNames[$manifest.name] = $true
+        if ($manifest.bundleId) { $channels[$manifest.bundleId] += @($manifest.name) }
+    }
 
     Write-Log "Checking app versions in Intune..."
-
-    foreach ($jsonUrl in $githubJsonUrls) {
+    if (!$catalog.Count) { return $intuneApps }
+    # The inventory is shared. A failed read must not be retried for every
+    # manifest or treated as an empty inventory.
+    try {
+        $inventory = @(Get-AllMacOsApps)
+    }
+    catch {
+        $status = $_.Exception.Response.StatusCode
+        if (!$status) { $status = $_.Exception.ResponseStatusCode }
+        $cause = if ($status) { "HTTP $([int]$status)" } else { $_.Exception.Message }
+        $script:unpublishedWarnings += "Unable to read the Intune app inventory ($cause). Skipping all app checks."
+        return $intuneApps
+    }
+    $totalApps = $catalog.Count
+    $currentApp = 0
+    $vppNames = $null
+    $vppUnavailable = $false
+    foreach ($jsonUrl in $catalog.Keys) {
         $currentApp++
-        
-        # Check if the URL is valid
-        if (-not (Is-ValidUrl $jsonUrl)) {
-            Write-Log "Invalid URL format: $jsonUrl" -Type "Error"
-            continue
-        }
-
-        # Fetch GitHub app info
-        $appInfo = Get-GitHubAppInfo $jsonUrl
-        if ($appInfo -eq $null) {
-            Write-Log "[$currentApp/$totalApps] Failed to fetch app info for $jsonUrl. Skipping." -Type "Warning"
-            continue
-        }
-
+        $appInfo = $catalog[$jsonUrl]
         $appName = $appInfo.name
         Write-Log "[$currentApp/$totalApps] Checking: $appName"
 
-        # Fetch Intune app info
-        $intuneQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$appName'&`$orderby=createdDateTime desc"
-
         try {
-            $response = Invoke-MgGraphRequest -Uri $intuneQueryUri -Method Get
-            $named = @()
-            if ($response.value.Count) { $named = @($response.value) }
-            $published = @($named | Where-Object $isPublished)
+            $named = @($inventory | Where-Object displayName -eq $appName)
             $bundleMatches = @()
-            if (!$published.Count -and $appInfo.bundleId) {
-                $bundleMatches = @(Get-AllMacOsApps | Where-Object {
-                    $_.primaryBundleId -eq $appInfo.bundleId -and $_.id -notin $named.id
+            if ($appInfo.bundleId) {
+                $bundleMatches = @($inventory | Where-Object {
+                    $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $appName
                 })
             }
 
+            if ($bundleMatches.Count -and (!$complete -or $channels[$appInfo.bundleId].Count -ne 1 -or
+                $appInfo.bundleId -in $sharedBundles -or
+                @($bundleMatches | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count)) {
+                $unmapped = @($bundleMatches | Where-Object { $_.displayName -notin $channels[$appInfo.bundleId] })
+                if ($unmapped.Count) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. Ambiguous bundle ID '$($appInfo.bundleId)' for $($unmapped.displayName -join ', '). Use an exact catalog channel name and verify the full catalog is available."
+                    continue
+                }
+                # Exact names belong exclusively to their own catalog channels.
+                $bundleMatches = @()
+            }
+
             # A bundle ID alone cannot identify the intended app when a draft is involved.
-            if ($bundleMatches.Count -and ($named.Count -or @($bundleMatches | Where-Object $isPublished).Count -lt $bundleMatches.Count)) {
+            if ($bundleMatches.Count -and (($named.Count -and !@($named | Where-Object $isPublished).Count) -or
+                @($bundleMatches | Where-Object $isPublished).Count -lt $bundleMatches.Count)) {
                 $reason = if ($named.Count) { "Other entries have the same bundle ID '$($appInfo.bundleId)'." }
                           else { "Found a match by bundle ID '$($appInfo.bundleId)' only." }
                 $entries = $named + $bundleMatches
@@ -1582,13 +1794,35 @@ function Get-IntuneApps {
                 continue
             }
 
-            if ($named.Count -gt 0) {
-                $candidates = if ($published.Count) { $published } else { $named }
-                $latestAppEntry = Select-LatestAppRecord $candidates
+            $records = $named + $bundleMatches
+            # A corrected bundle can coexist with older same-name publications.
+            # Keep drafts for the safety checks, but never transfer from a stale ID.
+            if ($appInfo.bundleId -and @($records | Where-Object {
+                $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+            }).Count) {
+                $records = @($records | Where-Object {
+                    $_.publishingState -ne 'published' -or $_.primaryBundleId -eq $appInfo.bundleId
+                })
+                if (!@($records | Where-Object publishingState -eq 'published').Count) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. The display name matches but the bundle ID conflicts with the catalog. Verify the product and release channel. If the ID was corrected, publish the corrected app once. Manually copy and verify assignments and exclusions before removing old assignments."
+                    continue
+                }
+            }
+            if ($records.Count) {
+                $published = @($records | Where-Object $isPublished)
+                $latestAppEntry = Select-LatestAppRecord @($published | Sort-Object id) -RequireUnique:([bool]$UseExistingIntuneApp)
+                if ($UseExistingIntuneApp -and $published.Count -gt 1 -and !$latestAppEntry) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. Cannot identify a unique latest publication for an in-place update."
+                    continue
+                }
+                if ($published.Count -and !$latestAppEntry) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. No comparable published version."
+                    continue
+                }
                 if (!$published.Count -or (Is-NewerVersion $appInfo.version $latestAppEntry.primaryBundleVersion)) {
-                    $blocking = @($named | Where-Object {
+                    $blocking = @($records | Where-Object {
                         $_.id -notin $published.id -and (
-                            (!$published.Count -and $_.publishingState -eq 'processing') -or
+                            !$published.Count -or $_.primaryBundleVersion -notmatch '[1-9]' -or $_.primaryBundleVersion -notmatch '^\s*[vV]?\d' -or
                             !(Is-NewerVersion $appInfo.version $_.primaryBundleVersion)
                         )
                     })
@@ -1606,12 +1840,38 @@ function Get-IntuneApps {
                     }
                 }
                 $intuneVersion = $latestAppEntry.primaryBundleVersion
-                $intuneAppId = $latestAppEntry.id # Get the ID of the latest version
-                if (!$published.Count -and !$UseExistingIntuneApp) { $intuneAppId = $null }
-                $githubVersion = $appInfo.version
 
-                # Check if GitHub version is newer
+                # Reuse the newest publication in place. A different publication
+                # may be the only one with assignments to transfer to a new app.
+                $githubVersion = $appInfo.version
                 $needsUpdate = Is-NewerVersion $githubVersion $intuneVersion
+                $intuneAppId = $null
+                $assignmentVersion = $null
+                $resolveSource = $CopyAssignments -eq $true -and !$UseExistingIntuneApp
+                if ($resolveSource -and $published.Count -eq 1) {
+                    # The assignment overview will read the only candidate directly.
+                    $intuneAppId = $latestAppEntry.id
+                }
+                elseif ($resolveSource -and $needsUpdate) {
+                    try {
+                        # The inventory's isAssigned flag can lag a ring change.
+                        $assigned = @($published | Where-Object {
+                            @(Get-IntuneAppAssignments -AppId $_.id).Count -gt 0
+                        })
+                    }
+                    catch {
+                        $script:unpublishedWarnings += "$appName is NOT updated. Could not resolve assignments. $($_.Exception.Message)"
+                        continue
+                    }
+                    if ($assigned.Count -gt 1) {
+                        $script:unpublishedWarnings += "$appName is NOT updated. Multiple published copies have assignments. Check assignments in Intune."
+                        continue
+                    }
+                    if ($assigned.Count) {
+                        $intuneAppId = $assigned[0].id
+                        $assignmentVersion = $assigned[0].primaryBundleVersion
+                    }
+                }
 
                 if ($needsUpdate) {
                     Write-Log "Update available for $appName ($intuneVersion → $githubVersion)"
@@ -1621,56 +1881,51 @@ function Get-IntuneApps {
                 }
 
                 $intuneApps += New-RunbookAppCandidate -Manifest $appInfo -JsonUrl $jsonUrl `
-                    -IntuneVersion $intuneVersion -IntuneAppId $intuneAppId
+                    -IntuneVersion $intuneVersion -IntuneAppId $intuneAppId -LatestAppId $latestAppEntry.id -AssignmentVersion $assignmentVersion
             }
             else {
-                # Fall back to matching by bundle id so apps that were renamed in Intune
-                # or uploaded with a name prefix are still detected (Issue #217)
-                if ($bundleMatches.Count -gt 0) {
-                    $latestAppEntry = Select-LatestAppRecord $bundleMatches
-                    $intuneVersion = $latestAppEntry.primaryBundleVersion
-                    $githubVersion = $appInfo.version
-                    Write-Log "$appName matched by bundle id '$($appInfo.bundleId)' under display name '$($latestAppEntry.displayName)'"
-
-                    if (Is-NewerVersion $githubVersion $intuneVersion) {
-                        Write-Log "Update available for $appName ($intuneVersion → $githubVersion)"
+                # Before treating the app as missing, check whether it is managed through
+                # Apple VPP, so a duplicate PKG/DMG entry is not created (Issue #204)
+                # Read names once instead of interpolating each name into a
+                # URL. An incomplete page must never imply an app is missing.
+                if ($vppUnavailable) { continue }
+                if ($null -eq $vppNames) {
+                    try {
+                        $vppUri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=(isof(''microsoft.graph.macOsVppApp''))&$select=displayName'
+                        $vppApps = (Get-IntuneAppCollection -Uri $vppUri).value
+                        $vppNames = @{}
+                        foreach ($vpp in $vppApps) {
+                            if ($vpp.displayName) { $vppNames[$vpp.displayName] = $true }
+                        }
                     }
-                    else {
-                        Write-Log "$appName is up to date (Version: $intuneVersion)"
+                    catch {
+                        $vppUnavailable = $true
+                        $script:unpublishedWarnings += "Unable to read the Apple VPP inventory. Skipping apps with no matching PKG or DMG. $($_.Exception.Message)"
+                        continue
                     }
-
-                    $intuneApps += New-RunbookAppCandidate -Manifest $appInfo -JsonUrl $jsonUrl `
-                        -IntuneVersion $intuneVersion -IntuneAppId $latestAppEntry.id
+                }
+                if ($vppNames.ContainsKey($appName)) {
+                    Write-Log "$appName is managed via Apple VPP - skipping"
+                    $intuneApps += [PSCustomObject]@{
+                        Name          = $appName
+                        IntuneVersion = 'Managed via VPP'
+                        IntuneAppId   = $null
+                        GitHubVersion = $appInfo.version
+                    }
                 }
                 else {
-                    # Before treating the app as missing, check whether it is managed through
-                    # Apple VPP, so a duplicate PKG/DMG entry is not created (Issue #204)
-                    $vppQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOsVppApp')) and displayName eq '$appName'"
-                    $vppResponse = Invoke-MgGraphRequest -Uri $vppQueryUri -Method Get
-
-                    if ($vppResponse.value.Count -gt 0) {
-                        Write-Log "$appName is managed via Apple VPP - skipping"
-                        $intuneApps += [PSCustomObject]@{
-                            Name          = $appName
-                            IntuneVersion = 'Managed via VPP'
-                            IntuneAppId   = $null
-                            GitHubVersion = $appInfo.version
-                        }
-                    }
-                    else {
-                        Write-Log "$appName not found in Intune"
-                        $intuneApps += [PSCustomObject]@{
-                            Name          = $appName
-                            IntuneVersion = 'Not in Intune'
-                            IntuneAppId   = $null
-                            GitHubVersion = $appInfo.version
-                        }
+                    Write-Log "$appName not found in Intune"
+                    $intuneApps += [PSCustomObject]@{
+                        Name          = $appName
+                        IntuneVersion = 'Not in Intune'
+                        IntuneAppId   = $null
+                        GitHubVersion = $appInfo.version
                     }
                 }
             }
         }
         catch {
-            Write-Log "Error fetching Intune app info for '$appName': $_" -Type "Error"
+            $script:unpublishedWarnings += "Error fetching Intune app info for '$appName'. Skipping this app. $($_.Exception.Message)"
         }
     }
 
@@ -1764,7 +2019,7 @@ foreach ($message in $script:unpublishedWarnings) { Write-Log $message -Type "Wa
 
 function Write-SkippedUpdateSummary {
     if ($script:unpublishedWarnings.Count) {
-        Write-Log "Apps not updated because of unpublished entries:" -Type "Warning"
+        Write-Log "Apps skipped during discovery:" -Type "Warning"
         foreach ($message in $script:unpublishedWarnings) { Write-Log $message -Type "Warning" }
     }
 }
@@ -1836,7 +2091,7 @@ if (($appsToUpload.Count) -eq 0) {
 }
 
 # Determine if assignments should be copied based on the -CopyAssignments switch
-$copyAssignments = $CopyAssignments -eq $true
+$copyAssignments = $CopyAssignments -eq $true -and !$UseExistingIntuneApp
 
 # Define variables needed for assignment checking/copying regardless of mode
 $updatableApps = @($appsToUpload | Where-Object { $_.IntuneVersion -ne 'Not in Intune' -and (Is-NewerVersion $_.GitHubVersion $_.IntuneVersion) })
@@ -1965,6 +2220,7 @@ foreach ($app in $appsToUpload) {
     $remainingApps--
     $appHandled = $false
     $createdAppId = $null
+    $publicationConfirmed = $false
     $safeToDelete = $true
     $appDirectory = $null
     try {
@@ -2052,9 +2308,9 @@ foreach ($app in $appsToUpload) {
         $intuneAppId = $null
 
         # Check if we should update existing app or create new one
-        if ($UseExistingIntuneApp -and $app.IntuneAppId) {
+        if ($UseExistingIntuneApp -and $app.LatestAppId) {
             # Use existing app ID - preserves assignments and other settings
-            $intuneAppId = $app.IntuneAppId
+            $intuneAppId = $app.LatestAppId
             Write-Log "🔄 Updating Existing Intune App (ID: $intuneAppId)"
             Write-Log "Note: Existing app settings (assignments, logo, etc.) will be preserved"
         }
@@ -2142,20 +2398,8 @@ foreach ($app in $appsToUpload) {
             Write-Log "Content file entry created successfully"
 
             Write-Log "Waiting for Azure Storage URI..."
-            $maxWaitAttempts = 12  # 1 minute total (5 seconds * 12)
-            $waitAttempt = 0
-            do {
-                Start-Sleep -Seconds 5
-                $waitAttempt++
-                Write-Log "Checking upload state (attempt $waitAttempt of $maxWaitAttempts)..."
-                
-                $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-                $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-                
-                if ($waitAttempt -eq $maxWaitAttempts -and $fileStatus.uploadState -ne "azureStorageUriRequestSuccess") {
-                    throw "Timed out waiting for Azure Storage URI"
-                }
-            } while ($fileStatus.uploadState -ne "azureStorageUriRequestSuccess")
+            $fileStatusUri = "$contentFileUri/$($contentFile.id)"
+            $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
 
             Write-Log "Received Azure Storage URI, starting upload..."
             UploadFileToAzureStorage $fileStatus.azureStorageUri "$appFilePath.bin"
@@ -2175,26 +2419,10 @@ foreach ($app in $appsToUpload) {
         $safeToDelete = $false
         Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
 
-        $retryCount = 0
-        $maxRetries = 10
-        do {
-            Start-Sleep -Seconds 10
-            $fileStatusUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)"
-            $fileStatus = Invoke-MgGraphRequest -Method GET -Uri $fileStatusUri
-            if ($fileStatus.uploadState -in "commitFileFailed", "commitFileTimedOut") {
-                if ($fileStatus.uploadState -eq "commitFileFailed" -and $retryCount -eq ($maxRetries - 1)) { break }
-                $commitResponse = Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
-                $retryCount++
-            }
-        } while ($fileStatus.uploadState -ne "commitFileSuccess" -and $retryCount -lt $maxRetries)
-
-        if ($fileStatus.uploadState -eq "commitFileSuccess") {
-            Write-Log "✅ File committed successfully" -Type "Info"
-        }
-        else {
-            $safeToDelete = $fileStatus.uploadState -eq "commitFileFailed"
-            Write-Log "Failed to commit file after $maxRetries attempts." -Type "Error"
-            throw "Failed to commit file after $maxRetries attempts for $($app.Name)"
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -CommitBody ($commitData | ConvertTo-Json)
+        if ($fileStatus.uploadState -ne 'commitFileSuccess') {
+            $safeToDelete = $true
+            throw 'Latest observed status failed and the file is not committed.'
         }
 
         $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($intuneAppId)"
@@ -2220,6 +2448,8 @@ foreach ($app in $appsToUpload) {
         }
 
         Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json -Depth 10) -ErrorAction Stop
+        Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
+        $publicationConfirmed = $true
 
         if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
             # The overview can be stale by the time the upload finishes.
@@ -2260,7 +2490,7 @@ foreach ($app in $appsToUpload) {
                     $message = "Copied $count $label to $appDisplayName"
                     if ($details.Count) { $message += " including $($details -join ' and ')" }
                     Write-Log "$message." -Type "Info"
-                    Remove-IntuneAppAssignments -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName
+                    Remove-IntuneAppAssignments -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName -NewAppId $intuneAppId
                 }
                 else {
                     $script:assignmentWarnings += $appDisplayName
@@ -2326,7 +2556,10 @@ foreach ($app in $appsToUpload) {
             }
         }
         elseif ($createdAppId -and !$UseExistingIntuneApp) {
-            Write-Log "Kept entry $createdAppId for $($app.Name) (version $($app.GitHubVersion)). Intune may already have accepted the file. The next run checks this entry." -Type "Warning"
+            Write-Log "Kept entry $createdAppId for $($app.Name) (version $($app.GitHubVersion)). Intune may already have accepted the file." -Type "Warning"
+            if (!$publicationConfirmed) {
+                Write-Log "Assignments were not moved. If this app publishes later, you may need to set assignments manually in Intune." -Type "Warning"
+            }
         }
         Write-Log "Moving to next application..." -Type "Info"
         $appHandled = $true

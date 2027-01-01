@@ -4,7 +4,7 @@
   "version": "6.4.15-2",
   "url": "https://intunebrew.blob.core.windows.net/pkg/wacom_tablet_6.4.15-2.pkg",
   "vendor_url": "https://cdn.wacom.com/u/productsupport/drivers/mac/professional/WacomTablet_6.4.15-2.dmg",
-  "bundleId": "com.wacom.IOManager",
+  "bundleId": "com.wacom.WacomCenter",
   "homepage": "https://www.wacom.com/en-us/support/product-support/drivers",
   "homebrew_cask": "wacom-tablet",
   "fileName": "wacom_tablet_6.4.15-2.pkg",
@@ -13,5 +13,14 @@
   "sha": "d507ec51699e01641800cd91dccbc0d0bb1157a4cc45b7d20f487f3f4000e95c",
   "category": "Utilities",
   "publisher": "Wacom Co., Ltd.",
-  "previous_version": "6.4.15-2"
+  "previous_version": "6.4.15-2",
+  "bundleIdEvidence": {
+    "appName": "Wacom Center.app",
+    "installPath": "/Applications/Wacom Tablet.localized/Wacom Center.app",
+    "bundleId": "com.wacom.WacomCenter",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/wacom_tablet_6.4.15-2.pkg",
+    "artifactSha256": "d507ec51699e01641800cd91dccbc0d0bb1157a4cc45b7d20f487f3f4000e95c",
+    "appVersion": "6.4.15-2"
+  }
 }

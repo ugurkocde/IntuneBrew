@@ -13,5 +13,14 @@
   "previous_version": "3.0.21",
   "sha": "145f4a1fc0b2ea765c9f64350d59aeca5a810633c8924fdbd0f11f0ebd02c78c",
   "homebrew_cask": "lifesize",
-  "vendor_sha256": "9b07d199a5ac304fb4edbaea31e027d5c8769aca56a10aa0ddd12670e9504c95"
+  "vendor_sha256": "9b07d199a5ac304fb4edbaea31e027d5c8769aca56a10aa0ddd12670e9504c95",
+  "bundleIdEvidence": {
+    "appName": "Lifesize.app",
+    "installPath": "/Applications/Lifesize.app",
+    "bundleId": "com.lifesize.cloud",
+    "appVersion": "3.0.21",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/145f4a1fc0b2ea765c9f64350d59aeca5a810633c8924fdbd0f11f0ebd02c78c/lifesize_3.0.21.pkg",
+    "artifactSha256": "145f4a1fc0b2ea765c9f64350d59aeca5a810633c8924fdbd0f11f0ebd02c78c"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "GitFox",
   "previous_version": "5.4.4",
   "homebrew_cask": "gitfox",
-  "vendor_sha256": "c432e4da688e24913a202ab819fbce23944e9f3ce14a38f4fa575de5dfc31d74"
+  "vendor_sha256": "c432e4da688e24913a202ab819fbce23944e9f3ce14a38f4fa575de5dfc31d74",
+  "bundleIdEvidence": {
+    "appName": "Gitfox.app",
+    "installPath": "/Applications/Gitfox.app",
+    "bundleId": "com.bytieful.Gitfox-retail",
+    "appVersion": "5.4.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/28aae3127c20e60a874c0d707783cec40ae48ab7acc040202faade28de778a9e/gitfox_5.4.4.pkg",
+    "artifactSha256": "28aae3127c20e60a874c0d707783cec40ae48ab7acc040202faade28de778a9e"
+  }
 }

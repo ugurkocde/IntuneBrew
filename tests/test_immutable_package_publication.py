@@ -20,6 +20,10 @@ import reuse_cached_package
 
 class ImmutablePackagePublicationTests(unittest.TestCase):
     def setUp(self):
+        inspector = patch.object(publish_app_package, 'inspect_identity', return_value={
+            'bundleId': 'app.new', 'appName': 'Example.app', 'installPath': '/Applications/Example.app'})
+        inspector.start()
+        self.addCleanup(inspector.stop)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
@@ -110,6 +114,40 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
                 replacement_url = publish_app_package.PACKAGE_ROOT + f'packages/{self.sha}/{previous["fileName"]}'
                 replacement = {**previous, 'url': replacement_url, 'sha': self.sha}
                 self.assertEqual(reuse_cached_package.published_package_url(current, replacement, key), replacement_url)
+
+    def test_concurrent_edit_cannot_separate_package_identity_from_evidence(self):
+        base = dict(self.previous, bundleId='app.new')
+        generated = dict(base, bundleIdEvidence=dict(inspector='pkgutil-v1', bundleId='app.new',
+                                                     url=base['url'], appVersion='1', artifactSha256=base['sha']))
+        for key in ('bundleId', 'sha', 'url', 'version'):
+            current = {**base, key: 'other'}
+            with self.assertRaisesRegex(ValueError, 'package identity'):
+                commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                             json.dumps(current))
+
+    def test_catalog_merge_requires_the_inspected_receipt_version(self):
+        base = dict(self.previous, bundleId='app.cli', packageIdentifier='app.cli', version='1')
+        proof = dict(inspector='pkgutil-v1', bundleId='app.cli', packageIdentifier='app.cli',
+                     url=base['url'], artifactSha256=base['sha'])
+        for version in (None, '1'):
+            if version:
+                proof['packageVersion'] = version
+            generated = dict(base, bundleIdEvidence=proof)
+            current = dict(base, version='2') if version else dict(base, description='new description')
+            with self.assertRaisesRegex(ValueError, 'package identity'):
+                commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                             json.dumps(current))
+        merged = commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                              json.dumps(dict(base, description='new description')))
+        self.assertEqual(json.loads(merged)['bundleIdEvidence'], proof)
+
+        # A wrapper receipt does not have to be the installed app's ID.
+        del base['packageIdentifier']
+        wrapper = dict(proof, packageIdentifier='app.wrapper')
+        merged = commit_catalog.merge_content('Apps/example.json', json.dumps(base),
+                                              json.dumps(dict(base, bundleIdEvidence=wrapper)),
+                                              json.dumps(dict(base, description='new description')))
+        self.assertEqual(json.loads(merged)['bundleIdEvidence'], wrapper)
 
     def test_catalog_merge_cannot_attach_a_concurrent_checksum_to_new_url(self):
         generated = {**self.previous, 'url': self.url}

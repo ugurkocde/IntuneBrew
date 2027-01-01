@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Bombich Software",
   "homebrew_cask": "carbon-copy-cloner",
-  "vendor_sha256": "5faef598fb9166c70b3990287b5f7ee962f90868b53dcfe61c63079ef329303c"
+  "vendor_sha256": "5faef598fb9166c70b3990287b5f7ee962f90868b53dcfe61c63079ef329303c",
+  "bundleIdEvidence": {
+    "appName": "Carbon Copy Cloner.app",
+    "installPath": "/Applications/Carbon Copy Cloner.app",
+    "bundleId": "com.bombich.ccc",
+    "appVersion": "7.2.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5966ecdbdea753b88390d423177ac94b48643b3d7c6ec0b1a3a967881a93a53a/carbon_copy_cloner_7.2.3.pkg",
+    "artifactSha256": "5966ecdbdea753b88390d423177ac94b48643b3d7c6ec0b1a3a967881a93a53a"
+  }
 }

@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Primate Labs, Inc.",
   "homebrew_cask": "geekbench",
-  "vendor_sha256": "7d667fad2c30cf762daa93d933f34881f6f171e77f40a8deb14ba9c5a692d52f"
+  "vendor_sha256": "7d667fad2c30cf762daa93d933f34881f6f171e77f40a8deb14ba9c5a692d52f",
+  "bundleIdEvidence": {
+    "appName": "Geekbench 7.app",
+    "installPath": "/Applications/Geekbench 7.app",
+    "bundleId": "com.primatelabs.parkdale",
+    "appVersion": "7.1.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b2c6734147c62b4296ca479786cfe5f724162727524356a775e922455d765cfd/geekbench_7.1.2.pkg",
+    "artifactSha256": "b2c6734147c62b4296ca479786cfe5f724162727524356a775e922455d765cfd"
+  }
 }

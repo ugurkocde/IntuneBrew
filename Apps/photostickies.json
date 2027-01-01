@@ -13,5 +13,14 @@
   "publisher": "DEVONtechnologies",
   "previous_version": "7.0",
   "homebrew_cask": "photostickies",
-  "vendor_sha256": "0974611dd58c7f4d944a247bec81aab3ca7165ec8c2081f361b0f65ab256a253"
+  "vendor_sha256": "0974611dd58c7f4d944a247bec81aab3ca7165ec8c2081f361b0f65ab256a253",
+  "bundleIdEvidence": {
+    "appName": "PhotoStickies.app",
+    "installPath": "/Applications/PhotoStickies.app",
+    "bundleId": "org.grunenberg.PhotoStickies",
+    "appVersion": "7.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bb5f17d57748b1abf7121da29a2f1ca50a00a954df04472552bb7df5e5d4ca77/photostickies_7.0.pkg",
+    "artifactSha256": "bb5f17d57748b1abf7121da29a2f1ca50a00a954df04472552bb7df5e5d4ca77"
+  }
 }

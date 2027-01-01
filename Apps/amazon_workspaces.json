@@ -4,7 +4,7 @@
   "version": "5.33.1.6190",
   "url": "https://intunebrew.blob.core.windows.net/pkg/packages/de3803cc6dfd73fc37909ffa6ae8f455ed52c2e50a000ca1b28eeef2afe1c2eb/amazon_workspaces_5.33.1.6190.pkg",
   "vendor_url": "https://d2td7dqidlhjx7.cloudfront.net/prod/global/osx/WorkSpaces_AllProducts_6190.zip",
-  "bundleId": "com.amazon.workspaces.updater",
+  "bundleId": "com.amazon.workspaces",
   "homepage": "https://clients.amazonworkspaces.com/",
   "fileName": "amazon_workspaces_5.33.1.6190.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Amazon Web Services, Inc.",
   "homebrew_cask": "amazon-workspaces",
-  "vendor_sha256": "a3071432652e50be3b210403f331dbfd33df160f4415f471ae50eba4049e0fcd"
+  "vendor_sha256": "a3071432652e50be3b210403f331dbfd33df160f4415f471ae50eba4049e0fcd",
+  "bundleIdEvidence": {
+    "appName": "WorkSpaces.app",
+    "installPath": "/Applications/WorkSpaces.app",
+    "bundleId": "com.amazon.workspaces",
+    "appVersion": "5.33.1.6190",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/de3803cc6dfd73fc37909ffa6ae8f455ed52c2e50a000ca1b28eeef2afe1c2eb/amazon_workspaces_5.33.1.6190.pkg",
+    "artifactSha256": "de3803cc6dfd73fc37909ffa6ae8f455ed52c2e50a000ca1b28eeef2afe1c2eb"
+  }
 }

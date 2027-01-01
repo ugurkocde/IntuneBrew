@@ -22,5 +22,14 @@
   },
   "category": "Utilities",
   "publisher": "Rogue Amoeba",
-  "homebrew_cask": "airfoil"
+  "homebrew_cask": "airfoil",
+  "bundleIdEvidence": {
+    "appName": "Airfoil.app",
+    "installPath": "/Applications/Airfoil.app",
+    "bundleId": "com.rogueamoeba.Airfoil",
+    "appVersion": "5.13.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b3ae62193b894449098868d0b0297e2b7ed7a00ec2ae60723d6bf4e14315f16f/airfoil_5.13.1.pkg",
+    "artifactSha256": "b3ae62193b894449098868d0b0297e2b7ed7a00ec2ae60723d6bf4e14315f16f"
+  }
 }

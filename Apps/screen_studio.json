@@ -13,5 +13,14 @@
   "publisher": "Screen Studio",
   "previous_version": "4.2.1-5132",
   "homebrew_cask": "screen-studio",
-  "vendor_sha256": "252a050e41a858fe1dab9a2d5f12832cb2489822bb4a5757dd6a1e19a429dfe2"
+  "vendor_sha256": "252a050e41a858fe1dab9a2d5f12832cb2489822bb4a5757dd6a1e19a429dfe2",
+  "bundleIdEvidence": {
+    "appName": "Screen Studio.app",
+    "installPath": "/Applications/Screen Studio.app",
+    "bundleId": "com.timpler.screenstudio",
+    "appVersion": "4.2.1-5132",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b64cd982e6e45f25199b8b3ddc422b102c813107d215aa1f62d83c55b370e4b0/screen_studio_4.2.1-5132.pkg",
+    "artifactSha256": "b64cd982e6e45f25199b8b3ddc422b102c813107d215aa1f62d83c55b370e4b0"
+  }
 }

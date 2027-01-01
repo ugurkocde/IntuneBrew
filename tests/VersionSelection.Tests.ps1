@@ -28,8 +28,8 @@ foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
         $lookupName = if ($file -eq 'IntuneBrew.ps1') { 'Get-IntuneApp' } else { 'Get-IntuneApps' }
         $lookup = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $lookupName }, $true)
         $calls = @($lookup.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Select-LatestAppRecord' }, $true))
-        $expectedCount = if ($file -eq 'IntuneBrew.ps1') { 1 } else { 2 }
-        if ($calls.Count -ne $expectedCount) { throw "Not all lookup paths use the selector in $file" }
+        # Named and renamed records must share one comparison pool.
+        if ($calls.Count -ne 1) { throw "Not all lookup paths use the selector in $file" }
         $sortableCalls = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Convert-VersionToSortable' }, $true))
         if ($sortableCalls.Count -lt 1 -or @($sortableCalls | Where-Object { $_.Extent.StartOffset -lt $selector.Extent.StartOffset -or $_.Extent.EndOffset -gt $selector.Extent.EndOffset }).Count -ne 0) { throw 'Sortable keys used outside the selector.' }
     }
@@ -101,6 +101,7 @@ foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
     foreach ($versions in @(@('1.2,10', '1.2,2'), @('1.2-rc1', '1.3'), @('latest', '2.0'), @('1.2+2', '1.2,3'), @($null, '1.2+3'), @('1.2', '1.10'))) {
         $records = @($versions | ForEach-Object { @{ primaryBundleVersion = $_ } })
         $legacy = $records | Sort-Object -Property @{Expression = { Convert-VersionToSortable $_.primaryBundleVersion } } -Descending | Select-Object -First 1
+        if ($versions[0] -eq 'latest') { $legacy = $records[1] }
         if (-not [object]::ReferenceEquals((Select-LatestAppRecord $records), $legacy)) { throw "Legacy fallback changed in $file" }
     }
     $older = @{ primaryBundleVersion = '0.4.28+2' }; $newer = @{ primaryBundleVersion = '0.4.28.0+10' }

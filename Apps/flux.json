@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "f.lux Software LLC",
   "homebrew_cask": "flux-app",
-  "vendor_sha256": "1398470a1940f84a79b243f7caed18c3049464eb044c982f012d4ab2ee007f66"
+  "vendor_sha256": "1398470a1940f84a79b243f7caed18c3049464eb044c982f012d4ab2ee007f66",
+  "bundleIdEvidence": {
+    "appName": "Flux.app",
+    "installPath": "/Applications/Flux.app",
+    "bundleId": "org.herf.Flux",
+    "appVersion": "42.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a1c9cdf719202f22af71fcd2ca7040ec5f88945e808e1782f09f524d012cbeb8/flux_42.5.pkg",
+    "artifactSha256": "a1c9cdf719202f22af71fcd2ca7040ec5f88945e808e1782f09f524d012cbeb8"
+  }
 }

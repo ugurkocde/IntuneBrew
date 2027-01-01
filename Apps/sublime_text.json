@@ -14,5 +14,7 @@
   "category": "Developer Tools",
   "publisher": "Sublime HQ Pty Ltd",
   "homebrew_cask": "sublime-text",
-  "vendor_sha256": "a0263f36660f13981bb25b05e968681429ce5f67134876cd9032ffa82e1904d5"
+  "vendor_sha256": "a0263f36660f13981bb25b05e968681429ce5f67134876cd9032ffa82e1904d5",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

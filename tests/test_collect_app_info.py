@@ -317,7 +317,19 @@ class PopSQLTests(unittest.TestCase):
         self.assertFalse(valid_package(staged))
         package = self.root / "popsql_1.0.135.pkg"
         package.write_bytes(b"fixture package")
-        with patch("publish_app_package.subprocess.run", return_value=Mock(returncode=0)):
+        def package_command(command, **kwargs):
+            if command[:2] == ["pkgutil", "--expand-full"]:
+                import plistlib
+                contents = Path(command[-1]) / "Payload/Applications/PopSQL.app/Contents"
+                contents.mkdir(parents=True)
+                (contents / "Info.plist").write_bytes(plistlib.dumps({
+                    "CFBundleIdentifier": "org.electron.popsql",
+                    "CFBundleShortVersionString": "1.0.135",
+                }))
+            else:
+                self.assertEqual(command[:4], ["az", "storage", "blob", "upload"])
+            return Mock(returncode=0)
+        with patch("publish_app_package.subprocess.run", side_effect=package_command):
             publish(package, self.path, None)
         published = json.loads(self.path.read_text())
         self.assertTrue(valid_package(published))
@@ -1289,6 +1301,26 @@ class CalculateFileHashTests(unittest.TestCase):
 
 
 class CatalogConsistencyTests(unittest.TestCase):
+    def test_teams_detection_uses_the_app_instead_of_the_bundled_updater(self):
+        path = Path("Apps/microsoft_teams.json")
+        manifest = json.loads((ROOT / path).read_text())
+        self.assertEqual(manifest["bundleId"], "com.microsoft.teams2")
+        cache = json.loads((ROOT / ".github/data/bundle-id-cache.json").read_text())
+        self.assertEqual(cache["apps"]["microsoft_teams"]["bundle_id"], manifest["bundleId"])
+        url = "https://formulae.brew.sh/api/cask/microsoft-teams.json"
+        payload = dict(name=[manifest["name"]], desc=manifest["description"], homepage=manifest["homepage"],
+                       version=manifest["version"], url=manifest["url"], sha256=manifest["sha"],
+                       artifacts=[{"uninstall": {"pkgutil": ["com.microsoft.autoupdate2", "com.microsoft.teams2"]}}])
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / path
+            output.parent.mkdir()
+            output.write_text(json.dumps(manifest))
+            session = CountingSession({url: cask_response(payload)})
+            with run_collector(directory, [url], session):
+                collect_app_info.main()
+            self.assertEqual(session.requested, [url])
+            self.assertEqual(json.loads(output.read_text())["bundleId"], "com.microsoft.teams2")
+
     def test_retired_history_survives_collection_and_publication(self):
         """Collection preserves retired files and publication excludes them."""
         publisher_spec = importlib.util.spec_from_file_location(

@@ -4,7 +4,7 @@
   "version": "1.4.0",
   "url": "https://intunebrew.blob.core.windows.net/pkg/battery_1.4.0.pkg",
   "vendor_url": "https://github.com/actuallymentor/battery/releases/download/v1.4.0/battery-1.4.0-mac-arm64.zip",
-  "bundleId": "cn.better365.Battery",
+  "bundleId": "co.palokaj.battery",
   "homepage": "https://github.com/actuallymentor/battery/",
   "fileName": "battery_1.4.0.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "publisher": "Actually Mentor",
   "previous_version": "1.4.0",
   "homebrew_cask": "battery",
-  "vendor_sha256": "4510a3c3fc772f57a1a7fa595604002458120b55b83364edb98b762d4e19ab14"
+  "vendor_sha256": "4510a3c3fc772f57a1a7fa595604002458120b55b83364edb98b762d4e19ab14",
+  "bundleIdEvidence": {
+    "appName": "battery.app",
+    "installPath": "/Applications/battery.app",
+    "bundleId": "co.palokaj.battery",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/battery_1.4.0.pkg",
+    "artifactSha256": "5e24add9f68b285285dc1f01abc168d1c109519335969bb1722872cd95ca725c",
+    "appVersion": "1.4.0"
+  }
 }

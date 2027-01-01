@@ -13,5 +13,14 @@
   "sha": "066e9ee6c9aabfaf5538f5b37d72c63b075e7225e9cb5f2b40309fdd5afc1254",
   "category": "Media",
   "publisher": "SonoBus",
-  "previous_version": "1.7.2"
+  "previous_version": "1.7.2",
+  "bundleIdEvidence": {
+    "appName": "SonoBus.app",
+    "installPath": "/Applications/SonoBus.app",
+    "bundleId": "com.Sonosaurus.SonoBus",
+    "appVersion": "1.7.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/066e9ee6c9aabfaf5538f5b37d72c63b075e7225e9cb5f2b40309fdd5afc1254/sonobus_1.7.2.pkg",
+    "artifactSha256": "066e9ee6c9aabfaf5538f5b37d72c63b075e7225e9cb5f2b40309fdd5afc1254"
+  }
 }

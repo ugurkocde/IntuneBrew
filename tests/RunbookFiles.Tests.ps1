@@ -44,7 +44,7 @@ Set-Location -LiteralPath $root
 if ((Get-Item -LiteralPath $root).FullName -cne $PWD.Path) { throw 'Unexpected child location' }
 $source = Get-Content (Join-Path $PSScriptRoot '../IntuneBrew_Runbook.ps1') -Raw -Encoding UTF8
 $ast = [Management.Automation.Language.Parser]::ParseInput($source, [ref]$null, [ref]$null)
-foreach ($name in 'Write-Log','Download-AppFile','EncryptFile','Add-IntuneAppLogo') {
+foreach ($name in 'Wait-IntuneUpload','Write-Log','Download-AppFile','EncryptFile','Add-IntuneAppLogo') {
     $definition = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name }, $true)
     $body = $definition.Extent.Text
     if ($name -eq 'EncryptFile') {
@@ -116,6 +116,7 @@ function Invoke-MgGraphRequest {
     if ($case -eq 'logo' -and $Body -match 'largeIcon') { throw 'fixture logo refused' }
     if ($Uri -like '*/mobileApps') { $script:committed = $false }
     if ($Uri -like '*/commit') { $script:committed = $true }
+    if ($Method -eq 'GET' -and $Uri -like '*/mobileApps/fixture') { return @{ publishingState='published'; committedContentVersion='fixture' } }
     if ($Method -eq 'GET') {
         if ($script:committed) { return @{ uploadState = 'commitFileSuccess' } }
         return @{ uploadState = 'azureStorageUriRequestSuccess'; azureStorageUri = 'fixture' }

@@ -13,5 +13,14 @@
   "category": "Communication",
   "publisher": "Front, Inc.",
   "homebrew_cask": "front",
-  "vendor_sha256": "066f3bc7f3116154a7be088712fbf21ac88f6a1823469c6734874fe4f06510c2"
+  "vendor_sha256": "066f3bc7f3116154a7be088712fbf21ac88f6a1823469c6734874fe4f06510c2",
+  "bundleIdEvidence": {
+    "appName": "Front.app",
+    "installPath": "/Applications/Front.app",
+    "bundleId": "com.frontapp.Front",
+    "appVersion": "3.84.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2895ea100997418eefca745d785ca5a43aa4cd4a740ae73c24e947c5b2925bed/front_3.84.1.pkg",
+    "artifactSha256": "2895ea100997418eefca745d785ca5a43aa4cd4a740ae73c24e947c5b2925bed"
+  }
 }

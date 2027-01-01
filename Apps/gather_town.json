@@ -23,5 +23,14 @@
   "category": "Communication",
   "publisher": "Gather Town, Inc.",
   "homebrew_cask": "gather",
-  "vendor_sha256": "b6418847fe6f7daeded513af704c53dc0f067d52662fac87843f0982b288c3b3"
+  "vendor_sha256": "b6418847fe6f7daeded513af704c53dc0f067d52662fac87843f0982b288c3b3",
+  "bundleIdEvidence": {
+    "appName": "Gather.app",
+    "installPath": "/Applications/Gather.app",
+    "bundleId": "com.gather.Gather",
+    "appVersion": "1.44.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7840b41a1b1ef4f7685161b8587f5d5075013fd66a4056e0ba360e0769691e10/gather_town_1.44.2.pkg",
+    "artifactSha256": "7840b41a1b1ef4f7685161b8587f5d5075013fd66a4056e0ba360e0769691e10"
+  }
 }

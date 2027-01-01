@@ -4,7 +4,7 @@
   "version": "2.16.1",
   "url": "https://intunebrew.blob.core.windows.net/pkg/medis_2.16.1.pkg",
   "vendor_url": "https://api.getmedis.com/medis/medis-2.16.1.zip",
-  "bundleId": "li.zihua.medis",
+  "bundleId": "li.zihua.medis2",
   "homepage": "https://getmedis.com/",
   "fileName": "medis_2.16.1.pkg",
   "type": "app",
@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "qishibo",
   "homebrew_cask": "medis",
-  "vendor_sha256": "f9cef8fb4637d9a0f5a101246a20830c081452f49dfc7006b992bb6b4c561943"
+  "vendor_sha256": "f9cef8fb4637d9a0f5a101246a20830c081452f49dfc7006b992bb6b4c561943",
+  "bundleIdEvidence": {
+    "appName": "Medis.app",
+    "installPath": "/Applications/Medis.app",
+    "bundleId": "li.zihua.medis2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/medis_2.16.1.pkg",
+    "artifactSha256": "4e132a42542e79ab7a118c93e4d3783ba3f0ce9835a5ba3d7c7e4cf2e8135bb4",
+    "appVersion": "2.16.1"
+  }
 }

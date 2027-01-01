@@ -14,5 +14,14 @@
   "category": "Developer Tools",
   "publisher": "Postman, Inc.",
   "homebrew_cask": "postman",
-  "vendor_sha256": "70160c32594dceb420b9350bbdaaabe83d09026dd967cc6f9dea656cbbeacb83"
+  "vendor_sha256": "70160c32594dceb420b9350bbdaaabe83d09026dd967cc6f9dea656cbbeacb83",
+  "bundleIdEvidence": {
+    "appName": "Postman.app",
+    "installPath": "/Applications/Postman.app",
+    "bundleId": "com.postmanlabs.mac",
+    "appVersion": "12.42.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/a881e77a58b35ed25b5caf44794b4b1e12b9b9045ab58fe7e840746055b8f47b/postman_12.42.3.pkg",
+    "artifactSha256": "a881e77a58b35ed25b5caf44794b4b1e12b9b9045ab58fe7e840746055b8f47b"
+  }
 }

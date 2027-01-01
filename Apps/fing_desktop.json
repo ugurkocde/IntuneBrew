@@ -13,5 +13,14 @@
   "publisher": "Fing Limited",
   "previous_version": "4.0.3",
   "type": "app",
-  "vendor_sha256": "a82600762d494916fe0caed28621123d26f56bf5e369c76b2460661919c3d1bb"
+  "vendor_sha256": "a82600762d494916fe0caed28621123d26f56bf5e369c76b2460661919c3d1bb",
+  "bundleIdEvidence": {
+    "appName": "Fing.app",
+    "installPath": "/Applications/Fing.app",
+    "bundleId": "com.fing.app",
+    "appVersion": "4.0.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e50894af9e3ca4d181afe08bf004bc83af7de1d72388eb9b4444ad11f2ad39d5/fing_desktop_4.0.3.pkg",
+    "artifactSha256": "e50894af9e3ca4d181afe08bf004bc83af7de1d72388eb9b4444ad11f2ad39d5"
+  }
 }

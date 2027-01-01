@@ -13,5 +13,14 @@
   "publisher": "amiantos",
   "previous_version": "1.2.3",
   "homebrew_cask": "pibar",
-  "vendor_sha256": "1a07f43fa9409c47dd252563c70d4e810e4332ca1981d5b6172cdfa14759047c"
+  "vendor_sha256": "1a07f43fa9409c47dd252563c70d4e810e4332ca1981d5b6172cdfa14759047c",
+  "bundleIdEvidence": {
+    "appName": "PiBar.app",
+    "installPath": "/Applications/PiBar.app",
+    "bundleId": "net.amiantos.PiBar",
+    "appVersion": "1.2.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ee7f1006b52c87c4331a5c4c9f08d68605bfbb760a2d059650ad2e25f736bd46/pibar_1.2.3.pkg",
+    "artifactSha256": "ee7f1006b52c87c4331a5c4c9f08d68605bfbb760a2d059650ad2e25f736bd46"
+  }
 }

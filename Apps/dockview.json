@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Noteify",
   "previous_version": "2.7.1",
-  "homebrew_cask": "dockview"
+  "homebrew_cask": "dockview",
+  "bundleIdEvidence": {
+    "appName": "DockView 2.app",
+    "installPath": "/Applications/DockView 2.app",
+    "bundleId": "com.macplus-software.com.DockView-2",
+    "appVersion": "2.7.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4f975bb15ffbf84c79acafa1a2e23619754cfa94cf29d2f56ec45ead336ca3e3/dockview_2.7.1.pkg",
+    "artifactSha256": "4f975bb15ffbf84c79acafa1a2e23619754cfa94cf29d2f56ec45ead336ca3e3"
+  }
 }

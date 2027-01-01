@@ -13,5 +13,14 @@
   "sha": "36c1389c72e1eb38394235d5c8e696490b21572e0605f4ba79171714194e2ae2",
   "category": "Utilities",
   "publisher": "Splashtop Inc.",
-  "previous_version": "3.8.6.6"
+  "previous_version": "3.8.6.6",
+  "bundleIdEvidence": {
+    "appName": "Splashtop Streamer.app",
+    "installPath": "/Applications/Splashtop Streamer.app",
+    "bundleId": "com.splashtop.Splashtop-Streamer",
+    "appVersion": "3.8.6.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/36c1389c72e1eb38394235d5c8e696490b21572e0605f4ba79171714194e2ae2/splashtop_streamer_3.8.6.6.pkg",
+    "artifactSha256": "36c1389c72e1eb38394235d5c8e696490b21572e0605f4ba79171714194e2ae2"
+  }
 }

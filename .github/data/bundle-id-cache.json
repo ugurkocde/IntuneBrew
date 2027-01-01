@@ -41,11 +41,14 @@
       "name": "Acorn"
     },
     "acronis_true_image": {
-      "last_checked": "2026-01-15T09:42:59.678Z",
-      "bundle_id": "com.acronis.backup",
-      "previous_bundle_id": "com.acronis.CyberProtectHomeOffice",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.acronis.CyberProtectHomeOffice",
+      "previous_bundle_id": "com.acronis.backup",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Acronis True Image"
     },
     "adguard": {
@@ -64,10 +67,14 @@
       "name": "Adobe Acrobat Pro DC"
     },
     "adobe_acrobat_reader": {
-      "last_checked": "2026-07-29T17:06:28.990Z",
-      "bundle_id": "com.adobe.ARMDCHelper",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.adobe.Reader",
+      "previous_bundle_id": "com.adobe.ARMDCHelper",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Adobe Acrobat Reader"
     },
     "adobe_creative_cloud": {
@@ -222,10 +229,14 @@
       "name": "Amazon Q"
     },
     "amazon_workspaces": {
-      "last_checked": "2026-07-29T17:06:28.991Z",
-      "bundle_id": "com.amazon.workspaces.updater",
+      "last_checked": "2027-01-01T01:12:00.790Z",
+      "bundle_id": "com.amazon.workspaces",
+      "previous_bundle_id": "com.amazon.workspaces.updater",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Amazon Workspaces"
     },
     "android_studio": {
@@ -614,11 +625,14 @@
       "name": "Bluefish"
     },
     "blurscreen": {
-      "last_checked": "2026-01-15T11:36:47.319Z",
-      "bundle_id": "com.blurscreen",
-      "previous_bundle_id": "com.sanskar.blurscreen",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.sanskar.blurscreen",
+      "previous_bundle_id": "com.blurscreen",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "BlurScreen"
     },
     "boltai": {
@@ -782,10 +796,14 @@
       "name": "Carbon Copy Cloner"
     },
     "castr": {
-      "last_checked": "2026-01-17T08:37:42.061Z",
-      "bundle_id": "io.castr.app",
+      "last_checked": "2026-12-31T14:35:02.972Z",
+      "bundle_id": "com.todesktop.210610elr9v3cm6",
+      "previous_bundle_id": "io.castr.app",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "castr"
     },
     "charles": {
@@ -963,10 +981,14 @@
       "name": "Cool Retro Term"
     },
     "copilot_for_xcode": {
-      "last_checked": "2026-01-15T13:30:06.596Z",
-      "bundle_id": "com.github.CopilotForXcode",
+      "last_checked": "2026-12-31T14:35:02.973Z",
+      "bundle_id": "com.intii.CopilotForXcode",
+      "previous_bundle_id": "com.github.CopilotForXcode",
       "status": "verified",
-      "source": "api",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Copilot for Xcode"
     },
     "copyclip": {
@@ -3487,11 +3509,14 @@
       "name": "GraphQL Playground"
     },
     "grids": {
-      "last_checked": "2026-01-16T13:47:20.894Z",
-      "bundle_id": "com.thinktimecreations.GridsLite",
-      "previous_bundle_id": "com.thinktimecreations.Grids",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2026-12-31T14:42:10.863Z",
+      "bundle_id": "com.thinktimecreations.Grids",
+      "previous_bundle_id": "com.thinktimecreations.GridsLite",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Grids"
     },
     "guilded": {
@@ -3710,10 +3735,14 @@
       "name": "Icon Composer"
     },
     "iconjar": {
-      "last_checked": "2026-01-17T00:35:19.737Z",
-      "bundle_id": "com.iconjar.iconjar",
+      "last_checked": "2026-12-31T14:17:28.709Z",
+      "bundle_id": "com.iconjar.iconjar2",
+      "previous_bundle_id": "com.iconjar.iconjar",
       "status": "verified",
-      "source": "api",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "IconJar"
     },
     "iconset": {
@@ -3887,10 +3916,14 @@
       "name": "Itsycal"
     },
     "jabra_direct": {
-      "last_checked": "2026-09-27T11:38:55.450Z",
-      "bundle_id": "com.jabra.JabraFirmwareUpdate",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.jabra.directonline",
+      "previous_bundle_id": "com.jabra.JabraFirmwareUpdate",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Jabra Direct"
     },
     "jami": {
@@ -4016,10 +4049,14 @@
       "name": "Kap"
     },
     "karabiner_elements": {
-      "last_checked": "2026-01-17T08:37:42.117Z",
-      "bundle_id": "org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "org.pqrs.Karabiner-Elements.Settings",
+      "previous_bundle_id": "org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Karabiner Elements"
     },
     "kdenlive": {
@@ -4317,10 +4354,14 @@
       "name": "LocalSend"
     },
     "locationsimulator": {
-      "last_checked": "2026-01-17T08:37:42.121Z",
-      "bundle_id": "com.schlaubi.LocationSimulator",
+      "last_checked": "2026-12-31T14:40:51.618Z",
+      "bundle_id": "de.davidklopp.locationsimulator",
+      "previous_bundle_id": "com.schlaubi.LocationSimulator",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "LocationSimulator"
     },
     "logitech_g_hub": {
@@ -4387,10 +4428,14 @@
       "name": "LosslessCut"
     },
     "loupdeck": {
-      "last_checked": "2026-01-17T08:37:42.122Z",
-      "bundle_id": "com.loupedeck.Loupedeck2",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.loupedeck.loupedeckApp",
+      "previous_bundle_id": "com.loupedeck.Loupedeck2",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Loupdeck"
     },
     "low_profile": {
@@ -4632,10 +4677,14 @@
       "name": "Mattermost"
     },
     "medis": {
-      "last_checked": "2026-01-17T08:37:42.128Z",
-      "bundle_id": "li.zihua.medis",
+      "last_checked": "2026-12-31T14:41:22.362Z",
+      "bundle_id": "li.zihua.medis2",
+      "previous_bundle_id": "li.zihua.medis",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Medis"
     },
     "meetingbar": {
@@ -4695,10 +4744,14 @@
       "name": "Memory Cleaner"
     },
     "memory_tracker_by_timely": {
-      "last_checked": "2026-01-17T08:37:42.129Z",
-      "bundle_id": "com.timelyapp.memory",
+      "last_checked": "2026-12-31T14:44:40.062Z",
+      "bundle_id": "com.timeapp.devlpmp.Timely-Mac-Tracker",
+      "previous_bundle_id": "com.timelyapp.memory",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Memory Tracker by Timely"
     },
     "mendeley_reference_manager": {
@@ -4807,8 +4860,8 @@
       "name": "Microsoft PowerPoint"
     },
     "microsoft_teams": {
-      "last_checked": "2026-01-17T08:37:42.131Z",
-      "bundle_id": "com.microsoft.autoupdate2",
+      "last_checked": "2027-01-01T03:30:00.000Z",
+      "bundle_id": "com.microsoft.teams2",
       "status": "verified",
       "source": "file",
       "name": "Microsoft Teams"
@@ -5360,10 +5413,14 @@
       "name": "Notesnook"
     },
     "notesollama": {
-      "last_checked": "2026-01-17T10:34:29.123Z",
-      "bundle_id": "com.notesollama.NotesOllama",
+      "last_checked": "2026-12-31T14:17:28.528Z",
+      "bundle_id": "app.smallest.NotesOllama",
+      "previous_bundle_id": "com.notesollama.NotesOllama",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "NotesOllama"
     },
     "notion": {
@@ -5549,15 +5606,13 @@
       "name": "OneDrive"
     },
     "onionshare": {
-      "last_checked": "2026-11-23T00:59:50.923Z",
-      "bundle_id": "com.micahflee.onionshare",
-      "previous_bundle_id": "OnionShare",
-      "status": "updated",
-      "source": "github_search",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "OnionShare",
+      "previous_bundle_id": "com.micahflee.onionshare",
+      "status": "verified",
+      "source": "dmg-identity/1",
       "methods_tried": [
-        "mac_app_store",
-        "pkg_inspection",
-        "github_search"
+        "dmg-identity/1"
       ],
       "name": "OnionShare"
     },
@@ -5744,10 +5799,14 @@
       "name": "outset"
     },
     "overflow": {
-      "last_checked": "2026-01-17T08:37:42.149Z",
-      "bundle_id": "io.overflow.mac.app",
+      "last_checked": "2026-12-31T14:44:40.061Z",
+      "bundle_id": "com.stuntsoftware.Overflow3",
+      "previous_bundle_id": "io.overflow.mac.app",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Overflow"
     },
     "oversight": {
@@ -6150,10 +6209,14 @@
       "name": "Privileges"
     },
     "prizmo": {
-      "last_checked": "2026-01-17T08:37:42.156Z",
-      "bundle_id": "com.creaceed.prizmo4",
+      "last_checked": "2026-12-31T14:54:03.759Z",
+      "bundle_id": "com.creaceed.prizmo2",
+      "previous_bundle_id": "com.creaceed.prizmo4",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Prizmo"
     },
     "processing": {
@@ -6843,10 +6906,14 @@
       "name": "Scribus"
     },
     "scrivener": {
-      "last_checked": "2026-01-17T08:37:42.170Z",
-      "bundle_id": "com.literatureandlatte.scrivener",
+      "last_checked": "2026-12-31T14:54:03.760Z",
+      "bundle_id": "com.literatureandlatte.scrivener3",
+      "previous_bundle_id": "com.literatureandlatte.scrivener",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Scrivener"
     },
     "scroll_reverser": {
@@ -7389,10 +7456,14 @@
       "name": "Stellarium"
     },
     "stillcolor": {
-      "last_checked": "2026-01-17T08:37:42.179Z",
-      "bundle_id": "com.nicola.StillColor",
+      "last_checked": "2026-12-31T14:17:28.470Z",
+      "bundle_id": "com.makkuk.Stillcolor",
+      "previous_bundle_id": "com.nicola.StillColor",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Stillcolor"
     },
     "stoplight_studio": {
@@ -7438,10 +7509,14 @@
       "name": "Studio 3T"
     },
     "subethaedit": {
-      "last_checked": "2026-01-17T08:37:42.180Z",
-      "bundle_id": "de.codingmonkeys.SubEthaEdit",
+      "last_checked": "2026-12-31T14:54:03.760Z",
+      "bundle_id": "de.codingmonkeys.SubEthaEdit.MacFULL",
+      "previous_bundle_id": "de.codingmonkeys.SubEthaEdit",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "SubEthaEdit"
     },
     "sublime_merge": {
@@ -7606,10 +7681,14 @@
       "name": "SyncMate"
     },
     "syncovery": {
-      "last_checked": "2026-01-17T10:34:29.128Z",
-      "bundle_id": "com.superflexible.Syncovery",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.company.Syncovery",
+      "previous_bundle_id": "com.superflexible.Syncovery",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Syncovery"
     },
     "synology_drive": {
@@ -7801,10 +7880,14 @@
       "name": "TextMate"
     },
     "the_unarchiver": {
-      "last_checked": "2026-01-17T08:37:42.184Z",
-      "bundle_id": "cx.c3.theunarchiver",
+      "last_checked": "2026-12-31T14:54:03.761Z",
+      "bundle_id": "com.macpaw.site.theunarchiver",
+      "previous_bundle_id": "cx.c3.theunarchiver",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "The Unarchiver"
     },
     "thonny": {
@@ -8017,10 +8100,14 @@
       "name": "Tribler"
     },
     "tripmode": {
-      "last_checked": "2026-01-17T08:38:03.486Z",
-      "bundle_id": "ch.tripmode.nke.TripMode",
+      "last_checked": "2026-12-31T14:54:03.761Z",
+      "bundle_id": "ch.tripmode.TripMode",
+      "previous_bundle_id": "ch.tripmode.nke.TripMode",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "TripMode"
     },
     "tumult_hype": {
@@ -8535,10 +8622,14 @@
       "name": "Wondershare Filmora"
     },
     "wordservice": {
-      "last_checked": "2026-01-17T08:38:03.496Z",
-      "bundle_id": "com.devon-technologies.osx.WordService",
+      "last_checked": "2026-12-31T14:17:28.546Z",
+      "bundle_id": "org.grunenberg.WordService",
+      "previous_bundle_id": "com.devon-technologies.osx.WordService",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "WordService"
     },
     "workflowy": {
@@ -8780,10 +8871,14 @@
       "name": "BoltAI 2"
     },
     "wacom_tablet": {
-      "last_checked": "2026-07-29T17:08:46.949Z",
-      "bundle_id": "com.wacom.IOManager",
+      "last_checked": "2026-12-31T14:54:28.522Z",
+      "bundle_id": "com.wacom.WacomCenter",
+      "previous_bundle_id": "com.wacom.IOManager",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Wacom Tablet"
     },
     "linear": {
@@ -8916,13 +9011,13 @@
       "name": "WinZip"
     },
     "battery": {
-      "last_checked": "2026-03-30T20:06:40.016Z",
-      "bundle_id": "cn.better365.Battery",
-      "previous_bundle_id": null,
-      "status": "updated",
-      "source": "mac_app_store",
+      "last_checked": "2026-12-31T14:17:28.457Z",
+      "bundle_id": "co.palokaj.battery",
+      "previous_bundle_id": "cn.better365.Battery",
+      "status": "verified",
+      "source": "pkgutil",
       "methods_tried": [
-        "mac_app_store"
+        "pkgutil"
       ],
       "name": "Battery"
     },

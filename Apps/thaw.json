@@ -13,5 +13,14 @@
   "publisher": "stonerl",
   "previous_version": "3.0.2",
   "homebrew_cask": "thaw",
-  "vendor_sha256": "86f50c6de9066435503698305d71178efbb880d3cd053803a7cf181d4df8e350"
+  "vendor_sha256": "86f50c6de9066435503698305d71178efbb880d3cd053803a7cf181d4df8e350",
+  "bundleIdEvidence": {
+    "appName": "Thaw.app",
+    "installPath": "/Applications/Thaw.app",
+    "bundleId": "com.stonerl.Thaw",
+    "appVersion": "3.0.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/64f37a90df480d4ccbf175be1c5ee87f7115401adeec1a329a4b62ddd038b6b2/thaw_3.0.2.pkg",
+    "artifactSha256": "64f37a90df480d4ccbf175be1c5ee87f7115401adeec1a329a4b62ddd038b6b2"
+  }
 }

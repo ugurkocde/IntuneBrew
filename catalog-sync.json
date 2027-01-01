@@ -66,7 +66,7 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1053,
+  "appCount": 1018,
   "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/53061880573",
   "withdrawnApps": [
     {
@@ -134,6 +134,10 @@
       "name": "Android Studio"
     },
     {
+      "app": "appgate_sdp_client_for_macos",
+      "name": "AppGate SDP Client for macOS"
+    },
+    {
       "app": "axure_rp",
       "name": "Axure RP"
     },
@@ -178,12 +182,20 @@
       "name": "cardPresso"
     },
     {
+      "app": "chrome_remote_desktop",
+      "name": "Chrome Remote Desktop"
+    },
+    {
       "app": "chronosync",
       "name": "ChronoSync"
     },
     {
       "app": "claude_code",
       "name": "Claude Code"
+    },
+    {
+      "app": "clickshare",
+      "name": "ClickShare"
     },
     {
       "app": "cloudcompare",
@@ -194,12 +206,20 @@
       "name": "CnCNet: Classic Command & Conquer"
     },
     {
+      "app": "crossover",
+      "name": "CrossOver"
+    },
+    {
       "app": "datagraph",
       "name": "DataGraph"
     },
     {
       "app": "defold",
       "name": "Defold"
+    },
+    {
+      "app": "devtoys",
+      "name": "DevToys"
     },
     {
       "app": "disk_drill",
@@ -234,6 +254,14 @@
       "name": "Eclipse Modeling Tools"
     },
     {
+      "app": "elan",
+      "name": "ELAN"
+    },
+    {
+      "app": "etrecheck",
+      "name": "EtreCheck"
+    },
+    {
       "app": "eudic",
       "name": "Eudic"
     },
@@ -258,12 +286,24 @@
       "name": "Free Download Manager"
     },
     {
+      "app": "freemacsoft_appcleaner",
+      "name": "FreeMacSoft AppCleaner"
+    },
+    {
       "app": "garmin_express",
       "name": "Garmin Express"
     },
     {
+      "app": "github_desktop",
+      "name": "GitHub Desktop"
+    },
+    {
       "app": "google_ads_editor",
       "name": "Google Ads Editor"
+    },
+    {
+      "app": "google_drive",
+      "name": "Google Drive"
     },
     {
       "app": "google_earth_pro",
@@ -298,8 +338,16 @@
       "name": "Insta360 Studio"
     },
     {
+      "app": "istats_menus",
+      "name": "iStats Menus"
+    },
+    {
       "app": "jellyfin",
       "name": "Jellyfin"
+    },
+    {
+      "app": "jump_desktop",
+      "name": "Jump Desktop"
     },
     {
       "app": "keybase",
@@ -322,12 +370,32 @@
       "name": "Lark"
     },
     {
+      "app": "logitech_g_hub",
+      "name": "Logitech G HUB"
+    },
+    {
       "app": "macfuse",
       "name": "macFUSE"
     },
     {
+      "app": "mailmate",
+      "name": "MailMate"
+    },
+    {
+      "app": "malwarebytes_for_mac",
+      "name": "Malwarebytes for Mac"
+    },
+    {
       "app": "meld_for_macos",
       "name": "Meld for macOS"
+    },
+    {
+      "app": "mimecast_for_mac",
+      "name": "Mimecast for Mac"
+    },
+    {
+      "app": "mitmproxy",
+      "name": "mitmproxy"
     },
     {
       "app": "mozilla_firefox_developer_edition",
@@ -378,12 +446,52 @@
       "name": "Orka CLI"
     },
     {
+      "app": "oversight",
+      "name": "OverSight"
+    },
+    {
       "app": "packages",
       "name": "Packages"
     },
     {
+      "app": "paintbrush",
+      "name": "Paintbrush"
+    },
+    {
+      "app": "parallels_client",
+      "name": "Parallels Client"
+    },
+    {
+      "app": "philips_hue_sync",
+      "name": "Philips Hue Sync"
+    },
+    {
       "app": "piriform_ccleaner",
       "name": "Piriform CCleaner"
+    },
+    {
+      "app": "plex",
+      "name": "Plex"
+    },
+    {
+      "app": "plex_htpc",
+      "name": "Plex HTPC"
+    },
+    {
+      "app": "plex_media_server",
+      "name": "Plex Media Server"
+    },
+    {
+      "app": "plistedit_pro",
+      "name": "PlistEdit Pro"
+    },
+    {
+      "app": "positron",
+      "name": "Positron"
+    },
+    {
+      "app": "private_internet_access",
+      "name": "Private Internet Access"
     },
     {
       "app": "prusaslicer",
@@ -470,12 +578,32 @@
       "name": "Steam"
     },
     {
+      "app": "stellarium",
+      "name": "Stellarium"
+    },
+    {
       "app": "stoplight_studio",
       "name": "Stoplight Studio"
     },
     {
+      "app": "sublime_merge",
+      "name": "Sublime Merge"
+    },
+    {
+      "app": "sublime_text",
+      "name": "Sublime Text"
+    },
+    {
+      "app": "syncmate",
+      "name": "SyncMate"
+    },
+    {
       "app": "synology_drive",
       "name": "Synology Drive"
+    },
+    {
+      "app": "tabula",
+      "name": "Tabula"
     },
     {
       "app": "teamviewer_host",
@@ -494,6 +622,10 @@
       "name": "Trae"
     },
     {
+      "app": "twingate",
+      "name": "Twingate"
+    },
+    {
       "app": "ungoogled_chromium",
       "name": "Ungoogled Chromium"
     },
@@ -502,12 +634,20 @@
       "name": "VeraCrypt"
     },
     {
+      "app": "vpn_tracker_365",
+      "name": "VPN Tracker 365"
+    },
+    {
       "app": "waterfox",
       "name": "Waterfox"
     },
     {
       "app": "wechat_for_mac",
       "name": "WeChat for Mac"
+    },
+    {
+      "app": "wezterm",
+      "name": "WezTerm"
     },
     {
       "app": "xmind",

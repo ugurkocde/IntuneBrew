@@ -15,7 +15,8 @@ param(
     [string]$SummaryPath = './intunebrew-batch-summary.json',
     [string]$IntuneBrewPath = (Join-Path $PSScriptRoot 'IntuneBrew.ps1'),
     [switch]$UseExistingIntuneApp,
-    [switch]$PreserveAssignments
+    [switch]$PreserveAssignments,
+    [ValidateRange(1, 86400)][int]$TenantTimeoutSeconds = 14400
 )
 $ErrorActionPreference = 'Stop'
 if ([bool]$Upload -eq [bool]$UpdateAll) { throw 'Specify either -Upload or -UpdateAll.' }
@@ -57,8 +58,14 @@ $results = @($approved | ForEach-Object -Parallel {
     $tenant = $_
     $directory = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrewBatch-' + [guid]::NewGuid())
     $started = [DateTime]::UtcNow
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $timeout = $using:TenantTimeoutSeconds
+    function Assert-TenantDeadline {
+        if ($timer.Elapsed.TotalSeconds -ge $timeout) { throw [TimeoutException]::new('Tenant deployment timed out.') }
+    }
     $exitCode = 1
     $assignmentWarning = $false
+    $skippedApps = $false
     $process = $null
     try {
         [IO.Directory]::CreateDirectory($directory) | Out-Null
@@ -84,24 +91,27 @@ $results = @($approved | ForEach-Object -Parallel {
         # Drain both pipes concurrently without retaining private output. Poll so pipeline stop runs finally.
         $discard = $process.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)
         while ($true) {
+            Assert-TenantDeadline
             $read = $process.StandardOutput.ReadLineAsync()
-            while (-not $read.Wait(100)) {}
+            while (-not $read.Wait(100)) { Assert-TenantDeadline }
             $line = $read.Result
             if ($null -eq $line) { break }
             if ($line -like '*Completed with assignment warnings for *') { $assignmentWarning = $true }
+            if ($line -like '*Skipped unresolved apps: *') { $skippedApps = $true }
         }
-        while (-not $discard.Wait(100)) {}
-        while (-not $process.WaitForExit(100)) {}
+        while (-not $discard.Wait(100)) { Assert-TenantDeadline }
+        while (-not $process.WaitForExit(100)) { Assert-TenantDeadline }
         $exitCode = $process.ExitCode
         # A child can exit zero before it even starts the runner.
         if ($exitCode -eq 0 -and -not [IO.File]::Exists((Join-Path $directory '.intunebrew-tenant-complete'))) {
             $exitCode = 1
         }
     }
+    catch [TimeoutException] { $exitCode = 124; Write-Warning "$($tenant.Name) timed out. Check Intune before retrying." }
     catch { $exitCode = 1 }
     finally {
         if ($process) {
-            try { if (-not $process.HasExited) { $process.Kill() } }
+            try { if (-not $process.HasExited) { $process.Kill($true); $null = $process.WaitForExit(5000) } }
             catch [InvalidOperationException] {} # Exited between the check and Kill.
             finally { $process.Dispose() }
         }
@@ -109,7 +119,12 @@ $results = @($approved | ForEach-Object -Parallel {
     }
     [PSCustomObject]@{
         Tenant = $tenant.Name
-        Status = $(if ($exitCode -ne 0) { 'Failed' } elseif ($assignmentWarning) { 'Assignment warning' } else { 'Succeeded' })
+        Status = $(if ($exitCode -ne 0) { 'Failed' }
+            elseif ($skippedApps) { 'Incomplete' }
+            elseif ($assignmentWarning) { 'Assignment warning' }
+            else { 'Succeeded' })
+        SkippedApps = $skippedApps
+        AssignmentWarning = $assignmentWarning
         ExitCode = $exitCode
         DurationSeconds = [math]::Round(([DateTime]::UtcNow - $started).TotalSeconds, 1)
     }
@@ -118,6 +133,10 @@ $results = @($results | Sort-Object Tenant)
 @{ schemaVersion = 1; completedAt = [DateTime]::UtcNow.ToString('o'); tenants = $results } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $summaryFile
 $results | Format-Table Tenant, Status, ExitCode, DurationSeconds
+foreach ($result in $results) {
+    if ($result.SkippedApps) { Write-Warning "$($result.Tenant) skipped unresolved apps. Check discovery with this tenant's configuration." }
+    if ($result.AssignmentWarning) { Write-Warning "$($result.Tenant) has assignment warnings. Check the assignments in Intune." }
+}
 if ($results.Status -contains 'Failed') {
     Write-Warning 'Some tenants failed. Re-run IntuneBrew with the affected configuration to inspect its diagnostics.'
     exit 1

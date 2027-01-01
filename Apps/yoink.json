@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Eternal Storms Software",
   "previous_version": "3.7.7",
-  "homebrew_cask": "yoink"
+  "homebrew_cask": "yoink",
+  "bundleIdEvidence": {
+    "appName": "Yoink.app",
+    "installPath": "/Applications/Yoink.app",
+    "bundleId": "at.EternalStorms.Yoink-demo",
+    "appVersion": "3.7.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b301417df36b98961d7dd79868bf052650d9de316f7819d54270f890824a984d/yoink_3.7.7.pkg",
+    "artifactSha256": "b301417df36b98961d7dd79868bf052650d9de316f7819d54270f890824a984d"
+  }
 }

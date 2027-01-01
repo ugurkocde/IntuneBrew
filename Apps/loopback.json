@@ -12,5 +12,14 @@
   "sha": "bd4fb003fb4bfcbc95b1a75d0cc06409f2cbc203156e4d0ea37343959d070690",
   "category": "Utilities",
   "publisher": "Rogue Amoeba",
-  "homebrew_cask": "loopback"
+  "homebrew_cask": "loopback",
+  "bundleIdEvidence": {
+    "appName": "Loopback.app",
+    "installPath": "/Applications/Loopback.app",
+    "bundleId": "com.rogueamoeba.Loopback",
+    "appVersion": "2.5.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bd4fb003fb4bfcbc95b1a75d0cc06409f2cbc203156e4d0ea37343959d070690/loopback_2.5.2.pkg",
+    "artifactSha256": "bd4fb003fb4bfcbc95b1a75d0cc06409f2cbc203156e4d0ea37343959d070690"
+  }
 }

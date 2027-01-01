@@ -14,5 +14,14 @@
   "category": "Developer Tools",
   "publisher": "Ollama",
   "homebrew_cask": "ollama-app",
-  "vendor_sha256": "307d687c55c9272cf3e67ed1cd5b66c8f567c10524e88bbcedccb5bd0fe0e2d6"
+  "vendor_sha256": "307d687c55c9272cf3e67ed1cd5b66c8f567c10524e88bbcedccb5bd0fe0e2d6",
+  "bundleIdEvidence": {
+    "appName": "Ollama.app",
+    "installPath": "/Applications/Ollama.app",
+    "bundleId": "com.electron.ollama",
+    "appVersion": "0.40.26",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/19130538c552edc783327bbb97cc7c8f0b4e44c42b34a4891722b89c5de36ca8/ollama_0.40.26.pkg",
+    "artifactSha256": "19130538c552edc783327bbb97cc7c8f0b4e44c42b34a4891722b89c5de36ca8"
+  }
 }

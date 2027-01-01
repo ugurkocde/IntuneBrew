@@ -12,5 +12,7 @@
   "category": "Utilities",
   "publisher": "EtreCheck",
   "previous_version": "6.9",
-  "homebrew_cask": "etrecheckpro"
+  "homebrew_cask": "etrecheckpro",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

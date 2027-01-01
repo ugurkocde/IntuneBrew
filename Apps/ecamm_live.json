@@ -12,5 +12,14 @@
   "category": "Media",
   "publisher": "Ecamm Network, LLC",
   "previous_version": "4.6.4",
-  "homebrew_cask": "ecamm-live"
+  "homebrew_cask": "ecamm-live",
+  "bundleIdEvidence": {
+    "appName": "Ecamm Live.app",
+    "installPath": "/Applications/Ecamm Live.app",
+    "bundleId": "com.ecamm.EcammLive",
+    "appVersion": "4.6.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d93cc2ef2f7140709af22295d938b34d71f05992d324fdc43273aa6015fbb91e/ecamm_live_4.6.4.pkg",
+    "artifactSha256": "d93cc2ef2f7140709af22295d938b34d71f05992d324fdc43273aa6015fbb91e"
+  }
 }

@@ -12,5 +12,14 @@
   "category": "Media",
   "publisher": "Rogue Amoeba",
   "previous_version": "2.2.1",
-  "homebrew_cask": "farrago"
+  "homebrew_cask": "farrago",
+  "bundleIdEvidence": {
+    "appName": "Farrago.app",
+    "installPath": "/Applications/Farrago.app",
+    "bundleId": "com.rogueamoeba.farrago",
+    "appVersion": "2.2.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1b32954278cacfbbf5a629b32f9dcb8b2e3e5aa19eb90b117fac2158a9df3115/farrago_2.2.1.pkg",
+    "artifactSha256": "1b32954278cacfbbf5a629b32f9dcb8b2e3e5aa19eb90b117fac2158a9df3115"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "Tuple",
   "previous_version": "4.0.11",
   "homebrew_cask": "tuple",
-  "vendor_sha256": "6e80011e2d6da5aefa2bc4420f96300f692a11896064473a47afb38875bcf940"
+  "vendor_sha256": "6e80011e2d6da5aefa2bc4420f96300f692a11896064473a47afb38875bcf940",
+  "bundleIdEvidence": {
+    "appName": "Tuple.app",
+    "appVersion": "4.0.12",
+    "installPath": "/Applications/Tuple.app",
+    "bundleId": "app.tuple.app",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4f4104335beffc4ad2dda62a4f2bec9be1a9058850fb845e5c2bcd4e9d9bc504/tuple_4.0.12.pkg",
+    "artifactSha256": "4f4104335beffc4ad2dda62a4f2bec9be1a9058850fb845e5c2bcd4e9d9bc504"
+  }
 }

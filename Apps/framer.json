@@ -13,5 +13,14 @@
   "publisher": "Framer B.V.",
   "previous_version": "2026.48.1",
   "homebrew_cask": "framer",
-  "vendor_sha256": "1f7e0c09bc3073837cbb03a0a0b5808e9267572cf607134c4d48f805263b3b87"
+  "vendor_sha256": "1f7e0c09bc3073837cbb03a0a0b5808e9267572cf607134c4d48f805263b3b87",
+  "bundleIdEvidence": {
+    "appName": "Framer.app",
+    "installPath": "/Applications/Framer.app",
+    "bundleId": "com.framer.electron",
+    "appVersion": "2026.48.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0cb7f92cd2350a055825aee65056b3d722da19f2382357e7e49314f1eb74d66d/framer_2026.48.1.pkg",
+    "artifactSha256": "0cb7f92cd2350a055825aee65056b3d722da19f2382357e7e49314f1eb74d66d"
+  }
 }

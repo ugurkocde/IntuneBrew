@@ -13,5 +13,14 @@
   "publisher": "Dia Browser",
   "previous_version": "1.63.0",
   "homebrew_cask": "thebrowsercompany-dia",
-  "vendor_sha256": "d14f42df9d4ec06001807d595ab797c9fafd251234096b0d3aa06b8b76997f65"
+  "vendor_sha256": "d14f42df9d4ec06001807d595ab797c9fafd251234096b0d3aa06b8b76997f65",
+  "bundleIdEvidence": {
+    "appName": "Dia.app",
+    "installPath": "/Applications/Dia.app",
+    "bundleId": "company.thebrowser.dia",
+    "appVersion": "1.63.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5f1adb002c20de6435685281557b94cb00bf263e6d690382c7f3131538990111/dia_1.63.0.pkg",
+    "artifactSha256": "5f1adb002c20de6435685281557b94cb00bf263e6d690382c7f3131538990111"
+  }
 }

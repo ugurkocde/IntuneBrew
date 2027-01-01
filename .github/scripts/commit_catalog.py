@@ -89,6 +89,16 @@ def merge_content(path, base, generated, current):
                     raise ValueError(f'Concurrent changes to package URL or checksum in {path}. Run a fresh build.')
         if path.startswith('Apps/') and isinstance(result, dict):
             built = decode(generated)
+            proof = result.get('bundleIdEvidence')
+            if isinstance(proof, dict) and proof.get('inspector') == 'pkgutil-v1' and (
+                    proof.get('bundleId') != result.get('bundleId')
+                    or ('appVersion' in proof and proof['appVersion'] != result.get('version'))
+                    or ('packageIdentifier' in proof and (
+                        ('packageIdentifier' in result and proof['packageIdentifier'] != result['packageIdentifier'])
+                        or not proof.get('packageVersion') or proof['packageVersion'] != result.get('version')))
+                    or proof.get('artifactSha256') != result.get('sha')
+                    or proof.get('url') != result.get('url')):
+                raise ValueError(f'Concurrent package identity change in {path}. Rebuild the package.')
             if isinstance(built, dict) and built.get('packageIdentifier') and result.get('bundleId') != built['packageIdentifier']:
                 raise ValueError(f'Concurrent CLI package identifier change in {path}. Rebuild the package.')
         return None if result is MISSING else (json.dumps(result, indent=2, ensure_ascii=False) + '\n').encode()

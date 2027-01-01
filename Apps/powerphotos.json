@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Fat Cat Software",
   "previous_version": "3.6",
-  "homebrew_cask": "powerphotos"
+  "homebrew_cask": "powerphotos",
+  "bundleIdEvidence": {
+    "appName": "PowerPhotos.app",
+    "installPath": "/Applications/PowerPhotos.app",
+    "bundleId": "com.fatcatsoftware.PowerPhotos",
+    "appVersion": "3.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8d6678ecc1a2f9266231152784c4a813a5be09656044b42a30da73ec04de0474/powerphotos_3.6.pkg",
+    "artifactSha256": "8d6678ecc1a2f9266231152784c4a813a5be09656044b42a30da73ec04de0474"
+  }
 }

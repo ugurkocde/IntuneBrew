@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "iterate GmbH",
   "homebrew_cask": "cyberduck",
-  "vendor_sha256": "d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d"
+  "vendor_sha256": "d5b96898ebf50c742168805825f865c89b890bb3195dcec7e38c9e5538b3341d",
+  "bundleIdEvidence": {
+    "appName": "Cyberduck.app",
+    "installPath": "/Applications/Cyberduck.app",
+    "bundleId": "ch.sudo.cyberduck",
+    "appVersion": "9.7.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5dbd2d38412a1f6cca7eb90544210d4f6063dd4556e4c0ecabdcf362fcf9da1f/cyberduck_9.7.0.pkg",
+    "artifactSha256": "5dbd2d38412a1f6cca7eb90544210d4f6063dd4556e4c0ecabdcf362fcf9da1f"
+  }
 }

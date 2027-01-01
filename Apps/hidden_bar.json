@@ -14,5 +14,14 @@
   "publisher": "dwarvesf",
   "previous_version": "1.15.0",
   "type": "app",
-  "vendor_sha256": "a857a08ec8d4465ea6a38b7cb890b01ad33d3617875253900fd894a1dc7ee1d8"
+  "vendor_sha256": "a857a08ec8d4465ea6a38b7cb890b01ad33d3617875253900fd894a1dc7ee1d8",
+  "bundleIdEvidence": {
+    "appName": "Hidden Bar.app",
+    "installPath": "/Applications/Hidden Bar.app",
+    "bundleId": "com.dwarvesv.minimalbar",
+    "appVersion": "1.15.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0a3937f5c93aee8ceda6c1f8d77f3f3962ab620dac8d3b0dd28cd29588d59d1e/hidden_bar_1.15.0.pkg",
+    "artifactSha256": "0a3937f5c93aee8ceda6c1f8d77f3f3962ab620dac8d3b0dd28cd29588d59d1e"
+  }
 }

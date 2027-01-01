@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Block, Inc.",
   "homebrew_cask": "block-goose",
-  "vendor_sha256": "91823d6765a960ed44bff4638eba241877c1ef75ef6edcb13fea10cb40e6c8f4"
+  "vendor_sha256": "91823d6765a960ed44bff4638eba241877c1ef75ef6edcb13fea10cb40e6c8f4",
+  "bundleIdEvidence": {
+    "appName": "Goose.app",
+    "installPath": "/Applications/Goose.app",
+    "bundleId": "com.electron.goose",
+    "appVersion": "1.64.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1c1445457ea2629509ec2b54bfcd60a54483e1bcdebe152efffcf5e2f745ce76/goose_1.64.0.pkg",
+    "artifactSha256": "1c1445457ea2629509ec2b54bfcd60a54483e1bcdebe152efffcf5e2f745ce76"
+  }
 }

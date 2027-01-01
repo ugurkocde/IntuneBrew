@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "PilotMoon Software",
   "homebrew_cask": "popclip",
-  "vendor_sha256": "670d42ea2e74753386c5593ceda855cba9a42ebea65a348334d9005b841c92e1"
+  "vendor_sha256": "670d42ea2e74753386c5593ceda855cba9a42ebea65a348334d9005b841c92e1",
+  "bundleIdEvidence": {
+    "appName": "PopClip.app",
+    "appVersion": "2026.12",
+    "installPath": "/Applications/PopClip.app",
+    "bundleId": "com.pilotmoon.popclip",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c/popclip_2026.12.pkg",
+    "artifactSha256": "d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c"
+  }
 }

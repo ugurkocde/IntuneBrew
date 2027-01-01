@@ -13,5 +13,14 @@
   "publisher": "Sunsama, Inc.",
   "previous_version": "3.5.28",
   "homebrew_cask": "sunsama",
-  "vendor_sha256": "6b602aae3d3416d8a32d7e31970874e7af92faa0e45a7bb15ed5bc6f09266745"
+  "vendor_sha256": "6b602aae3d3416d8a32d7e31970874e7af92faa0e45a7bb15ed5bc6f09266745",
+  "bundleIdEvidence": {
+    "appName": "Sunsama.app",
+    "installPath": "/Applications/Sunsama.app",
+    "bundleId": "com.sunsama.native-app",
+    "appVersion": "3.5.28",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bb0de9702684c3309ad45244f9bbdc7e48043223742a18ae05e0abc4b41845b2/sunsama_3.5.28.pkg",
+    "artifactSha256": "bb0de9702684c3309ad45244f9bbdc7e48043223742a18ae05e0abc4b41845b2"
+  }
 }

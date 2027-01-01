@@ -13,5 +13,14 @@
   "category": "Communication",
   "publisher": "Signal Foundation",
   "homebrew_cask": "signal",
-  "vendor_sha256": "e5becc905ee2072bdbe8150a175865575126d6337eadecbb4ca5deaa0238d9f0"
+  "vendor_sha256": "e5becc905ee2072bdbe8150a175865575126d6337eadecbb4ca5deaa0238d9f0",
+  "bundleIdEvidence": {
+    "appName": "Signal.app",
+    "installPath": "/Applications/Signal.app",
+    "bundleId": "org.whispersystems.signal-desktop",
+    "appVersion": "8.39.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/783f17c892d3d8640e7a21ce14144be648957bbe7de594213fd1c03107577988/signal_8.39.3.pkg",
+    "artifactSha256": "783f17c892d3d8640e7a21ce14144be648957bbe7de594213fd1c03107577988"
+  }
 }

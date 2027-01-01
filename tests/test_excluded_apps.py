@@ -26,6 +26,15 @@ class ExclusionTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, {}, clear=True))
         Path('Apps').mkdir()
 
+    def test_reviewed_withdrawals_have_a_documented_reason(self):
+        rows = (ROOT / 'EXCLUDED_APPS.md').read_text().splitlines()
+        documented = {name for row in rows if row.startswith('| ') and row.split('|')[2].strip()
+                      for name in row.split('|')[1].strip().split(', ')}
+        for entry in json.loads((ROOT / 'catalog-sync.json').read_text())['withdrawnApps']:
+            manifest = json.loads((ROOT / 'Apps' / (entry['app'] + '.json')).read_text())
+            if manifest.get('homebrew_cask') in collector.WITHDRAWN_CASKS:
+                self.assertIn(entry['name'], documented)
+
     def test_collection_filters_before_prefetch_and_scrapers(self):
         url = 'https://formulae.brew.sh/api/cask/superduper.json'
         sources = {key: [url] for key in LISTS}

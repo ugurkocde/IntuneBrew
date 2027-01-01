@@ -13,5 +13,14 @@
   "publisher": "Lutz Roeder",
   "previous_version": "9.4.2",
   "homebrew_cask": "netron",
-  "vendor_sha256": "dbd7f14ba6455b760543910a4d22e094be1ad6424ef1c02fb16f7513875fdb10"
+  "vendor_sha256": "dbd7f14ba6455b760543910a4d22e094be1ad6424ef1c02fb16f7513875fdb10",
+  "bundleIdEvidence": {
+    "appName": "Netron.app",
+    "appVersion": "9.4.3",
+    "installPath": "/Applications/Netron.app",
+    "bundleId": "com.lutzroeder.netron",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d3ca6c6f87a0511ed6501ba6359619b50af31f522b020a9333bad516424388e9/netron_9.4.3.pkg",
+    "artifactSha256": "d3ca6c6f87a0511ed6501ba6359619b50af31f522b020a9333bad516424388e9"
+  }
 }

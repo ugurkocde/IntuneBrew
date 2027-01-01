@@ -14,5 +14,14 @@
   "changelog": "https://tailscale.com/changelog",
   "category": "Security",
   "publisher": "Tailscale, Inc.",
-  "previous_version": "1.106.7"
+  "previous_version": "1.106.7",
+  "bundleIdEvidence": {
+    "appName": "Tailscale.app",
+    "installPath": "/Applications/Tailscale.app",
+    "bundleId": "io.tailscale.ipn.macsys",
+    "appVersion": "1.106.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9f6d37dfa2210f7a7e2c1836b92ccf41a6b55a7d90aab83f4d2cbd5d00fe77d6/tailscale_1.106.7.pkg",
+    "artifactSha256": "9f6d37dfa2210f7a7e2c1836b92ccf41a6b55a7d90aab83f4d2cbd5d00fe77d6"
+  }
 }

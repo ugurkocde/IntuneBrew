@@ -12,5 +12,14 @@
   "sha": "ab019b09e33049833e6547de21a12173ab086004618391847c49145e5ab99f2d",
   "category": "Browsers",
   "publisher": "Kagi, Inc.",
-  "homebrew_cask": "orion"
+  "homebrew_cask": "orion",
+  "bundleIdEvidence": {
+    "appName": "Orion.app",
+    "installPath": "/Applications/Orion.app",
+    "bundleId": "com.kagi.kagimacOS",
+    "appVersion": "1.1.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ab019b09e33049833e6547de21a12173ab086004618391847c49145e5ab99f2d/orion_browser_1.1.7.pkg",
+    "artifactSha256": "ab019b09e33049833e6547de21a12173ab086004618391847c49145e5ab99f2d"
+  }
 }

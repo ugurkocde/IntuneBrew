@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "qvacua",
   "homebrew_cask": "vimr",
-  "vendor_sha256": "60e8ef390e746db0575429f67f85d7228122c81750d43b2c4555b113e8b14fa0"
+  "vendor_sha256": "60e8ef390e746db0575429f67f85d7228122c81750d43b2c4555b113e8b14fa0",
+  "bundleIdEvidence": {
+    "appName": "VimR.app",
+    "installPath": "/Applications/VimR.app",
+    "bundleId": "com.qvacua.VimR",
+    "appVersion": "0.69.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0dd9a6e56c3cb1f47b0ca265725a8bf6a564c2b4068491b063a43c524201fe35/vimr_0.69.0.pkg",
+    "artifactSha256": "0dd9a6e56c3cb1f47b0ca265725a8bf6a564c2b4068491b063a43c524201fe35"
+  }
 }

@@ -13,5 +13,14 @@
   "sha": "627ed6f1acd7a52e41fa24e87c1a7b80c4ffa2d59af99b0e9a8cf74bf76905e1",
   "category": "Utilities",
   "publisher": "Syncovery",
-  "previous_version": "12.12.5"
+  "previous_version": "12.12.5",
+  "bundleIdEvidence": {
+    "appName": "Syncovery.app",
+    "installPath": "/Applications/Syncovery.app",
+    "bundleId": "com.company.Syncovery",
+    "appVersion": "12.12.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/627ed6f1acd7a52e41fa24e87c1a7b80c4ffa2d59af99b0e9a8cf74bf76905e1/syncovery_12.12.5.pkg",
+    "artifactSha256": "627ed6f1acd7a52e41fa24e87c1a7b80c4ffa2d59af99b0e9a8cf74bf76905e1"
+  }
 }

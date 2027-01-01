@@ -24,5 +24,14 @@
   "category": "Developer Tools",
   "publisher": "Godot Engine",
   "homebrew_cask": "godot",
-  "vendor_sha256": "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a"
+  "vendor_sha256": "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a",
+  "bundleIdEvidence": {
+    "appName": "Godot.app",
+    "installPath": "/Applications/Godot.app",
+    "bundleId": "org.godotengine.godot",
+    "appVersion": "4.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8b7186a902e538dbcecfb584610c53666a6ab77061bdcee3bdb1346f2cef499c/godot_engine_4.8.pkg",
+    "artifactSha256": "8b7186a902e538dbcecfb584610c53666a6ab77061bdcee3bdb1346f2cef499c"
+  }
 }

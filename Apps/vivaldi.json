@@ -13,5 +13,14 @@
   "category": "Browsers",
   "publisher": "Vivaldi Technologies",
   "homebrew_cask": "vivaldi",
-  "vendor_sha256": "f9661e45160834c89c3a275dde1bce032dfc788d1468c65b6f3508c19f0bd864"
+  "vendor_sha256": "f9661e45160834c89c3a275dde1bce032dfc788d1468c65b6f3508c19f0bd864",
+  "bundleIdEvidence": {
+    "appName": "Vivaldi.app",
+    "installPath": "/Applications/Vivaldi.app",
+    "bundleId": "com.vivaldi.Vivaldi",
+    "appVersion": "8.3.4191.69",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/0e9dc7bdf123573ce064b8730a139db3042fa65c660df93d70911ea39749a17a/vivaldi_8.3.4191.69.pkg",
+    "artifactSha256": "0e9dc7bdf123573ce064b8730a139db3042fa65c660df93d70911ea39749a17a"
+  }
 }

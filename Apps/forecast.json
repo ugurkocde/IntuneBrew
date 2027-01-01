@@ -23,5 +23,14 @@
   "category": "Media",
   "publisher": "Overcast, LLC",
   "homebrew_cask": "forecast",
-  "vendor_sha256": "c95d34eb8e43580470fb2962ad2bbabf76aa93a7655ea175501368de5a4cd45d"
+  "vendor_sha256": "c95d34eb8e43580470fb2962ad2bbabf76aa93a7655ea175501368de5a4cd45d",
+  "bundleIdEvidence": {
+    "appName": "Forecast.app",
+    "installPath": "/Applications/Forecast.app",
+    "bundleId": "fm.overcast.forecast-encoder",
+    "appVersion": "0.9.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7e4da1ac5b0718bf3a15342b1b753fb1840ba6d1bf8ccadb4b04dd0d81798b25/forecast_0.9.7.pkg",
+    "artifactSha256": "7e4da1ac5b0718bf3a15342b1b753fb1840ba6d1bf8ccadb4b04dd0d81798b25"
+  }
 }

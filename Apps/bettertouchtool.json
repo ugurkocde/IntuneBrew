@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "folivora labs GmbH",
   "homebrew_cask": "bettertouchtool",
-  "vendor_sha256": "5218eb25ed53a8f5af7c21515902ea1cf0ed8c387348523ee858c44cce497bed"
+  "vendor_sha256": "5218eb25ed53a8f5af7c21515902ea1cf0ed8c387348523ee858c44cce497bed",
+  "bundleIdEvidence": {
+    "appName": "BetterTouchTool.app",
+    "installPath": "/Applications/BetterTouchTool.app",
+    "bundleId": "com.hegenberg.BetterTouchTool",
+    "appVersion": "6.1267",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7422697dcc2352bf121a102ea263dadd26ca4498b33d8857db2dcec88ada37c6/bettertouchtool_6.1267.pkg",
+    "artifactSha256": "7422697dcc2352bf121a102ea263dadd26ca4498b33d8857db2dcec88ada37c6"
+  }
 }

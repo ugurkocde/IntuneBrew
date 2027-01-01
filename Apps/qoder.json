@@ -11,5 +11,14 @@
   "type": "app",
   "sha": "c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677",
   "previous_version": "0.6.13",
-  "vendor_sha256": "504c66d5f7d6e7667d0d54b7d03cfab030e4420a802ae400c8cb1049a02ba0f0"
+  "vendor_sha256": "504c66d5f7d6e7667d0d54b7d03cfab030e4420a802ae400c8cb1049a02ba0f0",
+  "bundleIdEvidence": {
+    "appName": "Qoder.app",
+    "installPath": "/Applications/Qoder.app",
+    "bundleId": "com.qoder.app",
+    "appVersion": "0.6.13",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677/qoder_0.6.13.pkg",
+    "artifactSha256": "c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677"
+  }
 }

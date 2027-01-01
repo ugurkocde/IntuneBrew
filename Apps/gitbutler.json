@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "GitButler",
   "homebrew_cask": "gitbutler",
-  "vendor_sha256": "de2acd696dbd9eabe0a028d9aae9ce0bbe855a8320bb1cf4d16b34665d5daca4"
+  "vendor_sha256": "de2acd696dbd9eabe0a028d9aae9ce0bbe855a8320bb1cf4d16b34665d5daca4",
+  "bundleIdEvidence": {
+    "appName": "GitButler.app",
+    "installPath": "/Applications/GitButler.app",
+    "bundleId": "com.gitbutler.app",
+    "appVersion": "0.23.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/444cb3460f23425814a679e55e66ce001d3b2466ef061eb2c1836a62e236e7e9/gitbutler_0.23.8.pkg",
+    "artifactSha256": "444cb3460f23425814a679e55e66ce001d3b2466ef061eb2c1836a62e236e7e9"
+  }
 }

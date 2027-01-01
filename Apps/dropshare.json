@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "Dropshare",
   "homebrew_cask": "dropshare",
-  "vendor_sha256": "3394e2760c2a9ee5a7d1435623041915454c74cdf1f6a947c1d3c2156c366d9b"
+  "vendor_sha256": "3394e2760c2a9ee5a7d1435623041915454c74cdf1f6a947c1d3c2156c366d9b",
+  "bundleIdEvidence": {
+    "appName": "Dropshare 6.app",
+    "installPath": "/Applications/Dropshare 6.app",
+    "bundleId": "net.mkswap.Dropshare5",
+    "appVersion": "6.18",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/7d5007261bbef7fcc996169a89c136feba0a79f08f10dfcd0b161288efec417a/dropshare_6.18.pkg",
+    "artifactSha256": "7d5007261bbef7fcc996169a89c136feba0a79f08f10dfcd0b161288efec417a"
+  }
 }

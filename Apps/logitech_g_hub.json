@@ -12,5 +12,7 @@
   "previous_version": "2026.8.1032159",
   "category": "Utilities",
   "publisher": "Logitech International S.A.",
-  "homebrew_cask": "logitech-g-hub"
+  "homebrew_cask": "logitech-g-hub",
+  "deprecated": true,
+  "deprecation_reason": "The published file contains an installer but no copy of the app itself."
 }

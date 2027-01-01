@@ -13,5 +13,7 @@
   "publisher": "Wez Ferk",
   "previous_version": "20240203-110809",
   "homebrew_cask": "wezterm",
-  "vendor_sha256": "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224"
+  "vendor_sha256": "e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

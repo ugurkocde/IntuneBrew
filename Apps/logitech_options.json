@@ -13,5 +13,13 @@
   "category": "Utilities",
   "publisher": "Logitech International S.A.",
   "homebrew_cask": "logi-options+",
-  "packaging_recipe": "logi-options-silent-v1"
+  "packaging_recipe": "logi-options-silent-v1",
+  "bundleIdEvidence": {
+    "packageIdentifier": "com.intunebrew.logitech_options",
+    "packageVersion": "3.0.1033034",
+    "bundleId": "com.logi.optionsplus",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/faed6ba555df019f38d1ee5c2b22cccfe2e53f97a27f73a1ffed2fa007755030/logitech_options_3.0.1033034.pkg",
+    "artifactSha256": "faed6ba555df019f38d1ee5c2b22cccfe2e53f97a27f73a1ffed2fa007755030"
+  }
 }
