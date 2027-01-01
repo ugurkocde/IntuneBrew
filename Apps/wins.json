@@ -13,5 +13,14 @@
   "publisher": "Wins",
   "previous_version": "4.1.1",
   "homebrew_cask": "wins",
-  "vendor_sha256": "8e773629b9904000936dadb92297ba5f3c52119c7b9e2bfbe8fd5c544ba45f2a"
+  "vendor_sha256": "8e773629b9904000936dadb92297ba5f3c52119c7b9e2bfbe8fd5c544ba45f2a",
+  "bundleIdEvidence": {
+    "appName": "Wins.app",
+    "installPath": "/Applications/Wins.app",
+    "bundleId": "cools.wins.main",
+    "appVersion": "4.1.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/17f1c129b045e87b36211cdd9d1f88074879d0c82445f3598fbf767822b585b2/wins_4.1.1.pkg",
+    "artifactSha256": "17f1c129b045e87b36211cdd9d1f88074879d0c82445f3598fbf767822b585b2"
+  }
 }

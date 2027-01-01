@@ -14,5 +14,14 @@
   "category": "Productivity",
   "publisher": "Readdle Inc.",
   "homebrew_cask": "pdf-expert",
-  "vendor_sha256": "e6072764dc33888b9d5df4222698c91596e8e387a8f4290ebebfe8ca6dac09bb"
+  "vendor_sha256": "e6072764dc33888b9d5df4222698c91596e8e387a8f4290ebebfe8ca6dac09bb",
+  "bundleIdEvidence": {
+    "appName": "PDF Expert.app",
+    "installPath": "/Applications/PDF Expert.app",
+    "bundleId": "com.readdle.PDFExpert-Mac",
+    "appVersion": "3.13.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4b21f5d8ad6d6bd950adda82952e503d7fee7986897713be347225741ac87c03/pdf_expert_3.13.8.pkg",
+    "artifactSha256": "4b21f5d8ad6d6bd950adda82952e503d7fee7986897713be347225741ac87c03"
+  }
 }

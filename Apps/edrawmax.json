@@ -22,5 +22,14 @@
   "publisher": "EdrawSoft",
   "previous_version": "14.5.2",
   "sha": "2a1fda98f17b3c1d2573bed6f01182712aa8ae0217edadfd5e46c737dd2c1ec8",
-  "type": "app"
+  "type": "app",
+  "bundleIdEvidence": {
+    "appName": "Wondershare EdrawMax.app",
+    "installPath": "/Applications/Wondershare EdrawMax.app",
+    "bundleId": "com.edrawsoft.edrawmax",
+    "appVersion": "14.5.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2a1fda98f17b3c1d2573bed6f01182712aa8ae0217edadfd5e46c737dd2c1ec8/edrawmax_14.5.2.pkg",
+    "artifactSha256": "2a1fda98f17b3c1d2573bed6f01182712aa8ae0217edadfd5e46c737dd2c1ec8"
+  }
 }

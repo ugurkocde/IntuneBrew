@@ -13,5 +13,14 @@
   "publisher": "bdash-app",
   "previous_version": "1.36.0",
   "homebrew_cask": "bdash",
-  "vendor_sha256": "e93e926dcbef09c50df8a99eb3b19b739ab003b8f6586836641e7ce6cd1a6f80"
+  "vendor_sha256": "e93e926dcbef09c50df8a99eb3b19b739ab003b8f6586836641e7ce6cd1a6f80",
+  "bundleIdEvidence": {
+    "appName": "Bdash.app",
+    "installPath": "/Applications/Bdash.app",
+    "bundleId": "io.bdash",
+    "appVersion": "1.36.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ed0e54fadee92994a884d66ad3a3e8c07e677f481d98bceeb6e184067168dcc0/bdash_1.36.0.pkg",
+    "artifactSha256": "ed0e54fadee92994a884d66ad3a3e8c07e677f481d98bceeb6e184067168dcc0"
+  }
 }

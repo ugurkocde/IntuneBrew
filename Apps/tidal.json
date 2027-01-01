@@ -13,5 +13,14 @@
   "publisher": "TIDAL Ltd.",
   "previous_version": "2.49.0",
   "homebrew_cask": "tidal",
-  "vendor_sha256": "87034ab2494ff420ae5694bf3f41e2221ed29867d378d25bd26a3f028eccf088"
+  "vendor_sha256": "87034ab2494ff420ae5694bf3f41e2221ed29867d378d25bd26a3f028eccf088",
+  "bundleIdEvidence": {
+    "appName": "TIDAL.app",
+    "installPath": "/Applications/TIDAL.app",
+    "bundleId": "com.tidal.desktop",
+    "appVersion": "2.49.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e506ce2970166ef9e4264617bdd7531c4df885cd5177a62b2eb05d5a232fdd8e/tidal_2.49.0.pkg",
+    "artifactSha256": "e506ce2970166ef9e4264617bdd7531c4df885cd5177a62b2eb05d5a232fdd8e"
+  }
 }

@@ -23,5 +23,14 @@
   },
   "category": "Utilities",
   "publisher": "Acronis International GmbH",
-  "previous_version": "29.2"
+  "previous_version": "29.2",
+  "bundleIdEvidence": {
+    "appName": "Acronis True Image.app",
+    "installPath": "/Applications/Acronis True Image.app",
+    "bundleId": "com.acronis.CyberProtectHomeOffice",
+    "appVersion": "29.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b26edc0dc4633e050c411120f10b14cc3713ffedf2d84d7acd94d52c40c4b732/acronis_true_image_29.2.pkg",
+    "artifactSha256": "b26edc0dc4633e050c411120f10b14cc3713ffedf2d84d7acd94d52c40c4b732"
+  }
 }

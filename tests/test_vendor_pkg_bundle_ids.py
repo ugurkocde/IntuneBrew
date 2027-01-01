@@ -322,6 +322,7 @@ class VendorPackageTests(unittest.TestCase):
         overrides = json.loads((ROOT / '.github/data/bundle-id-overrides.json').read_text())['overrides']
         cache = json.loads((ROOT / '.github/data/bundle-id-cache.json').read_text())['apps']
         for key, app, identifier in [
+                ('amazon_workspaces', 'WorkSpaces.app', 'com.amazon.workspaces'),
                 ('battery', 'battery.app', 'co.palokaj.battery'),
                 ('stillcolor', 'Stillcolor.app', 'com.makkuk.Stillcolor'),
                 ('wordservice', 'WordService.app', 'org.grunenberg.WordService'),
@@ -350,6 +351,17 @@ class VendorPackageTests(unittest.TestCase):
 
     def test_reviewed_application_in_multi_app_payload(self):
         for key, path, other, identifier in [
+                ('adobe_acrobat_pro_dc', 'Applications/Adobe Acrobat Next Pro/Adobe Acrobat.app',
+                 'Library/PDF Services/Save as Adobe PDF.app', 'com.adobe.Automator.Save-as-Adobe-PDF'),
+                ('aws_client_vpn', 'Applications/AWS VPN Client/AWS VPN Client.app',
+                 'Applications/AWS VPN Client/Uninstall AWS VPN Client.app', 'com.amazonaws.Uninstall-AWS-VPN-Client'),
+                ('crashplan', 'Applications/CrashPlan.app',
+                 'Library/Application Support/CrashPlan/Uninstall.app', 'com.crashplan.uninstaller'),
+                ('fontagent', 'Applications/FontAgent 10/FontAgent.app',
+                 'Applications/FontAgent 10/Uninstaller.app', 'com.insidersoftware.v9.uninstaller'),
+                ('freefilesync', 'Applications/FreeFileSync.app',
+                 'Applications/RealTimeSync.app', 'org.freefilesync.RealTimeSync'),
+                ('nota_gyazo_gif', 'Applications/Gyazo.app', 'Applications/Gyazo Video.app', 'com.gyazo.gif'),
                 ('wacom_tablet', 'Applications/Wacom Tablet.localized/Wacom Center.app',
                  'Library/PrivilegedHelperTools/Wacom_IOManager.app', 'com.wacom.IOManager'),
                 ('monotype_desktop_app', 'Applications/Monotype Fonts/Application/Monotype Fonts.app',
@@ -415,6 +427,8 @@ class VendorPackageTests(unittest.TestCase):
             appgate_sdp_client_for_macos clickshare crossover devtoys elan etrecheck
             freemacsoft_appcleaner istats_menus jump_desktop mailmate oversight paintbrush
             parallels_client philips_hue_sync plex plex_htpc plistedit_pro private_internet_access
+            chrome_remote_desktop github_desktop google_drive logitech_g_hub malwarebytes_for_mac
+            mimecast_for_mac mitmproxy plex_media_server positron stellarium twingate
             sublime_merge sublime_text syncmate tabula vpn_tracker_365 wezterm
         """.split():
             data = json.loads((ROOT / 'Apps' / (key + '.json')).read_text())
@@ -535,7 +549,7 @@ class VendorPackageTests(unittest.TestCase):
     def test_active_reviewed_entries_already_have_the_expected_id(self):
         for key, expected in EXPECTED_IDS.items():
             entry = json.loads((ROOT / 'Apps' / f'{key}.json').read_text())
-            if entry['homebrew_cask'] not in collect_app_info.WITHDRAWN_CASKS:
+            if collect_app_info.source_token(entry) not in collect_app_info.WITHDRAWN_CASKS:
                 self.assertEqual(entry['bundleId'], expected, key)
 
     def test_reenable_reuse_rebuild_and_failed_rebuild(self):

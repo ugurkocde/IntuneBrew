@@ -13,5 +13,14 @@
   "publisher": "Heptabase",
   "previous_version": "1.120.3",
   "homebrew_cask": "heptabase",
-  "vendor_sha256": "2fcef8f61d5f6bac06a77a772890e475f8cb94baa51879e9aadf33ad593d9351"
+  "vendor_sha256": "2fcef8f61d5f6bac06a77a772890e475f8cb94baa51879e9aadf33ad593d9351",
+  "bundleIdEvidence": {
+    "appName": "Heptabase.app",
+    "installPath": "/Applications/Heptabase.app",
+    "bundleId": "app.projectmeta.projectmeta",
+    "appVersion": "1.120.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1dde234aa2d36aa21c9f962c3282b41e6dd7481b660635bd96fe6324a1baaf55/hepta_1.120.3.pkg",
+    "artifactSha256": "1dde234aa2d36aa21c9f962c3282b41e6dd7481b660635bd96fe6324a1baaf55"
+  }
 }

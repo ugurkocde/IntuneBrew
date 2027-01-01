@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Hankin Software",
   "homebrew_cask": "sqlpro-studio",
-  "vendor_sha256": "e2cb2ba1632ac60d9befb6046026ba28c21c11ae806dbdc3b27654c851d74bec"
+  "vendor_sha256": "e2cb2ba1632ac60d9befb6046026ba28c21c11ae806dbdc3b27654c851d74bec",
+  "bundleIdEvidence": {
+    "appName": "SQLPro Studio.app",
+    "installPath": "/Applications/SQLPro Studio.app",
+    "bundleId": "com.hankinsoft.osx.sqlprostudio",
+    "appVersion": "2026.337",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c8aecdb4eb2f877d50ae0481f6b07d2df60c38c6553fa37a33c12111828e36d2/sqlpro_studio_2026.337.pkg",
+    "artifactSha256": "c8aecdb4eb2f877d50ae0481f6b07d2df60c38c6553fa37a33c12111828e36d2"
+  }
 }

@@ -23,5 +23,14 @@
   "category": "Productivity",
   "publisher": "Basecamp, LLC",
   "homebrew_cask": "basecamp",
-  "vendor_sha256": "a7a60feb31d2930295cb5a7c49887dcc2d4ff9492e232ea735c92e41376e2d96"
+  "vendor_sha256": "a7a60feb31d2930295cb5a7c49887dcc2d4ff9492e232ea735c92e41376e2d96",
+  "bundleIdEvidence": {
+    "appName": "Basecamp.app",
+    "installPath": "/Applications/Basecamp.app",
+    "bundleId": "com.basecamp.basecamp3",
+    "appVersion": "5.2.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/09c75fc07908a15a65d1bd69a9f78309b745997d251eb8697c350e8f3e3f4446/basecamp_5.2.8.pkg",
+    "artifactSha256": "09c75fc07908a15a65d1bd69a9f78309b745997d251eb8697c350e8f3e3f4446"
+  }
 }

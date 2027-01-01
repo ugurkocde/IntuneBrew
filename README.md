@@ -20,7 +20,7 @@
     </a>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <p>
     <a href="#-supported-applications">
-      <img src="https://img.shields.io/badge/Apps_Available-1029-2ea44f?style=flat" alt="TotalApps"/>
+      <img src="https://img.shields.io/badge/Apps_Available-1018-2ea44f?style=flat" alt="TotalApps"/>
     </a>
   </p>
 </div>
@@ -910,7 +910,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/chime.png' width='32' height='32'> Chime | 2.2.5 |
 | <img src='Logos/chipmunk_log_analyzer__viewer.png' width='32' height='32'> Chipmunk Log Analyzer & Viewer | 4.3.0 |
 | <img src='Logos/choosy.png' width='32' height='32'> Choosy | 2.5.2 |
-| <img src='Logos/chrome_remote_desktop.png' width='32' height='32'> Chrome Remote Desktop | 160.0.8195.14 |
 | <img src='Logos/cisco_jabber.png' width='32' height='32'> Cisco Jabber | 20260917083054 |
 | <img src='Logos/citrix_workspace.png' width='32' height='32'> Citrix Workspace | 26.11.0.27 |
 | <img src='Logos/clamxav.png' width='32' height='32'> ClamXAV | 3.12 |
@@ -1103,7 +1102,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/github_copilot.png' width='32' height='32'> GitHub Copilot | 1.8.0 |
 | ❌ GitHub Copilot CLI | 1.0.129 |
 | <img src='Logos/github_copilot_for_xcode.png' width='32' height='32'> GitHub Copilot for Xcode | 0.52.0 |
-| <img src='Logos/github_desktop.png' width='32' height='32'> GitHub Desktop | 4.0.1-53be01da |
 | <img src='Logos/gitify.png' width='32' height='32'> Gitify | 8.4.0 |
 | <img src='Logos/gitkraken.png' width='32' height='32'> GitKraken | 12.8.0 |
 | <img src='Logos/glean_desktop.png' width='32' height='32'> Glean Desktop | 1.2026.32221 |
@@ -1115,7 +1113,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/goodsync.png' width='32' height='32'> GoodSync | 12.11.11 |
 | <img src='Logos/google_antigravity.png' width='32' height='32'> Google Antigravity | 2.43.1 |
 | <img src='Logos/google_chrome.png' width='32' height='32'> Google Chrome | 159.0.8154.113 |
-| <img src='Logos/google_drive.png' width='32' height='32'> Google Drive | 135.0.1 |
 | <img src='Logos/goose.png' width='32' height='32'> Goose | 1.64.0 |
 | <img src='Logos/grammarly_desktop.png' width='32' height='32'> Grammarly Desktop | 1.219.1 |
 | <img src='Logos/grandperspective.png' width='32' height='32'> GrandPerspective | 3.8.3 |
@@ -1225,7 +1222,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/local.png' width='32' height='32'> Local | 10.2.0 |
 | <img src='Logos/localsend.png' width='32' height='32'> LocalSend | 1.19.1 |
 | <img src='Logos/locationsimulator.png' width='32' height='32'> LocationSimulator | 0.2.2 |
-| <img src='Logos/logitech_g_hub.png' width='32' height='32'> Logitech G HUB | 2026.8.1032159 |
 | <img src='Logos/logitech_options.png' width='32' height='32'> Logitech Options+ | 3.0.1033034 |
 | <img src='Logos/logseq.png' width='32' height='32'> Logseq | 2.0.4 |
 | <img src='Logos/lookaway.png' width='32' height='32'> LookAway | 2.5.3 |
@@ -1256,7 +1252,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/magicquit.png' width='32' height='32'> MagicQuit | 1.4 |
 | <img src='Logos/magnific_desktop.png' width='32' height='32'> Magnific Desktop | 2.0.10 |
 | <img src='Logos/mailspring.png' width='32' height='32'> Mailspring | 2.0.3 |
-| <img src='Logos/malwarebytes_for_mac.png' width='32' height='32'> Malwarebytes for Mac | 5.31.1.4442 |
 | <img src='Logos/mamp.png' width='32' height='32'> MAMP | 7.6 |
 | <img src='Logos/marginnote.png' width='32' height='32'> MarginNote | 5.0.5 |
 | <img src='Logos/markdown_preview.png' width='32' height='32'> Markdown Preview | 0.0.80 |
@@ -1296,7 +1291,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/middle.png' width='32' height='32'> Middle | 1.16 |
 | <img src='Logos/middleclick.png' width='32' height='32'> MiddleClick | 3.3.1 |
 | <img src='Logos/milanote.png' width='32' height='32'> Milanote | 3.18.163 |
-| <img src='Logos/mimecast_for_mac.png' width='32' height='32'> Mimecast for Mac | 2.11 |
 | <img src='Logos/mimestream.png' width='32' height='32'> Mimestream | 1.10.8 |
 | <img src='Logos/mindmac.png' width='32' height='32'> MindMac | 1.9.28 |
 | <img src='Logos/mindmanager.png' width='32' height='32'> Mindmanager | 26.0.111 |
@@ -1308,7 +1302,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/mission_control_plus.png' width='32' height='32'> Mission Control Plus | 1.33 |
 | <img src='Logos/missive.png' width='32' height='32'> Missive | 11.41.0 |
 | <img src='Logos/mist.png' width='32' height='32'> Mist | 0.40 |
-| <img src='Logos/mitmproxy.png' width='32' height='32'> mitmproxy | 12.3.2 |
 | <img src='Logos/mixxx.png' width='32' height='32'> Mixxx | 2.6.1 |
 | <img src='Logos/mobirise.png' width='32' height='32'> Mobirise | 6.3.0 |
 | <img src='Logos/mockoon.png' width='32' height='32'> Mockoon | 9.12.0 |
@@ -1446,7 +1439,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/piphero.png' width='32' height='32'> PiPHero | 1.2.0 |
 | <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.160.0-stable.1 |
 | <img src='Logos/pixelsnap.png' width='32' height='32'> PixelSnap | 2.6.5 |
-| <img src='Logos/plex_media_server.png' width='32' height='32'> Plex Media Server | 1.43.6.11212 |
 | <img src='Logos/plexamp.png' width='32' height='32'> Plexamp | 5.0.2 |
 | <img src='Logos/plezy.png' width='32' height='32'> Plezy | 2.26.0 |
 | <img src='Logos/podman_desktop.png' width='32' height='32'> Podman Desktop | 1.31.0 |
@@ -1454,7 +1446,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/popchar_x.png' width='32' height='32'> PopChar X | 11.0 |
 | <img src='Logos/popclip.png' width='32' height='32'> PopClip | 2026.11 |
 | <img src='Logos/popsql.png' width='32' height='32'> PopSQL | 1.0.135 |
-| <img src='Logos/positron.png' width='32' height='32'> Positron | 2026.12.0-353 |
 | <img src='Logos/postico.png' width='32' height='32'> Postico | 2.3.6 |
 | <img src='Logos/postman.png' width='32' height='32'> Postman | 12.42.3 |
 | <img src='Logos/powerphotos.png' width='32' height='32'> PowerPhotos | 3.6 |
@@ -1618,7 +1609,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/staruml.png' width='32' height='32'> StarUML | 6.3.4 |
 | <img src='Logos/stats.png' width='32' height='32'> Stats | 3.1.6 |
 | <img src='Logos/steermouse.png' width='32' height='32'> SteerMouse | 5.8.3(0A13) |
-| <img src='Logos/stellarium.png' width='32' height='32'> Stellarium | 26.4 |
 | <img src='Logos/stillcolor.png' width='32' height='32'> Stillcolor | 1.1 |
 | <img src='Logos/streamlabs_desktop.png' width='32' height='32'> Streamlabs Desktop | 1.21.6 |
 | <img src='Logos/stremio.png' width='32' height='32'> Stremio | 5.1.26 |
@@ -1698,7 +1688,6 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/tunnelblick.png' width='32' height='32'> Tunnelblick | 10.0.3 (build 6610) |
 | <img src='Logos/tuple.png' width='32' height='32'> Tuple | 4.0.11 |
 | <img src='Logos/tuta_mail.png' width='32' height='32'> Tuta Mail | 377.261215.0 |
-| <img src='Logos/twingate.png' width='32' height='32'> Twingate | 2026.357.33217 |
 | <img src='Logos/typeface.png' width='32' height='32'> Typeface | 4.6.0 |
 | <img src='Logos/typinator.png' width='32' height='32'> Typinator | 10.4 |
 | <img src='Logos/typora.png' width='32' height='32'> Typora | 1.14.18 |

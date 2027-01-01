@@ -12,5 +12,14 @@
   "sha": "bbd875b2e8390c334a68fe29b3a5f2fd6e70a7977e1899799f3d224e4930de37",
   "category": "Productivity",
   "publisher": "DEVONtechnologies",
-  "homebrew_cask": "devonthink"
+  "homebrew_cask": "devonthink",
+  "bundleIdEvidence": {
+    "appName": "DEVONthink.app",
+    "installPath": "/Applications/DEVONthink.app",
+    "bundleId": "com.devon-technologies.think",
+    "appVersion": "4.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bbd875b2e8390c334a68fe29b3a5f2fd6e70a7977e1899799f3d224e4930de37/devonthink_4.5.pkg",
+    "artifactSha256": "bbd875b2e8390c334a68fe29b3a5f2fd6e70a7977e1899799f3d224e4930de37"
+  }
 }

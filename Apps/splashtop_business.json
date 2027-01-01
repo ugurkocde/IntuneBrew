@@ -14,5 +14,14 @@
   "changelog": "https://support-splashtopbusiness.splashtop.com/hc/en-us/sections/11960106075419-Release-announcements-Business-app",
   "category": "Utilities",
   "publisher": "Splashtop, Inc.",
-  "previous_version": "3.8.6.0"
+  "previous_version": "3.8.6.0",
+  "bundleIdEvidence": {
+    "appName": "Splashtop Business.app",
+    "installPath": "/Applications/Splashtop Business.app",
+    "bundleId": "com.splashtop.stb.macosx",
+    "appVersion": "3.8.6.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fdf384c4fd0ce9b24a871c48ba51cffb81f191adf0f88dc27236e794fa887130/splashtop_business_3.8.6.0.pkg",
+    "artifactSha256": "fdf384c4fd0ce9b24a871c48ba51cffb81f191adf0f88dc27236e794fa887130"
+  }
 }

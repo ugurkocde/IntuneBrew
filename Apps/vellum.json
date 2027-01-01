@@ -13,5 +13,14 @@
   "publisher": "Vellum",
   "previous_version": "4.2.3",
   "homebrew_cask": "vellum",
-  "vendor_sha256": "f9c51c111f4933ff08fed8e72480753ae81a66eeec36d3c6f23a3fcb0ea3b85d"
+  "vendor_sha256": "f9c51c111f4933ff08fed8e72480753ae81a66eeec36d3c6f23a3fcb0ea3b85d",
+  "bundleIdEvidence": {
+    "appName": "Vellum.app",
+    "installPath": "/Applications/Vellum.app",
+    "bundleId": "co.180g.Vellum",
+    "appVersion": "4.2.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bdf7fada884855cf742c5ece8d1bbd5fc33b1a7e9e221885f45976d0cd956c68/vellum_4.2.3.pkg",
+    "artifactSha256": "bdf7fada884855cf742c5ece8d1bbd5fc33b1a7e9e221885f45976d0cd956c68"
+  }
 }

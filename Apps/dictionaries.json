@@ -13,5 +13,14 @@
   "publisher": "Dictionaries.io",
   "previous_version": "3.1",
   "homebrew_cask": "dictionaries",
-  "vendor_sha256": "194a5eb8347f8c19f427c9d3212a75fae7d81db4eb238ffea34b60e3f9a0d57b"
+  "vendor_sha256": "194a5eb8347f8c19f427c9d3212a75fae7d81db4eb238ffea34b60e3f9a0d57b",
+  "bundleIdEvidence": {
+    "appName": "Dictionaries.app",
+    "installPath": "/Applications/Dictionaries.app",
+    "bundleId": "io.dictionaries.Dictionaries",
+    "appVersion": "3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/375ce2a6b501338626711f6971e4934e9866b355480405f5bbbd3aabe5e0c423/dictionaries_3.1.pkg",
+    "artifactSha256": "375ce2a6b501338626711f6971e4934e9866b355480405f5bbbd3aabe5e0c423"
+  }
 }

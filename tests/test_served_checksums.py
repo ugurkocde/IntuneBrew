@@ -141,6 +141,8 @@ class ServedChecksumTests(unittest.TestCase):
             appcleaner appgate-sdp-client clickshare crossover devtoys elan etrecheckpro istat-menus
             jump-desktop mailmate oversight paintbrush parallels-client philips-hue-sync plex plex-htpc
             plistedit-pro private-internet-access sublime-merge sublime-text syncmate tabula
+            chrome-remote-desktop-host github google-drive logitech-g-hub malwarebytes mimecast
+            mitmproxy plex-media-server positron stellarium twingate
             vpn-tracker-365 wezterm
         """.split())
         self.assertEqual(set(c.WITHDRAWN_CASKS), expected)

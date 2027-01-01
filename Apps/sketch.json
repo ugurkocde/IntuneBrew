@@ -13,5 +13,14 @@
   "previous_version": "2026.4.2",
   "category": "Design",
   "publisher": "Bohemian Coding",
-  "homebrew_cask": "sketch"
+  "homebrew_cask": "sketch",
+  "bundleIdEvidence": {
+    "appName": "Sketch.app",
+    "installPath": "/Applications/Sketch.app",
+    "bundleId": "com.bohemiancoding.sketch3",
+    "appVersion": "2026.4.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/86d487c418aae80e561a1197e1e4550a8f0370f560090fe17276eee47a916f92/sketch_2026.4.2.pkg",
+    "artifactSha256": "86d487c418aae80e561a1197e1e4550a8f0370f560090fe17276eee47a916f92"
+  }
 }

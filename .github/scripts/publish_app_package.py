@@ -22,6 +22,13 @@ PACKAGE_INSPECTOR = 'pkgutil-v1'
 # Reviewed main apps. Keep the keys in sync with update-bundle-ids.js.
 EXPECTED_IDS = {
     'acronis_true_image': 'com.acronis.CyberProtectHomeOffice',
+    'adobe_acrobat_pro_dc': 'com.adobe.Acrobat.Pro',
+    'amazon_workspaces': 'com.amazon.workspaces',
+    'aws_client_vpn': 'com.amazonaws.acvc.osx',
+    'crashplan': 'com.crashplan.desktop',
+    'fontagent': 'com.insidersoftware.v9.fontagent',
+    'freefilesync': 'org.freefilesync.FreeFileSync',
+    'nota_gyazo_gif': 'com.gyazo.mac',
     'adobe_acrobat_reader': 'com.adobe.Reader',
     'castr': 'com.todesktop.210610elr9v3cm6',
     'copilot_for_xcode': 'com.intii.CopilotForXcode',

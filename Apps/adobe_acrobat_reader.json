@@ -24,5 +24,14 @@
   },
   "category": "Productivity",
   "publisher": "Adobe Inc.",
-  "previous_version": "26.003.22210"
+  "previous_version": "26.003.22210",
+  "bundleIdEvidence": {
+    "appName": "Adobe Acrobat Reader.app",
+    "installPath": "/Applications/Adobe Acrobat Reader.app",
+    "bundleId": "com.adobe.Reader",
+    "appVersion": "26.003.22210",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/1352aede2feaff24449ba6aa337aecfafb2a7d2cd928092e0076b592b2cbdfdf/adobe_acrobat_reader_26.003.22210.pkg",
+    "artifactSha256": "1352aede2feaff24449ba6aa337aecfafb2a7d2cd928092e0076b592b2cbdfdf"
+  }
 }

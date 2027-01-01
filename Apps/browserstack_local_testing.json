@@ -12,5 +12,14 @@
   "category": "Developer Tools",
   "publisher": "BrowserStack",
   "previous_version": "3.7.8",
-  "homebrew_cask": "browserstacklocal"
+  "homebrew_cask": "browserstacklocal",
+  "bundleIdEvidence": {
+    "appName": "BrowserStackLocal.app",
+    "installPath": "/Applications/BrowserStackLocal.app",
+    "bundleId": "com.browserstack.local",
+    "appVersion": "3.7.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e74420877a52f583fb1f5ca9fe7fefa94b0f9cfd25872b29b056fc47ea6cdde3/browserstack_local_testing_3.7.8.pkg",
+    "artifactSha256": "e74420877a52f583fb1f5ca9fe7fefa94b0f9cfd25872b29b056fc47ea6cdde3"
+  }
 }

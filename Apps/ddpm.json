@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Dell Technologies",
   "previous_version": "2.3.0.2005",
-  "vendor_sha256": "11c14dd235ba6ab4a20dd52dc6ed4ac2b9576b53e28fdd716d4a0f372bbd5dc0"
+  "vendor_sha256": "11c14dd235ba6ab4a20dd52dc6ed4ac2b9576b53e28fdd716d4a0f372bbd5dc0",
+  "bundleIdEvidence": {
+    "appName": "DDPM.app",
+    "installPath": "/Applications/DDPM/DDPM.app",
+    "bundleId": "Qisda.DDPM",
+    "appVersion": "2.3.0.2005",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b25798aa7fc6d47e0793aa839b67ba31f87e38a53cc259f909962e7b981518a2/ddpm_2.3.0.2005.pkg",
+    "artifactSha256": "b25798aa7fc6d47e0793aa839b67ba31f87e38a53cc259f909962e7b981518a2"
+  }
 }

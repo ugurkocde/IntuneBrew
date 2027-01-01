@@ -13,5 +13,14 @@
   "sha": "96ae34f50e1847f011afe51066f97cc41fe371331304755c2e849eba290b4349",
   "category": "Communication",
   "publisher": "Alibaba Group",
-  "previous_version": "9.0.18"
+  "previous_version": "9.0.18",
+  "bundleIdEvidence": {
+    "appName": "DingTalk.app",
+    "installPath": "/Applications/DingTalk.app",
+    "bundleId": "com.alibaba.DingTalkMac",
+    "appVersion": "9.0.18",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/96ae34f50e1847f011afe51066f97cc41fe371331304755c2e849eba290b4349/dingtalk_9.0.18.pkg",
+    "artifactSha256": "96ae34f50e1847f011afe51066f97cc41fe371331304755c2e849eba290b4349"
+  }
 }

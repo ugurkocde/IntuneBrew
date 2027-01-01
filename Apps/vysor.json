@@ -13,5 +13,14 @@
   "publisher": "Koushik Dutta",
   "previous_version": "6.0.23",
   "homebrew_cask": "vysor",
-  "vendor_sha256": "7c67d94b9f2b22886a733d6763e12e730106f409062161e05455caead9898746"
+  "vendor_sha256": "7c67d94b9f2b22886a733d6763e12e730106f409062161e05455caead9898746",
+  "bundleIdEvidence": {
+    "appName": "Vysor.app",
+    "installPath": "/Applications/Vysor.app",
+    "bundleId": "com.electron.vysor",
+    "appVersion": "6.0.23",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47/vysor_6.0.23.pkg",
+    "artifactSha256": "8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47"
+  }
 }

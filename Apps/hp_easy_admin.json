@@ -13,5 +13,14 @@
   "previous_version": "2.17.1",
   "category": "Utilities",
   "publisher": "HP Inc.",
-  "homebrew_cask": "hp-easy-admin"
+  "homebrew_cask": "hp-easy-admin",
+  "bundleIdEvidence": {
+    "appName": "HP Easy Admin.app",
+    "installPath": "/Applications/HP Easy Admin.app",
+    "bundleId": "com.hp.hp-easy-admin",
+    "appVersion": "2.17.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f609bb5782a0ecf940e2ec6071782ab6bf38d3c924147ad395e010ab6182cf0e/hp_easy_admin_2.17.1.pkg",
+    "artifactSha256": "f609bb5782a0ecf940e2ec6071782ab6bf38d3c924147ad395e010ab6182cf0e"
+  }
 }

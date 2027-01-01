@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Superlist",
   "homebrew_cask": "superlist",
-  "vendor_sha256": "d8fc9302eaae7b65fc1bb8fc4a9f4dcb0baad94b979f45c2267ab82936003fc2"
+  "vendor_sha256": "d8fc9302eaae7b65fc1bb8fc4a9f4dcb0baad94b979f45c2267ab82936003fc2",
+  "bundleIdEvidence": {
+    "appName": "Superlist.app",
+    "installPath": "/Applications/Superlist.app",
+    "bundleId": "com.superlist.superlist",
+    "appVersion": "1.60.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2112f0f219a2dc5c6bb2802016870ad25911e8e5175108a44e3eaae48d1f787a/superlist_1.60.0.pkg",
+    "artifactSha256": "2112f0f219a2dc5c6bb2802016870ad25911e8e5175108a44e3eaae48d1f787a"
+  }
 }

@@ -27,6 +27,13 @@ const TEMP_DIR = path.join(__dirname, '../temp');
 // These app keys belong to EXPECTED_IDS in publish_app_package.py.
 const REVIEWED_PKG_APPS = new Set([
   'acronis_true_image',
+  'adobe_acrobat_pro_dc',
+  'amazon_workspaces',
+  'aws_client_vpn',
+  'crashplan',
+  'fontagent',
+  'freefilesync',
+  'nota_gyazo_gif',
   'adobe_acrobat_reader',
   'battery',
   'stillcolor',

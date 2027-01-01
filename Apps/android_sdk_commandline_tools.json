@@ -14,5 +14,12 @@
   "sha": "719fe070129404250f208d317a48bd5f1b311d08415b81f4eb6496935a0bd9c0",
   "homebrew_cask": "android-commandlinetools",
   "packageIdentifier": "com.google.android.commandlinetools",
-  "vendor_sha256": "ad8b5eb52d4c3138caa7cc23533d6ac2fb2768276c4c2ccf903965e89a39bb9a"
+  "vendor_sha256": "ad8b5eb52d4c3138caa7cc23533d6ac2fb2768276c4c2ccf903965e89a39bb9a",
+  "bundleIdEvidence": {
+    "packageIdentifier": "com.google.android.commandlinetools",
+    "bundleId": "com.google.android.commandlinetools",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/719fe070129404250f208d317a48bd5f1b311d08415b81f4eb6496935a0bd9c0/android_sdk_commandline_tools_17093898.pkg",
+    "artifactSha256": "719fe070129404250f208d317a48bd5f1b311d08415b81f4eb6496935a0bd9c0"
+  }
 }

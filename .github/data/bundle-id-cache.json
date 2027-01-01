@@ -222,10 +222,14 @@
       "name": "Amazon Q"
     },
     "amazon_workspaces": {
-      "last_checked": "2026-07-29T17:06:28.991Z",
-      "bundle_id": "com.amazon.workspaces.updater",
+      "last_checked": "2027-01-01T01:12:00.790Z",
+      "bundle_id": "com.amazon.workspaces",
+      "previous_bundle_id": "com.amazon.workspaces.updater",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Amazon Workspaces"
     },
     "android_studio": {

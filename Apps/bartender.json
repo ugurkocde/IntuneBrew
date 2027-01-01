@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Bartender Team",
   "homebrew_cask": "bartender",
-  "vendor_sha256": "e71e44ddc419a442096fa4206bef70cd91069c19ccd98f89ed81eb45d7ea15e7"
+  "vendor_sha256": "e71e44ddc419a442096fa4206bef70cd91069c19ccd98f89ed81eb45d7ea15e7",
+  "bundleIdEvidence": {
+    "appName": "Bartender 7.app",
+    "installPath": "/Applications/Bartender 7.app",
+    "bundleId": "com.surteesstudios.Bartender",
+    "appVersion": "7.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9f5ca52eae3dcf5bef2b54a2c45eef06bc399e9fefd571f6d287b834e05744ef/bartender_7.3.0.pkg",
+    "artifactSha256": "9f5ca52eae3dcf5bef2b54a2c45eef06bc399e9fefd571f6d287b834e05744ef"
+  }
 }

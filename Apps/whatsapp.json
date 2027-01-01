@@ -14,5 +14,14 @@
   "category": "Communication",
   "publisher": "WhatsApp LLC",
   "homebrew_cask": "whatsapp",
-  "vendor_sha256": "d2d84d471009d766f9328c9bea77af9822a93240f74c9d721afc400a088c1f25"
+  "vendor_sha256": "d2d84d471009d766f9328c9bea77af9822a93240f74c9d721afc400a088c1f25",
+  "bundleIdEvidence": {
+    "appName": "WhatsApp.app",
+    "installPath": "/Applications/WhatsApp.app",
+    "bundleId": "net.whatsapp.WhatsApp",
+    "appVersion": "27.1.19",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ff56b8cac2d8ffd1f4bc5cf72e7300523c263502b9d3a8fb69dd5025b75649b0/whatsapp_27.1.19.pkg",
+    "artifactSha256": "ff56b8cac2d8ffd1f4bc5cf72e7300523c263502b9d3a8fb69dd5025b75649b0"
+  }
 }

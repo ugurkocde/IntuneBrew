@@ -13,5 +13,14 @@
   "publisher": "Fadel",
   "previous_version": "1.33",
   "homebrew_cask": "mission-control-plus",
-  "vendor_sha256": "368f4327a853f5d8e209a5de8f9f473c3688ea681e75e41d7d68cb4f73c133a6"
+  "vendor_sha256": "368f4327a853f5d8e209a5de8f9f473c3688ea681e75e41d7d68cb4f73c133a6",
+  "bundleIdEvidence": {
+    "appName": "Mission Control Plus.app",
+    "installPath": "/Applications/Mission Control Plus.app",
+    "bundleId": "io.fadel.MissionControlPlus",
+    "appVersion": "1.33",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f5090064795fc16e53d89adc52dd6a89f6801edf8c518b1001f1968543e007aa/mission_control_plus_1.33.pkg",
+    "artifactSha256": "f5090064795fc16e53d89adc52dd6a89f6801edf8c518b1001f1968543e007aa"
+  }
 }

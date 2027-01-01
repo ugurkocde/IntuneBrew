@@ -14,5 +14,14 @@
   "changelog": "https://www.tableau.com/support/releases/desktop",
   "category": "Productivity",
   "publisher": "Tableau Software, LLC",
-  "previous_version": "2026.3.3"
+  "previous_version": "2026.3.3",
+  "bundleIdEvidence": {
+    "appName": "Tableau Desktop (Apple silicon) 2026.3.app",
+    "installPath": "/Applications/Tableau Desktop (Apple silicon) 2026.3.app",
+    "bundleId": "com.tableausoftware.tableaudesktop",
+    "appVersion": "2026.3.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ad25cccf5d29ec84458f19e6f089d742efbaaec82c1cd96803c71b4067430962/tableau_desktop_2026.3.3.pkg",
+    "artifactSha256": "ad25cccf5d29ec84458f19e6f089d742efbaaec82c1cd96803c71b4067430962"
+  }
 }

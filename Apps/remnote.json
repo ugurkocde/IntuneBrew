@@ -13,5 +13,14 @@
   "publisher": "RemNote",
   "previous_version": "1.30.29",
   "homebrew_cask": "remnote",
-  "vendor_sha256": "de638e8bd242a86f6b9dd5eb668d216b42310c2e8e6ab557b8a4180fe6d78f5d"
+  "vendor_sha256": "de638e8bd242a86f6b9dd5eb668d216b42310c2e8e6ab557b8a4180fe6d78f5d",
+  "bundleIdEvidence": {
+    "appName": "RemNote.app",
+    "installPath": "/Applications/RemNote.app",
+    "bundleId": "io.remnote",
+    "appVersion": "1.30.29",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/618c2fa5f7ab97baf0b306758a065bf60d2faee0a90ade151bd128c88c895282/remnote_1.30.29.pkg",
+    "artifactSha256": "618c2fa5f7ab97baf0b306758a065bf60d2faee0a90ade151bd128c88c895282"
+  }
 }

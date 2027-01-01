@@ -14,5 +14,14 @@
   "publisher": "OpenAI",
   "previous_version": "26.1218.102019",
   "type": "app",
-  "vendor_sha256": "83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd"
+  "vendor_sha256": "83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd",
+  "bundleIdEvidence": {
+    "appName": "ChatGPT.app",
+    "installPath": "/Applications/ChatGPT.app",
+    "bundleId": "com.openai.codex",
+    "appVersion": "26.1218.102019",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c233511a0bd8b97013b5431b4d2a8b63587c85fb9b8b6a6edd5ca27c64615764/chatgpt_26.1218.102019.pkg",
+    "artifactSha256": "c233511a0bd8b97013b5431b4d2a8b63587c85fb9b8b6a6edd5ca27c64615764"
+  }
 }

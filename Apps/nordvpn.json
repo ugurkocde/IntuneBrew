@@ -13,5 +13,14 @@
   "sha": "8127339b1e98616fb1e0f0d75de60338282966a449dcc687526df598b9d72c3f",
   "category": "Security",
   "publisher": "NordVPN S.A.",
-  "previous_version": "10.18.1"
+  "previous_version": "10.18.1",
+  "bundleIdEvidence": {
+    "appName": "NordVPN.app",
+    "installPath": "/Applications/NordVPN.app",
+    "bundleId": "com.nordvpn.macos",
+    "appVersion": "10.18.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8127339b1e98616fb1e0f0d75de60338282966a449dcc687526df598b9d72c3f/nordvpn_10.18.1.pkg",
+    "artifactSha256": "8127339b1e98616fb1e0f0d75de60338282966a449dcc687526df598b9d72c3f"
+  }
 }

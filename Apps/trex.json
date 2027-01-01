@@ -13,5 +13,14 @@
   "publisher": "TRex",
   "previous_version": "2.1.0",
   "homebrew_cask": "trex",
-  "vendor_sha256": "436e756e0fe1803eba6d8825ba9dc449f2d27f229ff007ef19aadc8fa3e1df21"
+  "vendor_sha256": "436e756e0fe1803eba6d8825ba9dc449f2d27f229ff007ef19aadc8fa3e1df21",
+  "bundleIdEvidence": {
+    "appName": "TRex.app",
+    "installPath": "/Applications/TRex.app",
+    "bundleId": "com.ameba.TRex",
+    "appVersion": "2.1.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/badee9fe9d0fc8bfd48a53d65522b695e751b8eeac611df4860b0262e157d83c/trex_2.1.0.pkg",
+    "artifactSha256": "badee9fe9d0fc8bfd48a53d65522b695e751b8eeac611df4860b0262e157d83c"
+  }
 }

@@ -12,5 +12,14 @@
   "sha": "3285177aa6bb628d192d2c617e30d001957293675290cef7d3b30bf2ed1010cd",
   "category": "Media",
   "publisher": "HairerSoft",
-  "homebrew_cask": "amadeus-pro"
+  "homebrew_cask": "amadeus-pro",
+  "bundleIdEvidence": {
+    "appName": "Amadeus Pro 3.app",
+    "installPath": "/Applications/Amadeus Pro 3.app",
+    "bundleId": "com.HairerSoft.AmadeusPro3",
+    "appVersion": "3.0.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/3285177aa6bb628d192d2c617e30d001957293675290cef7d3b30bf2ed1010cd/amadeus_pro_3.0.5.pkg",
+    "artifactSha256": "3285177aa6bb628d192d2c617e30d001957293675290cef7d3b30bf2ed1010cd"
+  }
 }

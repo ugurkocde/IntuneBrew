@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Riley Testut",
   "homebrew_cask": "altserver",
-  "vendor_sha256": "545b2c972f1b6c4a38dc75975b9851bab8989b3d8ccf7dee8665ebdc13fe3ae4"
+  "vendor_sha256": "545b2c972f1b6c4a38dc75975b9851bab8989b3d8ccf7dee8665ebdc13fe3ae4",
+  "bundleIdEvidence": {
+    "appName": "AltServer.app",
+    "installPath": "/Applications/AltServer.app",
+    "bundleId": "com.rileytestut.AltServer",
+    "appVersion": "1.8.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/62643530e4c314a57b9f04b11e0d1f8a2b427e0dc3e476a6fc07fc29c327b32b/altserver_1.8.8.pkg",
+    "artifactSha256": "62643530e4c314a57b9f04b11e0d1f8a2b427e0dc3e476a6fc07fc29c327b32b"
+  }
 }

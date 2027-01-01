@@ -12,5 +12,14 @@
   "category": "Other",
   "publisher": "Zwift, Inc.",
   "sha": "c68f79437bf23177f0b626944a64d5d9fcc0fafe267649fafc5eed12678314bb",
-  "previous_version": "1.3.0"
+  "previous_version": "1.3.0",
+  "bundleIdEvidence": {
+    "appName": "Zwift.app",
+    "installPath": "/Applications/Zwift.app",
+    "bundleId": "com.zwift.ZwiftLauncher",
+    "appVersion": "1.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c68f79437bf23177f0b626944a64d5d9fcc0fafe267649fafc5eed12678314bb/zwift_1.3.0.pkg",
+    "artifactSha256": "c68f79437bf23177f0b626944a64d5d9fcc0fafe267649fafc5eed12678314bb"
+  }
 }

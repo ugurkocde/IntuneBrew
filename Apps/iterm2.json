@@ -14,5 +14,14 @@
   "category": "Developer Tools",
   "publisher": "The iTerm2 Project",
   "homebrew_cask": "iterm2",
-  "vendor_sha256": "78cb4c07841388b04b4d632554c7bed4e6d94f1b1864fc85e1e21ec6e39cee58"
+  "vendor_sha256": "78cb4c07841388b04b4d632554c7bed4e6d94f1b1864fc85e1e21ec6e39cee58",
+  "bundleIdEvidence": {
+    "appName": "iTerm.app",
+    "installPath": "/Applications/iTerm.app",
+    "bundleId": "com.googlecode.iterm2",
+    "appVersion": "3.7.11",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c4a6feada2243f8b38afe62bd757ce1c300b3da1c2e3b4703e3fbdd5a5a5fff7/iterm2_3.7.11.pkg",
+    "artifactSha256": "c4a6feada2243f8b38afe62bd757ce1c300b3da1c2e3b4703e3fbdd5a5a5fff7"
+  }
 }

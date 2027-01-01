@@ -13,5 +13,14 @@
   "publisher": "Fireball Studio",
   "previous_version": "2.2.1",
   "type": "app",
-  "vendor_sha256": "b2dc79dcf4068ccd65cf09dbb7e7fd900a71625ae029774ef47c2145428d222e"
+  "vendor_sha256": "b2dc79dcf4068ccd65cf09dbb7e7fd900a71625ae029774ef47c2145428d222e",
+  "bundleIdEvidence": {
+    "appName": "One Switch.app",
+    "installPath": "/Applications/One Switch.app",
+    "bundleId": "studio.fireball.OneSwitch",
+    "appVersion": "2.2.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d2810964db19017f0a357c60cd3c3eb952f66060c2c7e1ab7bbca95be555b44b/one_switch_2.2.1.pkg",
+    "artifactSha256": "d2810964db19017f0a357c60cd3c3eb952f66060c2c7e1ab7bbca95be555b44b"
+  }
 }

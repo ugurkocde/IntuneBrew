@@ -13,5 +13,14 @@
   "publisher": "Altair Labs",
   "previous_version": "8.5.15",
   "homebrew_cask": "altair-graphql-client",
-  "vendor_sha256": "36d1cd353d42377cb02fbc20da02b23815320f8db3a93760a22cd5a7036f2c91"
+  "vendor_sha256": "36d1cd353d42377cb02fbc20da02b23815320f8db3a93760a22cd5a7036f2c91",
+  "bundleIdEvidence": {
+    "appName": "Altair GraphQL Client.app",
+    "installPath": "/Applications/Altair GraphQL Client.app",
+    "bundleId": "com.xkoji.altair",
+    "appVersion": "8.5.15",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2ce9d17ac304d9e9737ef3da1a9c6b3620778eb485845de69b6fefdee5f4a3ac/altair_graphql_client_8.5.15.pkg",
+    "artifactSha256": "2ce9d17ac304d9e9737ef3da1a9c6b3620778eb485845de69b6fefdee5f4a3ac"
+  }
 }

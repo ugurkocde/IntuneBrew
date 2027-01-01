@@ -12,5 +12,14 @@
   "sha": "c1e84f8d859e4b669d895f88b18b534e7094560649e6eb879d9f2c567ce91485",
   "category": "Design",
   "publisher": "RightFont, Inc.",
-  "homebrew_cask": "rightfont"
+  "homebrew_cask": "rightfont",
+  "bundleIdEvidence": {
+    "appName": "RightFont.app",
+    "installPath": "/Applications/RightFont.app",
+    "bundleId": "com.rightfontapp.RightFont5",
+    "appVersion": "2026.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c1e84f8d859e4b669d895f88b18b534e7094560649e6eb879d9f2c567ce91485/rightfont_2026.3.pkg",
+    "artifactSha256": "c1e84f8d859e4b669d895f88b18b534e7094560649e6eb879d9f2c567ce91485"
+  }
 }

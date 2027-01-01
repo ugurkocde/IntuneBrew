@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "coconut-flavour",
   "homebrew_cask": "coconutbattery",
-  "vendor_sha256": "557c39958f225076380d84df2a164985733ae0f6733be78ab3f9ae3cdfd7f831"
+  "vendor_sha256": "557c39958f225076380d84df2a164985733ae0f6733be78ab3f9ae3cdfd7f831",
+  "bundleIdEvidence": {
+    "appName": "coconutBattery.app",
+    "installPath": "/Applications/coconutBattery.app",
+    "bundleId": "com.coconut-flavour.coconutBattery",
+    "appVersion": "4.5.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb/coconutbattery_4.5.0.pkg",
+    "artifactSha256": "b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb"
+  }
 }

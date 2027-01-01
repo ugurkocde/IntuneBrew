@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Swift Shift",
   "homebrew_cask": "swift-shift",
-  "vendor_sha256": "b4e0216d4276e39e79a877639f668bdf48d3d4e6b5cd89fe67ffec52297ee2c5"
+  "vendor_sha256": "b4e0216d4276e39e79a877639f668bdf48d3d4e6b5cd89fe67ffec52297ee2c5",
+  "bundleIdEvidence": {
+    "appName": "Swift Shift.app",
+    "installPath": "/Applications/Swift Shift.app",
+    "bundleId": "com.pablopunk.Swift-Shift",
+    "appVersion": "1.6.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/6cfe7301632c240754175e4c0e4f9b2de5cd7a9adbff27e5c07330a0ec02aa18/swift_shift_1.6.2.pkg",
+    "artifactSha256": "6cfe7301632c240754175e4c0e4f9b2de5cd7a9adbff27e5c07330a0ec02aa18"
+  }
 }

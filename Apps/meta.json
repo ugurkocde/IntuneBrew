@@ -13,5 +13,14 @@
   "publisher": "NightBirdsEvolve",
   "previous_version": "2.7",
   "homebrew_cask": "meta",
-  "vendor_sha256": "e62e63bae026decf7d6dbf68b820bf0f1ecf17989572158af742de807577874e"
+  "vendor_sha256": "e62e63bae026decf7d6dbf68b820bf0f1ecf17989572158af742de807577874e",
+  "bundleIdEvidence": {
+    "appName": "Meta.app",
+    "installPath": "/Applications/Meta.app",
+    "bundleId": "com.nightbirdsevolve.Meta",
+    "appVersion": "2.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4d7c171e8bcd35a39dd02185444a67e0abbbc8a41b44fb86e4102b9988c18a82/meta_2.7.pkg",
+    "artifactSha256": "4d7c171e8bcd35a39dd02185444a67e0abbbc8a41b44fb86e4102b9988c18a82"
+  }
 }

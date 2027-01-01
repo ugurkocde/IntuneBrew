@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Blip",
   "homebrew_cask": "blip",
-  "vendor_sha256": "caa157be84a32d5bec1a43fecc70cf16e426ab082b63f39f7b3ac2d19ce6c1a4"
+  "vendor_sha256": "caa157be84a32d5bec1a43fecc70cf16e426ab082b63f39f7b3ac2d19ce6c1a4",
+  "bundleIdEvidence": {
+    "appName": "Blip.app",
+    "installPath": "/Applications/Blip.app",
+    "bundleId": "net.blip.macos",
+    "appVersion": "1.2.10",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/78d8ffebd936c4bd0bc7e24893b5b16cb5d01c07f065f5a36230407af6818412/blip_1.2.10.pkg",
+    "artifactSha256": "78d8ffebd936c4bd0bc7e24893b5b16cb5d01c07f065f5a36230407af6818412"
+  }
 }

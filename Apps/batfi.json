@@ -22,5 +22,14 @@
   },
   "category": "Utilities",
   "publisher": "Micropixels",
-  "homebrew_cask": "batfi"
+  "homebrew_cask": "batfi",
+  "bundleIdEvidence": {
+    "appName": "BatFi.app",
+    "installPath": "/Applications/BatFi.app",
+    "bundleId": "software.micropixels.BatFi",
+    "appVersion": "4.2.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/792d63eda0823c31d864ccb13f9bc4c3f4dac0fe46ecee629b71f03b0048779d/batfi_4.2.1.pkg",
+    "artifactSha256": "792d63eda0823c31d864ccb13f9bc4c3f4dac0fe46ecee629b71f03b0048779d"
+  }
 }

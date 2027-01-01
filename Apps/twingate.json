@@ -13,5 +13,7 @@
   "sha": "7d8837578ae8de57745ba0b7b6ac954b19c8de82d589487bcecdebfe2b66c28a",
   "category": "Security",
   "publisher": "Twingate, Inc.",
-  "previous_version": "2026.357.33217"
+  "previous_version": "2026.357.33217",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Hankinsoft Development, Ltd.",
   "homebrew_cask": "sqlpro-for-mysql",
-  "vendor_sha256": "82386f59ef9e41a84f4ed2d6336b9b86c2e120d06a3668031dfa6c10712d4b0e"
+  "vendor_sha256": "82386f59ef9e41a84f4ed2d6336b9b86c2e120d06a3668031dfa6c10712d4b0e",
+  "bundleIdEvidence": {
+    "appName": "SQLPro for MySQL.app",
+    "installPath": "/Applications/SQLPro for MySQL.app",
+    "bundleId": "com.hankinsoft.osx.mysql",
+    "appVersion": "2026.337",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/23ffcfdcd90a28a0ef40dc7471be56caf22496b6d05b082d80b73fd7a412220e/sqlpro_for_mysql_2026.337.pkg",
+    "artifactSha256": "23ffcfdcd90a28a0ef40dc7471be56caf22496b6d05b082d80b73fd7a412220e"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "MacPaw",
   "previous_version": "4.0.6",
   "homebrew_cask": "setapp",
-  "vendor_sha256": "90a9ce41eaeda4d835ea7fb81a4f517428a8468e2e13a0c1b097b58a68134e27"
+  "vendor_sha256": "90a9ce41eaeda4d835ea7fb81a4f517428a8468e2e13a0c1b097b58a68134e27",
+  "bundleIdEvidence": {
+    "appName": "Setapp.app",
+    "installPath": "/Applications/Setapp.app",
+    "bundleId": "com.setapp.DesktopClient",
+    "appVersion": "4.0.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e17938e25596c83d84e514f56eb04c5e7b0789adc678dcf6cb77652552fda9f6/setapp_4.0.6.pkg",
+    "artifactSha256": "e17938e25596c83d84e514f56eb04c5e7b0789adc678dcf6cb77652552fda9f6"
+  }
 }

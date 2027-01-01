@@ -13,5 +13,14 @@
   "publisher": "Apptorium",
   "previous_version": "2.3.1",
   "homebrew_cask": "workspaces",
-  "vendor_sha256": "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed"
+  "vendor_sha256": "f479d12775836d749e1fc5a38e019bff8019362940a0d322c346383e3fc519ed",
+  "bundleIdEvidence": {
+    "appName": "Workspaces.app",
+    "installPath": "/Applications/Workspaces.app",
+    "bundleId": "com.apptorium.Workspaces2-paddle",
+    "appVersion": "2.3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d04ef8599d103027e8ee290112484a5a6602847e52385404ea788ac092585983/workspaces_2.3.1.pkg",
+    "artifactSha256": "d04ef8599d103027e8ee290112484a5a6602847e52385404ea788ac092585983"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "Mactracker",
   "previous_version": "8.4",
   "homebrew_cask": "mactracker",
-  "vendor_sha256": "989615d7f1cb7eebc46d0a5457bf2b3afca0d0c34faedb6433ad3c12ed4e0c1b"
+  "vendor_sha256": "989615d7f1cb7eebc46d0a5457bf2b3afca0d0c34faedb6433ad3c12ed4e0c1b",
+  "bundleIdEvidence": {
+    "appName": "Mactracker.app",
+    "installPath": "/Applications/Mactracker.app",
+    "bundleId": "com.mactrackerapp.Mactracker",
+    "appVersion": "8.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/543d41347789c780ac359d0d8d3fa10c7e2c83f288516b1a77d1bbd50e331a76/mactracker_8.4.pkg",
+    "artifactSha256": "543d41347789c780ac359d0d8d3fa10c7e2c83f288516b1a77d1bbd50e331a76"
+  }
 }

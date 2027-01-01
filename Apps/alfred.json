@@ -24,5 +24,14 @@
   "category": "Productivity",
   "publisher": "Running with Crayons Ltd.",
   "homebrew_cask": "alfred",
-  "vendor_sha256": "30f5beb34481b57368efcd5b21a2efb3946d7cfbedf7a03fa4ce5361b100de07"
+  "vendor_sha256": "30f5beb34481b57368efcd5b21a2efb3946d7cfbedf7a03fa4ce5361b100de07",
+  "bundleIdEvidence": {
+    "appName": "Alfred 6.app",
+    "installPath": "/Applications/Alfred 6.app",
+    "bundleId": "com.runningwithcrayons.Alfred",
+    "appVersion": "6.0.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b3fabcbe77ef1f139e3c74a6c89bc85477475314cb57351ca81b2e5cf0979a05/alfred_6.0.6.pkg",
+    "artifactSha256": "b3fabcbe77ef1f139e3c74a6c89bc85477475314cb57351ca81b2e5cf0979a05"
+  }
 }

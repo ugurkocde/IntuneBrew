@@ -14,5 +14,14 @@
   "previous_version": "14.14",
   "homebrew_cask": "freefilesync",
   "packageIdentifier": "org.freefilesync.FreeFileSync",
-  "vendor_sha256": "8e080ed9b8572a36a454c4110ace1e7d8f70c1a4cf083038f27559637430574b"
+  "vendor_sha256": "8e080ed9b8572a36a454c4110ace1e7d8f70c1a4cf083038f27559637430574b",
+  "bundleIdEvidence": {
+    "appName": "FreeFileSync.app",
+    "installPath": "/Applications/FreeFileSync.app",
+    "bundleId": "org.freefilesync.FreeFileSync",
+    "appVersion": "14.14",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/264ab0390dbc9ecbab518fe8ffa6b7970904864f78485aca1e83c43dde716d5d/freefilesync_14.14.pkg",
+    "artifactSha256": "264ab0390dbc9ecbab518fe8ffa6b7970904864f78485aca1e83c43dde716d5d"
+  }
 }

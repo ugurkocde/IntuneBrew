@@ -12,5 +12,14 @@
   "category": "Productivity",
   "publisher": "Loom, Inc.",
   "previous_version": "2.0.88",
-  "type": "app"
+  "type": "app",
+  "bundleIdEvidence": {
+    "appName": "Loom.app",
+    "installPath": "/Applications/Loom.app",
+    "bundleId": "com.loom.desktop.native",
+    "appVersion": "2.0.88",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/e22fd20827147f9de3f95a50facf0dd77b2663dc8c608b41d5673d39ebde0fb9/loom_2.0.88.pkg",
+    "artifactSha256": "e22fd20827147f9de3f95a50facf0dd77b2663dc8c608b41d5673d39ebde0fb9"
+  }
 }

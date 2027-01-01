@@ -13,5 +13,14 @@
   "publisher": "MacPacker",
   "previous_version": "1.5.0",
   "homebrew_cask": "macpacker",
-  "vendor_sha256": "948d13c4cf927315754d0f9c0d75ce30480318780f23fa61a4dac0749980522b"
+  "vendor_sha256": "948d13c4cf927315754d0f9c0d75ce30480318780f23fa61a4dac0749980522b",
+  "bundleIdEvidence": {
+    "appName": "MacPacker.app",
+    "installPath": "/Applications/MacPacker.app",
+    "bundleId": "com.sarensx.MacPacker",
+    "appVersion": "1.5.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b2442ebca4aa8501abb584812460cbf61c8a654fbd2d1baae77af8fdaa94caab/macpacker_1.5.0.pkg",
+    "artifactSha256": "b2442ebca4aa8501abb584812460cbf61c8a654fbd2d1baae77af8fdaa94caab"
+  }
 }

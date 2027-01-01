@@ -24,5 +24,14 @@
   "category": "Productivity",
   "publisher": "Anthropic, Inc.",
   "homebrew_cask": "claude",
-  "vendor_sha256": "7df1e1d02a05d8170906b8cc479861b04e3c0a70118644b841f3d96f7281f3c7"
+  "vendor_sha256": "7df1e1d02a05d8170906b8cc479861b04e3c0a70118644b841f3d96f7281f3c7",
+  "bundleIdEvidence": {
+    "appName": "Claude.app",
+    "installPath": "/Applications/Claude.app",
+    "bundleId": "com.anthropic.claudefordesktop",
+    "appVersion": "20.10192.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f29c7f14cbbde3ce4cd4ef3598d6c60ec2b49eeb6daa87b12b5eb28d4206461a/claude_20.10192.1.pkg",
+    "artifactSha256": "f29c7f14cbbde3ce4cd4ef3598d6c60ec2b49eeb6daa87b12b5eb28d4206461a"
+  }
 }

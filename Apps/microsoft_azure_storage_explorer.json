@@ -14,5 +14,14 @@
   "category": "Developer Tools",
   "publisher": "Microsoft Corporation",
   "homebrew_cask": "microsoft-azure-storage-explorer",
-  "vendor_sha256": "9a1c2c729e6ac43546d9dc2381de01736a4fe6adae17cb2e8480f59db82ce794"
+  "vendor_sha256": "9a1c2c729e6ac43546d9dc2381de01736a4fe6adae17cb2e8480f59db82ce794",
+  "bundleIdEvidence": {
+    "appName": "Microsoft Azure Storage Explorer.app",
+    "installPath": "/Applications/Microsoft Azure Storage Explorer.app",
+    "bundleId": "com.microsoft.StorageExplorer",
+    "appVersion": "1.48.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/85e6b7ee0020b0e94fcd5032052e4d1d5bfc9b7c405b5a063f658c5620460c12/microsoft_azure_storage_explorer_1.48.0.pkg",
+    "artifactSha256": "85e6b7ee0020b0e94fcd5032052e4d1d5bfc9b7c405b5a063f658c5620460c12"
+  }
 }

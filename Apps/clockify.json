@@ -12,5 +12,14 @@
   "category": "Productivity",
   "publisher": "Clockify",
   "previous_version": "2.12.12",
-  "homebrew_cask": "clockify"
+  "homebrew_cask": "clockify",
+  "bundleIdEvidence": {
+    "appName": "Clockify Desktop.app",
+    "installPath": "/Applications/Clockify Desktop.app",
+    "bundleId": "coing.ClockifyDesktop",
+    "appVersion": "2.12.12",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/fe70c0b90e3723684e7310a4538afe5588d620f29f4b190097166bfd3527e474/clockify_2.12.12.pkg",
+    "artifactSha256": "fe70c0b90e3723684e7310a4538afe5588d620f29f4b190097166bfd3527e474"
+  }
 }

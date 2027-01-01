@@ -10,5 +10,7 @@
   "fileName": "mimecast_for_mac_2.11.pkg",
   "type": "app",
   "sha": "a13c3ba020d869eff4e9a8498cdfbdfd6cadec889c1e614398d49fecc24e8214",
-  "previous_version": "2.11"
+  "previous_version": "2.11",
+  "deprecated": true,
+  "deprecation_reason": "Intune detection fails because the catalog version differs from the app version in the published file."
 }

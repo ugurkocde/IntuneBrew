@@ -12,5 +12,14 @@
   "sha": "84cd2d56ddc1ea77598f4158bc99066acf9d98201018258d6ed83d78a546b414",
   "category": "Utilities",
   "publisher": "Rogue Amoeba",
-  "homebrew_cask": "soundsource"
+  "homebrew_cask": "soundsource",
+  "bundleIdEvidence": {
+    "appName": "SoundSource.app",
+    "installPath": "/Applications/SoundSource.app",
+    "bundleId": "com.rogueamoeba.soundsource",
+    "appVersion": "6.3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/84cd2d56ddc1ea77598f4158bc99066acf9d98201018258d6ed83d78a546b414/soundsource_6.3.1.pkg",
+    "artifactSha256": "84cd2d56ddc1ea77598f4158bc99066acf9d98201018258d6ed83d78a546b414"
+  }
 }

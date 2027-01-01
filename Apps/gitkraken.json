@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "Axosoft, Inc.",
   "homebrew_cask": "gitkraken",
-  "vendor_sha256": "b8e4f1b2d438e483d8850619afb7d7cc65a89e9bc6ffd29ea50bbbd81513a413"
+  "vendor_sha256": "b8e4f1b2d438e483d8850619afb7d7cc65a89e9bc6ffd29ea50bbbd81513a413",
+  "bundleIdEvidence": {
+    "appName": "GitKraken.app",
+    "installPath": "/Applications/GitKraken.app",
+    "bundleId": "com.axosoft.gitkraken",
+    "appVersion": "12.8.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/706ca36fc976abed7523f7d752900614b28b0a39f7cd20089b77c8b1ed10b646/gitkraken_12.8.0.pkg",
+    "artifactSha256": "706ca36fc976abed7523f7d752900614b28b0a39f7cd20089b77c8b1ed10b646"
+  }
 }

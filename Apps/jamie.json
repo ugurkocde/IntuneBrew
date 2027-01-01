@@ -13,5 +13,14 @@
   "publisher": "Jamie AI, Inc.",
   "previous_version": "5.8.2",
   "type": "app",
-  "vendor_sha256": "3d766bf74e3c49af45b551eb12b808049d63f93725acd0b0b8d21b25aecd2f88"
+  "vendor_sha256": "3d766bf74e3c49af45b551eb12b808049d63f93725acd0b0b8d21b25aecd2f88",
+  "bundleIdEvidence": {
+    "appName": "Jamie.app",
+    "installPath": "/Applications/Jamie.app",
+    "bundleId": "com.jamie.app",
+    "appVersion": "5.8.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/94bc67872d085b3e21e3e54b732880c872ede7ba2a8bfbb7b07d3e23d8c64d42/jamie_5.8.2.pkg",
+    "artifactSha256": "94bc67872d085b3e21e3e54b732880c872ede7ba2a8bfbb7b07d3e23d8c64d42"
+  }
 }

@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "MacItBetter",
   "homebrew_cask": "betterzip",
-  "vendor_sha256": "aae324b9ea73f77cca714ae1411dde0b54cf5be844161b6f9b1f44b8949c3fad"
+  "vendor_sha256": "aae324b9ea73f77cca714ae1411dde0b54cf5be844161b6f9b1f44b8949c3fad",
+  "bundleIdEvidence": {
+    "appName": "BetterZip.app",
+    "installPath": "/Applications/BetterZip.app",
+    "bundleId": "com.macitbetter.betterzip",
+    "appVersion": "6.2.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f277c9dec988ece7df20bfd13556d1aaf7e16c72948888b7f86abf6774580bb0/betterzip_6.2.1.pkg",
+    "artifactSha256": "f277c9dec988ece7df20bfd13556d1aaf7e16c72948888b7f86abf6774580bb0"
+  }
 }

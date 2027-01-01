@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Hankin Software",
   "homebrew_cask": "sqlpro-for-postgres",
-  "vendor_sha256": "9e830bb01ff165cb8d87ebe4fe91a6ebf7a29626bf87de823fa2358d017f85b5"
+  "vendor_sha256": "9e830bb01ff165cb8d87ebe4fe91a6ebf7a29626bf87de823fa2358d017f85b5",
+  "bundleIdEvidence": {
+    "appName": "SQLPro for Postgres.app",
+    "installPath": "/Applications/SQLPro for Postgres.app",
+    "bundleId": "com.hankinsoft.osx.SQLProPostgres",
+    "appVersion": "2026.337",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/6fc0d1eee2a45d32c83f5c904a281fb6da957da0d47f6a2cd1da23a6c79fb0f9/sqlpro_for_postgres_2026.337.pkg",
+    "artifactSha256": "6fc0d1eee2a45d32c83f5c904a281fb6da957da0d47f6a2cd1da23a6c79fb0f9"
+  }
 }

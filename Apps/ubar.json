@@ -13,5 +13,14 @@
   "publisher": "Brawo Software",
   "previous_version": "5.0.6",
   "homebrew_cask": "ubar",
-  "vendor_sha256": "05ac77e19ad48cd11b7d4d88f1222113a053a80a84b21b309d6588e70d249d82"
+  "vendor_sha256": "05ac77e19ad48cd11b7d4d88f1222113a053a80a84b21b309d6588e70d249d82",
+  "bundleIdEvidence": {
+    "appName": "uBar.app",
+    "installPath": "/Applications/uBar.app",
+    "bundleId": "ca.brawer.uBar",
+    "appVersion": "5.0.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/3b78d677a7ece0f0a0dceda6ade538a5c5be0d48a984f75b33d6975de0698a4e/ubar_5.0.6.pkg",
+    "artifactSha256": "3b78d677a7ece0f0a0dceda6ade538a5c5be0d48a984f75b33d6975de0698a4e"
+  }
 }

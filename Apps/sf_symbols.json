@@ -12,5 +12,14 @@
   "category": "Developer Tools",
   "publisher": "Apple Inc.",
   "sha": "5cdc8d0859db0352661bbade6dc92d270df290f5f1eeb8f48ff603b5b7713630",
-  "previous_version": "27.3"
+  "previous_version": "27.3",
+  "bundleIdEvidence": {
+    "appName": "SF Symbols.app",
+    "installPath": "/Applications/SF Symbols.app",
+    "bundleId": "com.apple.SFSymbols",
+    "appVersion": "27.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/5cdc8d0859db0352661bbade6dc92d270df290f5f1eeb8f48ff603b5b7713630/sf_symbols_27.3.pkg",
+    "artifactSha256": "5cdc8d0859db0352661bbade6dc92d270df290f5f1eeb8f48ff603b5b7713630"
+  }
 }

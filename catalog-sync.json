@@ -66,7 +66,7 @@
       "stage": "collection"
     }
   ],
-  "appCount": 1029,
+  "appCount": 1018,
   "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52926359134",
   "withdrawnApps": [
     {
@@ -182,6 +182,10 @@
       "name": "cardPresso"
     },
     {
+      "app": "chrome_remote_desktop",
+      "name": "Chrome Remote Desktop"
+    },
+    {
       "app": "chronosync",
       "name": "ChronoSync"
     },
@@ -290,8 +294,16 @@
       "name": "Garmin Express"
     },
     {
+      "app": "github_desktop",
+      "name": "GitHub Desktop"
+    },
+    {
       "app": "google_ads_editor",
       "name": "Google Ads Editor"
+    },
+    {
+      "app": "google_drive",
+      "name": "Google Drive"
     },
     {
       "app": "google_earth_pro",
@@ -358,6 +370,10 @@
       "name": "Lark"
     },
     {
+      "app": "logitech_g_hub",
+      "name": "Logitech G HUB"
+    },
+    {
       "app": "macfuse",
       "name": "macFUSE"
     },
@@ -366,8 +382,20 @@
       "name": "MailMate"
     },
     {
+      "app": "malwarebytes_for_mac",
+      "name": "Malwarebytes for Mac"
+    },
+    {
       "app": "meld_for_macos",
       "name": "Meld for macOS"
+    },
+    {
+      "app": "mimecast_for_mac",
+      "name": "Mimecast for Mac"
+    },
+    {
+      "app": "mitmproxy",
+      "name": "mitmproxy"
     },
     {
       "app": "mozilla_firefox_developer_edition",
@@ -450,8 +478,16 @@
       "name": "Plex HTPC"
     },
     {
+      "app": "plex_media_server",
+      "name": "Plex Media Server"
+    },
+    {
       "app": "plistedit_pro",
       "name": "PlistEdit Pro"
+    },
+    {
+      "app": "positron",
+      "name": "Positron"
     },
     {
       "app": "private_internet_access",
@@ -542,6 +578,10 @@
       "name": "Steam"
     },
     {
+      "app": "stellarium",
+      "name": "Stellarium"
+    },
+    {
       "app": "stoplight_studio",
       "name": "Stoplight Studio"
     },
@@ -580,6 +620,10 @@
     {
       "app": "trae",
       "name": "Trae"
+    },
+    {
+      "app": "twingate",
+      "name": "Twingate"
     },
     {
       "app": "ungoogled_chromium",

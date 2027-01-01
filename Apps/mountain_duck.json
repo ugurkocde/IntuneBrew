@@ -14,5 +14,14 @@
   "category": "Utilities",
   "publisher": "iterate GmbH",
   "homebrew_cask": "mountain-duck",
-  "vendor_sha256": "7855068114346eb62a0ee35dd86838b0261ffe15c8554b0be165663a2d1e4e59"
+  "vendor_sha256": "7855068114346eb62a0ee35dd86838b0261ffe15c8554b0be165663a2d1e4e59",
+  "bundleIdEvidence": {
+    "appName": "Mountain Duck.app",
+    "installPath": "/Applications/Mountain Duck.app",
+    "bundleId": "io.mountainduck",
+    "appVersion": "5.5.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b9e392bb2fe0b4254ab034c091170e033dbfeefbaabca29ba735e53a09999c4e/mountain_duck_5.5.0.pkg",
+    "artifactSha256": "b9e392bb2fe0b4254ab034c091170e033dbfeefbaabca29ba735e53a09999c4e"
+  }
 }

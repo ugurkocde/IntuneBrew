@@ -13,5 +13,14 @@
   "category": "Communication",
   "publisher": "Mattermost, Inc.",
   "homebrew_cask": "mattermost",
-  "vendor_sha256": "1b105e576438a5c04bc12579ef02e9ca56942be9cd67d2c95377f98eae26f4d3"
+  "vendor_sha256": "1b105e576438a5c04bc12579ef02e9ca56942be9cd67d2c95377f98eae26f4d3",
+  "bundleIdEvidence": {
+    "appName": "Mattermost.app",
+    "installPath": "/Applications/Mattermost.app",
+    "bundleId": "Mattermost.Desktop",
+    "appVersion": "6.4.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/9e0f79cbe72f10cbaf5e7f0fabb0cf7335e59905332a9dfb562e87c85940a414/mattermost_6.4.3.pkg",
+    "artifactSha256": "9e0f79cbe72f10cbaf5e7f0fabb0cf7335e59905332a9dfb562e87c85940a414"
+  }
 }

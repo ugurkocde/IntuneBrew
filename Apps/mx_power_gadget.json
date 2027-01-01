@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Seense",
   "previous_version": "1.6.6",
-  "homebrew_cask": "mx-power-gadget"
+  "homebrew_cask": "mx-power-gadget",
+  "bundleIdEvidence": {
+    "appName": "Mx Power Gadget.app",
+    "installPath": "/Applications/Mx Power Gadget.app",
+    "bundleId": "com.fabriceleyne.MxPowerGadget",
+    "appVersion": "1.6.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4e005e44ef998df45ef89290811cf27ee0c1c16c4693e0f450494ad3cc66dcd8/mx_power_gadget_1.6.6.pkg",
+    "artifactSha256": "4e005e44ef998df45ef89290811cf27ee0c1c16c4693e0f450494ad3cc66dcd8"
+  }
 }

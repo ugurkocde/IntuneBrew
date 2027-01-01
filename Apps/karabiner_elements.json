@@ -13,5 +13,14 @@
   "changelog": "https://github.com/pqrs-org/Karabiner-Elements/releases",
   "category": "Utilities",
   "publisher": "pqrs.org",
-  "previous_version": "17.0.0"
+  "previous_version": "17.0.0",
+  "bundleIdEvidence": {
+    "appName": "Karabiner-Elements.app",
+    "installPath": "/Applications/Karabiner-Elements.app",
+    "bundleId": "org.pqrs.Karabiner-Elements.Settings",
+    "appVersion": "17.0.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/f2e7a84e87f9422bf3d5bbbcbd5666309508bb1bf4e8d9138221cd0fcf713e93/karabiner_elements_17.0.0.pkg",
+    "artifactSha256": "f2e7a84e87f9422bf3d5bbbcbd5666309508bb1bf4e8d9138221cd0fcf713e93"
+  }
 }

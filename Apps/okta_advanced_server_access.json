@@ -13,5 +13,14 @@
   "sha": "747c391513275588da35a71da61d44ba4ce3ba2a493d186d1c5d1975883be095",
   "category": "Security",
   "publisher": "Okta, Inc.",
-  "previous_version": "1.118.1"
+  "previous_version": "1.118.1",
+  "bundleIdEvidence": {
+    "appName": "ScaleFT.app",
+    "installPath": "/Applications/ScaleFT.app",
+    "bundleId": "com.scaleft.ScaleFT",
+    "appVersion": "1.118.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/747c391513275588da35a71da61d44ba4ce3ba2a493d186d1c5d1975883be095/okta_advanced_server_access_1.118.1.pkg",
+    "artifactSha256": "747c391513275588da35a71da61d44ba4ce3ba2a493d186d1c5d1975883be095"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Infinite Red",
   "homebrew_cask": "reactotron",
-  "vendor_sha256": "e514989e9e4efd4baa753e15bd368bfd928e3f1cf3af3f29df5e2176116796bb"
+  "vendor_sha256": "e514989e9e4efd4baa753e15bd368bfd928e3f1cf3af3f29df5e2176116796bb",
+  "bundleIdEvidence": {
+    "appName": "Reactotron.app",
+    "installPath": "/Applications/Reactotron.app",
+    "bundleId": "com.reactotron.app",
+    "appVersion": "3.11.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465/reactotron_3.11.1.pkg",
+    "artifactSha256": "eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465"
+  }
 }

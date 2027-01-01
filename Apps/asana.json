@@ -23,5 +23,14 @@
   "category": "Productivity",
   "publisher": "Asana, Inc.",
   "homebrew_cask": "asana",
-  "vendor_sha256": "05785b869415b2334e2ffc81069348284a8ac6ca495857cba05fe2d281290025"
+  "vendor_sha256": "05785b869415b2334e2ffc81069348284a8ac6ca495857cba05fe2d281290025",
+  "bundleIdEvidence": {
+    "appName": "Asana.app",
+    "installPath": "/Applications/Asana.app",
+    "bundleId": "com.electron.asana",
+    "appVersion": "2.13.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c6afefb716402ef62bd997629c779ea158c77913db165719715c07a232d71d28/asana_2.13.0.pkg",
+    "artifactSha256": "c6afefb716402ef62bd997629c779ea158c77913db165719715c07a232d71d28"
+  }
 }

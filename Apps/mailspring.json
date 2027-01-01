@@ -13,5 +13,14 @@
   "publisher": "The Mailspring Team",
   "previous_version": "2.0.3",
   "homebrew_cask": "mailspring",
-  "vendor_sha256": "faf15dbab115a46316cb989c40fc6812dfda5718db2518b8513bda043ebead22"
+  "vendor_sha256": "faf15dbab115a46316cb989c40fc6812dfda5718db2518b8513bda043ebead22",
+  "bundleIdEvidence": {
+    "appName": "Mailspring.app",
+    "installPath": "/Applications/Mailspring.app",
+    "bundleId": "com.mailspring.mailspring",
+    "appVersion": "2.0.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/280b7cda0749844ec9f90d4f3b6c264ed50534b51ba63ad28dc7e2680a87e803/mailspring_2.0.3.pkg",
+    "artifactSha256": "280b7cda0749844ec9f90d4f3b6c264ed50534b51ba63ad28dc7e2680a87e803"
+  }
 }

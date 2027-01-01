@@ -23,5 +23,14 @@
   },
   "category": "Utilities",
   "publisher": "Software Ambience",
-  "homebrew_cask": "daisydisk"
+  "homebrew_cask": "daisydisk",
+  "bundleIdEvidence": {
+    "appName": "DaisyDisk.app",
+    "installPath": "/Applications/DaisyDisk.app",
+    "bundleId": "com.daisydiskapp.DaisyDiskStandAlone",
+    "appVersion": "4.34.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/2be5c209d3ce5aa9d5c75a669c49e00efdd29f35b8e497e51ad2cc2d8a86046e/daisydisk_4.34.5.pkg",
+    "artifactSha256": "2be5c209d3ce5aa9d5c75a669c49e00efdd29f35b8e497e51ad2cc2d8a86046e"
+  }
 }

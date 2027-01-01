@@ -22,5 +22,14 @@
   "sha": "846a8f40cb279f59d8823b1f8cc2fe2842501f1127214092aba6d97779437598",
   "category": "Security",
   "publisher": "Amazon Web Services, Inc.",
-  "previous_version": "6.4.0"
+  "previous_version": "6.4.0",
+  "bundleIdEvidence": {
+    "appName": "AWS VPN Client.app",
+    "installPath": "/Applications/AWS VPN Client/AWS VPN Client.app",
+    "bundleId": "com.amazonaws.acvc.osx",
+    "appVersion": "6.4.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/846a8f40cb279f59d8823b1f8cc2fe2842501f1127214092aba6d97779437598/aws_client_vpn_6.4.0.pkg",
+    "artifactSha256": "846a8f40cb279f59d8823b1f8cc2fe2842501f1127214092aba6d97779437598"
+  }
 }

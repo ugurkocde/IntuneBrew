@@ -14,5 +14,14 @@
   "category": "Communication",
   "publisher": "Telegram Messenger LLP",
   "homebrew_cask": "telegram",
-  "vendor_sha256": "22d3f1f6af7a04841829d4dc6ee3b05731d20d7d6d2bb412c9e58c4ba650e75a"
+  "vendor_sha256": "22d3f1f6af7a04841829d4dc6ee3b05731d20d7d6d2bb412c9e58c4ba650e75a",
+  "bundleIdEvidence": {
+    "appName": "Telegram.app",
+    "installPath": "/Applications/Telegram.app",
+    "bundleId": "ru.keepcoder.Telegram",
+    "appVersion": "13.5.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c350ee18acc95edea41f9a57bb0ea038622a64206ea7c2ca8e409996c1e58b14/telegram_for_macos_13.5.0.pkg",
+    "artifactSha256": "c350ee18acc95edea41f9a57bb0ea038622a64206ea7c2ca8e409996c1e58b14"
+  }
 }
