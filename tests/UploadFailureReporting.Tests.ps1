@@ -40,15 +40,16 @@ $NonInteractive = $Scenario -like 'noninteractive*'
 $heldApps = if ($Scenario -in @('held', 'failure-held')) { @('Fake held app') } else { @() }
 $copyAssignments = $false
 if ($Scenario -in 'mixed', 'held') { $script:assignmentWarnings = @('Fixture app') }
-$updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed')
+$updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed', 'summary-in-place')
 $ScopeTagIds = @()
 $script:Calls = @(); $script:Finalized = @(); $script:LocalCleanup = @()
 $script:FilesStarted = 0; $script:Committed = $false; $script:Sleeps = 0
 $script:CommitPolls = 0; $script:UploadCalls = 0; $script:SleepSeconds = @()
 $appsToUpload = @(foreach ($index in 1..$(if ($Scenario -eq 'noninteractive-second-failure') { 3 } elseif ($Scenario -in @('mixed', 'missing-second-id', 'noninteractive')) { 2 } else { 1 })) {
     $name = "Fake app $index"
-    [pscustomobject]@{ Name=$name; FormattedName=$name; IntuneVersion='Not in Intune';
-        IntuneAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
+    [pscustomobject]@{ Name=$name; FormattedName=$name;
+        IntuneVersion=$(if ($Scenario -like 'summary-*') { '0.9' } else { 'Not in Intune' });
+        IntuneAppId=$(if ($updateExistingIntuneApp -or $Scenario -like 'summary-*') { 'fake-existing-app' } else { $null });
         Manifest=@{name=$name; version='1.0'; bundleId='com.example.fake'; fileName="fake-$index.dmg";
             url='https://example.invalid/fake.dmg'; sha=('f'*64); description='Fake';
             homepage='https://example.invalid'; localManifestDirectory=$FixtureDirectory} }
@@ -153,13 +154,14 @@ try {
         'missing-second-id','success','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
         'final-failed-uncommitted','final-existing-failed','final-failed-committed','final-pending','final-timedout',
         'final-read-error','final-missing','final-null','final-string-false','final-numeric-zero',
-        'final-success','final-success-false','final-success-no-flag','final-cleanup-error')) {
+        'final-success','final-success-false','final-success-no-flag','final-cleanup-error',
+        'summary-new-object','summary-in-place')) {
         $directory = Join-Path $root $scenario
         [IO.Directory]::CreateDirectory($directory) | Out-Null
         $output = & $executable -NoLogo -NoProfile -File $child -Scenario $scenario -FixtureDirectory $directory 2>&1 | Out-String
         $code = $LASTEXITCODE
         $receipt = Get-Content -LiteralPath (Join-Path $directory 'receipt.json') -Raw | ConvertFrom-Json
-        $expected = if ($scenario -in @('success','optional-error','final-success','final-success-no-flag')) { 0 } elseif ($scenario -eq 'held') { 2 } else { 1 }
+        $expected = if ($scenario -in @('success','optional-error','final-success','final-success-no-flag','summary-new-object','summary-in-place')) { 0 } elseif ($scenario -eq 'held') { 2 } else { 1 }
         if ($code -ne $expected) { throw "$scenario exit $code instead of $expected : $output" }
         if ($scenario -in 'mixed', 'held' -and $output -notmatch 'assignment warnings for Fixture app') {
             throw "$scenario lost the assignment summary before exiting."
@@ -181,6 +183,15 @@ try {
         if ($scenario -eq 'commit-state-failure' -and @($receipt.Calls | Where-Object Uri -Match '/commit$').Count -ne 11) { throw 'Existing commit retry bound changed.' }
         if ($scenario -eq 'missing-second-id' -and ($receipt.Finalized -join ',') -ne 'Fake app 1') { throw 'Second app reused a stale ID.' }
         if ($scenario -eq 'success' -and ($receipt.Finalized.Count -ne 1 -or -not $output.Contains('All operations completed successfully!'))) { throw 'Successful upload reporting regressed.' }
+        if ($scenario -like 'summary-*') {
+            $created = @($receipt.Calls | Where-Object { $_.Method -eq 'POST' -and $_.Uri -match '/mobileApps$' }).Count
+            $saysUpdated = $output.Contains('Fake app 1 was updated from 0.9 to 1.0 in')
+            $saysNew = $output.Contains('Fake app 1 (version 1.0) was uploaded as a new app in 0 seconds. The existing app (version 0.9) is still in Intune.')
+            $inPlace = $scenario -eq 'summary-in-place'
+            if ($created -ne [int](-not $inPlace) -or $saysUpdated -ne $inPlace -or $saysNew -eq $inPlace) {
+                throw "$scenario summary does not match what the run did: $output"
+            }
+        }
         if ($scenario -eq 'noninteractive' -and $receipt.FilesStarted -ne 1) { throw 'Noninteractive failure did not stop immediately.' }
         if ($scenario -like 'noninteractive*' -and -not $receipt.Disconnected) { throw 'Noninteractive failure skipped disconnect.' }
         if ($scenario -eq 'noninteractive-second-failure' -and ($receipt.FilesStarted -ne 2 -or ($receipt.Finalized -join ',') -ne 'Fake app 1' -or -not $output.Contains('Fake app 1 (version 1.0) was uploaded'))) { throw 'Noninteractive failure lost the earlier successful summary or processed another app.' }
@@ -198,6 +209,6 @@ try {
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }
-    Write-Host 'Catalog upload failure-reporting regression tests passed (33 child scenarios plus unsupported guard).'
+    Write-Host 'Catalog upload failure-reporting regression tests passed (35 child scenarios plus unsupported guard).'
 }
 finally { Remove-Item -LiteralPath $root -Recurse -Force }
