@@ -24,6 +24,7 @@
     "the_unarchiver": "com.macpaw.site.theunarchiver",
     "tripmode": "ch.tripmode.TripMode",
     "wacom_tablet": "com.wacom.WacomCenter",
-    "amazon_workspaces": "com.amazon.workspaces"
+    "amazon_workspaces": "com.amazon.workspaces",
+    "microsoft_teams": "com.microsoft.teams2"
   }
 }

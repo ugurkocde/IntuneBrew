@@ -40,6 +40,21 @@ class BundleWorkflowTests(unittest.TestCase):
         return subprocess.run(['bash', '-ec', self.update], cwd=self.root, env=self.env,
                               capture_output=True, text=True)
 
+    def test_forced_scan_preserves_teams_application_id(self):
+        (self.apps / 'first.json').unlink()
+        overrides = ROOT / '.github/data/bundle-id-overrides.json'
+        self.assertEqual(json.loads(overrides.read_text())['overrides']['microsoft_teams'], 'com.microsoft.teams2')
+        shutil.copy(overrides, self.data)
+        teams = self.apps / 'microsoft_teams.json'
+        shutil.copy(ROOT / 'Apps' / teams.name, teams)
+        original = teams.read_bytes()
+        result = self.run_update()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(teams.read_bytes(), original)
+        cached = json.loads((self.data / 'bundle-id-cache.json').read_text())['apps']['microsoft_teams']
+        self.assertEqual(cached['bundle_id'], 'com.microsoft.teams2')
+        self.assertEqual(cached['source'], 'override')
+
     def test_partial_edit_cannot_reach_staging(self):
         (self.apps / 'zzz.json').write_text('{')
         result = self.run_update()

@@ -41,11 +41,14 @@
       "name": "Acorn"
     },
     "acronis_true_image": {
-      "last_checked": "2026-01-15T09:42:59.678Z",
-      "bundle_id": "com.acronis.backup",
-      "previous_bundle_id": "com.acronis.CyberProtectHomeOffice",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.acronis.CyberProtectHomeOffice",
+      "previous_bundle_id": "com.acronis.backup",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Acronis True Image"
     },
     "adguard": {
@@ -64,10 +67,14 @@
       "name": "Adobe Acrobat Pro DC"
     },
     "adobe_acrobat_reader": {
-      "last_checked": "2026-07-29T17:06:28.990Z",
-      "bundle_id": "com.adobe.ARMDCHelper",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.adobe.Reader",
+      "previous_bundle_id": "com.adobe.ARMDCHelper",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Adobe Acrobat Reader"
     },
     "adobe_creative_cloud": {
@@ -618,11 +625,14 @@
       "name": "Bluefish"
     },
     "blurscreen": {
-      "last_checked": "2026-01-15T11:36:47.319Z",
-      "bundle_id": "com.blurscreen",
-      "previous_bundle_id": "com.sanskar.blurscreen",
-      "status": "updated",
-      "source": "api",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.sanskar.blurscreen",
+      "previous_bundle_id": "com.blurscreen",
+      "status": "verified",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "BlurScreen"
     },
     "boltai": {
@@ -3906,10 +3916,14 @@
       "name": "Itsycal"
     },
     "jabra_direct": {
-      "last_checked": "2026-09-27T11:38:55.450Z",
-      "bundle_id": "com.jabra.JabraFirmwareUpdate",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.jabra.directonline",
+      "previous_bundle_id": "com.jabra.JabraFirmwareUpdate",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Jabra Direct"
     },
     "jami": {
@@ -4035,10 +4049,14 @@
       "name": "Kap"
     },
     "karabiner_elements": {
-      "last_checked": "2026-01-17T08:37:42.117Z",
-      "bundle_id": "org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "org.pqrs.Karabiner-Elements.Settings",
+      "previous_bundle_id": "org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Karabiner Elements"
     },
     "kdenlive": {
@@ -4410,10 +4428,14 @@
       "name": "LosslessCut"
     },
     "loupdeck": {
-      "last_checked": "2026-01-17T08:37:42.122Z",
-      "bundle_id": "com.loupedeck.Loupedeck2",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.loupedeck.loupedeckApp",
+      "previous_bundle_id": "com.loupedeck.Loupedeck2",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Loupdeck"
     },
     "low_profile": {
@@ -5584,15 +5606,13 @@
       "name": "OneDrive"
     },
     "onionshare": {
-      "last_checked": "2026-11-23T00:59:50.923Z",
-      "bundle_id": "com.micahflee.onionshare",
-      "previous_bundle_id": "OnionShare",
-      "status": "updated",
-      "source": "github_search",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "OnionShare",
+      "previous_bundle_id": "com.micahflee.onionshare",
+      "status": "verified",
+      "source": "dmg-identity/1",
       "methods_tried": [
-        "mac_app_store",
-        "pkg_inspection",
-        "github_search"
+        "dmg-identity/1"
       ],
       "name": "OnionShare"
     },
@@ -7661,10 +7681,14 @@
       "name": "SyncMate"
     },
     "syncovery": {
-      "last_checked": "2026-01-17T10:34:29.128Z",
-      "bundle_id": "com.superflexible.Syncovery",
+      "last_checked": "2027-01-01T04:28:24.036Z",
+      "bundle_id": "com.company.Syncovery",
+      "previous_bundle_id": "com.superflexible.Syncovery",
       "status": "verified",
-      "source": "file",
+      "source": "pkgutil",
+      "methods_tried": [
+        "pkgutil"
+      ],
       "name": "Syncovery"
     },
     "synology_drive": {
