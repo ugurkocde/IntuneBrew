@@ -208,6 +208,8 @@ try {
             if ($expected -eq 0 -and $receipt.Finalized.Count -ne 1) { throw "$scenario failed to finalize observed success." }
             if ($expected -ne 0 -and $receipt.Finalized.Count) { throw "$scenario finalized unconfirmed content." }
         }
+        if ($scenario -in 'patch-error','final-pending' -and
+            $output -notmatch 'Assignments were not moved.*publishes later.*manually') { throw "$scenario missing assignment advice." }
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }

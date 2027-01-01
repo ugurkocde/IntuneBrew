@@ -1099,6 +1099,77 @@ function Get-IntuneAppAssignment {
     return $items
 }
 
+function Get-AssignmentSnapshot {
+    param($Assignment)
+
+    # Graph returns dictionaries or custom objects. Compare nested settings by
+    # value, preserving array order but ignoring property order and annotations.
+    function ConvertTo-ComparableSettings {
+        param($Value)
+
+        if ($Value -is [System.Collections.IList]) {
+            $entries = [object[]]::new($Value.Count)
+            for ($index = 0; $index -lt $Value.Count; $index++) {
+                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
+            }
+            return ,$entries
+        }
+        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
+        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
+        else { return $Value }
+
+        $result = [ordered]@{}
+        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
+            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        }
+        return $result
+    }
+
+    $target = $Assignment.target
+    $filterType = $target.deviceAndAppManagementAssignmentFilterType
+    $filterId = $target.deviceAndAppManagementAssignmentFilterId
+    if ((!$filterType -or $filterType -eq 'none') -and
+        ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
+        $filterType = $null
+        $filterId = $null
+    }
+    # Only compare the assignment fields that determine its behavior.
+    $snapshot = [ordered]@{
+        intent = $Assignment.intent
+        targetType = $target.'@odata.type'
+        groupId = $target.groupId
+        filterType = $filterType
+        filterId = $filterId
+        settingsType = $Assignment.settings.'@odata.type'
+        settings = ConvertTo-ComparableSettings $Assignment.settings
+    }
+    return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
+}
+
+function Assert-DestinationAssignments {
+    param([string]$NewAppId, [array]$Expected)
+
+    # Graph assigns new IDs and may reorder the list. Count identical snapshots
+    # separately so duplicate rows cannot mask a missing target.
+    $actual = @(Get-IntuneAppAssignment -AppId $NewAppId)
+    if ($actual.Count -ne $Expected.Count) {
+        throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+    }
+    $counts = [System.Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+    foreach ($item in $Expected) {
+        $key = Get-AssignmentSnapshot $item
+        if (!$counts.ContainsKey($key)) { $counts[$key] = 0 }
+        $counts[$key]++
+    }
+    foreach ($item in $actual) {
+        $key = Get-AssignmentSnapshot $item
+        if ([string]::IsNullOrWhiteSpace($item.id) -or !$counts.ContainsKey($key) -or !$counts[$key]) {
+            throw "Destination app $NewAppId did not return the expected assignment set."
+        }
+        $counts[$key]--
+    }
+}
+
 function Set-IntuneAppAssignment {
     param (
         [string]$NewAppId,
@@ -1156,6 +1227,7 @@ function Set-IntuneAppAssignment {
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
+        Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments
         return $true
     }
     catch {
@@ -1169,7 +1241,8 @@ function Remove-IntuneAppAssignment {
     param (
         [string]$OldAppId,
         [array]$AssignmentsToRemove,
-        [string]$AppName = $OldAppId
+        [string]$AppName = $OldAppId,
+        [string]$NewAppId
     )
 
     if ([string]::IsNullOrEmpty($OldAppId)) {
@@ -1188,51 +1261,17 @@ function Remove-IntuneAppAssignment {
     $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
 
-    # Graph returns dictionaries or custom objects. Compare nested settings by
-    # value, preserving array order but ignoring property order and annotations.
-    function ConvertTo-ComparableSettings {
-        param($Value)
-
-        if ($Value -is [System.Collections.IList]) {
-            $entries = [object[]]::new($Value.Count)
-            for ($index = 0; $index -lt $Value.Count; $index++) {
-                $entries[$index] = ConvertTo-ComparableSettings $Value[$index]
-            }
-            return ,$entries
+    # Stop on the first destination failure. Keep the source checks closest
+    # to DELETE so a new inclusion can still block removal of an exclusion.
+    function Test-DestinationCopy {
+        try {
+            Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove
+            return $true
         }
-        if ($Value -is [System.Collections.IDictionary]) { $names = $Value.psbase.Keys }
-        elseif ($Value -is [System.Management.Automation.PSCustomObject]) { $names = $Value.PSObject.Properties.Name }
-        else { return $Value }
-
-        $result = [ordered]@{}
-        foreach ($name in ($names | Sort-Object -CaseSensitive)) {
-            if ($name -notlike '*@odata.*') { $result[$name] = ConvertTo-ComparableSettings $Value.$name }
+        catch {
+            $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
+            return $false
         }
-        return $result
-    }
-
-    function Get-AssignmentSnapshot {
-        param($Assignment)
-
-        $target = $Assignment.target
-        $filterType = $target.deviceAndAppManagementAssignmentFilterType
-        $filterId = $target.deviceAndAppManagementAssignmentFilterId
-        if ((!$filterType -or $filterType -eq 'none') -and
-            ([string]::IsNullOrWhiteSpace($filterId) -or $filterId -eq [guid]::Empty.ToString())) {
-            $filterType = $null
-            $filterId = $null
-        }
-        # Only compare the assignment fields that determine its behavior.
-        $snapshot = [ordered]@{
-            intent = $Assignment.intent
-            targetType = $target.'@odata.type'
-            groupId = $target.groupId
-            filterType = $filterType
-            filterId = $filterId
-            settingsType = $Assignment.settings.'@odata.type'
-            settings = ConvertTo-ComparableSettings $Assignment.settings
-        }
-        return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
     }
 
     function Test-CopiedAssignment {
@@ -1297,6 +1336,7 @@ function Remove-IntuneAppAssignment {
     $exclusions = @($AssignmentsToRemove | Where-Object { $_.target.'@odata.type' -eq $exclusionType })
     $noLongerExcluded = [System.Collections.Generic.List[string]]::new()
     foreach ($inclusion in $inclusions) {
+        if (!(Test-DestinationCopy)) { break }
         if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
     }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
@@ -1343,6 +1383,7 @@ function Remove-IntuneAppAssignment {
         }
 
         if ($deletedExclusions -eq $exclusions.Count) { break }
+        if (!(Test-DestinationCopy)) { break }
         $exclusion = $exclusions[$deletedExclusions]
         if (!(Test-CopiedAssignment $exclusion)) {
             if ($alreadyGone.Contains($exclusion.id)) {
@@ -3710,7 +3751,7 @@ foreach ($app in $appsToUpload) {
                 $message = "Copied $count $label to $appDisplayName"
                 if ($details.Count) { $message += " including $($details -join ' and ')" }
                 Write-Host "$message." -ForegroundColor Green
-                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName
+                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName -NewAppId $intuneAppId
             }
             else {
                 $script:assignmentWarnings += $appDisplayName
@@ -3785,6 +3826,9 @@ foreach ($app in $appsToUpload) {
         Write-Host "`n❌ Upload failed for $appDisplayName : $_" -ForegroundColor Red
         if ($uploadStage -in @('commit-requested', 'committed')) {
             Write-Warning "Commit or finalization status is incomplete for app ID $intuneAppId; the app was retained for inspection."
+            if ($appWasCreatedThisRun) {
+                Write-Warning "Assignments were not moved. If this app publishes later, you may need to set assignments manually in Intune."
+            }
         }
         if ($NonInteractive) { break }
     }

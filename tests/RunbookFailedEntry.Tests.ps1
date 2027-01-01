@@ -176,6 +176,9 @@ $worker = {
             '^POST /([^/]+)/assign$' {
                 Fail-At 'assign'
                 $service.assignments[$Matches[1]] = @(($Body | ConvertFrom-Json).mobileAppAssignments)
+                foreach ($row in $service.assignments[$Matches[1]]) {
+                    $row | Add-Member NoteProperty id ([guid]::NewGuid().ToString())
+                }
                 return
             }
             default { $service.unexpected = $route; throw "Unexpected request $route" }
@@ -341,7 +344,8 @@ try {
                 Check ((Get-Snapshot $service.apps.old) -ceq $old -and
                     (Get-Snapshot $service.assignments.old) -ceq $assignments) "run $run source"
                 if ($retain) {
-                    Check ($log.Contains('Kept entry new1 for Fixture (version 2). Intune may already have accepted the file. The next run checks this entry.')) 'retention message'
+                    Check ($log.Contains('Kept entry new1 for Fixture (version 2). Intune may already have accepted the file.') -and
+                        $log -match 'Assignments were not moved.*publishes later.*manually') 'retention message'
                     if ($case -eq 'timeout') { Check (@($service.writes -match '/commit$').Count -eq 1) 'timed-out commit was resubmitted' }
                     $draft = $service.apps.new1
                     $expected = if ($case -eq 'patch') { 'committed' } else { 'pending' }
