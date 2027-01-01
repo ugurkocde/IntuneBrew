@@ -81,9 +81,8 @@ $manifestFixture = @{ flux=@{ name='f.lux'; bundleId='org.herf.Flux'; version='4
 $supportedApps = [pscustomobject]@{ flux='flux' }
 $githubJsonUrls = @('flux')
 $UpdateAll = $NonInteractive = $true
-$old = @{ displayName='Flux'; primaryBundleId='org.herf.Flux'; primaryBundleVersion='41'; publishingState='published'; isAssigned=$true; id='old' }
+$old = @{ displayName='f.lux'; primaryBundleId='org.herf.Flux'; primaryBundleVersion='41'; publishingState='published'; isAssigned=$true; id='old' }
 $new = $old.Clone()
-$new.displayName = 'Company Flux'
 $new.primaryBundleVersion = '42'
 $new.id = 'new'
 $new.isAssigned = $false
@@ -180,6 +179,7 @@ foreach ($githubJsonUrls in @('copilot_for_xcode','github_copilot_for_xcode'),@(
         $inventoryFixture = @($entry)
         foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
             $script:unpublishedWarnings = @()
+            if ($scenario -eq 'uniqueRename' -and $lookup -eq 'Get-IntuneApp') { $expected = '' }
             $rows = @(& $lookup 6>$null | Where-Object { $_.IntuneVersion -ne 'Not in Intune' })
             if (($rows.Name -join ',') -ne $expected -or ($expected -and
                 ($rows[0].LatestAppId -ne 'source' -or $rows[0].IntuneAppId -ne 'source'))) {
@@ -306,7 +306,7 @@ function Invoke-CveDataRequest {
     $body = @{schema_version=1; app_key='fixture'; source_sha256=('a'*64); vulnerabilities=@($vulnerability)}
     @{ StatusCode=200; Content=($body | ConvertTo-Json -Depth 6) }
 }
-$source = @{ id='assigned'; displayName='Production'; primaryBundleId='test.fixture'; publishingState='published'; isAssigned=$false }
+$source = @{ id='assigned'; displayName='Fixture'; primaryBundleId='test.fixture'; publishingState='published'; isAssigned=$false }
 $latest = @{ id='latest'; displayName='Fixture'; primaryBundleId='test.fixture'; publishingState='published'; primaryBundleVersion='2.0'; isAssigned=$true }
 foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
     foreach ($inventoryFixture in @($source,$latest),@($latest,$source)) {

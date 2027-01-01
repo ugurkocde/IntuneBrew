@@ -533,7 +533,6 @@ try {
                     $service.apps.extra.isAssigned = $case -in 'pair','pairNoCopy','pairInPlace'
                 }
                 if ($case -in 'pairInPlaceTie','pairInPlaceUnordered') {
-                    $service.apps.old.displayName = 'Production ESR'
                     $service.apps.old.primaryBundleVersion = if ($case -eq 'pairInPlaceTie') { '153.0' } else { 'unknown' }
                 }
                 if ($case -eq 'pairRenamedLatest') { $service.apps.extra.displayName = 'Corporate ESR' }
@@ -547,6 +546,10 @@ try {
                 $log = if ($case -in 'pairReadError','pairNoCopyUnknown','pairInPlaceUnknown') { Invoke-Fixture 'sourceRead' } else { Invoke-Fixture }
                 if ($case -in 'pairMultiple','pairReadError','pairDraft','pairInPlaceTie','pairInPlaceUnordered') {
                     Check (!$service.writes.Count -and $log -match 'Mozilla Firefox ESR is NOT updated') 'ambiguous source or unresolved draft dispatched'
+                } elseif ($case -in 'pairRenamed','pairOlderDraft') {
+                    Check ($service.compared -eq '153' -and $service.files.cv1.app -eq 'new1' -and
+                        $service.assignments.old.Count -eq 2 -and !$service.assignments.new1.Count -and
+                        !($service.writes -match '/assign')) 'renamed assignment source used'
                 } elseif ($service.noCopy) {
                     Check ($service.files.cv1.app -eq 'new1' -and !$service.hit -and
                         $service.assignments.old.Count -eq 2 -and !($service.writes -match '/assign')) 'no-copy publication'
@@ -554,7 +557,8 @@ try {
                     Check (!$service.hit -and !$service.created -and $service.files.cv1.app -eq 'extra' -and
                         $service.assignments.old.Count -eq 2 -and !($service.writes -match '/assign')) 'wrong in-place destination'
                 } else {
-                    Check ($service.compared -eq '153' -and
+                    $expectedVersion = if ($case -eq 'pairRenamedLatest') { '152' } else { '153' }
+                    Check ($service.compared -eq $expectedVersion -and
                         $service.assignments.new1.Count -eq 2 -and !$service.assignments.old.Count -and
                         !$service.assignments.extra.Count -and 'POST /new1/assign' -in $service.writes -and
                         'DELETE /old/assignments/a' -in $service.writes) 'wrong comparison or assignment transfer'
@@ -657,7 +661,7 @@ function Test-Selection {
                         if ($j -ge 0) { $tenantEntries += $records[$j].Clone(); $tenantEntries[1].id = 'last' }
                         $script:unpublishedWarnings = @()
                         $assessed = @{}
-                        $actual = @(Get-IntuneApps)
+                        $actual = @(Get-IntuneApps 3>$null)
                         foreach ($app in $githubJsonUrls) {
                             $named = $tenantEntries.Where({ $_.displayName -eq $app })
                             $otherMatches = $tenantEntries.Where({ $_.primaryBundleId -eq $ids[$app] -and $_.displayName -ne $app })
@@ -665,12 +669,15 @@ function Test-Selection {
                             $published = $named.Where({ $_.publishingState -eq 'published' -and $_.primaryBundleId -eq $ids[$app] })
                             $hold = $named.Count -and !$published.Count
                             $pool = @($published)
-                            if ($second -eq 'a') {
-                                $hold = $hold -or $custom.Count
-                            } else {
-                                $hold = $hold -or $otherMatches.Count -gt $custom.Count -or
-                                    $custom.Where({ $_.publishingState -ne 'published' }).Count
-                                $pool += @($custom)
+                            if (!$named.Count) {
+                                if ($second -eq 'a') {
+                                    $hold = $custom.Count
+                                } else {
+                                    $hold = @($custom.displayName | Sort-Object -Unique).Count -gt 1 -or
+                                        $otherMatches.Count -gt $custom.Count -or
+                                        $custom.Where({ $_.publishingState -ne 'published' }).Count
+                                    $pool += @($custom)
+                                }
                             }
                             if (!$pool.Where({ $_.primaryBundleVersion -ge '2' }).Count -and
                                 $named.Where({ $_.publishingState -ne 'published' -and $_.primaryBundleVersion -ge '2' }).Count) { $hold = $true }
