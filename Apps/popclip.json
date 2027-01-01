@@ -1,17 +1,26 @@
 {
   "name": "PopClip",
   "description": "Used to access context-specific actions when text is selected",
-  "version": "2026.11",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/popclip_2026.11.pkg",
-  "vendor_url": "https://pilotmoon.com/downloads/PopClip-2026.11.zip",
+  "version": "2026.12",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c/popclip_2026.12.pkg",
+  "vendor_url": "https://pilotmoon.com/downloads/PopClip-2026.12.zip",
   "bundleId": "com.pilotmoon.popclip",
   "homepage": "https://www.popclip.app/",
-  "fileName": "popclip_2026.11.pkg",
+  "fileName": "popclip_2026.12.pkg",
   "type": "app",
   "previous_version": "2026.11",
-  "sha": "d69fbd57ecf8ba8bad28925ba5a39f844819f8aada47e5f4e9558739fd22d110",
+  "sha": "d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c",
   "category": "Utilities",
   "publisher": "PilotMoon Software",
   "homebrew_cask": "popclip",
-  "vendor_sha256": "dd8e039dd1048a81048ecaa4eafeae1b4ae08b9546ae4912c93b078da9629eaf"
+  "vendor_sha256": "670d42ea2e74753386c5593ceda855cba9a42ebea65a348334d9005b841c92e1",
+  "bundleIdEvidence": {
+    "appName": "PopClip.app",
+    "appVersion": "2026.12",
+    "installPath": "/Applications/PopClip.app",
+    "bundleId": "com.pilotmoon.popclip",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c/popclip_2026.12.pkg",
+    "artifactSha256": "d684672bc75dd2dee9892c1cee68d64692a5646bc8cf91464c3755ec2691680c"
+  }
 }
