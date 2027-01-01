@@ -125,6 +125,7 @@ try {
     $failures = @()
     foreach ($book in $false,$true) {
         $more = @('sameCustom','sameCustomPlace','legacyTeams','legacyPassword')
+        if ($book) { $more += 'sameCustomMissingState','sameCustomMissingVersion','sameCustomRemove','sameCustomRemovePlace' }
         $variants = @{
             invisible=@('Reader',"Reader`u{200B}")
             superscript=@('Reader 2','Reader ²')
@@ -215,7 +216,7 @@ try {
             }
             if ($case -in 'only','onlyPlace','several','severalPlace','upload','uploadSeveral','sharedOnly','onlyDraft') { $service.apps.Remove('prod') }
             if ($case -in 'pilotDraft','onlyDraft') { $service.apps.pilot.publishingState='processing' }
-            $UseExistingIntuneApp = $case -in 'inPlace','onlyPlace','severalPlace','sameCustomPlace','accentOnly','accentPair','invalidName','invalidCatalog'
+            $UseExistingIntuneApp = $case -in 'inPlace','onlyPlace','severalPlace','sameCustomPlace','sameCustomRemovePlace','accentOnly','accentPair','invalidName','invalidCatalog'
             if ($UseExistingIntuneApp) { $options.UseExistingIntuneApp=$true }
             if ($case -in 'several','severalPlace','uploadSeveral') {
                 $service.apps.extra = New-Entry extra 'Company Reader' $bundle
@@ -241,6 +242,8 @@ try {
                     $service.apps.pilot.displayName = 'Reader Ring 1'
                     $service.apps.extra = New-Entry extra 'Reader Ring ①' $bundle
                 }
+                sameCustomMissingState { $service.apps.extra.Remove('publishingState') }
+                sameCustomMissingVersion { $service.apps.extra.Remove('primaryBundleVersion') }
                 mixedDraft {
                     $service.apps.pilot.publishingState = 'processing'
                     $service.apps.extra = New-Entry extra 'Company Reader' $bundle
@@ -277,15 +280,47 @@ try {
                 $ok = $ok -and $before -ceq $after -and !($service.calls -match 'POST|PATCH|DELETE') -and
                     $log -notmatch 'Ambiguous bundle ID|other names|NOT updated|skipped'
             }
+            elseif ($book -and ($case -like 'sameCustom*' -or $case -in 'accentPair','several','severalPlace','mixedDraft')) {
+                $details = foreach ($entry in $service.apps.Values) {
+                    $version = $entry.primaryBundleVersion ?? 'unknown'
+                    $state = $entry.publishingState ?? 'unknown'
+                    "'$($entry.displayName)' (entry $($entry.id), version $version, state $state)"
+                }
+                $wait = if ($case -in 'mixedDraft','sameCustomMissingState') { 'Wait for any uploads to finish. ' }
+                $expected = "Reader is NOT updated. Multiple entries share bundle ID 'test.reader' and none has the exact name: $($details -join ', '). ${wait}Check the assignments of each entry first. Then rename the entry you want to keep updated to 'Reader', or remove the entries you no longer need so that only one is left. Until then, every run skips this app."
+                $ok = $ok -and $before -ceq $after -and !$service.created -and
+                    !($service.calls -match 'POST|PATCH|DELETE|/(pilot|extra)\b') -and $log.Contains($expected)
+
+                if ($case -in 'sameCustom','sameCustomPlace','sameCustomRemove','sameCustomRemovePlace') {
+                    $service.apps.extra.displayName = 'Reader Old'
+                    $retry = & ./IntuneBrew_Runbook.ps1 *>&1 | Out-String
+                    $ok = $ok -and $retry.Contains($expected.Replace("'Reader-Pilot' (entry extra", "'Reader Old' (entry extra")) -and
+                        !($service.calls -match 'POST|PATCH|DELETE|/(pilot|extra)\b')
+
+                    if ($case -like '*Remove*') {
+                        $service.apps.Remove('extra')
+                        $service.assignments.Remove('extra')
+                    }
+                    else { $service.apps.pilot.displayName = 'Reader' }
+                    $other = ConvertTo-Json @($service.apps.extra,$service.assignments.extra) -Depth 10
+                    $pilotScope = (Get-Scope $service.assignments.pilot | Sort-Object) -join ','
+                    $result = & ./IntuneBrew_Runbook.ps1 *>&1 | Out-String
+                    $ok = $ok -and !$LASTEXITCODE -and $result -notmatch 'NOT updated|Unexpected Graph|Upload failed|Failed uploads:' -and
+                        !($service.calls -match '/extra\b') -and $other -ceq (ConvertTo-Json @($service.apps.extra,$service.assignments.extra) -Depth 10)
+                    if ($UseExistingIntuneApp) {
+                        $ok = $ok -and !$service.created -and $service.apps.pilot.primaryBundleVersion -eq '2.0' -and
+                            ((Get-Scope $service.assignments.pilot | Sort-Object) -join ',') -ceq $pilotScope
+                    }
+                    else {
+                        $ok = $ok -and $service.created -eq 1 -and $service.apps.new1.displayName -ceq 'Reader' -and
+                            $service.apps.new1.primaryBundleVersion -eq '2.0' -and !$service.assignments.pilot.Count -and
+                            ((Get-Scope $service.assignments.new1 | Sort-Object) -join ',') -ceq $pilotScope
+                    }
+                }
+            }
             elseif ($case -in 'accentPair','accentReport') {
-                if ($case -eq 'accentPair' -and $book) {
-                    $ok = $ok -and $service.apps.extra.primaryBundleVersion -eq '2.0' -and
-                        $service.apps.pilot.primaryBundleVersion -eq '1.5' -and !$service.created
-                }
-                else {
-                    $ok = $ok -and $before -ceq $after -and $log.Contains('Café') -and !$log.Contains("Cafe`u{301}") -and
-                        !($service.calls -match '/(pilot|extra)\b')
-                }
+                $ok = $ok -and $before -ceq $after -and $log.Contains('Café') -and !$log.Contains("Cafe`u{301}") -and
+                    !($service.calls -match '/(pilot|extra)\b')
             }
             elseif ($case -in 'invalidName','invalidCatalog') {
                 $ok = $ok -and $log -match 'invalid Unicode' -and $service.apps.prod.primaryBundleVersion -eq '2.0' -and
@@ -311,16 +346,12 @@ try {
                 $ok = $ok -and $before -ceq $after -and !$service.assignments.new1.Count -and
                     $service.apps.new1.displayName -eq $name -and $log.Contains($service.apps.pilot.displayName)
             }
-            elseif ($book -and $case -eq 'sameCustomPlace') {
-                $ok = $ok -and !$service.created -and $service.apps.extra.primaryBundleVersion -eq '2.0' -and
-                    $service.apps.pilot.primaryBundleVersion -eq '1.5' -and $service.assignments.pilot.Count -eq 2
-            }
             elseif ($book -and $case -eq 'onlyPlace') {
                 $ok = $ok -and !$service.created -and $service.apps.pilot.primaryBundleVersion -eq '2.0' -and
                     $service.apps.pilot.displayName -eq 'Reader-Pilot' -and
                     ((Get-Scope $service.assignments.pilot | Sort-Object) -join ',') -eq ((Get-Scope (New-Scope 'hideAll') | Sort-Object) -join ',')
             }
-            elseif ($book -and $case -in 'only','sameCustom') {
+            elseif ($book -and $case -eq 'only') {
                 # With no exact entry the Runbook retains its unique published ID fallback.
                 $ok = $ok -and $service.apps.new1.primaryBundleVersion -eq '2.0' -and !$service.assignments.pilot.Count -and
                     ((Get-Scope $service.assignments.new1 | Sort-Object) -join ',') -eq ((Get-Scope (New-Scope 'hideAll') | Sort-Object) -join ',')

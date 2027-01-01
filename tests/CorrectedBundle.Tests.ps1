@@ -299,7 +299,14 @@ try {
     $service.apps.pilot = New-Entry pilot 'Reader Pilot' test.new
     $service.apps.pilot.primaryBundleVersion = '1.5'
     $log = Invoke-Case @{} -Runbook
-    if ($log -notmatch 'Entry unnamed has no name in Intune' -or $service.apps.pilot.primaryBundleVersion -ne '2.0') { throw $log }
+    $details = foreach ($entry in $service.apps.Values) {
+        if ($entry.id -eq 'unnamed') { 'no name (entry unnamed, version 1.0, state published)' }
+        else { "'Reader Pilot' (entry pilot, version 1.5, state published)" }
+    }
+    $expected = "Reader is NOT updated. Multiple entries share bundle ID 'test.new' and none has the exact name: $($details -join ', '). Check the assignments of each entry first. Then rename the entry you want to keep updated to 'Reader', or remove the entries you no longer need so that only one is left. Until then, every run skips this app."
+    if ($log -notmatch 'Entry unnamed has no name in Intune' -or !$log.Contains($expected) -or
+        ($service.calls -match 'POST|PATCH|DELETE') -or $service.apps.unnamed.primaryBundleVersion -ne '1.0' -or
+        $service.apps.pilot.primaryBundleVersion -ne '1.5') { throw $log }
 
     foreach ($mode in 'cli','runbook','dry') {
         $book = $mode -eq 'runbook'

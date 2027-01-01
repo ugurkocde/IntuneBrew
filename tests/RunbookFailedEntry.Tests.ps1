@@ -655,7 +655,9 @@ function Test-Selection {
             foreach ($UseExistingIntuneApp in $false,$true) {
                 for ($i = 0; $i -lt $records.Count; $i++) {
                     for ($j = -1; $j -lt $records.Count; $j++) {
-                        if ($j -ge 0 -and ($i * 83 + $j) % 97) { continue }
+                        # Always include two separate entries with identical custom names and versions.
+                        if ($j -ge 0 -and ($i * 83 + $j) % 97 -and
+                            !($i -eq $j -and $records[$i].displayName -eq 'Custom')) { continue }
                         $tenantEntries = @($records[$i].Clone())
                         $tenantEntries[0].id = 'first'
                         if ($j -ge 0) { $tenantEntries += $records[$j].Clone(); $tenantEntries[1].id = 'last' }
@@ -673,7 +675,7 @@ function Test-Selection {
                                 if ($second -eq 'a') {
                                     $hold = $custom.Count
                                 } else {
-                                    $hold = @($custom.displayName | Sort-Object -Unique).Count -gt 1 -or
+                                    $hold = $custom.Count -gt 1 -or
                                         $otherMatches.Count -gt $custom.Count -or
                                         $custom.Where({ $_.publishingState -ne 'published' }).Count
                                     $pool += @($custom)
