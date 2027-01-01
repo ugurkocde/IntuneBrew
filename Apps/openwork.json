@@ -11,7 +11,7 @@
   "sha": "71200163f86aef85fdd6acc0be22e93af8b2f0d923d55640f0a99338c4c0db8d",
   "category": "Developer Tools",
   "publisher": "OpenWork Labs",
-  "previous_version": "0.18.84",
+  "previous_version": "0.18.85",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "71200163f86aef85fdd6acc0be22e93af8b2f0d923d55640f0a99338c4c0db8d",

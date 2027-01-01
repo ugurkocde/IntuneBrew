@@ -1,14 +1,14 @@
 {
   "name": "Unsloth Desktop",
   "description": "Desktop application for Unsloth Studio",
-  "version": "0.1.944-beta",
-  "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.944-beta/Unsloth-Desktop-MacOS.dmg",
-  "vendor_url": "https://github.com/unslothai/unsloth/releases/download/v0.1.944-beta/Unsloth-Desktop-MacOS.dmg",
+  "version": "0.1.945-beta",
+  "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.945-beta/Unsloth-Desktop-MacOS.dmg",
+  "vendor_url": "https://github.com/unslothai/unsloth/releases/download/v0.1.945-beta/Unsloth-Desktop-MacOS.dmg",
   "bundleId": "ai.unsloth.studio",
   "homepage": "https://unsloth.ai/",
   "homebrew_cask": "unsloth",
   "fileName": "Unsloth-Desktop-MacOS.dmg",
-  "sha": "c33a055ebf88ecbc38ac267db65d9d695edf190c0940cc665b498ddebc602e4c",
+  "sha": "f7e57ccf14cb2b94f7ed15474ef5081269096ab4a0404051d6941f8a4009fbd9",
   "category": "Productivity",
   "publisher": "Unsloth Studio",
   "previous_version": "0.1.944-beta"

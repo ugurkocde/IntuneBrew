@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1053-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -722,14 +722,24 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2026-12-31T08:04:43.679063Z*
+*Last checked: 2027-01-01T00:42:42.571966Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| kiro | 1.7.115 | 1.7.124 |
-| openwork | 0.18.84 | 0.18.85 |
+| betterdisplay | 5.4.2 | 5.4.3 |
+| claude | 20.10192.1 | 20.12914.0 |
+| fork | 2.70.2 | 2.73.0 |
+| hepta | 1.120.3 | 1.120.4 |
+| netron | 9.4.2 | 9.4.3 |
+| pitch | 2.160.0-stable.1 | 2.160.0-stable.2 |
+| popclip | 2026.11 | 2026.12 |
+| superlist | 1.60.0 | 1.60.3 |
+| tuple | 4.0.11 | 4.0.12 |
+| unsloth desktop | 0.1.944-beta | 0.1.945-beta |
+| warp | 0.2026.12.16.08.18.00 | 0.2026.12.30.08.15.01 |
 
 15 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
@@ -844,7 +854,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/beekeeper_studio.png' width='32' height='32'> Beekeeper Studio | 6.3.7 |
 | <img src='Logos/beeper.png' width='32' height='32'> Beeper | 4.3.462 |
 | <img src='Logos/berkeley_open_infrastructure_for_network_computing.png' width='32' height='32'> Berkeley Open Infrastructure for Network Computing | 8.2.11 |
-| <img src='Logos/betterdisplay.png' width='32' height='32'> BetterDisplay | 5.4.2 |
+| <img src='Logos/betterdisplay.png' width='32' height='32'> BetterDisplay | 5.4.3 |
 | <img src='Logos/bettermouse.png' width='32' height='32'> BetterMouse | 1.7 |
 | <img src='Logos/bettertouchtool.png' width='32' height='32'> BetterTouchTool | 6.1267 |
 | <img src='Logos/betterzip.png' width='32' height='32'> BetterZip | 6.2.1 |
@@ -915,7 +925,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/cisco_jabber.png' width='32' height='32'> Cisco Jabber | 20260917083054 |
 | <img src='Logos/citrix_workspace.png' width='32' height='32'> Citrix Workspace | 26.11.0.27 |
 | <img src='Logos/clamxav.png' width='32' height='32'> ClamXAV | 3.12 |
-| <img src='Logos/claude.png' width='32' height='32'> Claude | 20.10192.1 |
+| <img src='Logos/claude.png' width='32' height='32'> Claude | 20.12914.0 |
 | <img src='Logos/cleanclip.png' width='32' height='32'> CleanClip | 2.4.7 |
 | <img src='Logos/cleanmymac.png' width='32' height='32'> CleanMyMac | 5.8.0 |
 | <img src='Logos/cleanmymac_x_chinese.png' width='32' height='32'> CleanMyMac X Chinese | 4.15.15 |
@@ -1076,7 +1086,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/fontagent.png' width='32' height='32'> FontAgent | 10.5.0 |
 | <img src='Logos/fontbase.png' width='32' height='32'> FontBase | 2026.7.4 |
 | <img src='Logos/forecast.png' width='32' height='32'> Forecast | 0.9.7 |
-| <img src='Logos/fork.png' width='32' height='32'> Fork | 2.70.2 |
+| <img src='Logos/fork.png' width='32' height='32'> Fork | 2.73.0 |
 | <img src='Logos/forklift.png' width='32' height='32'> ForkLift | 4.7.9 |
 | <img src='Logos/foxit_pdf_editor.png' width='32' height='32'> Foxit PDF Editor | 14.0.9.69516 |
 | <img src='Logos/framer.png' width='32' height='32'> Framer | 2026.48.1 |
@@ -1139,7 +1149,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/hazeover.png' width='32' height='32'> HazeOver | 1.10 |
 | <img src='Logos/headlamp.png' width='32' height='32'> Headlamp | 0.47.0 |
 | <img src='Logos/helium_browser.png' width='32' height='32'> Helium Browser | 0.23.4.1 |
-| <img src='Logos/hepta.png' width='32' height='32'> Hepta | 1.120.3 |
+| <img src='Logos/hepta.png' width='32' height='32'> Hepta | 1.120.4 |
 | <img src='Logos/hex_fiend.png' width='32' height='32'> Hex Fiend | 2.18.1 |
 | <img src='Logos/hey.png' width='32' height='32'> HEY | 1.3.11 |
 | <img src='Logos/heynote.png' width='32' height='32'> Heynote | 2.9.1 |
@@ -1362,7 +1372,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/netbeans_ide.png' width='32' height='32'> NetBeans IDE | 32 |
 | <img src='Logos/netiquette.png' width='32' height='32'> Netiquette | 2.3.0 |
 | <img src='Logos/netnewswire.png' width='32' height='32'> NetNewsWire | 7.4.1 |
-| <img src='Logos/netron.png' width='32' height='32'> Netron | 9.4.2 |
+| <img src='Logos/netron.png' width='32' height='32'> Netron | 9.4.3 |
 | <img src='Logos/netspot.png' width='32' height='32'> NetSpot | 6.1.6456 |
 | <img src='Logos/nextcloud.png' width='32' height='32'> Nextcloud | 35.0.7 |
 | <img src='Logos/nextcloud_talk_desktop.png' width='32' height='32'> Nextcloud Talk Desktop | 2.3.7 |
@@ -1458,7 +1468,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/pika.png' width='32' height='32'> Pika | 2.1.1 |
 | <img src='Logos/pingplotter.png' width='32' height='32'> PingPlotter | 5.28.3 |
 | <img src='Logos/piphero.png' width='32' height='32'> PiPHero | 1.2.0 |
-| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.160.0-stable.1 |
+| <img src='Logos/pitch.png' width='32' height='32'> Pitch | 2.160.0-stable.2 |
 | <img src='Logos/pixelsnap.png' width='32' height='32'> PixelSnap | 2.6.5 |
 | <img src='Logos/plex.png' width='32' height='32'> Plex | 1.115.0.426 |
 | <img src='Logos/plex_htpc.png' width='32' height='32'> Plex HTPC | 1.71.1.346 |
@@ -1469,7 +1479,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/podman_desktop.png' width='32' height='32'> Podman Desktop | 1.31.0 |
 | <img src='Logos/polymail.png' width='32' height='32'> Polymail | 2.4.3007 |
 | <img src='Logos/popchar_x.png' width='32' height='32'> PopChar X | 11.0 |
-| <img src='Logos/popclip.png' width='32' height='32'> PopClip | 2026.11 |
+| <img src='Logos/popclip.png' width='32' height='32'> PopClip | 2026.12 |
 | <img src='Logos/popsql.png' width='32' height='32'> PopSQL | 1.0.135 |
 | <img src='Logos/positron.png' width='32' height='32'> Positron | 2026.12.0-353 |
 | <img src='Logos/postico.png' width='32' height='32'> Postico | 2.3.6 |
@@ -1649,7 +1659,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/supercollider.png' width='32' height='32'> SuperCollider | 3.14.1 |
 | <img src='Logos/superhuman.png' width='32' height='32'> Superhuman | 1045.0.13 |
 | <img src='Logos/superkey.png' width='32' height='32'> Superkey | 1.71 |
-| <img src='Logos/superlist.png' width='32' height='32'> Superlist | 1.60.0 |
+| <img src='Logos/superlist.png' width='32' height='32'> Superlist | 1.60.3 |
 | <img src='Logos/superwhisper.png' width='32' height='32'> superwhisper | 3.9.1 |
 | <img src='Logos/support_app.png' width='32' height='32'> Support App | 3.0.5 |
 | <img src='Logos/support_companion.png' width='32' height='32'> Support Companion | 3.0.0.81153 |
@@ -1718,7 +1728,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/tumult_hype.png' width='32' height='32'> Tumult Hype | 4.1.22 |
 | <img src='Logos/tunnelbear.png' width='32' height='32'> TunnelBear | 5.11.0 |
 | <img src='Logos/tunnelblick.png' width='32' height='32'> Tunnelblick | 10.0.3 (build 6610) |
-| <img src='Logos/tuple.png' width='32' height='32'> Tuple | 4.0.11 |
+| <img src='Logos/tuple.png' width='32' height='32'> Tuple | 4.0.12 |
 | <img src='Logos/tuta_mail.png' width='32' height='32'> Tuta Mail | 377.261215.0 |
 | <img src='Logos/twingate.png' width='32' height='32'> Twingate | 2026.357.33217 |
 | <img src='Logos/typeface.png' width='32' height='32'> Typeface | 4.6.0 |
@@ -1734,7 +1744,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/unity_hub.png' width='32' height='32'> Unity Hub | 4.0.4 |
 | <img src='Logos/unnaturalscrollwheels.png' width='32' height='32'> UnnaturalScrollWheels | 1.4.2 |
 | <img src='Logos/unraid_usb_creator.png' width='32' height='32'> Unraid USB Creator | v2.0.11.1-unraid.1 |
-| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.944-beta |
+| <img src='Logos/unsloth_desktop.png' width='32' height='32'> Unsloth Desktop | 0.1.945-beta |
 | <img src='Logos/updf.png' width='32' height='32'> UPDF | 3.1.1 |
 | <img src='Logos/upscayl.png' width='32' height='32'> Upscayl | 2.15.0 |
 | <img src='Logos/utm.png' width='32' height='32'> UTM | 5.0.9 |
@@ -1759,7 +1769,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/vyprvpn.png' width='32' height='32'> VyprVPN | 6.0.4.11438 |
 | <img src='Logos/vysor.png' width='32' height='32'> Vysor | 6.0.23 |
 | ❌ Wacom Tablet | 6.4.15-2 |
-| <img src='Logos/warp.png' width='32' height='32'> Warp | 0.2026.12.16.08.18.00 |
+| <img src='Logos/warp.png' width='32' height='32'> Warp | 0.2026.12.30.08.15.01 |
 | <img src='Logos/wave_terminal.png' width='32' height='32'> Wave Terminal | 0.14.5 |
 | <img src='Logos/wavebox.png' width='32' height='32'> Wavebox | 159.3.55.2 |
 | ❌ Wazuh Agent | 4.14.11 |

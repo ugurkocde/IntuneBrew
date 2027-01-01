@@ -11,7 +11,7 @@
   "sha": "315889a0ec5709cfded40efbfa416533de25b68331e67ac2a3fd16bc0975ecc8",
   "category": "Developer Tools",
   "publisher": "Kiro",
-  "previous_version": "1.7.115",
+  "previous_version": "1.7.124",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "315889a0ec5709cfded40efbfa416533de25b68331e67ac2a3fd16bc0975ecc8",

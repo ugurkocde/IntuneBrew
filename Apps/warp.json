@@ -1,14 +1,14 @@
 {
   "name": "Warp",
   "description": "Rust-based terminal",
-  "version": "0.2026.12.16.08.18.00",
-  "url": "https://releases.warp.dev/stable/v0.2026.12.16.08.18.stable_00/Warp.dmg",
-  "vendor_url": "https://releases.warp.dev/stable/v0.2026.12.16.08.18.stable_00/Warp.dmg",
+  "version": "0.2026.12.30.08.15.01",
+  "url": "https://releases.warp.dev/stable/v0.2026.12.30.08.15.stable_01/Warp.dmg",
+  "vendor_url": "https://releases.warp.dev/stable/v0.2026.12.30.08.15.stable_01/Warp.dmg",
   "bundleId": "dev.warp.Warp-Stable",
   "homepage": "https://www.warp.dev/",
   "homebrew_cask": "warp",
   "fileName": "Warp.dmg",
-  "sha": "ad1d8b65bb33661f44236ed15f0d46f6c8e002360279e32a973b37750e23f040",
+  "sha": "1124543452eb87dcb3c73b0ca2952472c23431a49c00e4bb4754d2faef75500a",
   "category": "Developer Tools",
   "publisher": "Warp",
   "previous_version": "0.2026.12.16.08.18.00"

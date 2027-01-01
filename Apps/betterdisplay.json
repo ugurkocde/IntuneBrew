@@ -1,14 +1,14 @@
 {
   "name": "BetterDisplay",
   "description": "Display management tool",
-  "version": "5.4.2",
-  "url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.2/BetterDisplay-v5.4.2.dmg",
-  "vendor_url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.2/BetterDisplay-v5.4.2.dmg",
+  "version": "5.4.3",
+  "url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.3/BetterDisplay-v5.4.3.dmg",
+  "vendor_url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.3/BetterDisplay-v5.4.3.dmg",
   "bundleId": "pro.betterdisplay.BetterDisplay",
   "homepage": "https://betterdisplay.pro/",
   "homebrew_cask": "betterdisplay",
-  "fileName": "BetterDisplay-v5.4.2.dmg",
-  "sha": "b2589315a2d38751ec26c68cdc1ffec919c9fd0e3dc4ff5ee5de18f3594d34ba",
+  "fileName": "BetterDisplay-v5.4.3.dmg",
+  "sha": "ebe1a0106aeb6cd78ad3ceeccdb76db1f0cfeb3e90f5153afa866a24e29a71e4",
   "changelog": "https://github.com/waydabber/BetterDisplay/releases",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:23:27Z",
@@ -22,12 +22,5 @@
   },
   "category": "Utilities",
   "publisher": "BetterDisplay",
-  "previous_version": "5.4.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "b2589315a2d38751ec26c68cdc1ffec919c9fd0e3dc4ff5ee5de18f3594d34ba",
-    "url": "https://github.com/waydabber/BetterDisplay/releases/download/v5.4.2/BetterDisplay-v5.4.2.dmg",
-    "appName": "BetterDisplay.app",
-    "bundleId": "pro.betterdisplay.BetterDisplay"
-  }
+  "previous_version": "5.4.2"
 }

@@ -1,22 +1,15 @@
 {
   "name": "Fork",
   "description": "GIT client",
-  "version": "2.70.2",
-  "url": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
-  "vendor_url": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
+  "version": "2.73.0",
+  "url": "https://cdn.fork.dev/mac/Fork-2.73.0.dmg",
+  "vendor_url": "https://cdn.fork.dev/mac/Fork-2.73.0.dmg",
   "bundleId": "com.DanPristupov.Fork",
   "homepage": "https://fork.dev/",
   "homebrew_cask": "fork",
-  "fileName": "Fork-2.70.2.dmg",
-  "sha": "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571",
+  "fileName": "Fork-2.73.0.dmg",
+  "sha": "90b1df05ef5efc26f005230dc83714c4431249942978a2c2c275fee2a55c8c1b",
   "category": "Developer Tools",
   "publisher": "Fork Ltd.",
-  "previous_version": "2.70.2",
-  "bundleIdEvidence": {
-    "inspector": "dmg-identity/1",
-    "artifactSha256": "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571",
-    "url": "https://cdn.fork.dev/mac/Fork-2.70.2.dmg",
-    "appName": "Fork.app",
-    "bundleId": "com.DanPristupov.Fork"
-  }
+  "previous_version": "2.70.2"
 }

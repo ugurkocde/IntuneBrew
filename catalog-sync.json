@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2026-12-31T08:04:43.679063Z",
-  "lastFullSyncAt": "2026-12-31T08:04:43.679063Z",
+  "lastPublishedAt": "2027-01-01T00:42:42.571966Z",
+  "lastFullSyncAt": "2027-01-01T00:42:42.571966Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -67,7 +67,7 @@
     }
   ],
   "appCount": 1053,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/52926359134",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/53061880573",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -688,8 +688,8 @@
         "date": "2026-12-25T00:32:45.347904Z"
       },
       "betterdisplay": {
-        "sha": "b2589315a2d38751ec26c68cdc1ffec919c9fd0e3dc4ff5ee5de18f3594d34ba",
-        "date": "2026-12-24T00:33:13.943490Z"
+        "sha": "ebe1a0106aeb6cd78ad3ceeccdb76db1f0cfeb3e90f5153afa866a24e29a71e4",
+        "date": "2027-01-01T00:31:00.848080Z"
       },
       "bibdesk": {
         "sha": "4914bf0b282fbb492e414a49c87611270d60b21907237b314b458bb84657353f",
@@ -1212,8 +1212,8 @@
         "date": "2026-12-23T00:45:35.970096Z"
       },
       "fork": {
-        "sha": "7eb22a27a11f017d5b3ffac4650ac1eb47162bf851ff43e4425e913303222571",
-        "date": "2026-12-23T00:45:38.735120Z"
+        "sha": "90b1df05ef5efc26f005230dc83714c4431249942978a2c2c275fee2a55c8c1b",
+        "date": "2027-01-01T00:31:33.747221Z"
       },
       "foxit-pdf-editor": {
         "sha": "b69de014795feb579932468b838c8b8ea355968a9b4ecd2597322d0ec7a13981",
@@ -2012,8 +2012,8 @@
         "date": "2026-12-28T00:37:24.344528Z"
       },
       "pitch": {
-        "sha": "4d7db42fb115358c12f207b5a8819fae5f1032440b69e3496afca32cac2e222d",
-        "date": "2026-12-31T00:23:48.068697Z"
+        "sha": "7c34ebe445b7b2118dc7e85427924db079ae2e523a6c95fbcc090a52f4eb55f7",
+        "date": "2027-01-01T00:27:11.364984Z"
       },
       "pixelsnap": {
         "sha": "72a75e8be630601bb990a19c9199a1ff8ec893262e7d0714c39f2a2288c26190",
@@ -2548,8 +2548,8 @@
         "date": "2026-12-31T00:31:53.392624Z"
       },
       "unsloth": {
-        "sha": "c33a055ebf88ecbc38ac267db65d9d695edf190c0940cc665b498ddebc602e4c",
-        "date": "2026-12-31T00:26:30.606071Z"
+        "sha": "f7e57ccf14cb2b94f7ed15474ef5081269096ab4a0404051d6941f8a4009fbd9",
+        "date": "2027-01-01T00:29:22.364795Z"
       },
       "upscayl": {
         "sha": "0e53c9ee8c1800cb3e2ce0f574e4e1a35a51945e19ff2b93f33928bbd7fd4c5a",
@@ -2559,45 +2559,173 @@
         "sha": "434476180b9aa276749844401f42a9d8348cae9161d8759d273229a8250e99ec",
         "date": "2026-12-31T00:31:58.085060Z"
       },
+      "vimcal": {
+        "sha": "f77489563c93c56a98c78040b85883690711efb17b58c654291f4a6e06f64fe7",
+        "date": "2027-01-01T00:32:05.724096Z"
+      },
+      "virtualbuddy": {
+        "sha": "16fac6dddbb012548911c0a6807a882e8df5b5b4897a218923b108aaa333fc63",
+        "date": "2027-01-01T00:32:06.275181Z"
+      },
+      "viscosity": {
+        "sha": "04babd968d35c9ebd1066fe7786454443ccf734a72777b8f91cafc0efb4866ef",
+        "date": "2027-01-01T00:32:06.529480Z"
+      },
+      "visualvm": {
+        "sha": "2ae9fe572b76320789b8f1a32674477b095659ba120e99e3386225cfa71991d0",
+        "date": "2027-01-01T00:32:07.105603Z"
+      },
+      "vlc": {
+        "sha": "64a89d93cdd30b0e97131743e246373db82d6826ea882d265d46d74b136da2b7",
+        "date": "2027-01-01T00:32:09.394773Z"
+      },
+      "vnc-server": {
+        "sha": "0de70360e24ce45d398984892c8d2fc6ba983c6f3f9500f7a63aed23bdd229e0",
+        "date": "2027-01-01T00:32:09.755884Z"
+      },
       "vorssaint": {
         "sha": "dbc8bbc2d9bad40aea49432e87625a22b9d82348b77c3365eaa1e41271990523",
-        "date": "2026-12-22T00:31:20.504330Z"
+        "date": "2027-01-01T00:32:10.349778Z"
+      },
+      "vyprvpn": {
+        "sha": "11429f4c5f35a9ffa3086a1b7ee4b9740405e5fdbcd1b912dbbfcc8f54c0ef98",
+        "date": "2027-01-01T00:32:10.516847Z"
+      },
+      "warp": {
+        "sha": "1124543452eb87dcb3c73b0ca2952472c23431a49c00e4bb4754d2faef75500a",
+        "date": "2027-01-01T00:29:35.518529Z"
+      },
+      "wave": {
+        "sha": "8d72ae31bd2c3a81356d55ec86e70ea284a65bde117b52834529da3e2e40ff39",
+        "date": "2027-01-01T00:32:11.679087Z"
       },
       "wealthfolio": {
         "sha": "0f9bfe55178b4f25a58ed71c481d8b87552a50fcb10a614ed3b5069cf61ef4f6",
-        "date": "2026-12-24T00:27:03.306129Z"
+        "date": "2027-01-01T00:32:12.722996Z"
       },
       "weasis": {
         "sha": "67e89d0280cec11a9ff38f037e8f54af4d8cd88c2b75476b4ac6db3670dadcfe",
-        "date": "2026-12-24T00:45:27.137630Z"
+        "date": "2027-01-01T00:32:13.806611Z"
       },
       "webcatalog": {
         "sha": "4f0acaac4d3379f620b53122e1957ab8b7fffa52c17188710b0ea132c7010da9",
-        "date": "2026-12-25T22:16:45.341085Z"
+        "date": "2027-01-01T00:32:14.836697Z"
+      },
+      "webstorm": {
+        "sha": "93a2fc5762bbcdac839e83ef9bd5fd7d7a21d3ee203dccea6576509c6bbdbcb2",
+        "date": "2027-01-01T00:32:34.510689Z"
+      },
+      "whatsize": {
+        "sha": "9c00d80354f89093f797ab7d933542c79a46302e1e75fd439118838dbc92acb7",
+        "date": "2027-01-01T00:32:34.872833Z"
+      },
+      "wifiman": {
+        "sha": "4ad10e9a3630fc76b63f74329cb17dd0f07ccf7485824e263abef2e3bb4e9875",
+        "date": "2027-01-01T00:32:36.108255Z"
+      },
+      "winbox": {
+        "sha": "5b74abd05e28698355dd63a52b2d11b9deef06b7f29a4c79c6b91ecc8f8904bf",
+        "date": "2027-01-01T00:32:38.740278Z"
+      },
+      "windows-app": {
+        "sha": "bc7ed3e01cc207c095fdaac8adf328d4d92f47c43ba980a9d5850ddab44688ba",
+        "date": "2027-01-01T00:32:39.220266Z"
+      },
+      "winzip": {
+        "sha": "ac69719cdadcefcb75729831983d884f44e9e57e5cc608672b3d4a1c87963c0e",
+        "date": "2027-01-01T00:32:41.173785Z"
+      },
+      "wirecast": {
+        "sha": "b1a26580347467ca399a096cf425f5899c6da44d4b71775f8f3de3a53622ec9c",
+        "date": "2027-01-01T00:32:47.878097Z"
       },
       "wireshark-app": {
         "sha": "9f2eb88e41793003f82b72774d0bfaa5626a37b0a740175722559d054cc2e53b",
-        "date": "2026-12-24T15:03:48.244320Z"
+        "date": "2027-01-01T00:32:48.487265Z"
+      },
+      "witch": {
+        "sha": "5ff911215aca16d1ec47316cd1c0a3ff1c5c66de9a9c5095ee8421bac9f6d3c5",
+        "date": "2027-01-01T00:32:49.964715Z"
+      },
+      "wondershare-filmora": {
+        "sha": "c7bd2b1519fed1062cf9a20a4979d9a0a0321fd172be4f3e372108b2eeadcdb9",
+        "date": "2027-01-01T00:33:28.197507Z"
+      },
+      "xca": {
+        "sha": "90df40a56bb57bbf46158b4db1c9fddd8a2d7cc48477b5522b457ec4e12cd45a",
+        "date": "2027-01-01T00:33:28.831873Z"
+      },
+      "xmplify": {
+        "sha": "eab7ffdf4b7841a93b451c70c27b6963573cb64d38fcd31a1316ba4db0893b82",
+        "date": "2027-01-01T00:33:29.874665Z"
+      },
+      "xnapper": {
+        "sha": "9076789b0762f189351033079001416a672c5e385f3baf70b64076327beae054",
+        "date": "2027-01-01T00:33:30.100685Z"
+      },
+      "xnconvert": {
+        "sha": "2d1e64bcb12e9d84788cca5ca9eb97bda2d7f07eaff7ff2f0b24aafbebeae597",
+        "date": "2027-01-01T00:33:32.870518Z"
+      },
+      "xnviewmp": {
+        "sha": "f6ff22d0fe4eddd613a80ad2b3edb0e85d90cc735d37f1d911bd139fe0b196d6",
+        "date": "2027-01-01T00:33:38.184132Z"
       },
       "xquartz": {
         "sha": "685b7d950e16f2c8252525cb5045d496d6d3b14429d040b31bca8bb102fbc8c7",
-        "date": "2026-12-28T00:36:41.220068Z"
+        "date": "2027-01-01T00:33:39.464659Z"
+      },
+      "xtool-studio": {
+        "sha": "07222ff336d46b907958bb776ed23663f0bf27d8dd6bf7f176675b6ed9dd37ed",
+        "date": "2027-01-01T00:33:42.627214Z"
+      },
+      "yaak": {
+        "sha": "9e33bd239292fca9645a4ee6c29ced1cd40ca7a741d9dbcc18a3b1e142594ee8",
+        "date": "2027-01-01T00:33:43.462901Z"
+      },
+      "yacreader": {
+        "sha": "c1f22effe72c9dc41be06dd98e3187b93bc76159510689eb796bc3c87d4889e1",
+        "date": "2027-01-01T00:33:45.061181Z"
+      },
+      "yed": {
+        "sha": "db6870a59f3128b3e9b42afb80723963478378cb6e05e6dd9cd3c8a3d99e903b",
+        "date": "2027-01-01T00:33:46.364049Z"
+      },
+      "yubico-authenticator": {
+        "sha": "004f3109c618be8ed667f7006354b3cdaec3772e7970d27abf7bfd7453a8a24e",
+        "date": "2027-01-01T00:33:46.676554Z"
+      },
+      "zap": {
+        "sha": "0a5828978d422b50b3c7b6a1c605a149d7c72b7019b4a1390a68ab8757f387b8",
+        "date": "2027-01-01T00:33:49.880379Z"
+      },
+      "zed": {
+        "sha": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
+        "date": "2027-01-01T00:33:50.807294Z"
       },
       "zen": {
         "sha": "16a9a3919fc8c57df82044066099a216dc8d27662caeec238f977e8c39810958",
-        "date": "2026-12-24T00:28:16.744103Z"
+        "date": "2027-01-01T00:33:52.414155Z"
+      },
+      "zettlr": {
+        "sha": "279f9f690f676e95a655078f549af779a6e1cf26a5deac0dbd944b9886990b48",
+        "date": "2027-01-01T00:33:54.142459Z"
       },
       "zoom": {
         "sha": "af3b334d0c3f31c2d9eae9cf146ca1ec638257ab336eb17be359e5d67d09459e",
-        "date": "2026-12-23T00:39:15.964919Z"
+        "date": "2027-01-01T00:33:56.964999Z"
       },
       "zotero": {
         "sha": "defcef3294f252205126d68114362404bcfa882cf9ffa81b5cc23578af8c1487",
-        "date": "2026-12-31T00:26:42.012852Z"
+        "date": "2027-01-01T00:33:57.953202Z"
+      },
+      "zulip": {
+        "sha": "ef1cd8427f54553f828ece1db8eca2acd4f28dc41a298e5aaf33a29db49343f4",
+        "date": "2027-01-01T00:33:59.161833Z"
       }
     },
-    "lastSwept": "vanilla",
-    "verifiedCount": 4,
+    "lastSwept": "zulip",
+    "verifiedCount": 47,
     "deferredCount": 0
   }
 }
