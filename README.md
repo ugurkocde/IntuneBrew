@@ -56,7 +56,6 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
     - [Upload Specific Apps](#upload-specific-apps)
     - [Update All Apps](#update-all-apps)
     - [Upload Local Files](#upload-local-files)
-    - [Copy Assignments](#copy-assignments)
     - [Use Existing Intune Apps](#use-existing-intune-apps)
     - [Non-Interactive Authentication](#non-interactive-authentication)
     - [Customize App Names](#customize-app-names)
@@ -68,7 +67,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
   - [Using ClientSecret from Entra ID App Registration](#using-clientsecret-from-entra-id-app-registration)
   - [Certificate-Based Authentication](#certificate-based-authentication)
   - [Using Configuration File](#using-configuration-file)
-  - [Copy Assignments](#copy-assignments-1)
+  - [Copy Assignments](#copy-assignments)
   - [App JSON Structure](#app-json-structure)
 - [🔄 Version Management](#-version-management)
 - [🛠️ Error Handling](#️-error-handling)
@@ -1953,13 +1952,17 @@ Run the local script version containing the `-DryRun` parameter. This compares I
 > [!IMPORTANT]
 > **Do not copy assignments with version 1.0.1 from the PowerShell Gallery.** Omit both `-CopyAssignments` and `-PreserveAssignments`, including with `-UpdateAll`. If asked whether to copy existing assignments, answer `n`.
 >
-> The old app keeps its assignments and the new app starts with none. In Intune, set the new app’s assignments manually, including exclusions, filters and settings. Check them, then remove the assignments from the old app. Otherwise both versions stay assigned to the same devices.
+> The old app keeps its assignments. The new app starts with none. After `-UpdateAll`, follow these steps for every updated app.
 >
-> If you copy assignments, version 1.0.1 can remove the old app’s assignments even when the copy fails. It turns excluded groups into included groups and can drop assignment filters and settings ([issue #530](https://github.com/ugurkocde/IntuneBrew/issues/530)). **Check the assignments of every app you’ve already updated this way.**
+> 1. Both entries have the same name. Compare versions in Intune and confirm the new app finished uploading. After a failed upload, 1.0.1 can report an unfinished app as up to date on the next run. If the new app did not finish, keep the old assignments and do not assign the new app. [Issue #545](https://github.com/ugurkocde/IntuneBrew/issues/545) explains how to check such an entry.
+> 2. Recreate each assignment on the new app with the same type (Required, Available or Uninstall), groups, exclusions, filters and settings.
+> 3. Verify the new app’s assignments in Intune. Only then remove the old app’s assignments to avoid assigning both versions.
+>
+> When copying assignments, version 1.0.1 can remove the old ones even if copying fails. It turns excluded groups into included groups and drops assignment filters and settings ([issue #530](https://github.com/ugurkocde/IntuneBrew/issues/530)). **Check the assignments of every app you’ve already updated with copied assignments.**
 >
 > - **PowerShell script.** [PR #531](https://github.com/ugurkocde/IntuneBrew/pull/531) corrected the copy behavior in [`IntuneBrew.ps1` on main](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew.ps1). The main branch is the development version, not a release. If the only published app with the same name has a different bundle ID from the catalog, the script skips it and warns you ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)). Run the downloaded file as `./IntuneBrew.ps1` because `IntuneBrew` can still start the installed version.
-> - **Azure Automation.** The Runbook had the same problem. If you use `CopyAssignments` and your copy is from December 25, 2026 or earlier, replace it with the [current Runbook](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew_Runbook.ps1). The current Runbook also skips apps whose bundle ID differs from the catalog ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)).
-> - **In-place updates.** Updates with `-UseExistingIntuneApp` keep the existing assignments and are unaffected.
+> - **Azure Automation.** The Runbook had the same problem. If you use `CopyAssignments` and your copy is from December 25, 2026 or earlier, replace it with the [current Runbook](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew_Runbook.ps1). Check the assignments of every app the old Runbook updated. The current Runbook also skips apps whose bundle ID differs from the catalog ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)).
+> - **In-place updates.** `-UseExistingIntuneApp` keeps assignments in place, so the copying problem does not apply. Version 1.0.1 matches apps by name alone. Before updating, confirm the bundle ID in Intune matches the catalog. If they differ, do not update that app in place.
 
 Using the `-CopyAssignments` switch with `IntuneBrew.ps1` or creating a `CopyAssignments` Variable with Boolean Value `true` in your Azure Automation indicates that assignments from the existing app version should be copied to the new version.
 
