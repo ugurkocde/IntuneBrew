@@ -16,7 +16,7 @@ $initializers = foreach ($name in @('existingAssignments', 'updateSummaries', 'u
         $_.Left.VariablePath.UserPath -eq $name -and $_.Extent.StartOffset -lt $loop.Extent.StartOffset
     } | Select-Object -Last 1
 }
-$wait = $statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -eq 'Wait-IntuneUpload' }
+$wait = $statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -in 'Test-UploadFailure','Wait-IntuneUpload' }
 $production = (@($wait) + @($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
     ForEach-Object { $_.Extent.Text }) -join "`n"
 
@@ -215,7 +215,7 @@ try {
             if ($expected -ne 0 -and $receipt.Finalized.Count) { throw "$scenario finalized unconfirmed content." }
         }
         if ($scenario -in 'patch-error','final-pending' -and
-            $output -notmatch 'Assignments were not moved.*publishes later.*manually') { throw "$scenario missing assignment advice." }
+            $output -notmatch 'Assignments were not moved.*publishes later.*manually in Intune\. The next run will not move them\.') { throw "$scenario missing assignment advice." }
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }

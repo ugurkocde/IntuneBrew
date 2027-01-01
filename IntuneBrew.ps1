@@ -674,12 +674,45 @@ else {
 Import-Module Microsoft.Graph.Authentication
 
 # Keep this helper identical in the standalone CLI and Automation runbook.
+# For a GET, test whether to retry. For creation, test whether the outcome is uncertain.
+function Test-UploadFailure($Failure, [switch]$Creation) {
+    $exception = if ($Failure -is [Exception]) { $Failure } else { $Failure.Exception }
+    if ($exception -is [AggregateException] -and $exception.InnerExceptions.Count) {
+        # A later refusal cannot rule out an earlier accepted creation.
+        if ($Creation) {
+            foreach ($attempt in $exception.InnerExceptions) {
+                if (Test-UploadFailure $attempt -Creation) { return $true }
+            }
+            return $false
+        }
+        return Test-UploadFailure $exception.InnerExceptions[-1]
+    }
+
+    $code = $exception.Response.StatusCode
+    if (!$code) { $code = $exception.StatusCode }
+    if (!$code) { $code = $exception.ResponseStatusCode }
+    if ($code -and $code -isnot [Net.HttpStatusCode]) {
+        $code = if ([string]$code -match '^\d+$') { $code -as [int] }
+                elseif ($code -is [string] -and $code -match '^[a-z][a-z0-9]*$') { $code -as [Net.HttpStatusCode] }
+    }
+    $message = if ($Failure -is [Exception]) { $exception.Message } else { [string]$Failure }
+    if (!$code -and $message -match '\b(?:HTTP(?:/\d\.\d)?|status code(?: does not indicate success)?:)\s*(\d{3})\b') {
+        $code = $Matches[1]
+    }
+    if ($Creation) { return !$code -or [int]$code -in 408,500,502,504 }
+    if ($code) { return [int]$code -in 408,429,500,502,503,504 }
+    return $exception -is [IO.IOException] -or $exception -is [Net.Http.HttpRequestException] -or $exception -is [Net.WebException] -or
+        $exception -is [Net.Sockets.SocketException] -or $exception -is [TimeoutException] -or
+        $exception -is [OperationCanceledException] -or $message -match 'Too many retries performed'
+}
+
 function Wait-IntuneUpload {
     param(
         [string]$Uri,
         [ValidateSet('Storage','Commit','Publication')][string]$Stage,
         [string]$ExpectedVersion,
-        [string]$CommitBody
+        [string]$CommitBody,
+        [switch]$LocalFile
     )
     # Commit polling starts only after Graph has accepted the request. As in
     # the web worker, allow extra time only while it is still pending.
@@ -687,6 +720,8 @@ function Wait-IntuneUpload {
     $interval = if ($Stage -eq 'Commit') { 10 } else { 5 }
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $retries = 0
+    $readFailures = 0
+    $lastReadError = $null
     $last = 'unavailable'
     for ($poll = 0; $poll -lt ($seconds / $interval); $poll++) {
         if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
@@ -694,7 +729,11 @@ function Wait-IntuneUpload {
         if ($timer.Elapsed.TotalSeconds -ge $seconds) { break }
         try { $status = Invoke-MgGraphRequest -Method GET -Uri $Uri -ErrorAction Stop }
         catch {
-            if ($Stage -ne 'Publication') { throw }
+            if ($Stage -ne 'Publication') {
+                if ($LocalFile -or ++$readFailures -gt 3 -or !(Test-UploadFailure $_)) { throw }
+                $lastReadError = [string]$_
+                continue
+            }
             $last = 'read-back unavailable'
             continue
         }
@@ -707,6 +746,7 @@ function Wait-IntuneUpload {
             continue
         }
 
+        $readFailures = 0
         $last = [string]$status.uploadState
         if ($Stage -eq 'Storage' -and $last -eq 'azureStorageUriRequestSuccess') {
             if (!$status.azureStorageUri) { throw 'Storage allocation returned no upload URI.' }
@@ -733,6 +773,7 @@ function Wait-IntuneUpload {
         }
         if ($retries -ge 10 -or $last -match 'failed|error|timedout|cancel') { break }
     }
+    if ($lastReadError) { $last += ", last read error: $lastReadError" }
     throw "$Stage unresolved at $Uri (last status: $last). Check Intune before retrying."
 }
 
@@ -1606,8 +1647,14 @@ if ($LocalFile) {
     Set-IntuneVersionDetection -Payload $app -Options $PSBoundParameters -Manifest $null
 
     $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
-    $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($app | ConvertTo-Json -Depth 10) -ErrorAction Stop
-    if (!$newApp.id) { throw "Missing newApp ID." }
+    try {
+        $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($app | ConvertTo-Json -Depth 10) -ErrorAction Stop
+        if (!$newApp.id) { throw "Missing newApp ID." }
+    }
+    catch {
+        if (!(Test-UploadFailure $_ -Creation)) { throw }
+        throw "$_ An unfinished app '$appDisplayName' (version $appVersion) may be in Intune. Check Intune before trying again."
+    }
     Write-Host "✅ App created successfully (ID: $($newApp.id))" -ForegroundColor Green
     
     Write-Host "`n🔒 Processing content version..." -ForegroundColor Yellow
@@ -1639,7 +1686,7 @@ if ($LocalFile) {
         if (!$contentFile.id) { throw "Missing contentFile ID." }
 
         $fileStatusUri = "$contentFileUri/$($contentFile.id)"
-        $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Storage -LocalFile
         UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
         Write-Host "✅ Upload completed successfully" -ForegroundColor Green
 
@@ -1650,7 +1697,7 @@ if ($LocalFile) {
         $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
         Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
 
-        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -CommitBody ($commitData | ConvertTo-Json)
+        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -LocalFile -CommitBody ($commitData | ConvertTo-Json)
         if ($fileStatus.uploadState -ne 'commitFileSuccess') { throw 'File commit failed.' }
 
         $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)"
@@ -3760,8 +3807,14 @@ foreach ($app in $appsToUpload) {
         Set-IntuneVersionDetection -Payload $newAppPayload -Options $PSBoundParameters -Manifest $appInfo
 
         $createAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps"
-        $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($newAppPayload | ConvertTo-Json -Depth 10) -ErrorAction Stop
-        if ([string]::IsNullOrWhiteSpace([string]$newApp.id)) { throw "App creation returned no app ID." }
+        try {
+            $newApp = Invoke-MgGraphRequest -Method POST -Uri $createAppUri -Body ($newAppPayload | ConvertTo-Json -Depth 10) -ErrorAction Stop
+            if ([string]::IsNullOrWhiteSpace([string]$newApp.id)) { throw "App creation returned no app ID." }
+        }
+        catch {
+            if (!(Test-UploadFailure $_ -Creation)) { throw }
+            throw "$_ An unfinished app '$appDisplayName' (version $appBundleVersion) may be in Intune. Check Intune before trying again."
+        }
         Write-Host "✅ App created successfully (ID: $($newApp.id))" -ForegroundColor Green
 
         # Set intune app ID to newly created app
@@ -3994,7 +4047,7 @@ foreach ($app in $appsToUpload) {
         if ($uploadStage -in @('commit-requested', 'committed')) {
             Write-Warning "Commit or finalization status is incomplete for app ID $intuneAppId; the app was retained for inspection."
             if ($appWasCreatedThisRun) {
-                Write-Warning "Assignments were not moved. If this app publishes later, you may need to set assignments manually in Intune."
+                Write-Warning "Assignments were not moved. If this app publishes later, you may need to set assignments manually in Intune. The next run will not move them."
             }
         }
         if ($NonInteractive) { break }
