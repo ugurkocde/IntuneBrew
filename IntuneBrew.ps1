@@ -51,6 +51,11 @@ Version 0.3.7: Fix Parse Errors
  Authentication and catalog/Intune metadata reads are still required. Security holds remain in effect.
  Example: IntuneBrew -UpdateAll -PreserveAssignments -ConfigFile ./certificate.json -DryRun
 
+.PARAMETER ExcludeFile
+ Text file of catalog keys that -UpdateAll must not update, one per line. Text after # is a comment and is shown as the reason.
+ Excluded apps are still checked, and are listed at the end of the run. A missing file or an unknown key stops the run before anything is updated.
+ Example: IntuneBrew -UpdateAll -ExcludeFile ./excluded-apps.txt
+
 .PARAMETER LocalFile
  Allows uploading a local PKG or DMG file to Intune. Will prompt for file selection and app details.
  Example: IntuneBrew -LocalFile
@@ -208,7 +213,8 @@ param(
     [ValidateSet('None', 'Medium', 'High', 'Critical')]
     [string]$SecurityHoldLevel = 'None',
     [switch]$IgnoreSecurityHold,
-    [switch]$ShowAllCves
+    [switch]$ShowAllCves,
+    [string]$ExcludeFile
 )
 
 if ($DryRun -and (-not $UpdateAll -or $Upload -or $BulkUpload -or $LocalFile -or $LocalFilePath -or $Search)) {
@@ -216,6 +222,26 @@ if ($DryRun -and (-not $UpdateAll -or $Upload -or $BulkUpload -or $LocalFile -or
 }
 
 if ($NonInteractive -or $DryRun) { $ErrorActionPreference = "Stop" }
+
+# Reads catalog keys and optional "# reason" comments, preserving file order.
+function Read-ExcludeFile {
+    param([string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Exclude file not found: $Path" }
+    $entries = [ordered]@{}
+    foreach ($line in @(Get-Content -LiteralPath $Path -ErrorAction Stop)) {
+        $key, $reason = $line -split '#', 2
+        $key = $key.Trim().ToLowerInvariant()
+        if ($key) { $entries[$key] = ([string]$reason).Trim() }
+    }
+    return $entries
+}
+
+$excludedApps = [ordered]@{}
+if ($PSBoundParameters.ContainsKey('ExcludeFile')) {
+    if (-not $UpdateAll) { throw 'ExcludeFile requires -UpdateAll.' }
+    $excludedApps = Read-ExcludeFile -Path $ExcludeFile
+}
+
 function New-LocalUploadInfo {
     param([string]$Path, [string]$MetadataPath, [string]$Name, [string]$Version, [string]$BundleId, [switch]$AllowNetworkPaths)
     $item = Get-Item -LiteralPath $Path -ErrorAction Stop
@@ -1832,6 +1858,14 @@ catch {
     if ($NonInteractive -or $DryRun) { exit 1 }; exit
 }
 
+# An unknown key is probably a typo. Continuing would update the app it was meant to exclude.
+$unknownExclusions = @($excludedApps.Keys | Where-Object { $_ -notin $supportedApps.PSObject.Properties.Name })
+if ($unknownExclusions.Count) {
+    Write-Host "Unknown catalog key(s) in ${ExcludeFile}: $($unknownExclusions -join ', '). Correct or remove them. Nothing was updated." -ForegroundColor Red
+    Disconnect-MgGraph > $null 2>&1
+    exit 1
+}
+
 # Core Functions
 
 # The stream reader is independently testable without making a network request.
@@ -2593,6 +2627,10 @@ function Get-IntuneApp {
         $intuneFilter = "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp')) and displayName eq '$escapedAppName'"
 
         try {
+            # Get app key from the JSON URL (extract the filename without extension).
+            # This is the catalog key accepted by -Upload and used for the CVE lookup.
+            $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1])
+
             $response = Get-IntuneAppCollection -Filter $intuneFilter
             if ($response.value.Count -gt 0) {
                 # Find the latest version among potentially multiple entries
@@ -2609,10 +2647,6 @@ function Get-IntuneApp {
                     # Improved version check output for updates
                     Write-Host "[$currentApp/$totalApps] ✅ $formattedAppName" -NoNewline -ForegroundColor Green
                     Write-Host ": Update available (Intune: $intuneVersion → Latest: $githubVersion)" -ForegroundColor Green
-                    
-                    # Get app key from the JSON URL (extract the filename without extension)
-                    # Use originalAppName for consistency if appKey is derived from the name
-                    $appKey = [System.IO.Path]::GetFileNameWithoutExtension($jsonUrl.Split('/')[-1]) # This uses the JSON filename, which is fine
                     
                     $cveInfo = Get-AppCveInfo -appKey $appKey -LocalOnly:($jsonUrl -eq 'local-upload://selected' -or $jsonUrl.StartsWith('file://'))
                     $securityImpact = Get-CveUpdateImpact -CurrentVersion $intuneVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
@@ -2634,6 +2668,7 @@ function Get-IntuneApp {
                     Manifest      = $appInfo.Clone()
                     Name          = $originalAppName
                     FormattedName = $formattedAppName
+                    AppKey        = $appKey
                     IntuneVersion = $intuneVersion
                     IntuneAppId   = $intuneAppId # Add the ID here
                     SecurityHeld  = [bool]$securityImpact.Held
@@ -2653,6 +2688,7 @@ function Get-IntuneApp {
                         Manifest      = $appInfo.Clone()
                         Name          = $originalAppName
                         FormattedName = $formattedAppName
+                        AppKey        = $appKey
                         IntuneVersion = 'Managed via VPP'
                         IntuneAppId   = $null
                         GitHubVersion = $appInfo.version
@@ -2666,6 +2702,7 @@ function Get-IntuneApp {
                         Manifest      = $appInfo.Clone()
                         Name          = $originalAppName
                         FormattedName = $formattedAppName
+                        AppKey        = $appKey
                         IntuneVersion = 'Not in Intune'
                         IntuneAppId   = $null # No ID if not in Intune
                         GitHubVersion = $appInfo.version
@@ -2925,6 +2962,23 @@ Write-Host "Fetching current Intune app versions..."
 $intuneAppVersions = Get-IntuneApp
 Write-Host ""
 
+# Reminds the user which apps -UpdateAll left alone. Called on every exit from here on.
+function Write-ExcludedAppReminder {
+    if (-not $excludedApps.Count) { return }
+    Write-Host "`n⛔ Excluded apps, NOT updated ($($excludedApps.Count)):" -ForegroundColor Magenta
+    foreach ($key in $excludedApps.Keys) {
+        $app = $intuneAppVersions | Where-Object AppKey -eq $key | Select-Object -First 1
+        $status = if (-not $app -or $app.IntuneVersion -eq 'Not in Intune') { 'not found in Intune, check the key' }
+        elseif ($app.IntuneVersion -eq 'Managed via VPP') { 'managed via Apple VPP' }
+        elseif (Test-NewerVersion $app.GitHubVersion $app.IntuneVersion) { "$($app.IntuneVersion) -> $($app.GitHubVersion) available" }
+        else { "no newer version ($($app.IntuneVersion))" }
+        $name = if ($app) { "$($app.FormattedName) [$key]" } else { "[$key]" }
+        $reason = if ($excludedApps[$key]) { " - $($excludedApps[$key])" } else { '' }
+        Write-Host "  ${name}: $status$reason" -ForegroundColor Magenta
+    }
+    Write-Host "To update an app again, remove it from $ExcludeFile" -ForegroundColor Magenta
+}
+
 # Only show the table if not using UpdateAll
 if (-not $UpdateAll) {
     Write-Host "`n📋 Application Status Overview:" -ForegroundColor Cyan
@@ -2981,6 +3035,8 @@ $appsToUpload = $intuneAppVersions | Where-Object {
     }
 }
 
+$appsToUpload = @($appsToUpload | Where-Object { -not $excludedApps.Count -or $_.AppKey -notin $excludedApps.Keys })
+
 $heldApps = @($appsToUpload | Where-Object SecurityHeld)
 foreach ($held in $heldApps) {
     Write-Host "HELD: $($held.FormattedName) ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
@@ -2992,6 +3048,7 @@ if ($DryRun) {
         Write-Host "  $($app.FormattedName): $($app.IntuneVersion) -> $($app.GitHubVersion)" -ForegroundColor Yellow
     }
     Write-Host 'No installers downloaded, apps uploaded, or assignments changed.' -ForegroundColor Green
+    Write-ExcludedAppReminder
     Disconnect-MgGraph > $null 2>&1
     if ($heldApps.Count) { exit 2 }
     exit 0
@@ -3000,13 +3057,15 @@ if ($DryRun) {
 if (-not $appsToUpload.Count -and $heldApps.Count) {
     Disconnect-MgGraph > $null 2>&1
     Write-Host "$($heldApps.Count) app updates held by security policy." -ForegroundColor Red
+    Write-ExcludedAppReminder
     exit 2
 }
 
 if ($appsToUpload.Count -eq 0) {
-    Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green
+    Write-Host "`nAll $(if ($excludedApps.Count) { 'other ' })apps are up-to-date. No uploads necessary." -ForegroundColor Green
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
+    Write-ExcludedAppReminder
     exit 0
 }
 
@@ -3716,11 +3775,13 @@ if ($uploadFailures.Count) {
     Write-Host "`n❌ $($uploadFailures.Count) app uploads failed: $($uploadFailures -join ', '). Successful uploads are listed above." -ForegroundColor Red
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
+    Write-ExcludedAppReminder
     exit 1
 }
 if ($heldApps.Count) {
     Disconnect-MgGraph > $null 2>&1
     Write-Host "$($heldApps.Count) app updates held by security policy; other selected updates completed." -ForegroundColor Yellow
+    Write-ExcludedAppReminder
     exit 2
 }
 if (!$script:assignmentWarnings.Count) {
@@ -3728,3 +3789,4 @@ if (!$script:assignmentWarnings.Count) {
 }
 Disconnect-MgGraph > $null 2>&1
 Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
+Write-ExcludedAppReminder

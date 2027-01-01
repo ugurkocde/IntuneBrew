@@ -125,6 +125,7 @@ function UploadFileToAzureStorage { param($sasUri,$filepath); $script:UploadCall
 function Start-Sleep { param($Seconds); $script:Sleeps++; $script:SleepSeconds += $Seconds; if ($script:Sleeps -gt 25) { throw 'Fake poll bound exceeded.' } }
 function Remove-LocalAppFile { param($Path); $script:LocalCleanup += $Path }
 function Disconnect-MgGraph { $script:Disconnected = $true }
+function Write-ExcludedAppReminder {}
 function Format-TimeSpanForSummary { param($TimeSpan); return '0 seconds' }
 function Add-IntuneAppLogo {
     param($appId,$appName,$appType,$localLogoPath)
