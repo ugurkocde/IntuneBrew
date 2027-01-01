@@ -278,3 +278,53 @@ foreach ($display in 'Reader','Company Reader') {
         throw "Unexpected timed discovery for $display"
     }
 }
+
+# Compare the actual assignment source and the latest publication using one
+# security dataset, even when Graph's cached isAssigned flags are reversed.
+. Import-FixtureFunctions 'IntuneBrew.ps1' @('Get-CveComparableVersion','Test-CveVersionAffected','Get-CveUpdateImpact','Write-CveUpdateImpact')
+. Import-FixtureFunctions 'IntuneBrew_Runbook.ps1' @('Get-RunbookCveAssessment','ConvertTo-CveDataset')
+$url = 'https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Apps/fixture.json'
+$githubJsonUrls = @($url)
+$supportedApps = [pscustomobject]@{ fixture=$url }
+function Get-GitHubAppInfo { @{ name='Fixture'; version='3'; bundleId='test.fixture' } }
+function Get-AppCveInfo { @{ vulnerabilities=@($vulnerability) } }
+function Invoke-CveDataRequest {
+    $script:feedReads++
+    $body = @{schema_version=1; app_key='fixture'; source_sha256=('a'*64); vulnerabilities=@($vulnerability)}
+    @{ StatusCode=200; Content=($body | ConvertTo-Json -Depth 6) }
+}
+$source = @{ id='assigned'; displayName='Production'; primaryBundleId='test.fixture'; publishingState='published'; isAssigned=$false }
+$latest = @{ id='latest'; displayName='Fixture'; primaryBundleId='test.fixture'; publishingState='published'; primaryBundleVersion='2.0'; isAssigned=$true }
+foreach ($lookup in 'Get-IntuneApps','Get-IntuneApp') {
+    foreach ($inventoryFixture in @($source,$latest),@($latest,$source)) {
+        foreach ($mode in 'copy','preserve','prompt','dry','override','noCopy','inPlace','unknown','disabled','critical','latestHold') {
+            if ($lookup -eq 'Get-IntuneApps' -and $mode -in 'preserve','prompt','dry') { continue }
+            $source.primaryBundleVersion = if ($mode -eq 'unknown') { 'unknown' } else { '1.0' }
+            $CopyAssignments = $mode -notin 'noCopy','preserve','prompt'
+            $PreserveAssignments = $mode -eq 'preserve'
+            $UpdateAll = $NonInteractive = $mode -ne 'prompt'
+            $DryRun = $mode -eq 'dry'
+            $UseExistingIntuneApp = $mode -eq 'inPlace'
+            $IgnoreSecurityHold = $mode -eq 'override'
+            $SecurityHoldLevel = switch ($mode) { disabled { 'None' } critical { 'Critical' } default { 'High' } }
+            $vulnerability = @{ cve_id='CVE-2026-1234'; severity='HIGH'; affected_version_start='2'; affected_version_start_type='including' }
+            if ($mode -eq 'latestHold') { $vulnerability.affected_version_start = '3' }
+            $script:feedReads = 0
+            $rows = @(& $lookup 6>$null)
+            $shouldHold = $mode -in 'copy','preserve','prompt','dry','unknown','latestHold'
+            if ($rows.Count -ne 1 -or $rows[0].LatestAppId -ne 'latest' -or $rows[0].SecurityHeld -ne $shouldHold -or
+                ($shouldHold -and $rows[0].IntuneAppId -ne 'assigned') -or $script:feedReads -gt 1) {
+                throw "$lookup failed security gate for $mode"
+            }
+        }
+        $UseExistingIntuneApp = $true
+        foreach ($sourceVersion in '2.0','2.0.0','2','unknown','0.0.0','2.0-rc.1','v9.0') {
+            $source.primaryBundleVersion = $sourceVersion
+            $script:unpublishedWarnings = $script:unresolvedApps = @()
+            if (@(& $lookup 6>$null).Count -or !($script:unpublishedWarnings.Count + $script:unresolvedApps.Count)) {
+                throw "$lookup accepted ambiguous in-place source $sourceVersion"
+            }
+        }
+    }
+}
+Write-Host 'Assignment security holds and unique in-place selection passed.'

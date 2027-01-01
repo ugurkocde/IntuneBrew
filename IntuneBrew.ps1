@@ -2658,7 +2658,12 @@ function Get-IntuneApp {
             }
             if ($records.Count) {
                 $published = @($records | Where-Object publishingState -eq 'published' | Sort-Object id)
-                $latestAppEntry = Select-LatestAppRecord $published
+                $latestAppEntry = Select-LatestAppRecord $published -RequireUnique:([bool]$UseExistingIntuneApp)
+                if ($UseExistingIntuneApp -and $published.Count -gt 1 -and !$latestAppEntry) {
+                    $script:unresolvedApps += $formattedAppName
+                    Write-Warning "$formattedAppName skipped. Cannot identify a unique latest publication for an in-place update."
+                    continue
+                }
                 $drafts = @($records | Where-Object publishingState -ne 'published')
                 $blocked = $false
                 foreach ($draft in $drafts) {
@@ -2682,7 +2687,7 @@ function Get-IntuneApp {
                 # Graph's list can report stale isAssigned values after a ring
                 # change. Only select a transfer source from current assignments.
                 $canPromptForCopy = !$NonInteractive -and !$Upload -and !$UpdateAll
-                $resolveSource = $needsUpdate -and !$blocked -and !$DryRun -and !$UseExistingIntuneApp -and
+                $resolveSource = $needsUpdate -and !$blocked -and !$UseExistingIntuneApp -and
                     ($CopyAssignments -or $PreserveAssignments -or $canPromptForCopy)
                 $assigned = @($published | Where-Object {
                     if ($resolveSource -and $published.Count -gt 1) {
@@ -2710,6 +2715,20 @@ function Get-IntuneApp {
                         Write-Host '   CVE data error: update held unless -IgnoreSecurityHold is explicitly selected.' -ForegroundColor Yellow
                     }
                     Write-CveUpdateImpact -Impact $securityImpact -ShowAll:$ShowAllCves
+                    if ($resolveSource -and $assigned.Count -eq 1 -and $intuneAppId -ne $latestAppEntry.id) {
+                        $sourceVersion = $assigned[0].primaryBundleVersion
+                        Write-Host "   Assignment transfer from version '$sourceVersion' to '$githubVersion'."
+                        if ($SecurityHoldLevel -and $SecurityHoldLevel -ne 'None' -and
+                            ($sourceVersion -notmatch '[1-9]' -or !(Get-CveComparableVersion $sourceVersion))) {
+                            $securityImpact.Held = -not $IgnoreSecurityHold
+                            Write-Warning 'Cannot assess the assignment source version. Update held unless -IgnoreSecurityHold is selected.'
+                        }
+                        else {
+                            $sourceImpact = Get-CveUpdateImpact -CurrentVersion $sourceVersion -TargetVersion $githubVersion -Vulnerabilities @($cveInfo.vulnerabilities) -HoldLevel $SecurityHoldLevel -IgnoreHold:$IgnoreSecurityHold
+                            Write-CveUpdateImpact -Impact $sourceImpact -ShowAll:$ShowAllCves
+                            $securityImpact.Held = $securityImpact.Held -or $sourceImpact.Held
+                        }
+                    }
                     if (-not $cveInfo) { Write-Host '   CVE data unavailable; exposure could not be confirmed. No automatic hold applied.' -ForegroundColor Yellow }
 
                 }
@@ -2878,9 +2897,38 @@ function Compare-NumericBundleVersion {
 
 # Numeric +N groups use exact updater order; canonical stable.N groups refine only legacy ties.
 function Select-LatestAppRecord {
-    param([object[]]$Apps)
+    param([object[]]$Apps, [switch]$RequireUnique)
 
     if ($null -eq $Apps -or $Apps.Count -eq 0) { return $null }
+    # Never use Graph order, IDs or a lossy display sort to select a mutation target.
+    # All competing publications must share a proven version ordering.
+    if ($RequireUnique -and $Apps.Count -gt 1) {
+        $family = $null; $best = $null; $tied = $false
+        foreach ($app in $Apps) {
+            $raw = [string]$app.primaryBundleVersion
+            if ($raw -notmatch '[1-9]') { return $null }
+            $version = ConvertTo-UnraidRevisionVersion $raw
+            if ($version) { $kind = 'unraid' }
+            elseif ($raw -cmatch '^([0-9]+\.[0-9]+\.[0-9]+)-stable\.([0-9]+)\z') {
+                $kind = 'stable'
+                $version = ConvertTo-NumericBundleVersion ($Matches[1] + '+' + $Matches[2])
+            }
+            else {
+                $kind = 'numeric'
+                if ($raw -cmatch '^[0-9]+\z') { $raw += '.0' }
+                $version = ConvertTo-NumericBundleVersion $raw
+            }
+            if (!$version -or ($family -and $kind -ne $family)) { return $null }
+            $family = $kind
+            $order = if ($best) { Compare-NumericBundleVersion $version $best } else { 1 }
+            if ($order -gt 0) {
+                $best = $version; $winner = $app; $tied = $false
+            }
+            elseif ($order -eq 0) { $tied = $true }
+        }
+        if ($tied) { return $null }
+        return $winner
+    }
     $Apps = @($Apps | Where-Object {
         $_.primaryBundleVersion -match '[1-9]' -and $_.primaryBundleVersion -match '^\s*[vV]?\d'
     })

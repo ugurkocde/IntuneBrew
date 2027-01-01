@@ -324,7 +324,7 @@ try {
     $faults = 'content','file','encryption','storage','blocks','refused','unknown','patch','timeout'
     $blocked = 'processing','type','bundle','multiple','manual','assigned','blockedInPlace','limited','held','unpublishedOnly','sharedOlder'
     $prior = 'late','older','renamed','publishedLater'
-    $other = 'pairNoCopy','pairInPlaceUnknown','pairNoCopyUnknown','pair','pairRenamed','pairUnknown','pairInPlace','pairMultiple','pairReadError','pairDraft','pairOlderDraft','pairRenamedLatest','processingOlder','corpFirefox','missingManifest','assessmentError','delayed','wrongVersion','unavailable','failedPublication'
+    $other = 'pairInPlaceTie','pairInPlaceUnordered','pairNoCopy','pairInPlaceUnknown','pairNoCopyUnknown','pair','pairRenamed','pairUnknown','pairInPlace','pairMultiple','pairReadError','pairDraft','pairOlderDraft','pairRenamedLatest','processingOlder','corpFirefox','missingManifest','assessmentError','delayed','wrongVersion','unavailable','failedPublication'
     foreach ($case in ($faults + $blocked + $prior + $other + @('processingPublished','assign','inPlace','publishedPair','legacy','healthy','delete','secondFailure','onlyOlder','onlyOlderInPlace'))) {
         $service = New-Service
         $issues = [Collections.Generic.List[string]]::new()
@@ -528,6 +528,10 @@ try {
                     $service.apps.old.isAssigned = $case -ne 'pair'
                     $service.apps.extra.isAssigned = $case -in 'pair','pairNoCopy','pairInPlace'
                 }
+                if ($case -in 'pairInPlaceTie','pairInPlaceUnordered') {
+                    $service.apps.old.displayName = 'Production ESR'
+                    $service.apps.old.primaryBundleVersion = if ($case -eq 'pairInPlaceTie') { '153.0' } else { 'unknown' }
+                }
                 if ($case -eq 'pairRenamedLatest') { $service.apps.extra.displayName = 'Corporate ESR' }
                 if ($case -in 'pairRenamed','pairDraft','pairOlderDraft') { $service.apps.old.displayName = 'Corporate ESR' }
                 if ($case -in 'pairDraft','pairOlderDraft') {
@@ -537,7 +541,7 @@ try {
                     $service.apps.draft.primaryBundleVersion = if ($case -eq 'pairDraft') { $service.version } else { '151' }
                 }
                 $log = if ($case -in 'pairReadError','pairNoCopyUnknown','pairInPlaceUnknown') { Invoke-Fixture 'sourceRead' } else { Invoke-Fixture }
-                if ($case -in 'pairMultiple','pairReadError','pairDraft') {
+                if ($case -in 'pairMultiple','pairReadError','pairDraft','pairInPlaceTie','pairInPlaceUnordered') {
                     Check (!$service.writes.Count -and $log -match 'Mozilla Firefox ESR is NOT updated') 'ambiguous source or unresolved draft dispatched'
                 } elseif ($service.noCopy) {
                     Check ($service.files.cv1.app -eq 'new1' -and !$service.hit -and
@@ -666,6 +670,8 @@ function Test-Selection {
                             }
                             if (!$pool.Where({ $_.primaryBundleVersion -ge '2' }).Count -and
                                 $named.Where({ $_.publishingState -ne 'published' -and $_.primaryBundleVersion -ge '2' }).Count) { $hold = $true }
+                            if ($UseExistingIntuneApp -and $pool.Count -gt 1 -and
+                                $pool[0].primaryBundleVersion -eq $pool[1].primaryBundleVersion) { $hold = $true }
                             $result = $actual.Where({ $_.Name -eq $app })
                             $warning = $script:unpublishedWarnings -match "^$app is NOT updated"
                             $expected = Select-LatestAppRecord $pool

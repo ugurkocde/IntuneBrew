@@ -1297,9 +1297,38 @@ function Compare-NumericBundleVersion {
 
 # Numeric +N groups use exact updater order; canonical stable.N groups refine only legacy ties.
 function Select-LatestAppRecord {
-    param([object[]]$Apps)
+    param([object[]]$Apps, [switch]$RequireUnique)
 
     if ($null -eq $Apps -or $Apps.Count -eq 0) { return $null }
+    # Never use Graph order, IDs or a lossy display sort to select a mutation target.
+    # All competing publications must share a proven version ordering.
+    if ($RequireUnique -and $Apps.Count -gt 1) {
+        $family = $null; $best = $null; $tied = $false
+        foreach ($app in $Apps) {
+            $raw = [string]$app.primaryBundleVersion
+            if ($raw -notmatch '[1-9]') { return $null }
+            $version = ConvertTo-UnraidRevisionVersion $raw
+            if ($version) { $kind = 'unraid' }
+            elseif ($raw -cmatch '^([0-9]+\.[0-9]+\.[0-9]+)-stable\.([0-9]+)\z') {
+                $kind = 'stable'
+                $version = ConvertTo-NumericBundleVersion ($Matches[1] + '+' + $Matches[2])
+            }
+            else {
+                $kind = 'numeric'
+                if ($raw -cmatch '^[0-9]+\z') { $raw += '.0' }
+                $version = ConvertTo-NumericBundleVersion $raw
+            }
+            if (!$version -or ($family -and $kind -ne $family)) { return $null }
+            $family = $kind
+            $order = if ($best) { Compare-NumericBundleVersion $version $best } else { 1 }
+            if ($order -gt 0) {
+                $best = $version; $winner = $app; $tied = $false
+            }
+            elseif ($order -eq 0) { $tied = $true }
+        }
+        if ($tied) { return $null }
+        return $winner
+    }
     $Apps = @($Apps | Where-Object {
         $_.primaryBundleVersion -match '[1-9]' -and $_.primaryBundleVersion -match '^\s*[vV]?\d'
     })
@@ -1508,9 +1537,13 @@ function Invoke-CveDataRequest {
 }
 
 function Get-RunbookCveAssessment {
-    param([string]$JsonUrl, [string]$CurrentVersion, [string]$TargetVersion)
+    param([string]$JsonUrl, [string]$CurrentVersion, [string]$TargetVersion, [string]$AssignmentVersion)
     if ($SecurityHoldLevel -eq 'None') {
         return [pscustomobject]@{ Held = $false; WouldHold = $false; Reason = 'disabled'; Impact = $null }
+    }
+    $checkSource = $PSBoundParameters.ContainsKey('AssignmentVersion')
+    if ($checkSource -and ($AssignmentVersion -notmatch '[1-9]' -or !(Get-CveComparableVersion $AssignmentVersion))) {
+        return [pscustomobject]@{ Held = !$IgnoreSecurityHold; WouldHold = $true; Reason = 'unknown assignment source version'; Impact = $null }
     }
     $impact = $null; $reason = 'data-error'; $wouldHold = $true; $sourceDigest = $null
     try {
@@ -1540,6 +1573,14 @@ function Get-RunbookCveAssessment {
             $impact = Get-CveUpdateImpact -CurrentVersion $CurrentVersion -TargetVersion $TargetVersion `
                 -Vulnerabilities @($dataset.vulnerabilities) -HoldLevel $SecurityHoldLevel
             $wouldHold = $impact.Held; $reason = 'assessed'
+            # The groups may still be on an older release. Evaluate both moves
+            # against the same snapshot before reserving an upload slot.
+            if ($checkSource -and !$wouldHold) {
+                $sourceImpact = Get-CveUpdateImpact -CurrentVersion $AssignmentVersion -TargetVersion $TargetVersion -Vulnerabilities @($dataset.vulnerabilities) -HoldLevel $SecurityHoldLevel
+                if ($sourceImpact.Held) {
+                    $impact = $sourceImpact; $wouldHold = $true; $reason = 'assignment source'
+                }
+            }
         }
     }
     catch { $reason = 'data-error'; $wouldHold = $true }
@@ -1548,10 +1589,12 @@ function Get-RunbookCveAssessment {
 
 # Both display-name and bundle-ID discovery paths use this gate and retain the assessed manifest.
 function New-RunbookAppCandidate {
-    param([hashtable]$Manifest, [string]$JsonUrl, [string]$IntuneVersion, [string]$IntuneAppId, [string]$LatestAppId)
+    param([hashtable]$Manifest, [string]$JsonUrl, [string]$IntuneVersion, [string]$IntuneAppId, [string]$LatestAppId, [string]$AssignmentVersion)
     $assessment = $null
     if (Is-NewerVersion $Manifest.version $IntuneVersion) {
-        $assessment = Get-RunbookCveAssessment -JsonUrl $JsonUrl -CurrentVersion $IntuneVersion -TargetVersion $Manifest.version
+        $transfer = @{}
+        if ($IntuneAppId -and $LatestAppId -and $IntuneAppId -ne $LatestAppId) { $transfer.AssignmentVersion = $AssignmentVersion }
+        $assessment = Get-RunbookCveAssessment -JsonUrl $JsonUrl -CurrentVersion $IntuneVersion -TargetVersion $Manifest.version @transfer
         if ($assessment.WouldHold) {
             $ids = @($assessment.Impact.Records | Where-Object Hold | ForEach-Object { $_.Vulnerability.cve_id } |
                 Where-Object { $_ -cmatch '^CVE-[0-9]{4}-(?:[0-9]{4}|[1-9][0-9]{4,})\z' } | Select-Object -First 10)
@@ -1726,7 +1769,11 @@ function Get-IntuneApps {
             }
             if ($records.Count) {
                 $published = @($records | Where-Object $isPublished)
-                $latestAppEntry = Select-LatestAppRecord @($published | Sort-Object id)
+                $latestAppEntry = Select-LatestAppRecord @($published | Sort-Object id) -RequireUnique:([bool]$UseExistingIntuneApp)
+                if ($UseExistingIntuneApp -and $published.Count -gt 1 -and !$latestAppEntry) {
+                    $script:unpublishedWarnings += "$appName is NOT updated. Cannot identify a unique latest publication for an in-place update."
+                    continue
+                }
                 if ($published.Count -and !$latestAppEntry) {
                     $script:unpublishedWarnings += "$appName is NOT updated. No comparable published version."
                     continue
@@ -1758,6 +1805,7 @@ function Get-IntuneApps {
                 $githubVersion = $appInfo.version
                 $needsUpdate = Is-NewerVersion $githubVersion $intuneVersion
                 $intuneAppId = $null
+                $assignmentVersion = $null
                 $resolveSource = $CopyAssignments -eq $true -and !$UseExistingIntuneApp
                 if ($resolveSource -and $published.Count -eq 1) {
                     # The assignment overview will read the only candidate directly.
@@ -1778,7 +1826,10 @@ function Get-IntuneApps {
                         $script:unpublishedWarnings += "$appName is NOT updated. Multiple published copies have assignments. Check assignments in Intune."
                         continue
                     }
-                    if ($assigned.Count) { $intuneAppId = $assigned[0].id }
+                    if ($assigned.Count) {
+                        $intuneAppId = $assigned[0].id
+                        $assignmentVersion = $assigned[0].primaryBundleVersion
+                    }
                 }
 
                 if ($needsUpdate) {
@@ -1789,7 +1840,7 @@ function Get-IntuneApps {
                 }
 
                 $intuneApps += New-RunbookAppCandidate -Manifest $appInfo -JsonUrl $jsonUrl `
-                    -IntuneVersion $intuneVersion -IntuneAppId $intuneAppId -LatestAppId $latestAppEntry.id
+                    -IntuneVersion $intuneVersion -IntuneAppId $intuneAppId -LatestAppId $latestAppEntry.id -AssignmentVersion $assignmentVersion
             }
             else {
                 # Before treating the app as missing, check whether it is managed through
