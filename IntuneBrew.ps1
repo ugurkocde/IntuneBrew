@@ -1656,68 +1656,135 @@ if ($LocalFile) {
         throw "$_ An unfinished app '$appDisplayName' (version $appVersion) may be in Intune. Check Intune before trying again."
     }
     Write-Host "✅ App created successfully (ID: $($newApp.id))" -ForegroundColor Green
-    
-    Write-Host "`n🔒 Processing content version..." -ForegroundColor Yellow
-    $contentVersionUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions"
-    $contentVersion = Invoke-MgGraphRequest -Method POST -Uri $contentVersionUri -Body "{}" -ErrorAction Stop
-    if (!$contentVersion.id) { throw "Missing contentVersion ID." }
-    Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
-    
-    Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
-    $stage = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrew-' + [guid]::NewGuid())
-    $encryptedFilePath = Join-Path $stage 'installer.bin'
-    $ownedFiles = @{}
-    $null = New-Item -ItemType Directory -Path $stage -ErrorAction Stop
+
+    $stageCreated = $false
+    $commitRequested = $false
+    $commitAccepted = $false
+    $published = $false
     try {
-        $fileEncryptionInfo = EncryptFile $localFilePath $null $encryptedFilePath $ownedFiles
-        Write-Host "✅ Encryption complete" -ForegroundColor Green
+        try {
+            Write-Host "`n🔒 Processing content version..." -ForegroundColor Yellow
+            $contentVersionUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions"
+            $contentVersion = Invoke-MgGraphRequest -Method POST -Uri $contentVersionUri -Body "{}" -ErrorAction Stop
+            if (!$contentVersion.id) { throw "Missing contentVersion ID." }
+            Write-Host "✅ Content version created (ID: $($contentVersion.id))" -ForegroundColor Green
 
-        Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
-        $fileContent = @{
-            "@odata.type" = "#microsoft.graph.mobileAppContentFile"
-            name          = $fileName
-            size          = (Get-Item -LiteralPath $localFilePath).Length
-            sizeEncrypted = (Get-Item -LiteralPath $encryptedFilePath).Length
-            isDependency  = $false
+            Write-Host "`n🔐 Encrypting application file..." -ForegroundColor Yellow
+            $stage = Join-Path ([IO.Path]::GetTempPath()) ('IntuneBrew-' + [guid]::NewGuid()) -ErrorAction Stop
+            $encryptedFilePath = Join-Path $stage 'installer.bin' -ErrorAction Stop
+            $ownedFiles = @{}
+            $null = New-Item -ItemType Directory -Path $stage -ErrorAction Stop
+            $stageCreated = $true
+            $fileEncryptionInfo = EncryptFile $localFilePath $null $encryptedFilePath $ownedFiles
+            Write-Host "✅ Encryption complete" -ForegroundColor Green
+
+            Write-Host "`n⬆️  Uploading to Azure Storage..." -ForegroundColor Yellow
+            $fileContent = @{
+                "@odata.type" = "#microsoft.graph.mobileAppContentFile"
+                name          = $fileName
+                size          = (Get-Item -LiteralPath $localFilePath -ErrorAction Stop).Length
+                sizeEncrypted = (Get-Item -LiteralPath $encryptedFilePath -ErrorAction Stop).Length
+                isDependency  = $false
+            }
+
+            $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
+            $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json) -ErrorAction Stop
+            if (!$contentFile.id) { throw "Missing contentFile ID." }
+
+            $fileStatusUri = "$contentFileUri/$($contentFile.id)"
+            $fileStatus = Wait-IntuneUpload $fileStatusUri Storage -LocalFile
+            UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
+            Write-Host "✅ Upload completed successfully" -ForegroundColor Green
+
+            Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
+            $commitData = @{
+                fileEncryptionInfo = $fileEncryptionInfo
+            }
+            $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
+            $commitRequested = $true
+            Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
+
+            $commitAccepted = $true
+            $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -LocalFile -CommitBody ($commitData | ConvertTo-Json)
+            if ($fileStatus.uploadState -ne 'commitFileSuccess') { throw 'File commit failed.' }
+
+            $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)"
+            $updateData = @{
+                "@odata.type"           = "#microsoft.graph.$appType"
+                committedContentVersion = $contentVersion.id
+            }
+            $updateData += $installScripts
+            Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $null
+            Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
+            Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
+
+            $published = $true
         }
-
-        $contentFileUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files"
-        $contentFile = Invoke-MgGraphRequest -Method POST -Uri $contentFileUri -Body ($fileContent | ConvertTo-Json) -ErrorAction Stop
-        if (!$contentFile.id) { throw "Missing contentFile ID." }
-
-        $fileStatusUri = "$contentFileUri/$($contentFile.id)"
-        $fileStatus = Wait-IntuneUpload $fileStatusUri Storage -LocalFile
-        UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
-        Write-Host "✅ Upload completed successfully" -ForegroundColor Green
-
-        Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
-        $commitData = @{
-            fileEncryptionInfo = $fileEncryptionInfo
+        catch {
+            $ErrorActionPreference = 'Stop'
+            $uploadError = $_
+            $writeFailure = {
+                param($Message, $Color)
+                try { Write-Host $Message -ForegroundColor $Color }
+                catch {
+                    try { Write-Error -Message $Message -ErrorAction Continue } catch {}
+                }
+            }
+            & $writeFailure "Check the unfinished app '$appDisplayName' (version $appVersion, ID: $($newApp.id)) in Intune before trying again." Red
+            & $writeFailure "Another attempt creates a second entry." Yellow
+            if ($commitRequested) {
+                $mayPublish = $true
+                if (!$commitAccepted) {
+                    try {
+                        $attempts = if ($_.Exception -is [AggregateException]) { $_.Exception.Flatten().InnerExceptions }
+                                    else { $_.Exception }
+                        $mayPublish = !$attempts
+                        foreach ($attempt in $attempts) {
+                            $code = $attempt.Response.StatusCode
+                            if (!$code) { $code = $attempt.StatusCode }
+                            if (!$code) { $code = $attempt.ResponseStatusCode }
+                            if ([int]$code -lt 400 -or [int]$code -ge 500 -or [int]$code -in 408,429) {
+                                $mayPublish = $true
+                                break
+                            }
+                        }
+                    } catch { $mayPublish = $true }
+                }
+                if ($mayPublish) {
+                    & $writeFailure "Intune may still publish this app later." Yellow
+                }
+            }
+            try {
+                Disconnect-MgGraph > $null 2>&1
+                $disconnectMessage = "Disconnected from Microsoft Graph."
+                $disconnectColor = 'Green'
+            }
+            catch {
+                $disconnectMessage = "Could not disconnect from Microsoft Graph: $_"
+                $disconnectColor = 'Yellow'
+            }
+            & $writeFailure $disconnectMessage $disconnectColor
+            throw
         }
-        $commitUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)/microsoft.graph.$appType/contentVersions/$($contentVersion.id)/files/$($contentFile.id)/commit"
-        Invoke-MgGraphRequest -Method POST -Uri $commitUri -Body ($commitData | ConvertTo-Json) -ErrorAction Stop
-
-        $fileStatus = Wait-IntuneUpload $fileStatusUri Commit -LocalFile -CommitBody ($commitData | ConvertTo-Json)
-        if ($fileStatus.uploadState -ne 'commitFileSuccess') { throw 'File commit failed.' }
-
-        $updateAppUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$($newApp.id)"
-        $updateData = @{
-            "@odata.type"           = "#microsoft.graph.$appType"
-            committedContentVersion = $contentVersion.id
+        if (!$published) {
+            try { Write-Error -ErrorRecord $uploadError -ErrorAction Continue } catch {}
+            exit 1
         }
-        $updateData += $installScripts
-        Set-IntuneVersionDetection -Payload $updateData -Options $PSBoundParameters -Manifest $null
-        Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
-        Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
 
         # Add logo if one was selected
         if ($logoPath) {
             Add-IntuneAppLogo -appId $newApp.id -appName $originalAppDisplayName -appType $appType -localLogoPath $logoPath
         }
-
     }
-    finally { Remove-LocalAppFile -Path $encryptedFilePath -Files $ownedFiles }
-
+    finally {
+        if ($published) {
+            Remove-LocalAppFile -Path $encryptedFilePath -Files $ownedFiles
+        }
+        elseif ($stageCreated) {
+            try { Remove-LocalAppFile -Path $encryptedFilePath -Files $ownedFiles }
+            catch {}
+        }
+    }
     Write-Host "`n✨ Successfully uploaded $appDisplayName" -ForegroundColor Cyan
     Write-Host "🔗 Intune Portal URL: https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/$($newApp.id)" -ForegroundColor Cyan
     
