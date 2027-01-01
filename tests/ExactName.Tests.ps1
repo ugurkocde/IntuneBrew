@@ -21,6 +21,8 @@ try {
         if ($file -eq 'IntuneBrew.ps1') {
             $start = $source.LastIndexOf('# Fetch supported apps from GitHub repository')
             $selection = $source.Substring($start,$source.IndexOf('function Read-BoundedCveContent')-$start)
+            $localStart = $source.IndexOf('Test-LocalUploadArguments -Options $PSBoundParameters')
+            $selection = $source.Substring($localStart,$source.IndexOf('Write-Host "',$localStart)-$localStart) + $selection
             $main = $ast.ParamBlock.Extent.Text + "`n" + ($functions -join "`n") + "`n" + $selection + $main
         }
         else { $main = ($functions -join "`n") + "`n" + $main }
@@ -29,7 +31,10 @@ try {
 
     $gitHubRespositoryRawUrl = 'https://raw.githubusercontent.com/ugurkocde/IntuneBrew'
     function Invoke-RestMethod { [pscustomobject]$urls }
-    function Get-GitHubAppInfo { $fixtures[[IO.Path]::GetFileNameWithoutExtension($args[0])] }
+    function Get-GitHubAppInfo {
+        if ($args[0] -eq 'local-upload://selected') { return $script:ExplicitLocalAppInfo }
+        $fixtures[[IO.Path]::GetFileNameWithoutExtension($args[0])]
+    }
     function Is-ValidUrl { $true }
     function Start-Sleep {}
     function Disconnect-MgGraph {}
@@ -120,7 +125,15 @@ try {
     $failures = @()
     foreach ($book in $false,$true) {
         $more = @('sameCustom','sameCustomPlace','legacyTeams','legacyPassword')
-        if (!$book) { $more += 'prefixMissing','suffixMissing','prefixDry','suffixDry' }
+        $variants = @{
+            invisible=@('Reader',"Reader`u{200B}")
+            superscript=@('Reader 2','Reader ²')
+            circled=@('Reader 1','Reader ①')
+            space=@('Reader 1',"Reader`u{A0}1")
+            cyrillic=@('Reader','Reаder') # Cyrillic small a
+        }
+        $more += @($variants.Keys) + @('twoRings','mixedDraft','caseOnly','sharedLookalike','accentOnly','oldAccent','accentPair','accentReport','accentCatalog','invalidName','invalidCatalog')
+        if (!$book) { $more += 'trailing','localOther','prefixMissing','suffixMissing','prefixDry','suffixDry' }
         foreach ($style in 'Plain','Prefix','Suffix') {
             if ($book -and $style -ne 'Plain') { continue }
             foreach ($inventory in 'One','Other','Both','Versions') { $more += "shared$style$inventory" }
@@ -141,11 +154,26 @@ try {
             if ($case -like '*Dry') { $options.DryRun=$true }
             if ($case -eq 'legacyTeams') { $name='Microsoft Office BusinessPro'; $bundle='com.microsoft.autoupdate2' }
             if ($case -eq 'legacyPassword') { $name='1Password'; $bundle='com.1password.1password' }
+            if ($variants.ContainsKey($case)) { $name = $variants[$case][0] }
+            if ($case -in 'accentOnly','oldAccent') { $name = 'Café' }
+            if ($case -eq 'accentCatalog') { $bundle = 'org.mozilla.firefox' }
+            if ($case -eq 'localOther') {
+                Set-Content ./local.pkg 'fixture'
+                $options = @{ LocalFilePath='./local.pkg'; LocalFileAppName=$name; LocalFileVersion='2.0'; LocalFileBundleID=$bundle }
+            }
             $exact = "$($options.AppNamePrefix)$name$($options.AppNameSuffix)"
             $fixtures = @{ reader=@{ name=$name; bundleId=$bundle; version='2.0'; fileName='reader.pkg'; url='https://example.invalid/app.pkg' } }
             if ($case -like 'shared*') {
                 $fixtures.esr = $fixtures.reader.Clone()
                 $fixtures.esr.name = 'Mozilla Firefox ESR'
+            }
+            if ($case -eq 'accentCatalog') {
+                $fixtures.other = $fixtures.reader.Clone()
+                $fixtures.other.name = "Cafe`u{301}"
+            }
+            if ($case -eq 'invalidCatalog') {
+                $fixtures.invalid = $fixtures.reader.Clone()
+                $fixtures.invalid.name = 'Broken' + [char]0xD800
             }
             if ($case -eq 'legacyTeams') {
                 $fixtures.teams = $fixtures.reader.Clone()
@@ -187,13 +215,36 @@ try {
             }
             if ($case -in 'only','onlyPlace','several','severalPlace','upload','uploadSeveral','sharedOnly','onlyDraft') { $service.apps.Remove('prod') }
             if ($case -in 'pilotDraft','onlyDraft') { $service.apps.pilot.publishingState='processing' }
-            $UseExistingIntuneApp = $case -in 'inPlace','onlyPlace','severalPlace','sameCustomPlace'
+            $UseExistingIntuneApp = $case -in 'inPlace','onlyPlace','severalPlace','sameCustomPlace','accentOnly','accentPair','invalidName','invalidCatalog'
             if ($UseExistingIntuneApp) { $options.UseExistingIntuneApp=$true }
             if ($case -in 'several','severalPlace','uploadSeveral') {
                 $service.apps.extra = New-Entry extra 'Company Reader' $bundle
                 $service.assignments.extra = @(New-Scope 'showAll')
             }
+            if ($variants.ContainsKey($case)) { $service.apps.pilot.displayName = $variants[$case][1] }
+            if ($case -in 'trailing','localOther','twoRings','mixedDraft','sharedLookalike','accentOnly','oldAccent','accentPair','accentCatalog') { $service.apps.Remove('prod') }
             switch ($case) {
+                invalidName { $service.apps.pilot.displayName = 'Broken' + [char]0xD800 }
+                accentCatalog { $service.apps.pilot.displayName = 'Café'; $service.apps.pilot.primaryBundleVersion = '2.0' }
+                { $_ -in 'accentPair','accentReport' } {
+                    $service.apps.pilot.displayName = "Cafe`u{301}"
+                    $service.apps.extra = New-Entry extra 'Café' $bundle
+                    $service.apps.extra.primaryBundleVersion = '1.8'
+                    $service.apps.extra.isAssigned = $false
+                }
+                caseOnly { $service.apps.prod.displayName = 'READER' }
+                trailing { $service.apps.pilot.displayName = 'Reader ' }
+                oldAccent { $service.apps.pilot.displayName = "Cafe`u{301}"; $service.apps.pilot.primaryBundleId = 'test.old' }
+                accentOnly { $service.apps.pilot.displayName = "Cafe`u{301}" }
+                sharedLookalike { $service.apps.pilot.displayName = "Mozilla Firefox ESR`u{200B}" }
+                twoRings {
+                    $service.apps.pilot.displayName = 'Reader Ring 1'
+                    $service.apps.extra = New-Entry extra 'Reader Ring ①' $bundle
+                }
+                mixedDraft {
+                    $service.apps.pilot.publishingState = 'processing'
+                    $service.apps.extra = New-Entry extra 'Company Reader' $bundle
+                }
                 current { $service.apps.pilot.primaryBundleVersion='2.0' }
                 older { $service.apps.pilot.primaryBundleVersion='0.5' }
                 equal { $service.apps.pilot.primaryBundleVersion='1.0' }
@@ -211,7 +262,43 @@ try {
             else { $log = & ./IntuneBrew.ps1 @options *>&1 | Out-String }
             $after = ConvertTo-Json @($service.apps.pilot,$service.apps.extra,$service.assignments.pilot,$service.assignments.extra) -Depth 10
             $ok = !$LASTEXITCODE -and $log -notmatch 'Unexpected Graph|Upload failed|Error fetching|Failed uploads:'
-            if ($ordinary) {
+            if ($variants.ContainsKey($case)) {
+                $ok = $ok -and $before -ceq $after -and !($service.calls -match '/pilot\b') -and
+                    $service.created -eq 1 -and !$service.assignments.new1.Count -and $log.Contains($variants[$case][1])
+            }
+            elseif ($case -eq 'accentOnly') {
+                $ok = $ok -and $service.apps.pilot.primaryBundleVersion -eq '2.0' -and !$service.created -and
+                    $log -notmatch 'other names|NOT updated|skipped'
+            }
+            elseif ($case -eq 'oldAccent') {
+                $ok = $ok -and $before -ceq $after -and $log -match 'Skipped because the bundle ID differs from the catalog'
+            }
+            elseif ($case -eq 'accentCatalog') {
+                $ok = $ok -and $before -ceq $after -and !($service.calls -match 'POST|PATCH|DELETE') -and
+                    $log -notmatch 'Ambiguous bundle ID|other names|NOT updated|skipped'
+            }
+            elseif ($case -in 'accentPair','accentReport') {
+                if ($case -eq 'accentPair' -and $book) {
+                    $ok = $ok -and $service.apps.extra.primaryBundleVersion -eq '2.0' -and
+                        $service.apps.pilot.primaryBundleVersion -eq '1.5' -and !$service.created
+                }
+                else {
+                    $ok = $ok -and $before -ceq $after -and $log.Contains('Café') -and !$log.Contains("Cafe`u{301}") -and
+                        !($service.calls -match '/(pilot|extra)\b')
+                }
+            }
+            elseif ($case -in 'invalidName','invalidCatalog') {
+                $ok = $ok -and $log -match 'invalid Unicode' -and $service.apps.prod.primaryBundleVersion -eq '2.0' -and
+                    !($service.calls -match '/pilot\b')
+            }
+            elseif ($case -in 'trailing','localOther','twoRings','mixedDraft','sharedLookalike') {
+                $ok = $ok -and $before -ceq $after -and !($service.calls -match 'POST|PATCH|DELETE') -and
+                    $log.Contains($service.apps.pilot.displayName)
+                if ($case -in 'twoRings','mixedDraft') { $ok = $ok -and $log.Contains($service.apps.extra.displayName) }
+                if ($case -eq 'trailing') { $ok = $ok -and $log.Contains("'Reader '") -and $log.Contains("'Reader'") -and $log -match 'match exactly' }
+                if ($case -eq 'localOther') { $ok = $ok -and $log -match '-LocalFileAppName' -and $log -notmatch 'exact channel name' }
+            }
+            elseif ($ordinary) {
                 $ok = $ok -and $before -ceq $after -and !($service.calls -match 'POST|PATCH|DELETE') -and
                     $log -notmatch 'ignoring other names|NOT updated|skipped|Ambiguous bundle|Only other names'
             }
