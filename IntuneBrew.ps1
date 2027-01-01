@@ -52,7 +52,7 @@ Version 0.3.7: Fix Parse Errors
  Example: IntuneBrew -UpdateAll -PreserveAssignments -ConfigFile ./certificate.json -DryRun
 
 .PARAMETER LocalFile
- Allows uploading a local PKG or DMG file to Intune. Will prompt for file selection and app details.
+ Allows uploading a local PKG or DMG file to Intune. With -NonInteractive, supply -LocalFilePath and metadata to skip the picker and questions.
  Example: IntuneBrew -LocalFile
 
 .PARAMETER LocalFilePath
@@ -132,8 +132,10 @@ Version 0.3.7: Fix Parse Errors
  Display every product CVE, including records outside the current and target versions.
 
 .PARAMETER NonInteractive
- Runs the script without ever prompting for input. Any condition that would normally ask a question is treated as the safe answer.
- For hash problems (missing SHA256 hash in the app manifest or a hash mismatch) this means the app fails instead of continuing unverified.
+ Runs without prompts. Deployments require -ConfigFile and -Upload, -BulkUpload, -UpdateAll or -LocalFilePath with metadata.
+ Bulk uploads skip confirmation and reject the entire selection if any number is invalid. Supply install script paths and assignment switches explicitly.
+ Catalog numbers can change when apps are added, so use -Upload with app names instead of -BulkUpload for scheduled runs.
+ An app fails verification if its manifest lacks a SHA256 hash or the downloaded file does not match that hash.
  Use this for scheduled tasks, CI pipelines and other unattended runs so the script fails fast instead of waiting forever on a prompt.
  Example: IntuneBrew -UpdateAll -ConfigFile clientSecret.json -NonInteractive
 
@@ -218,6 +220,9 @@ if ($DryRun -and (-not $UpdateAll -or $Upload -or $BulkUpload -or $LocalFile -or
 if ($NonInteractive -or $DryRun) { $ErrorActionPreference = "Stop" }
 function New-LocalUploadInfo {
     param([string]$Path, [string]$MetadataPath, [string]$Name, [string]$Version, [string]$BundleId, [switch]$AllowNetworkPaths)
+    if ($NonInteractive -and !(Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "-LocalFilePath must identify an existing installer: $Path"
+    }
     $item = Get-Item -LiteralPath $Path -ErrorAction Stop
     if ($item.PSIsContainer -or $item.Extension.ToLowerInvariant() -notin @('.pkg', '.dmg')) {
         throw 'LocalFilePath must identify a PKG or DMG installer.'
@@ -225,12 +230,25 @@ function New-LocalUploadInfo {
     $uri = [Uri]::new($item.FullName, [UriKind]::Absolute)
     if ($uri.Host -and $uri.Host -ne 'localhost' -and -not $AllowNetworkPaths) { throw 'Network installers require -AllowNetworkPaths.' }
     $metadata = @{}
-    if ($MetadataPath) { $metadata = Get-Content -LiteralPath $MetadataPath -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable }
+    if ($MetadataPath) {
+        try {
+            $metadata = Get-Content -LiteralPath $MetadataPath -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable
+            if ($NonInteractive -and $metadata -isnot [System.Collections.IDictionary]) { throw 'Expected a JSON object.' }
+        }
+        catch {
+            if ($NonInteractive) { throw "Supply a readable JSON object in -LocalFileConfig '$MetadataPath'." }
+            throw
+        }
+    }
     if ($Name) { $metadata.name = $Name }
     if ($Version) { $metadata.version = $Version }
     if ($BundleId) { $metadata.bundleId = $BundleId }
     foreach ($field in @('name', 'version', 'bundleId')) {
         if ($metadata[$field] -isnot [string] -or [string]::IsNullOrWhiteSpace($metadata[$field])) {
+            if ($NonInteractive) {
+                $parameter = @{ name = 'LocalFileAppName'; version = 'LocalFileVersion'; bundleId = 'LocalFileBundleID' }[$field]
+                throw "Supply -$parameter or set $field in -LocalFileConfig."
+            }
             throw "Local upload metadata requires $field (configuration or explicit parameter)."
         }
     }
@@ -254,6 +272,19 @@ function Test-LocalUploadArguments {
     }
 }
 Test-LocalUploadArguments -Options $PSBoundParameters
+
+if ($NonInteractive -and -not $Search) {
+    if ($LocalFile) {
+        if (-not $LocalFilePath) { throw '-LocalFile requires -LocalFilePath in non-interactive mode.' }
+        $LocalFile = $false # Use the explicit installer flow, including its metadata validation.
+    }
+    if ($PSBoundParameters.ContainsKey('BulkUpload') -and [string]::IsNullOrWhiteSpace($BulkUpload)) {
+        throw 'Invalid -BulkUpload selection. Supply app numbers or ranges.'
+    }
+    if (-not ($Upload -or $BulkUpload -or $UpdateAll -or $LocalFilePath)) {
+        throw 'Select apps with -Upload, -BulkUpload, -UpdateAll or -LocalFilePath.'
+    }
+}
 
 $script:ExplicitLocalAppInfo = $null
 if ($LocalFilePath) {
@@ -408,7 +439,7 @@ function Connect-WithCertificate {
         [string]$ConfigPath
     )
     
-    $config = Get-Content $ConfigPath | ConvertFrom-Json
+    $config = if ($NonInteractive) { $configFromFile } else { Get-Content $ConfigPath | ConvertFrom-Json }
     
     $appId = $config.appId
     if (-not $appId -and $config.clientId) {
@@ -440,7 +471,7 @@ function Connect-WithClientSecret {
     # Attempt to disconnect any existing session first to clear cache/context
     Disconnect-MgGraph -ErrorAction SilentlyContinue
     
-    $config = Get-Content $ConfigPath | ConvertFrom-Json
+    $config = if ($NonInteractive) { $configFromFile } else { Get-Content $ConfigPath | ConvertFrom-Json }
     
     $appId = $config.appId
     if (-not $appId -and $config.clientId) {
@@ -523,24 +554,45 @@ $authChoice = $null
 
 # Attempt non-interactive authentication when a config file with authMethod is supplied
 if ($ConfigFile) {
-    if (-not (Test-AuthConfig $ConfigFile)) {
+    if (-not $NonInteractive -and -not (Test-AuthConfig $ConfigFile)) {
         if ($NonInteractive -or $DryRun) { exit 1 }; exit
     }
 
     try {
-        $configFromFile = Get-Content $ConfigFile | ConvertFrom-Json
+        $configFromFile = if ($NonInteractive -and (Test-Path -LiteralPath $ConfigFile)) {
+            Get-Content -LiteralPath $ConfigFile | ConvertFrom-Json
+        } else { Get-Content $ConfigFile | ConvertFrom-Json }
     }
     catch {
+        if ($NonInteractive) { throw "Unable to read or parse -ConfigFile '$ConfigFile'." }
         Write-Host "Error: Unable to read or parse configuration file at '$ConfigFile'." -ForegroundColor Red
         if ($NonInteractive -or $DryRun) { exit 1 }; exit
     }
 
     # Infer the auth method from the config file contents when authMethod is not set,
     # so the shipped templates work non-interactively without an extra key (Issue #136)
+    if ($NonInteractive -and ($configFromFile.clientSecret -is [long] -or
+        $configFromFile.clientSecret -is [double] -or $configFromFile.clientSecret -is [bigint])) {
+        $configFromFile.clientSecret = [string]$configFromFile.clientSecret
+    }
     $effectiveAuthMethod = $configFromFile.authMethod
     if (-not $effectiveAuthMethod) {
         if ($configFromFile.clientSecret) { $effectiveAuthMethod = "ClientSecret" }
         elseif ($configFromFile.certificateThumbprint) { $effectiveAuthMethod = "Certificate" }
+    }
+
+    if ($NonInteractive) {
+        $appId = $configFromFile.appId ? $configFromFile.appId : $configFromFile.clientId
+        $credential = switch ($effectiveAuthMethod) {
+            'ClientSecret' { $configFromFile.clientSecret }
+            'Certificate' { $configFromFile.certificateThumbprint }
+        }
+        if ($effectiveAuthMethod -isnot [string] -or $appId -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($appId) -or $configFromFile.tenantId -isnot [string] -or
+            ($configFromFile.tenantId -as [guid]) -in $null, [guid]::Empty -or $credential -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($credential)) {
+            throw 'Supply -ConfigFile with a tenantId GUID, appId/clientId and a clientSecret or certificateThumbprint matching authMethod.'
+        }
     }
 
     if ($effectiveAuthMethod) {
@@ -1602,6 +1654,18 @@ function ConvertTo-BulkNumber {
     
     foreach ($part in $parts) {
         $part = $part.Trim()
+        if ($NonInteractive) {
+            if ($part -match '^([0-9]+)(?:-([0-9]+))?$') {
+                $first = $Matches[1] -as [int]
+                $last = $Matches[2] ? ($Matches[2] -as [int]) : $first
+                if ($first -ge 1 -and $last -ge $first -and $last -le $MaxNumber) {
+                    $numbers += $first..$last
+                    continue
+                }
+            }
+            Write-Host "Invalid -BulkUpload entry '$part'. Expected numbers or ascending ranges from 1 to $MaxNumber." -ForegroundColor Red
+            exit 1
+        }
         if ($part -match '^\d+$') {
             # Single number
             $num = [int]$part
@@ -3034,8 +3098,8 @@ $fetchedAssignments = @{} # Hashtable to store fetched assignments [AppID -> Ass
 $assignmentsFound = $false # Flag to track if any assignments were found
 
 # --- Non-Interactive Assignment Check/Display ---
-# Pre-fetch and display assignments if running non-interactively (-Upload or -UpdateAll) AND copying is requested (-CopyAssignments) AND updates exist
-if (($Upload -or $UpdateAll) -and $copyAssignments -and $updatableApps.Length -gt 0) {
+# Preview assignments for unattended updates only when copying was requested.
+if (($Upload -or $UpdateAll -or $NonInteractive) -and $copyAssignments -and $updatableApps.Length -gt 0) {
     Write-Host "`n═══════════════════════════════════════════════════" -ForegroundColor Cyan
     Write-Host "      Checking Assignments for Apps:" -ForegroundColor Cyan
     Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Cyan
@@ -3095,7 +3159,7 @@ if (($Upload -or $UpdateAll) -and $copyAssignments -and $updatableApps.Length -g
 }
 
 # --- Interactive Mode Logic (Confirmation Prompts & Assignment Check/Display) ---
-if (-not $Upload -and -not $UpdateAll) {
+if (-not $NonInteractive -and -not $Upload -and -not $UpdateAll) {
     # Define $newApps needed for message construction
     $newApps = @($appsToUpload | Where-Object { $_.IntuneVersion -eq 'Not in Intune' })
     
@@ -3197,7 +3261,7 @@ if (-not $Upload -and -not $UpdateAll) {
 }
 
 # Add interactive script selection for when no parameters are provided
-if (-not $UpdateAll -and -not $LocalFile -and -not $Upload) {
+if (-not $NonInteractive -and -not $UpdateAll -and -not $LocalFile -and -not $Upload) {
     $preInstallScriptPath = $null
     $postInstallScriptPath = $null
     
