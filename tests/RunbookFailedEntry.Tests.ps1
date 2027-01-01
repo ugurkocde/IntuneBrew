@@ -684,10 +684,15 @@ function Test-Selection {
                             if ($UseExistingIntuneApp -and $pool.Count -gt 1 -and
                                 $pool[0].primaryBundleVersion -eq $pool[1].primaryBundleVersion) { $hold = $true }
                             $result = $actual.Where({ $_.Name -eq $app })
-                            $warning = $script:unpublishedWarnings -match "^$app is NOT updated"
+                            $conflict = $named.Count -and !$published.Count -and
+                                !$named.Where({ $_.publishingState -ne 'published' }).Count
+                            $warning = [bool]($script:unpublishedWarnings -match "^$app is NOT updated")
+                            if (($app -in $script:changedBundleApps) -ne $conflict -or $warning -ne ($hold -and !$conflict)) {
+                                throw "Wrong warning list for $i/$j, $app, B=$second, in-place=$UseExistingIntuneApp"
+                            }
                             $expected = Select-LatestAppRecord $pool
                             $current = if (!$hold -and $expected.primaryBundleVersion -eq '1') { "1" } else { $null }
-                            if ([bool]$warning -ne [bool]$hold -or $result.Count -ne [int](!$hold) -or
+                            if ($result.Count -ne [int](!$hold) -or
                                 $assessed[$app] -ne $current -or (!$hold -and (
                                     $result[0].IntuneAppId -or [string]$result[0].LatestAppId -ne [string]$expected.id -or
                                     $result[0].IntuneVersion -ne $(if ($expected) { $expected.primaryBundleVersion } else { 'Not in Intune' })

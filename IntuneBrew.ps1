@@ -1768,7 +1768,7 @@ $supportedAppsUrl = "$gitHubRespositoryRawUrl/refs/heads/main/supported_apps.jso
 $githubJsonUrls = @()
 
 # Check for local JSON directory first
-$localJsonOverrides = @{}
+$localJsonOverrides = [hashtable]::new([StringComparer]::OrdinalIgnoreCase)
 if ($LocalJsonDirectory -and (Test-Path $LocalJsonDirectory)) {
     Write-Host "`nLoading local JSON files from: $LocalJsonDirectory" -ForegroundColor Cyan
     $localJsonFiles = Get-ChildItem -Path $LocalJsonDirectory -Filter "*.json" -File
@@ -1795,6 +1795,7 @@ try {
     }
 
 
+    $supportedKeys = [Collections.Generic.HashSet[string]]::new([string[]]@($supportedApps.PSObject.Properties.Name), [StringComparer]::OrdinalIgnoreCase)
     # Process apps based on command line parameters or allow manual selection
     if ($BulkUpload) {
         # Display numbered list of apps
@@ -1825,7 +1826,7 @@ try {
         foreach ($app in $Upload) {
             $appName = $app.Trim().ToLower()
             Write-Host "  - $appName"
-            if ($supportedApps.PSObject.Properties.Name -contains $appName) {
+            if ($supportedKeys.Contains($appName)) {
                 $githubJsonUrls += $supportedApps.$appName
             }
             else {
@@ -1874,7 +1875,7 @@ try {
         else {
             $selectedAppsList = $selectedApps.Split(',') | ForEach-Object { $_.Trim().ToLower() }
             foreach ($app in $selectedAppsList) {
-                if ($supportedApps.PSObject.Properties.Name -contains $app) {
+                if ($supportedKeys.Contains($app)) {
                     $githubJsonUrls += $supportedApps.$app
                 }
                 else {
@@ -2580,11 +2581,46 @@ function Write-CveUpdateImpact {
     if ($lowerUnknown) { Write-Host "     $lowerUnknown lower-severity CVEs: unable to confirm exposure (details hidden)." }
 }
 
+# Use canonical composition only. Compatibility folding would merge distinct deployments.
+function Get-AppNameKey {
+    param([string]$Name, [string]$Source)
+    try { return $Name.Normalize([Text.NormalizationForm]::FormC) }
+    catch [ArgumentException] {
+        Write-Warning "Skipping invalid Unicode app name in $Source."
+        return $null
+    }
+}
+
+# Only an exact, unique catalog name can account for a historical collision.
+# Never add these records to another product's update or assignment candidates.
+function Get-FormerBundleOwner {
+    param($Manifest, $CatalogNames)
+    $key = Get-AppNameKey $Manifest.name 'catalog'
+    $nameComparer = [StringComparer]::OrdinalIgnoreCase
+    if ($Manifest.bundleId -eq 'com.microsoft.autoupdate2' -and $nameComparer.Equals($key, 'Microsoft Office BusinessPro')) {
+        $former = 'Microsoft Teams'
+        $corrected = 'com.microsoft.teams2'
+    }
+    elseif ($Manifest.bundleId -eq 'com.github.CopilotForXcode' -and $nameComparer.Equals($key, 'GitHub Copilot for Xcode')) {
+        $former = 'Copilot for Xcode'
+        $corrected = 'com.intii.CopilotForXcode'
+    }
+    else { return }
+    $owners = $CatalogNames[$former]
+    if ($owners.Count -eq 1 -and $owners[0] -eq $corrected -and $CatalogNames[$key].Count -eq 1) {
+        return $former
+    }
+}
+
 # Retrieves and compares app versions between Intune and GitHub
 function Get-IntuneApp {
     param($CatalogTimer = [Diagnostics.Stopwatch]::StartNew())
+    $explicitSelection = !$UpdateAll -and ($Upload -or $BulkUpload -or ($selectedApps -and $selectedApps.Trim() -ne 'all'))
     $limitDiscovery = $UpdateAll -and !$Upload -and !$BulkUpload
     $limitReached = $false
+    $script:changedBundleApps = @()
+    $script:bundleCommands = @()
+    $reportedNameless = [Collections.Generic.HashSet[string]]::new()
     $intuneApps = @()
     $totalApps = $githubJsonUrls.Count
     $currentApp = 0
@@ -2606,7 +2642,10 @@ function Get-IntuneApp {
         'com.github.copilotforxcode', 'com.microsoft.autoupdate2', 'com.openai.chat',
         'com.openai.codex', 'org.chromium.chromium', 'org.mozilla.firefox', 'org.qgis.qgis3'
     )
-    $catalogNames = @{}
+    $nameComparer = [StringComparer]::OrdinalIgnoreCase
+    $catalogNames = [hashtable]::new($nameComparer)
+    # Cache NFC keys once per inventory without changing the Graph records.
+    $inventoryNames = [hashtable]::new([StringComparer]::Ordinal)
     $indexed = $false
     $complete = $true
     $inventory = $null
@@ -2638,6 +2677,12 @@ function Get-IntuneApp {
         $securityImpact = $null
         $originalAppName = $appInfo.name
         $formattedAppName = Get-FormattedAppName -BaseName $originalAppName -Prefix $AppNamePrefix -Suffix $AppNameSuffix
+        $formattedKey = Get-AppNameKey $formattedAppName $jsonUrl
+        if ($null -eq $formattedKey) {
+            $complete = $false
+            $script:unresolvedApps += $jsonUrl
+            continue
+        }
         
         # Fetch Intune app info
         $escapedAppName = $formattedAppName.Replace("'", "''")
@@ -2645,14 +2690,26 @@ function Get-IntuneApp {
         # outside the interactive handler for individual app failures.
         if ($null -eq $inventory) {
             $inventory = (Get-IntuneAppCollection -Filter "(isof('microsoft.graph.macOSDmgApp') or isof('microsoft.graph.macOSPkgApp'))").value
+            $inventory = @(foreach ($item in $inventory) {
+                $key = Get-AppNameKey $item.displayName "Intune entry $($item.id)"
+                if ($null -eq $key) { continue }
+                $inventoryNames[[string]$item.displayName] = $key
+                $item
+            })
         }
         try {
-            $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
+            $records = @($inventory | Where-Object { $nameComparer.Equals($inventoryNames[[string]$_.displayName], $formattedKey) })
             # Different names can represent independent deployments of the same bundle.
             $renamed = @($inventory | Where-Object {
-                $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $formattedAppName
+                $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and !$nameComparer.Equals($inventoryNames[[string]$_.displayName], $formattedKey)
             })
-            if (!$records.Count -and $renamed.Count -and !$AppNamePrefix -and !$AppNameSuffix) {
+            foreach ($entry in $renamed) {
+                if (!$entry.displayName -and $reportedNameless.Add($entry.id)) {
+                    Write-Warning "Entry $($entry.id) has no name in Intune. It matches $formattedAppName by bundle ID '$($appInfo.bundleId)'."
+                }
+            }
+            if ($renamed.Count -and ((!$records.Count -and !$AppNamePrefix -and !$AppNameSuffix) -or
+                (($UpdateAll -and !$records.Count) -and $appInfo.bundleId -in $sharedBundles))) {
                 if (!$indexed) {
                     # Before offering a new app, rule out a channel conflict. A partial catalog
                     # cannot establish that an identifier belongs to only one channel.
@@ -2668,47 +2725,103 @@ function Get-IntuneApp {
                         }
                         $entry = $catalog[$url]
                         if ([string]::IsNullOrWhiteSpace($entry.name) -or [string]::IsNullOrWhiteSpace($entry.version)) { $complete = $false; continue }
-                        $catalogNames[$entry.name] = $true
-                        if ($entry.bundleId) { $channels[$entry.bundleId] += @($entry.name) }
+                        $key = Get-AppNameKey $entry.name $url
+                        if ($null -eq $key) { $complete = $false; continue }
+                        $catalogNames[$key] += @($entry.bundleId)
+                        if ($entry.bundleId) { $channels[$entry.bundleId] += @($key) }
                     }
                     $indexed = $true
                 }
+            }
+            if (!$records.Count -and $renamed.Count -and $indexed -and $complete -and !$LocalJsonDirectory -and
+                $appInfo.bundleId -in $sharedBundles) {
+                $former = Get-FormerBundleOwner $appInfo $catalogNames
+                if ($former) {
+                    $former = Get-AppNameKey (Get-FormattedAppName -BaseName $former -Prefix $AppNamePrefix -Suffix $AppNameSuffix) $jsonUrl
+                    $renamed = @($renamed | Where-Object {
+                        !$nameComparer.Equals($inventoryNames[[string]$_.displayName], $former) -or $_.publishingState -ne 'published'
+                    })
+                }
+            }
+            if (!$records.Count -and $renamed.Count -and !$AppNamePrefix -and !$AppNameSuffix) {
                 $names = $channels[$appInfo.bundleId]
-                $unmapped = @($renamed | Where-Object { $_.displayName -notin $names })
+                $unmapped = [Collections.Generic.HashSet[string]]::new([string[]]@($renamed | ForEach-Object { $inventoryNames[[string]$_.displayName] }), $nameComparer)
+                $unmapped.ExceptWith([string[]]@($names))
                 $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -notin $sharedBundles
-                if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count) {
+                if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey($inventoryNames[[string]$_.displayName]) }).Count) {
                     # Never inherit another deployment's version, target or assignments.
                     # Explicit selections still use the normal new-app and VPP checks.
                     $drafts = @($renamed | Where-Object publishingState -ne 'published')
                     if ($drafts.Count) {
                         $script:unresolvedApps += $formattedAppName
-                        Write-Warning "$formattedAppName skipped. Check unpublished entries $($drafts.id -join ', ') for $($drafts.displayName -join ', ') in Intune."
+                        $details = foreach ($entry in $renamed) {
+                            "'$($entry.displayName)' (entry $($entry.id), state $($entry.publishingState))"
+                        }
+                        Write-Warning "'$formattedAppName' skipped. Check unpublished entries in Intune. The name must match exactly. Other entries: $($details -join ', ')."
                         continue
                     }
                 }
                 elseif ($unmapped.Count) {
                     $script:unresolvedApps += $formattedAppName
-                    Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)' for $($unmapped.displayName -join ', '). Use an exact channel name."
+                    $advice = if ($LocalFilePath) {
+                        'Verify the product and release channel. For this local file, set -LocalFileAppName or the name in -LocalFileConfig to the intended Intune name.'
+                    }
+                    else { 'Check the catalog channel name.' }
+                    Write-Warning "'$formattedAppName' skipped. Ambiguous bundle ID '$($appInfo.bundleId)' for '$($unmapped -join "', '")'. The name must match exactly. $advice"
                     continue
                 }
             }
             if ($renamed.Count) {
                 # The other channel's manifest may come later in the scan.
                 $nameReports += @{ Name=$formattedAppName; Bundle=$appInfo.bundleId
-                    OtherNames=$renamed.displayName; Missing=!$records.Count; BaseName=$originalAppName }
+                    OtherNames=@($renamed | ForEach-Object { if ($null -ne $_.displayName) { $inventoryNames[[string]$_.displayName] } }); Missing=!$records.Count; BaseName=(Get-AppNameKey $originalAppName $jsonUrl) }
             }
+            $previousEntries = @()
             # A corrected bundle can coexist with older same-name publications.
             # Keep drafts for the safety checks, but never transfer from a stale ID.
             if ($appInfo.bundleId -and @($records | Where-Object {
                 $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
             }).Count) {
+                $sameNameCount = $records.Count
+                $previousEntries = @($records | Where-Object {
+                    $_.publishingState -eq 'published' -and $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId
+                })
+                $conflicts = @($records | Where-Object { $_.primaryBundleId -and $_.primaryBundleId -ne $appInfo.bundleId })
                 $records = @($records | Where-Object {
                     $_.publishingState -ne 'published' -or $_.primaryBundleId -eq $appInfo.bundleId
                 })
                 if (!@($records | Where-Object publishingState -eq 'published').Count) {
-                    $script:unresolvedApps += $formattedAppName
-                    Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog. Verify the product and release channel. If the ID was corrected, publish the corrected app once. Manually copy and verify assignments and exclusions before removing old assignments."
-                    continue
+                    if ($records.Count) {
+                        $script:unresolvedApps += $formattedAppName
+                        if ($conflicts.Count) {
+                            Write-Warning "$formattedAppName - The bundle ID also differs from the catalog (entries: $($conflicts.id -join ', '))."
+                        }
+                        foreach ($draft in $records) {
+                            Write-Warning "$formattedAppName skipped. Check unresolved entry $($draft.id), state '$($draft.publishingState)', in Intune before uploading."
+                        }
+                        continue
+                    }
+                    if ($jsonUrl -like 'file://*' -or $jsonUrl -eq 'local-upload://selected') {
+                        $script:unresolvedApps += $formattedAppName
+                        Write-Warning "$formattedAppName skipped. The local bundle ID conflicts with Intune (entries: $($previousEntries.id -join ', ')). Verify the product and release channel first. Use the Intune portal to publish the local app as a separate entry."
+                        continue
+                    }
+                    if (!$explicitSelection) {
+                        $uploadKey = [IO.Path]::GetFileNameWithoutExtension($jsonUrl)
+                        Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID differs from the catalog (entries: $($previousEntries.id -join ', ')). Verify the product and release channel first. Catalog key: $uploadKey."
+                        $script:unresolvedApps += $formattedAppName
+                        $script:changedBundleApps += $formattedAppName
+                        $command = "./IntuneBrew.ps1 -Upload $uploadKey"
+                        if ($AppNamePrefix) { $command += " -AppNamePrefix '$([Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($AppNamePrefix))'" }
+                        if ($AppNameSuffix) { $command += " -AppNameSuffix '$([Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($AppNameSuffix))'" }
+                        $script:bundleCommands += "$formattedAppName ($command)"
+                        continue
+                    }
+                    # A repeated selection must not queue a second new app.
+                    # Leave records empty for VPP checks and a source-free upload.
+                    if (@($intuneApps | Where-Object {
+                        $nameComparer.Equals((Get-AppNameKey $_.FormattedName 'selection'), $formattedKey) -and $_.Manifest.bundleId -eq $appInfo.bundleId
+                    }).Count) { continue }
                 }
             }
             if ($records.Count) {
@@ -2816,6 +2929,10 @@ function Get-IntuneApp {
                 if ($vppResponse.value.Count -gt 0) {
                     Write-Host "[$currentApp/$totalApps] 🍎 $formattedAppName" -NoNewline -ForegroundColor Cyan
                     Write-Host ": Managed via Apple VPP - skipping" -ForegroundColor Cyan
+                    if ($previousEntries.Count) {
+                        $script:unresolvedApps += $formattedAppName
+                        Write-Warning "$formattedAppName - The bundle ID also differs from the catalog (entries: $($previousEntries.id -join ', '))."
+                    }
                     $intuneApps += [PSCustomObject]@{
                         Manifest      = $appInfo.Clone()
                         Name          = $originalAppName
@@ -2826,6 +2943,9 @@ function Get-IntuneApp {
                     }
                 }
                 else {
+                    if ($previousEntries.Count) {
+                        Write-Warning "$formattedAppName already exists with a different bundle ID. This selection would create a separate app. Existing apps and assignments will stay unchanged."
+                    }
                     # Improved output for apps not in Intune
                     Write-Host "[$currentApp/$totalApps] ➕ $formattedAppName" -NoNewline -ForegroundColor Yellow
                     Write-Host ": Not in Intune (Latest: $($appInfo.version))" -ForegroundColor Yellow
@@ -2835,6 +2955,8 @@ function Get-IntuneApp {
                         FormattedName = $formattedAppName
                         IntuneVersion = 'Not in Intune'
                         IntuneAppId   = $null # No ID if not in Intune
+                        PreviousEntries = $previousEntries
+                        SameNameCount = $sameNameCount
                         GitHubVersion = $appInfo.version
                     }
                 }
@@ -2850,19 +2972,22 @@ function Get-IntuneApp {
 
     foreach ($report in $nameReports) {
         $channelNames = foreach ($entry in $catalog.Values) {
-            if ($entry.name -and $entry.name -ne $report.BaseName -and $entry.bundleId -eq $report.Bundle) {
-                $entry.name
-                Get-FormattedAppName -BaseName $entry.name -Prefix $AppNamePrefix -Suffix $AppNameSuffix
+            if (!$entry.name -or $entry.bundleId -ne $report.Bundle) { continue }
+            $key = Get-AppNameKey $entry.name 'catalog'
+            if ($null -ne $key -and !$nameComparer.Equals($key, $report.BaseName)) {
+                $key
+                Get-AppNameKey (Get-FormattedAppName -BaseName $key -Prefix $AppNamePrefix -Suffix $AppNameSuffix) 'catalog'
             }
         }
-        $otherNames = @($report.OtherNames | Where-Object { $_ -notin $channelNames } | Sort-Object -Unique)
+        $otherNames = [Collections.Generic.HashSet[string]]::new([string[]]$report.OtherNames, $nameComparer)
+        $otherNames.ExceptWith([string[]]@($channelNames))
         if (!$otherNames.Count) { continue }
         if ($UpdateAll -and $report.Missing) {
             $script:unresolvedApps += $report.Name
-            Write-Warning "$($report.Name) skipped. Only other names match bundle ID '$($report.Bundle)': $($otherNames -join ', '). Check the names and assignments in Intune."
+            Write-Warning "'$($report.Name)' skipped. Only other names match bundle ID '$($report.Bundle)': '$($otherNames -join "', '")'. The name must match exactly. Check the names and assignments in Intune."
         }
         else {
-            Write-Warning "For '$($report.Name)', ignoring other names with bundle ID '$($report.Bundle)': $($otherNames -join ', '). Their versions and assignments will not be used for '$($report.Name)'."
+            Write-Warning "For '$($report.Name)', ignoring other names with bundle ID '$($report.Bundle)': '$($otherNames -join "', '")'. The name must match exactly. Their versions and assignments will not be used for '$($report.Name)'."
         }
     }
 
@@ -3217,8 +3342,12 @@ foreach ($held in $heldApps) {
     Write-Host "HELD: $($held.FormattedName) ($($held.IntuneVersion) -> $($held.GitHubVersion)). Review the CVEs or use -IgnoreSecurityHold to override." -ForegroundColor Red
 }
 $appsToUpload = @($appsToUpload | Where-Object { -not $_.SecurityHeld })
-if (($DryRun -or !$appsToUpload.Count) -and $script:unresolvedApps.Count) {
-    Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')."
+$bundleSummary = if ($script:changedBundleApps.Count) {
+    "Skipped because the bundle ID differs from the catalog: $($script:changedBundleApps.Count) app$(if ($script:changedBundleApps.Count -gt 1) { 's' }) ($($script:changedBundleApps -join ', ')). Verify the product and release channel first. Use $($script:bundleCommands -join ' | ') to publish the new app next to the old one."
+}
+if ($DryRun -or !$appsToUpload.Count) {
+    if ($script:unresolvedApps.Count) { Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')." }
+    if ($bundleSummary) { Write-Warning $bundleSummary }
 }
 if ($DryRun) {
     Write-Host "`nDry run: $($appsToUpload.Count) available update(s), $($heldApps.Count) held by security policy." -ForegroundColor Cyan
@@ -3240,7 +3369,7 @@ if (!$appsToUpload.Count -and ($script:discoveryFailed -or $heldApps.Count)) {
 
 # Check if there are apps to process
 if ($appsToUpload.Count -eq 0) {
-    if (!$script:unresolvedApps.Count) { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
+    if (!$script:unresolvedApps.Count -and !$script:changedBundleApps.Count) { Write-Host "`nAll apps are up-to-date. No uploads necessary." -ForegroundColor Green }
     Disconnect-MgGraph > $null 2>&1
     Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green
     exit 0
@@ -3411,6 +3540,7 @@ if (-not $Upload -and -not $UpdateAll) {
     $continue = Read-Host -Prompt $message
     if ($continue -ne "y") {
         Write-Host "Operation cancelled by user." -ForegroundColor Yellow
+        if ($bundleSummary) { Write-Warning $bundleSummary }
         Disconnect-MgGraph > $null 2>&1; Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green; exit 0
     }
     else {
@@ -3743,6 +3873,11 @@ foreach ($app in $appsToUpload) {
     Invoke-MgGraphRequest -Method PATCH -Uri $updateAppUri -Body ($updateData | ConvertTo-Json) -ErrorAction Stop
     Wait-IntuneUpload $updateAppUri Publication -ExpectedVersion $contentVersion.id
     $uploadStage = 'finalized'
+    if ($app.PreviousEntries.Count) {
+        $script:assignmentWarnings += $appDisplayName
+        $oldIds = ($app.PreviousEntries | ForEach-Object { "$($_.id) (bundle ID $($_.primaryBundleId))" }) -join ', '
+        Write-Warning "There are now $($app.SameNameCount + 1) apps with the same name '$appDisplayName'. New app: $intuneAppId (bundle ID $appBundleId). Existing: $oldIds. No assignments were copied or removed. First verify that this is the same product and release channel. Manually add the assignments to the new app, including exclusions, filters and settings. Verify them on the new app. Only then remove the assignments from the old app."
+    }
 
     if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
         # The overview can be stale by the time the upload finishes.
@@ -3887,6 +4022,7 @@ if ($updateSummaries.Count -gt 0) {
 }
 
 if ($script:unresolvedApps.Count) { Write-Warning "Skipped unresolved apps: $($script:unresolvedApps -join ', ')." }
+if ($bundleSummary) { Write-Warning $bundleSummary }
 if ($script:assignmentWarnings.Count) {
     Write-Warning "Completed with assignment warnings for $(($script:assignmentWarnings | Select-Object -Unique) -join ', '). Set missing assignments manually in Intune. The next run will not retry for versions that are already current."
 }
@@ -3904,7 +4040,7 @@ if ($heldApps.Count) {
     exit 2
 }
 if (!$script:assignmentWarnings.Count) {
-    if (!$script:unresolvedApps.Count) { Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green }
+    if (!$script:unresolvedApps.Count -and !$script:changedBundleApps.Count) { Write-Host "`n🎉 All operations completed successfully!" -ForegroundColor Green }
 }
 Disconnect-MgGraph > $null 2>&1
 Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Green

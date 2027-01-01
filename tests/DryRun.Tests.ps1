@@ -83,6 +83,7 @@ throw 'DryRun did not exit before deployment'
         if ($output.Contains($excluded)) { throw "Unexpected '$excluded':`n$output" }
     }
 }
+$nameKey = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-AppNameKey' }, $true)
 $lookup = $ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-IntuneApp' }, $true)
 if (-not $lookup) { throw 'Required function not found: Get-IntuneApp' }
 $failurePolicy = $ast.EndBlock.Statements | Where-Object {
@@ -110,6 +111,7 @@ function Get-IntuneAppCollection {
     throw 'Simulated Graph lookup failure'
 }
 function Disconnect-MgGraph { }
+$($nameKey.Extent.Text)
 $($lookup.Extent.Text)
 $tail
 "@
@@ -134,6 +136,7 @@ function Get-IntuneAppCollection {
     throw 'Simulated inventory failure'
 }
 function Disconnect-MgGraph {}
+$($nameKey.Extent.Text)
 $($lookup.Extent.Text)
 $tail
 "@
@@ -169,6 +172,7 @@ function Get-CveUpdateImpact { @{ Held=`$true } }
 function Write-CveUpdateImpact {}
 function Disconnect-MgGraph {}
 $($functions -join "`n")
+$($nameKey.Extent.Text)
 $($lookup.Extent.Text)
 $tail
 "@
@@ -259,6 +263,7 @@ function Write-CveUpdateImpact {}
 function Disconnect-MgGraph { Write-Host "Attempts `$script:down/`$script:reader" }
 $($functions -join "`n")
 $($fetch.Extent.Text)
+$($nameKey.Extent.Text)
 $($lookup.Extent.Text)
 $tail
 "@
