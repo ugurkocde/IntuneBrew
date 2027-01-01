@@ -92,3 +92,41 @@ if ($apps.Count -or $script:inventoryReads -ne 1 -or $script:unpublishedWarnings
     $script:unpublishedWarnings[0] -notlike '*inventory*HTTP 403*Skipping all*') {
     throw 'Inventory failure was retried or its cause was hidden.'
 }
+
+# Names must be matched locally, including URL delimiters and apostrophes.
+$githubJsonUrls = @("$base/special.json", "$base/absent.json", "$base/reader.json")
+function Get-AllMacOsApps {
+    @{ id = 'reader'; displayName = 'Reader'; primaryBundleVersion = '1'
+       primaryBundleId = 'test.reader'; publishingState = 'published' }
+}
+function Get-GitHubAppInfo {
+    $name = if ($args[0] -like '*/special.json') { "Editor's App & Co #1" }
+            elseif ($args[0] -like '*/absent.json') { 'Absent' } else { 'Reader' }
+    @{ name = $name; version = '2' }
+}
+function Invoke-MgGraphRequest {
+    param($Uri, $Method)
+    $script:vppReads++
+    if ($Uri -like '*macOsVppApp*' -and $Uri -notlike '*displayName eq*') {
+        return @{ value = @(); '@odata.nextLink' = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$skiptoken=more' }
+    }
+    if ($Uri -notlike '*skiptoken=more' -or $failPage) { throw 'VPP page failed' }
+    @{ value = @(@{ displayName = "EDITOR'S App & Co #1" }) }
+}
+foreach ($failPage in $false,$true) {
+    $script:vppReads = 0
+    $script:unpublishedWarnings = @()
+    $apps = @(Get-IntuneApps | Where-Object { $_ -isnot [string] })
+    if ($script:vppReads -ne 2 -or $apps[-1].LatestAppId -ne 'reader') {
+        throw 'VPP discovery repeated a request or suppressed an existing app.'
+    }
+    if ($failPage) {
+        if ($apps.Count -ne 1 -or $script:unpublishedWarnings.Count -ne 1 -or
+            $script:unpublishedWarnings[0] -notlike '*Apple VPP inventory*') {
+            throw 'An incomplete VPP inventory was treated as authoritative.'
+        }
+    } elseif ($apps.Count -ne 3 -or $apps[0].IntuneVersion -ne 'Managed via VPP' -or
+              $apps[1].IntuneVersion -ne 'Not in Intune' -or $script:unpublishedWarnings.Count) {
+        throw 'VPP matching failed for a name with reserved characters.'
+    }
+}

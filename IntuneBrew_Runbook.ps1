@@ -1667,14 +1667,13 @@ function Get-IntuneApps {
     }
     $totalApps = $catalog.Count
     $currentApp = 0
+    $vppNames = $null
+    $vppUnavailable = $false
     foreach ($jsonUrl in $catalog.Keys) {
         $currentApp++
         $appInfo = $catalog[$jsonUrl]
         $appName = $appInfo.name
         Write-Log "[$currentApp/$totalApps] Checking: $appName"
-
-        # Fetch Intune app info
-        $escapedName = $appName.Replace("'", "''")
 
         try {
             $named = @($inventory | Where-Object displayName -eq $appName)
@@ -1795,9 +1794,25 @@ function Get-IntuneApps {
             else {
                 # Before treating the app as missing, check whether it is managed through
                 # Apple VPP, so a duplicate PKG/DMG entry is not created (Issue #204)
-                $vppQueryUri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=(isof('microsoft.graph.macOsVppApp')) and displayName eq '$escapedName'"
-                $vppResponse = Invoke-MgGraphRequest -Uri $vppQueryUri -Method Get
-                if ($vppResponse.value.Count -gt 0) {
+                # Read names once instead of interpolating each name into a
+                # URL. An incomplete page must never imply an app is missing.
+                if ($vppUnavailable) { continue }
+                if ($null -eq $vppNames) {
+                    try {
+                        $vppUri = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?$filter=(isof(''microsoft.graph.macOsVppApp''))&$select=displayName'
+                        $vppApps = (Get-IntuneAppCollection -Uri $vppUri).value
+                        $vppNames = @{}
+                        foreach ($vpp in $vppApps) {
+                            if ($vpp.displayName) { $vppNames[$vpp.displayName] = $true }
+                        }
+                    }
+                    catch {
+                        $vppUnavailable = $true
+                        $script:unpublishedWarnings += "Unable to read the Apple VPP inventory. Skipping apps with no matching PKG or DMG. $($_.Exception.Message)"
+                        continue
+                    }
+                }
+                if ($vppNames.ContainsKey($appName)) {
                     Write-Log "$appName is managed via Apple VPP - skipping"
                     $intuneApps += [PSCustomObject]@{
                         Name          = $appName
