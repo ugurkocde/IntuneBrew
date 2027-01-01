@@ -12,9 +12,18 @@ function Import-FixtureFunctions($file, $names) {
 function Start-Sleep {}
 function Invoke-MgGraphRequest {
     param($Method, $Uri)
+    if ($scenario -eq 'lastRetryPending' -and $Method -eq 'POST' -and $Uri -eq 'fixture/commit') {
+        if (++$script:retries -gt 10) { throw 'Exceeded commit retry budget' }
+        return
+    }
     if ($Method -ne 'GET') { throw 'Unexpected write' }
     $script:reads++
     if ($script:reads -gt 90) { throw 'Exceeded polling budget' }
+    if ($scenario -eq 'lastRetryPending') {
+        if ($script:reads -le 10) { return @{ uploadState='commitFileFailed'; isCommitted=$false } }
+        if ($script:reads -eq 11) { return @{ uploadState='commitFilePending'; isCommitted=$false } }
+        return @{ uploadState='commitFileSuccess'; isCommitted=$true }
+    }
     if ($scenario -eq 'unavailable') { throw 'Read unavailable' }
     if ($scenario -in 'slowCommit','extendedCommit') {
         $finish = if ($scenario -eq 'slowCommit') { 36 } else { 75 }
@@ -34,15 +43,19 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $states = switch ($stage) {
             Publication { 'delayed','published','processing','failed','unavailable' }
             Storage { 'azureStorageUriRequestFailed','azureStorageUriRequestTimedOut','azureStorageUriRequestPending','error' }
-            Commit { 'commitFileTimedOut','commitFilePending','error','unknown','slowCommit','extendedCommit' }
+            Commit { 'commitFileTimedOut','commitFilePending','error','unknown','slowCommit','extendedCommit','lastRetryPending' }
         }
         foreach ($scenario in $states) {
-            $script:reads = 0
+            $script:reads = $script:retries = 0
             $message = ''
             try { $result = Wait-IntuneUpload fixture $stage -ExpectedVersion 42 }
             catch { $message = $_.Exception.Message }
             if ($scenario -eq 'delayed') {
                 if ($message -or $script:reads -ne 3) { throw 'Published the wrong content.' }
+            } elseif ($scenario -eq 'lastRetryPending') {
+                if ($message -or !$result.isCommitted -or $script:reads -ne 12 -or $script:retries -ne 10) {
+                    throw "Failed to verify the last accepted retry in $file"
+                }
             } elseif ($scenario -in 'slowCommit','extendedCommit') {
                 $expected = if ($scenario -eq 'slowCommit') { 36 } else { 75 }
                 if ($message -or !$result.isCommitted -or $script:reads -ne $expected) { throw "Early commit timeout $file $scenario" }

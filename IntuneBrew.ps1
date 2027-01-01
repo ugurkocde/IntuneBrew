@@ -717,8 +717,8 @@ function Wait-IntuneUpload {
                 if ($status.isCommitted -is [bool] -and !$status.isCommitted) { break }
                 return $status
             }
-            if ($last -ne 'commitFilePending' -and
-                ($timer.Elapsed.TotalSeconds -ge 600 -or ($poll + 1) * $interval -ge 600)) { break }
+            if ($last -eq 'commitFilePending') { continue }
+            if ($timer.Elapsed.TotalSeconds -ge 600 -or ($poll + 1) * $interval -ge 600) { break }
             if ($last -eq 'commitFileFailed') {
                 if ($null -ne $status.isCommitted -and ($status.isCommitted -isnot [bool] -or $status.isCommitted)) { break }
                 # Only a final observed refusal with an explicit false flag permits cleanup.
@@ -2693,7 +2693,7 @@ function Get-IntuneApp {
                 })
                 if (!@($records | Where-Object publishingState -eq 'published').Count) {
                     $script:unresolvedApps += $formattedAppName
-                    Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog."
+                    Write-Warning "$formattedAppName skipped. The display name matches but the bundle ID conflicts with the catalog. Verify the product and release channel. If the ID was corrected, publish the corrected app once. Manually copy and verify assignments and exclusions before removing old assignments."
                     continue
                 }
             }
