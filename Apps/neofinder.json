@@ -13,5 +13,14 @@
   "category": "Media",
   "publisher": "Dirk Krause",
   "homebrew_cask": "neofinder",
-  "vendor_sha256": "375ef64fb0ed84930f7961fc2a5200e2aa06e0294c15e70d4b60513e804b006f"
+  "vendor_sha256": "375ef64fb0ed84930f7961fc2a5200e2aa06e0294c15e70d4b60513e804b006f",
+  "bundleIdEvidence": {
+    "appName": "NeoFinder.app",
+    "installPath": "/Applications/NeoFinder.app",
+    "bundleId": "de.wfs-apps.neofinder",
+    "appVersion": "9.3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/neofinder_9.3.1.pkg",
+    "artifactSha256": "370101d5a93f58fc299f394d31188ee38265e3c3bbee3bd7313f6579cad09f22"
+  }
 }

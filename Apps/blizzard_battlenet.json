@@ -22,5 +22,14 @@
   },
   "category": "Other",
   "publisher": "Blizzard Entertainment, Inc.",
-  "homebrew_cask": "battle-net"
+  "homebrew_cask": "battle-net",
+  "bundleIdEvidence": {
+    "appName": "Battle.net-Setup.app",
+    "installPath": "/Applications/Battle.net-Setup.app",
+    "bundleId": "net.battle.bootstrapper",
+    "appVersion": "2.0.0.4232",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/blizzard_battlenet_2.0.0.4232.pkg",
+    "artifactSha256": "9c55cb381315a49154e436a37d08eb505db69f9342fdbc2b2edd3af9517ef9ad"
+  }
 }

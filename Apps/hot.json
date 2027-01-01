@@ -13,5 +13,14 @@
   "publisher": "macmade",
   "previous_version": "1.9.4",
   "homebrew_cask": "hot",
-  "vendor_sha256": "e4f6ccf7606673ee611870bfb1d4cc8be86a508058db8f9bb5cf41e997ed61ca"
+  "vendor_sha256": "e4f6ccf7606673ee611870bfb1d4cc8be86a508058db8f9bb5cf41e997ed61ca",
+  "bundleIdEvidence": {
+    "appName": "Hot.app",
+    "installPath": "/Applications/Hot.app",
+    "bundleId": "com.xs-labs.Hot",
+    "appVersion": "1.9.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/hot_1.9.4.pkg",
+    "artifactSha256": "fd50c8bba1fefcb01026fa28e47f504c49a159f27eeca37e6fd673e0facd4807"
+  }
 }

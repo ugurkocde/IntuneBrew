@@ -23,5 +23,14 @@
   "category": "Design",
   "publisher": "Flying Meat",
   "homebrew_cask": "acorn",
-  "vendor_sha256": "d5d366ea61f67398a49c2303a07e7c0bd87e0790820f6521896e72ba87bd6952"
+  "vendor_sha256": "d5d366ea61f67398a49c2303a07e7c0bd87e0790820f6521896e72ba87bd6952",
+  "bundleIdEvidence": {
+    "appName": "Acorn.app",
+    "installPath": "/Applications/Acorn.app",
+    "bundleId": "com.flyingmeat.Acorn8",
+    "appVersion": "8.7.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/acorn_8.7.3.pkg",
+    "artifactSha256": "463a41322525e1d28238515398f5d31348aa3af65c4500033d342136c6569ce5"
+  }
 }

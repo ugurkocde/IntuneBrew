@@ -14,5 +14,14 @@
   "category": "Utilities",
   "publisher": "Ice",
   "homebrew_cask": "jordanbaird-ice",
-  "vendor_sha256": "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9"
+  "vendor_sha256": "d770e81597566dd2d2363feb350f808c7a92e363df95c51e48140eb30e452cc9",
+  "bundleIdEvidence": {
+    "appName": "Ice.app",
+    "installPath": "/Applications/Ice.app",
+    "bundleId": "com.jordanbaird.Ice",
+    "appVersion": "0.11.12",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/ice_0.11.12.pkg",
+    "artifactSha256": "edf5850922233ea79177811aa94810678f9d4d8edfc20cb191bd7b438d23470a"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "BZG Apps",
   "previous_version": "5.1.4",
   "homebrew_cask": "coherence-x",
-  "vendor_sha256": "25321db4c6925dac527211e8a176118adf32840a351d3870b553492bad6a4a99"
+  "vendor_sha256": "25321db4c6925dac527211e8a176118adf32840a351d3870b553492bad6a4a99",
+  "bundleIdEvidence": {
+    "appName": "Coherence X.app",
+    "installPath": "/Applications/Coherence X.app",
+    "bundleId": "com.BZG.CoherenceX5",
+    "appVersion": "5.1.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/coherence_x_5.1.4.pkg",
+    "artifactSha256": "4acf80ff1854a2f255253c9117c301846a8394029c6912bdfe406f4b4098314d"
+  }
 }

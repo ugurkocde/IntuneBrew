@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Stengo",
   "homebrew_cask": "deskpad",
-  "vendor_sha256": "b7aae212364193177a6feb2fed6a7942ae9a705d6d491c15e479c58585b85ae0"
+  "vendor_sha256": "b7aae212364193177a6feb2fed6a7942ae9a705d6d491c15e479c58585b85ae0",
+  "bundleIdEvidence": {
+    "appName": "DeskPad.app",
+    "installPath": "/Applications/DeskPad.app",
+    "bundleId": "com.stengo.DeskPad",
+    "appVersion": "1.3.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/deskpad_1.3.2.pkg",
+    "artifactSha256": "137a809a069ed69328bd99ae372c6b100014c9c4a362a026948e9c001b424d57"
+  }
 }

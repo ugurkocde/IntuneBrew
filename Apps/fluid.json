@@ -13,5 +13,14 @@
   "publisher": "Todd Ditchendorf",
   "previous_version": "2.1.2",
   "homebrew_cask": "fluid",
-  "vendor_sha256": "cf58c480f631d2adc050b423e65776e253f52989ade9c1aaf8d77b8ced63a653"
+  "vendor_sha256": "cf58c480f631d2adc050b423e65776e253f52989ade9c1aaf8d77b8ced63a653",
+  "bundleIdEvidence": {
+    "appName": "Fluid.app",
+    "installPath": "/Applications/Fluid.app",
+    "bundleId": "com.fluidapp.Fluid2",
+    "appVersion": "2.1.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/fluid_2.1.2.pkg",
+    "artifactSha256": "4991c72df197645f0edf7ed72e2a81255bcb114e35116735f967905047574f1e"
+  }
 }

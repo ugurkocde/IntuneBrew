@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Sergii Tatarenkov",
   "homebrew_cask": "keyclu",
-  "vendor_sha256": "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244"
+  "vendor_sha256": "ce92c33b3416b4f840ba2ae1d408dd774b7f1d758455c54bd8a6069fe4263244",
+  "bundleIdEvidence": {
+    "appName": "KeyClu.app",
+    "installPath": "/Applications/KeyClu.app",
+    "bundleId": "com.0804Team.KeyClu",
+    "appVersion": "0.33",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/keyclu_0.33.pkg",
+    "artifactSha256": "ba73f436b5398bfa11204ab2713aa5a829e415abcbc365218604ba27f78bd9d4"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Apptorium",
   "homebrew_cask": "windowkeys",
-  "vendor_sha256": "38600e9ffc6488ec08a703bfeaa0f760efb4a26d6d1152e87e5f4f01355af8eb"
+  "vendor_sha256": "38600e9ffc6488ec08a703bfeaa0f760efb4a26d6d1152e87e5f4f01355af8eb",
+  "bundleIdEvidence": {
+    "appName": "WindowKeys.app",
+    "installPath": "/Applications/WindowKeys.app",
+    "bundleId": "com.apptorium.WindowKeys",
+    "appVersion": "3.0.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/windowkeys_3.0.1.pkg",
+    "artifactSha256": "be16539ff1f5b66a41a636e60cd3563e0d7753ee6cc6e18f85af9b20b1b20781"
+  }
 }

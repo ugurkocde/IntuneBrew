@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Echo One",
   "previous_version": "4.115",
-  "homebrew_cask": "file-juicer"
+  "homebrew_cask": "file-juicer",
+  "bundleIdEvidence": {
+    "appName": "File Juicer.app",
+    "installPath": "/Applications/File Juicer.app",
+    "bundleId": "com.echoone.FileJuicer",
+    "appVersion": "4.115",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/file_juicer_4.115.pkg",
+    "artifactSha256": "b572a6686ee8bb230ae653ecffde170f4273ee4f0e263e0971dc5c4339fea432"
+  }
 }

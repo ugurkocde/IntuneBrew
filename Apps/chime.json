@@ -13,5 +13,14 @@
   "publisher": "Chime HQ",
   "previous_version": "2.2.5",
   "homebrew_cask": "chime",
-  "vendor_sha256": "0a52a3cf970e38f07dd45c2854e1096926e4960219b438f3601b5af55a747453"
+  "vendor_sha256": "0a52a3cf970e38f07dd45c2854e1096926e4960219b438f3601b5af55a747453",
+  "bundleIdEvidence": {
+    "appName": "Chime.app",
+    "installPath": "/Applications/Chime.app",
+    "bundleId": "com.chimehq.Edit",
+    "appVersion": "2.2.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/chime_2.2.5.pkg",
+    "artifactSha256": "3ddc9cd807a0012fb38c90a95b09a4996ea591e60bbc32733ac7b98212f7355b"
+  }
 }

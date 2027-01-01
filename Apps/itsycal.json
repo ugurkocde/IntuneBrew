@@ -12,5 +12,14 @@
   "previous_version": "0.29.0",
   "category": "Productivity",
   "publisher": "Mowglii",
-  "homebrew_cask": "itsycal"
+  "homebrew_cask": "itsycal",
+  "bundleIdEvidence": {
+    "appName": "Itsycal.app",
+    "installPath": "/Applications/Itsycal.app",
+    "bundleId": "com.mowglii.ItsycalApp",
+    "appVersion": "0.29.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/itsycal_0.29.0.pkg",
+    "artifactSha256": "ad64592d8a5b321fb9b400927df688109581119b3f22ec42770ac06a429ec25f"
+  }
 }

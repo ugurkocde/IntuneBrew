@@ -13,5 +13,14 @@
   "publisher": "Standard Notes",
   "previous_version": "3.203.0",
   "homebrew_cask": "standard-notes",
-  "vendor_sha256": "207024ec4742c76d24057fc44989a3a2f64e22b08df85fcf6ecf1d9ac1094ed6"
+  "vendor_sha256": "207024ec4742c76d24057fc44989a3a2f64e22b08df85fcf6ecf1d9ac1094ed6",
+  "bundleIdEvidence": {
+    "appName": "Standard Notes.app",
+    "installPath": "/Applications/Standard Notes.app",
+    "bundleId": "org.standardnotes.standardnotes",
+    "appVersion": "3.203.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/standard_notes_3.203.0.pkg",
+    "artifactSha256": "04324e0f31b6bc92efa288f8961e2fd88a318471c95be7175813c14ccb04a92d"
+  }
 }

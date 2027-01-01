@@ -13,5 +13,14 @@
   "publisher": "Versions",
   "previous_version": "3.0.5",
   "homebrew_cask": "versions",
-  "vendor_sha256": "f9dd52326c4d3923081a3b4647c82fc1703789900350074b61ac8eb620c0769c"
+  "vendor_sha256": "f9dd52326c4d3923081a3b4647c82fc1703789900350074b61ac8eb620c0769c",
+  "bundleIdEvidence": {
+    "appName": "Versions.app",
+    "installPath": "/Applications/Versions.app",
+    "bundleId": "com.versionsapp.v3",
+    "appVersion": "3.0.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/versions_3.0.5.pkg",
+    "artifactSha256": "7590d4b828f420ebd0306e1561c0e892c122072e554465a499a802690f2b2645"
+  }
 }

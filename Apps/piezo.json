@@ -12,5 +12,14 @@
   "category": "Media",
   "publisher": "Rogue Amoeba",
   "previous_version": "1.9.10",
-  "homebrew_cask": "piezo"
+  "homebrew_cask": "piezo",
+  "bundleIdEvidence": {
+    "appName": "Piezo.app",
+    "installPath": "/Applications/Piezo.app",
+    "bundleId": "com.rogueamoeba.Piezo",
+    "appVersion": "1.9.10",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/piezo_1.9.10.pkg",
+    "artifactSha256": "e0269fa6a731846b7c7a497de8e4a51b1a3dc6b90b5efe0a7a8154cfbeb6b0a1"
+  }
 }

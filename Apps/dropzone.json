@@ -13,5 +13,14 @@
   "publisher": "Aptonic",
   "previous_version": "4.80.77",
   "homebrew_cask": "dropzone",
-  "vendor_sha256": "6f090cc401b3ceb2d2cbb27e89b5f0d287c29f9f264ed3d87ff065c31c9d85aa"
+  "vendor_sha256": "6f090cc401b3ceb2d2cbb27e89b5f0d287c29f9f264ed3d87ff065c31c9d85aa",
+  "bundleIdEvidence": {
+    "appName": "Dropzone 4.app",
+    "installPath": "/Applications/Dropzone 4.app",
+    "bundleId": "com.aptonic.Dropzone4",
+    "appVersion": "4.80.77",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/dropzone_4.80.77.pkg",
+    "artifactSha256": "6f7d992a7617f42b17989212ccf33bf91a9ea6c2247493631ff1416e5bc8551e"
+  }
 }

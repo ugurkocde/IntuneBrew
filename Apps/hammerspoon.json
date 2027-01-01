@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Hammerspoon",
   "homebrew_cask": "hammerspoon",
-  "vendor_sha256": "11bb1c90faf5427f37c7bd4fe7eab9774ae43e1d5cb020c5b3088dac32849efa"
+  "vendor_sha256": "11bb1c90faf5427f37c7bd4fe7eab9774ae43e1d5cb020c5b3088dac32849efa",
+  "bundleIdEvidence": {
+    "appName": "Hammerspoon.app",
+    "installPath": "/Applications/Hammerspoon.app",
+    "bundleId": "org.hammerspoon.Hammerspoon",
+    "appVersion": "1.1.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/hammerspoon_1.1.1.pkg",
+    "artifactSha256": "f032fd5cae0c233f3b979326b8f8b7439b5145cde5bb096be0ecc1828553ab33"
+  }
 }

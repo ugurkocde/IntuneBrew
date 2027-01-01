@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Glean, Inc.",
   "previous_version": "1.2026.32221",
-  "vendor_sha256": "0f5e734d6ac3c4ff1ca5df504d667ceff9f5039e8b16b4ed53c52383b66516dd"
+  "vendor_sha256": "0f5e734d6ac3c4ff1ca5df504d667ceff9f5039e8b16b4ed53c52383b66516dd",
+  "bundleIdEvidence": {
+    "appName": "Glean.app",
+    "installPath": "/Applications/Glean.app",
+    "bundleId": "com.glean.desktop",
+    "appVersion": "1.2026.32221",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/glean_desktop_1.2026.32221.pkg",
+    "artifactSha256": "cca128e993686c954d4e8cbbc5775280c1fc182ca775543e0aa0f464a1afd395"
+  }
 }

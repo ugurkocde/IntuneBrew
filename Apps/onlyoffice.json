@@ -13,5 +13,14 @@
   "publisher": "ONLYOFFICE",
   "previous_version": "10.0.0",
   "homebrew_cask": "onlyoffice",
-  "vendor_sha256": "9095cc8c46f1206237d690c7e146fada0d72dbf7f40c035cd5fd218b680c2deb"
+  "vendor_sha256": "9095cc8c46f1206237d690c7e146fada0d72dbf7f40c035cd5fd218b680c2deb",
+  "bundleIdEvidence": {
+    "appName": "ONLYOFFICE.app",
+    "installPath": "/Applications/ONLYOFFICE.app",
+    "bundleId": "asc.onlyoffice.ONLYOFFICE",
+    "appVersion": "10.0.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/onlyoffice_10.0.0.pkg",
+    "artifactSha256": "8e0de3461e9e08daf53583a1ed9e8a2eefa6ea50ac2a185767e5ed07a8c70d60"
+  }
 }

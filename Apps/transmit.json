@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Panic, Inc.",
   "homebrew_cask": "transmit",
-  "vendor_sha256": "af7b01ff0346e428426fbd91ea6c3830c4e10243258e39e9fe52fd8eeb5d9dda"
+  "vendor_sha256": "af7b01ff0346e428426fbd91ea6c3830c4e10243258e39e9fe52fd8eeb5d9dda",
+  "bundleIdEvidence": {
+    "appName": "Transmit.app",
+    "installPath": "/Applications/Transmit.app",
+    "bundleId": "com.panic.Transmit",
+    "appVersion": "5.11.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/transmit_5.11.7.pkg",
+    "artifactSha256": "8caa962ef2f8b37eaf7ab4b268dfcc2a5121e5abbf50420b018903347d9c2fab"
+  }
 }

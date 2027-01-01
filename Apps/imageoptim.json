@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "ImageOptim",
   "homebrew_cask": "imageoptim",
-  "vendor_sha256": "d4e453bbb55b6491d519a30e0e6de5beb7ce1a929e8f835767b638ef6ffd371d"
+  "vendor_sha256": "d4e453bbb55b6491d519a30e0e6de5beb7ce1a929e8f835767b638ef6ffd371d",
+  "bundleIdEvidence": {
+    "appName": "ImageOptim.app",
+    "installPath": "/Applications/ImageOptim.app",
+    "bundleId": "net.pornel.ImageOptim",
+    "appVersion": "1.9.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/imageoptim_1.9.3.pkg",
+    "artifactSha256": "a86aef54ed2480790d3d54022e3ac167b73896a03c42f6d54ab47836713157e6"
+  }
 }

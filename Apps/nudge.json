@@ -13,5 +13,14 @@
   "sha": "32470d33cd0bc8a000f46f59f304754d6e2e215c48c672d277f1208b6904db92",
   "category": "Utilities",
   "publisher": "macadmins",
-  "previous_version": "2.1.4.81863"
+  "previous_version": "2.1.4.81863",
+  "bundleIdEvidence": {
+    "appName": "Nudge.app",
+    "installPath": "/Applications/Utilities/Nudge.app",
+    "bundleId": "com.github.macadmins.Nudge",
+    "appVersion": "2.1.4.81863",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/nudge_2.1.4.81863.pkg",
+    "artifactSha256": "32470d33cd0bc8a000f46f59f304754d6e2e215c48c672d277f1208b6904db92"
+  }
 }

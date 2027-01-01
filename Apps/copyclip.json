@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "FIPLAB Ltd",
   "homebrew_cask": "copyclip",
-  "vendor_sha256": "213ca52fe8251d412bd18737da00a4fec9b3502a1eb58759b6053692dcfe466f"
+  "vendor_sha256": "213ca52fe8251d412bd18737da00a4fec9b3502a1eb58759b6053692dcfe466f",
+  "bundleIdEvidence": {
+    "appName": "CopyClip 2.app",
+    "installPath": "/Applications/CopyClip 2.app",
+    "bundleId": "com.fiplab.copyclip2",
+    "appVersion": "3.994.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/copyclip_3.994.6.pkg",
+    "artifactSha256": "ddfe2402a1d29a6b39f1d17875f8f657c8deeff08928025997bc3e8605a7a337"
+  }
 }

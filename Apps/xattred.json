@@ -13,5 +13,14 @@
   "publisher": "Sandstrip",
   "previous_version": "1.7",
   "homebrew_cask": "xattred",
-  "vendor_sha256": "74ef7894a18bd6ea828a300fb8b3ca583826ce99e3b54939ec87a3d56a5ba803"
+  "vendor_sha256": "74ef7894a18bd6ea828a300fb8b3ca583826ce99e3b54939ec87a3d56a5ba803",
+  "bundleIdEvidence": {
+    "appName": "xattred.app",
+    "installPath": "/Applications/xattred.app",
+    "bundleId": "co.eclecticlight.xattred",
+    "appVersion": "1.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/xattred_1.7.pkg",
+    "artifactSha256": "20f21c835d13dca077c1db60194d056e0b5fe2b2859680a4ab70eba398448008"
+  }
 }

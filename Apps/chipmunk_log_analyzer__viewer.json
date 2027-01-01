@@ -13,5 +13,14 @@
   "publisher": "ESR Labs",
   "previous_version": "4.3.0",
   "homebrew_cask": "chipmunk",
-  "vendor_sha256": "b3323285d314574365e3803f1c22791c4e60c6ca911965bebe3ce13619d6a123"
+  "vendor_sha256": "b3323285d314574365e3803f1c22791c4e60c6ca911965bebe3ce13619d6a123",
+  "bundleIdEvidence": {
+    "appName": "chipmunk.app",
+    "installPath": "/Applications/chipmunk.app",
+    "bundleId": "com.esrlabs.chipmunk",
+    "appVersion": "4.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/chipmunk_log_analyzer__viewer_4.3.0.pkg",
+    "artifactSha256": "eb5363a1cfbd44a757e3ce8f75ca139f28b70af2a294e99eb40cdc49aa7c7dd5"
+  }
 }

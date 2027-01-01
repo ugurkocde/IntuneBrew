@@ -11,5 +11,14 @@
   "sha": "559bcbf8a076368d56bc69109fad7213578bb5e4ca816656bc251eee41a05022",
   "category": "Developer Tools",
   "publisher": "Linear, Inc.",
-  "previous_version": "1.28.13"
+  "previous_version": "1.28.13",
+  "bundleIdEvidence": {
+    "appName": "Linear.app",
+    "installPath": "/Applications/Linear.app",
+    "bundleId": "com.linear",
+    "appVersion": "1.28.13",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/linear_1.28.13.pkg",
+    "artifactSha256": "559bcbf8a076368d56bc69109fad7213578bb5e4ca816656bc251eee41a05022"
+  }
 }

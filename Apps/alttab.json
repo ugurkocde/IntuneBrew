@@ -1,14 +1,14 @@
 {
   "name": "AltTab",
   "description": "Enable Windows-like alt-tab",
-  "version": "11.12.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bbbc26124a8e0ed62099a64979abb8aa60b28b6863650dd560c22222d671e5c3/alttab_11.12.0.pkg",
-  "vendor_url": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.12.0/AltTab-11.12.0.zip",
+  "version": "11.13.0",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/30df92160488ebf38009a00cd8a24aff66324706d9ef48d06d4e7ed5554682b1/alttab_11.13.0.pkg",
+  "vendor_url": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.13.0/AltTab-11.13.0.zip",
   "bundleId": "com.lwouis.alt-tab-macos",
   "homepage": "https://alt-tab-macos.netlify.app/",
-  "fileName": "alttab_11.12.0.pkg",
+  "fileName": "alttab_11.13.0.pkg",
   "type": "app",
-  "sha": "bbbc26124a8e0ed62099a64979abb8aa60b28b6863650dd560c22222d671e5c3",
+  "sha": "30df92160488ebf38009a00cd8a24aff66324706d9ef48d06d4e7ed5554682b1",
   "previous_version": "11.12.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T10:30:14Z",
@@ -23,14 +23,14 @@
   "category": "Utilities",
   "publisher": "AltTab",
   "homebrew_cask": "alt-tab",
-  "vendor_sha256": "9df3000ad4e423267c3207f7cee51f4d09b13626d11231ae9578dcb609def26e",
+  "vendor_sha256": "d15759e22c164b17b0831157093d5d93838c61d23290fb2f21ddca239e225790",
   "bundleIdEvidence": {
     "appName": "AltTab.app",
     "installPath": "/Applications/AltTab.app",
     "bundleId": "com.lwouis.alt-tab-macos",
-    "appVersion": "11.12.0",
+    "appVersion": "11.13.0",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/bbbc26124a8e0ed62099a64979abb8aa60b28b6863650dd560c22222d671e5c3/alttab_11.12.0.pkg",
-    "artifactSha256": "bbbc26124a8e0ed62099a64979abb8aa60b28b6863650dd560c22222d671e5c3"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/30df92160488ebf38009a00cd8a24aff66324706d9ef48d06d4e7ed5554682b1/alttab_11.13.0.pkg",
+    "artifactSha256": "30df92160488ebf38009a00cd8a24aff66324706d9ef48d06d4e7ed5554682b1"
   }
 }

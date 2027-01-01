@@ -13,5 +13,14 @@
   "publisher": "Araelium",
   "previous_version": "3.3.3",
   "homebrew_cask": "screenflick",
-  "vendor_sha256": "564768ebfd4db626c460824f4ccaac39de8f136afc715afc0c5e731b07acde46"
+  "vendor_sha256": "564768ebfd4db626c460824f4ccaac39de8f136afc715afc0c5e731b07acde46",
+  "bundleIdEvidence": {
+    "appName": "Screenflick.app",
+    "installPath": "/Applications/Screenflick.app",
+    "bundleId": "com.araeliumgroup.screenflick",
+    "appVersion": "3.3.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/screenflick_3.3.3.pkg",
+    "artifactSha256": "ccb10d4e2b271a663475ca7c63dab5f4d71a3f9a14eb223715a14d2939156a99"
+  }
 }

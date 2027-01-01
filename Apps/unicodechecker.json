@@ -13,5 +13,14 @@
   "publisher": "Earthling Software",
   "previous_version": "1.25.1",
   "homebrew_cask": "unicodechecker",
-  "vendor_sha256": "f6cc0c4e6904e3429e600db741a7bf26bbda2d7efb9eabac5f56b9475a6bfa6f"
+  "vendor_sha256": "f6cc0c4e6904e3429e600db741a7bf26bbda2d7efb9eabac5f56b9475a6bfa6f",
+  "bundleIdEvidence": {
+    "appName": "UnicodeChecker.app",
+    "installPath": "/Applications/UnicodeChecker.app",
+    "bundleId": "net.earthlingsoft.UnicodeChecker",
+    "appVersion": "1.25.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/unicodechecker_1.25.1.pkg",
+    "artifactSha256": "ffb66c25d0da137587be2defbf0ec61ed9dd1cdee5f4495826cada20eff46499"
+  }
 }

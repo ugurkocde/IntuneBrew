@@ -13,5 +13,14 @@
   "publisher": "sbarex",
   "previous_version": "1.5.7",
   "homebrew_cask": "qlmarkdown",
-  "vendor_sha256": "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4"
+  "vendor_sha256": "96cc95553ee63557f7ec58f41a568ff1fe5bca95b6bcd3883709fa8337c685d4",
+  "bundleIdEvidence": {
+    "appName": "QLMarkdown.app",
+    "installPath": "/Applications/QLMarkdown.app",
+    "bundleId": "org.sbarex.QLMarkdown",
+    "appVersion": "1.5.7",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/sbarex_qlmarkdown_1.5.7.pkg",
+    "artifactSha256": "6ff2d25e5eb0f25483e1a478a20f6f70371a3be5be63f4d41929370581e6df99"
+  }
 }

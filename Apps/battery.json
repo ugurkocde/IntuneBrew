@@ -18,9 +18,9 @@
     "appName": "battery.app",
     "installPath": "/Applications/battery.app",
     "bundleId": "co.palokaj.battery",
+    "appVersion": "1.4.0",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/battery_1.4.0.pkg",
-    "artifactSha256": "5e24add9f68b285285dc1f01abc168d1c109519335969bb1722872cd95ca725c",
-    "appVersion": "1.4.0"
+    "artifactSha256": "5e24add9f68b285285dc1f01abc168d1c109519335969bb1722872cd95ca725c"
   }
 }

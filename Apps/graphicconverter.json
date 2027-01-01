@@ -13,5 +13,14 @@
   "publisher": "Lemkesoft GmbH",
   "previous_version": "12.5.4",
   "homebrew_cask": "graphicconverter",
-  "vendor_sha256": "594ae6c5ea30b425796991f91e09b38183c7b6dcbf5ece97168dfe70df1dd2d1"
+  "vendor_sha256": "594ae6c5ea30b425796991f91e09b38183c7b6dcbf5ece97168dfe70df1dd2d1",
+  "bundleIdEvidence": {
+    "appName": "GraphicConverter 12.app",
+    "installPath": "/Applications/GraphicConverter 12.app",
+    "bundleId": "com.lemkesoft.graphicconverter12",
+    "appVersion": "12.5.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/graphicconverter_12.5.4.pkg",
+    "artifactSha256": "5bd605a2a2ddb480305b2e8160ac82191e47a6251a384bd483b66a4dfd973495"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "tombonez",
   "homebrew_cask": "notunes",
-  "vendor_sha256": "07835cf9f3bf314d11f2ebe528072a200ffa2d55f38de59085979c2d476ea3d5"
+  "vendor_sha256": "07835cf9f3bf314d11f2ebe528072a200ffa2d55f38de59085979c2d476ea3d5",
+  "bundleIdEvidence": {
+    "appName": "noTunes.app",
+    "installPath": "/Applications/noTunes.app",
+    "bundleId": "digital.twisted.noTunes",
+    "appVersion": "3.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/notunes_3.5.pkg",
+    "artifactSha256": "12cf9b88ba4257914471430cd0f41811f475d46084caf00b3a6736065060a791"
+  }
 }

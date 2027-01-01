@@ -13,5 +13,14 @@
   "publisher": "Notion Labs, Inc.",
   "previous_version": "0.0.45",
   "homebrew_cask": "notion-mail",
-  "vendor_sha256": "5fe12f7844399b65424351e647cdf7b25bbee1e01ae1a6ae28bd27509481acce"
+  "vendor_sha256": "5fe12f7844399b65424351e647cdf7b25bbee1e01ae1a6ae28bd27509481acce",
+  "bundleIdEvidence": {
+    "appName": "Notion Mail.app",
+    "installPath": "/Applications/Notion Mail.app",
+    "bundleId": "notion.mail.id",
+    "appVersion": "0.0.45",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/notion_mail_0.0.45.pkg",
+    "artifactSha256": "c81643fce92520ca975a71c8ba7e1fab24f4a9bd21fea398ce53d64b7a975f7e"
+  }
 }

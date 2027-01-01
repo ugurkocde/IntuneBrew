@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "TermiT",
   "homebrew_cask": "flycut",
-  "vendor_sha256": "bc1a73b9cb4b4d316fa11572f43383f0f02fc7e6ba88bbed046cc1b074336862"
+  "vendor_sha256": "bc1a73b9cb4b4d316fa11572f43383f0f02fc7e6ba88bbed046cc1b074336862",
+  "bundleIdEvidence": {
+    "appName": "Flycut.app",
+    "installPath": "/Applications/Flycut.app",
+    "bundleId": "com.generalarcade.flycut",
+    "appVersion": "1.9.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/flycut_1.9.6.pkg",
+    "artifactSha256": "edd808cfc8fabfbbd212906c3bf6fe6681eded979455770814c79affd474883d"
+  }
 }

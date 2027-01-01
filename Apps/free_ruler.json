@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Pascal",
   "homebrew_cask": "free-ruler",
-  "vendor_sha256": "b261c6bb152fdef376844e88c3e2b32938077ca7cdd1ccc9d9f60b97d3294e0d"
+  "vendor_sha256": "b261c6bb152fdef376844e88c3e2b32938077ca7cdd1ccc9d9f60b97d3294e0d",
+  "bundleIdEvidence": {
+    "appName": "Free Ruler.app",
+    "installPath": "/Applications/Free Ruler.app",
+    "bundleId": "com.pascal.freeruler",
+    "appVersion": "2.0.19",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/free_ruler_2.0.19.pkg",
+    "artifactSha256": "ef41e8083ce8fdfa6096cde4c3bc753f2a1cdd1a00644c87f57aff11108c8a71"
+  }
 }

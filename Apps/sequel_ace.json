@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Sequel Ace",
   "homebrew_cask": "sequel-ace",
-  "vendor_sha256": "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd"
+  "vendor_sha256": "8337d0d45e631bb1850ba33eef596916e5dc99aeb58c623313e4b657482bc2fd",
+  "bundleIdEvidence": {
+    "appName": "Sequel Ace.app",
+    "installPath": "/Applications/Sequel Ace.app",
+    "bundleId": "com.sequel-ace.sequel-ace",
+    "appVersion": "6.1.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/sequel_ace_6.1.0.pkg",
+    "artifactSha256": "6d3ac50fcc74598fa61d2042040f7fe0b6f8946bbb9cbca81d3093cb875882bd"
+  }
 }

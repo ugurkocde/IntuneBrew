@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "Noteify",
   "previous_version": "2.884",
-  "homebrew_cask": "activedock"
+  "homebrew_cask": "activedock",
+  "bundleIdEvidence": {
+    "appName": "ActiveDock 2.app",
+    "installPath": "/Applications/ActiveDock 2.app",
+    "bundleId": "com.sergey-gerasimenko.ActiveDock-2",
+    "appVersion": "2.884",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/activedock_2.884.pkg",
+    "artifactSha256": "74d38304c7f82b09620f0c66891e44a1f063fb3946362530b7ab7743d58160de"
+  }
 }

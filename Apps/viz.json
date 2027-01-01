@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Itsalin",
   "homebrew_cask": "viz",
-  "vendor_sha256": "a08aeebb2e9ff76da5f36bfe1a3385811e58443f260f7d62b82e4d56dda0343f"
+  "vendor_sha256": "a08aeebb2e9ff76da5f36bfe1a3385811e58443f260f7d62b82e4d56dda0343f",
+  "bundleIdEvidence": {
+    "appName": "Viz.app",
+    "installPath": "/Applications/Viz.app",
+    "bundleId": "com.alienator88.Viz",
+    "appVersion": "2.3.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/viz_2.3.3.pkg",
+    "artifactSha256": "54becbd3e970b726e08905dd84e3870aa5efffc166cd7aa1e67deac3cb92ec30"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Sproutcube",
   "homebrew_cask": "shortcat",
-  "vendor_sha256": "8e6a7d981318203d1972efe8e880983d2f10187852c1c2f3d3bda31b7cd1da63"
+  "vendor_sha256": "8e6a7d981318203d1972efe8e880983d2f10187852c1c2f3d3bda31b7cd1da63",
+  "bundleIdEvidence": {
+    "appName": "Shortcat.app",
+    "installPath": "/Applications/Shortcat.app",
+    "bundleId": "com.sproutcube.Shortcat",
+    "appVersion": "0.12.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/sproutcube_shortcat_0.12.2.pkg",
+    "artifactSha256": "30add3b71576c838b600338f991fcd8f3cde14f9e40df7f5861814858305b615"
+  }
 }

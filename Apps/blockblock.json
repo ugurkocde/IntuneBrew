@@ -13,5 +13,14 @@
   "publisher": "Objective-See",
   "previous_version": "2.5.2",
   "homebrew_cask": "blockblock",
-  "vendor_sha256": "7e5a332a4da6a22e8b494418c3cac241d24b43176c8bfc4bb2ef8bdc640bd4c7"
+  "vendor_sha256": "7e5a332a4da6a22e8b494418c3cac241d24b43176c8bfc4bb2ef8bdc640bd4c7",
+  "bundleIdEvidence": {
+    "appName": "BlockBlock Installer.app",
+    "installPath": "/Applications/BlockBlock Installer.app",
+    "bundleId": "com.objective-see.blockblock.installer",
+    "appVersion": "2.5.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/blockblock_2.5.2.pkg",
+    "artifactSha256": "ca51fcdc99ce4dc4815beb30de4655a15ed9c4bdf529b62db712b3fc6646cb39"
+  }
 }

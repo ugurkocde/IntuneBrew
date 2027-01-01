@@ -13,5 +13,14 @@
   "category": "Security",
   "publisher": "The Eclectic Light Company",
   "homebrew_cask": "silentknight",
-  "vendor_sha256": "41be69cccdcedb325edbe825b86bdea24b1bcfbbcde8bea9e57e7a82326ea157"
+  "vendor_sha256": "41be69cccdcedb325edbe825b86bdea24b1bcfbbcde8bea9e57e7a82326ea157",
+  "bundleIdEvidence": {
+    "appName": "SilentKnight3.app",
+    "installPath": "/Applications/SilentKnight3.app",
+    "bundleId": "co.eclecticlight.SilentKnight3",
+    "appVersion": "3.02",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/silentknight_3.02.pkg",
+    "artifactSha256": "da9630e5c0d8be7518fa16c01425d80b33147dee3c697aae8262beb8c4df516d"
+  }
 }

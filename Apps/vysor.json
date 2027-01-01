@@ -1,26 +1,26 @@
 {
   "name": "Vysor",
   "description": "Mirror and control your phone",
-  "version": "6.0.23",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47/vysor_6.0.23.pkg",
-  "vendor_url": "https://github.com/koush/vysor.io/releases/download/v6.0.23/Vysor-darwin-arm64-6.0.23.zip",
+  "version": "6.0.24",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/aa1314fda37f48d42be883ab5e0383e7d096601ab83c83b2e08bca349f754dbf/vysor_6.0.24.pkg",
+  "vendor_url": "https://github.com/koush/vysor.io/releases/download/v6.0.24/Vysor-darwin-arm64-6.0.24.zip",
   "bundleId": "com.electron.vysor",
   "homepage": "https://www.vysor.io/",
-  "fileName": "vysor_6.0.23.pkg",
+  "fileName": "vysor_6.0.24.pkg",
   "type": "app",
-  "sha": "8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47",
+  "sha": "aa1314fda37f48d42be883ab5e0383e7d096601ab83c83b2e08bca349f754dbf",
   "category": "Utilities",
   "publisher": "Koushik Dutta",
   "previous_version": "6.0.23",
   "homebrew_cask": "vysor",
-  "vendor_sha256": "7c67d94b9f2b22886a733d6763e12e730106f409062161e05455caead9898746",
+  "vendor_sha256": "f2dea6ac642416c66b35bcbcfec97497dd004dc7f37ad9028fa9386b4bf21dc8",
   "bundleIdEvidence": {
     "appName": "Vysor.app",
     "installPath": "/Applications/Vysor.app",
     "bundleId": "com.electron.vysor",
-    "appVersion": "6.0.23",
+    "appVersion": "6.0.24",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47/vysor_6.0.23.pkg",
-    "artifactSha256": "8bdd55941fb5b3645d702e2863d0142a5ef4b3007d5356e6f360330b43363a47"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/aa1314fda37f48d42be883ab5e0383e7d096601ab83c83b2e08bca349f754dbf/vysor_6.0.24.pkg",
+    "artifactSha256": "aa1314fda37f48d42be883ab5e0383e7d096601ab83c83b2e08bca349f754dbf"
   }
 }

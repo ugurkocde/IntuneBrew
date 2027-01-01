@@ -13,5 +13,14 @@
   "publisher": "sbarex",
   "previous_version": "2.1.32",
   "homebrew_cask": "syntax-highlight",
-  "vendor_sha256": "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47"
+  "vendor_sha256": "ceba72f94b089ecfcf92691824608011e8db717265422ce7bbc623911e684a47",
+  "bundleIdEvidence": {
+    "appName": "Syntax Highlight.app",
+    "installPath": "/Applications/Syntax Highlight.app",
+    "bundleId": "org.sbarex.SourceCodeSyntaxHighlight",
+    "appVersion": "2.1.32",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/syntax_highlight_2.1.32.pkg",
+    "artifactSha256": "f26148ec10f44fb0d6a9b85643fb9e79a818a75ccdb5f81fd6a74fd4b4130433"
+  }
 }

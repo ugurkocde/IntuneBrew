@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Compositor",
   "homebrew_cask": "compositor",
-  "vendor_sha256": "45257a424636ead2fcb6fad606fbd248723b4670283767ec4431a2648a48cc95"
+  "vendor_sha256": "45257a424636ead2fcb6fad606fbd248723b4670283767ec4431a2648a48cc95",
+  "bundleIdEvidence": {
+    "appName": "Compositor.app",
+    "installPath": "/Applications/Compositor.app",
+    "bundleId": "com.microlarge.Compositor",
+    "appVersion": "1.28.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/compositor_1.28.0.pkg",
+    "artifactSha256": "56ae0cdf83b0242e35d55fc7aaab1ecd5d08c37bfe979ba8e79e183f317c4351"
+  }
 }

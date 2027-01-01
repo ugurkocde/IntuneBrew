@@ -13,5 +13,14 @@
   "previous_version": "3.9.916",
   "category": "Utilities",
   "publisher": "Seense",
-  "homebrew_cask": "menubar-stats"
+  "homebrew_cask": "menubar-stats",
+  "bundleIdEvidence": {
+    "appName": "MenuBar Stats.app",
+    "installPath": "/Applications/MenuBar Stats.app",
+    "bundleId": "com.fabriceleyne.menubarstats",
+    "appVersion": "3.9.916",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/menubar_stats_3.9.916.pkg",
+    "artifactSha256": "52e994bce3052a57506d2b3fceaa0d6097eb67ab168d30e57293753a99109a58"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Mac Mouse Fix",
   "homebrew_cask": "mac-mouse-fix",
-  "vendor_sha256": "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f"
+  "vendor_sha256": "afee98a91e86b287cc28c652fddefeeb02e17573af0e666d1ffa542f1025308f",
+  "bundleIdEvidence": {
+    "appName": "Mac Mouse Fix.app",
+    "installPath": "/Applications/Mac Mouse Fix.app",
+    "bundleId": "com.nuebling.mac-mouse-fix",
+    "appVersion": "3.1.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/mac_mouse_fix_3.1.0.pkg",
+    "artifactSha256": "7d8e3478d8f349b37bfdd603d86f67d383766fb121857cdc0cf96dbd720fead9"
+  }
 }

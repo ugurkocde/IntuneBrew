@@ -13,5 +13,14 @@
   "publisher": "Red Sweater Software",
   "previous_version": "3.3.9",
   "homebrew_cask": "fastscripts",
-  "vendor_sha256": "9f92dbe3d899982a2a34f155ed2ecd94de1b0803a8057c6503600427996a5534"
+  "vendor_sha256": "9f92dbe3d899982a2a34f155ed2ecd94de1b0803a8057c6503600427996a5534",
+  "bundleIdEvidence": {
+    "appName": "FastScripts.app",
+    "installPath": "/Applications/FastScripts.app",
+    "bundleId": "com.red-sweater.fastscripts3",
+    "appVersion": "3.3.9",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/fastscripts_3.3.9.pkg",
+    "artifactSha256": "974155f1083b24ace69bff04775953bdee7100a8583c57e7c0677e258df3eeac"
+  }
 }

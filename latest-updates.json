@@ -1,82 +1,26 @@
 {
-  "lastChecked": "2027-01-01T00:42:42.571966Z",
+  "lastChecked": "2027-01-01T06:13:18.911711Z",
   "updates": [
     {
-      "appName": "betterdisplay",
-      "previousVersion": "5.4.2",
-      "newVersion": "5.4.3",
-      "changelog": "https://github.com/waydabber/BetterDisplay/releases",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/betterdisplay.png"
-    },
-    {
-      "appName": "claude",
-      "previousVersion": "20.10192.1",
-      "newVersion": "20.12914.0",
-      "changelog": "https://docs.anthropic.com/en/release-notes/claude-apps",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/claude.png"
-    },
-    {
-      "appName": "fork",
-      "previousVersion": "2.70.2",
-      "newVersion": "2.73.0",
+      "appName": "alttab",
+      "previousVersion": "11.12.0",
+      "newVersion": "11.13.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/fork.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/alttab.png"
     },
     {
-      "appName": "hepta",
-      "previousVersion": "1.120.3",
-      "newVersion": "1.120.4",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/hepta.png"
+      "appName": "onyx",
+      "previousVersion": "5.1.4",
+      "newVersion": "5.1.5",
+      "changelog": "https://www.titanium-software.fr/en/onyx/changelog.html",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onyx.png"
     },
     {
-      "appName": "netron",
-      "previousVersion": "9.4.2",
-      "newVersion": "9.4.3",
+      "appName": "vysor",
+      "previousVersion": "6.0.23",
+      "newVersion": "6.0.24",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/netron.png"
-    },
-    {
-      "appName": "pitch",
-      "previousVersion": "2.160.0-stable.1",
-      "newVersion": "2.160.0-stable.2",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/pitch.png"
-    },
-    {
-      "appName": "popclip",
-      "previousVersion": "2026.11",
-      "newVersion": "2026.12",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/popclip.png"
-    },
-    {
-      "appName": "superlist",
-      "previousVersion": "1.60.0",
-      "newVersion": "1.60.3",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/superlist.png"
-    },
-    {
-      "appName": "tuple",
-      "previousVersion": "4.0.11",
-      "newVersion": "4.0.12",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/tuple.png"
-    },
-    {
-      "appName": "unsloth desktop",
-      "previousVersion": "0.1.944-beta",
-      "newVersion": "0.1.945-beta",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/unsloth_desktop.png"
-    },
-    {
-      "appName": "warp",
-      "previousVersion": "0.2026.12.16.08.18.00",
-      "newVersion": "0.2026.12.30.08.15.01",
-      "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/warp.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/vysor.png"
     }
   ]
 }

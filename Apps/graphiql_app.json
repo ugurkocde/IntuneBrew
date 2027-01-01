@@ -11,5 +11,14 @@
   "sha": "cd8fe736de0d09acf03bc0ec0193375a99beebae08641592bfb4629997de44d3",
   "category": "Developer Tools",
   "publisher": "skevy",
-  "previous_version": "0.7.2"
+  "previous_version": "0.7.2",
+  "bundleIdEvidence": {
+    "appName": "GraphiQL.app",
+    "installPath": "/Applications/GraphiQL.app",
+    "bundleId": "com.sk3vy.graphiql-app",
+    "appVersion": "0.7.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/graphiql_app_0.7.2.pkg",
+    "artifactSha256": "cd8fe736de0d09acf03bc0ec0193375a99beebae08641592bfb4629997de44d3"
+  }
 }

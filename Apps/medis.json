@@ -18,9 +18,9 @@
     "appName": "Medis.app",
     "installPath": "/Applications/Medis.app",
     "bundleId": "li.zihua.medis2",
+    "appVersion": "2.16.1",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/medis_2.16.1.pkg",
-    "artifactSha256": "4e132a42542e79ab7a118c93e4d3783ba3f0ce9835a5ba3d7c7e4cf2e8135bb4",
-    "appVersion": "2.16.1"
+    "artifactSha256": "4e132a42542e79ab7a118c93e4d3783ba3f0ce9835a5ba3d7c7e4cf2e8135bb4"
   }
 }

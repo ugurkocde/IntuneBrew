@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "ProNotes",
   "homebrew_cask": "pronotes",
-  "vendor_sha256": "c4f8ff1beae55203453e3c674cfb161828f91223a10d23e3891916646331de59"
+  "vendor_sha256": "c4f8ff1beae55203453e3c674cfb161828f91223a10d23e3891916646331de59",
+  "bundleIdEvidence": {
+    "appName": "ProNotes.app",
+    "installPath": "/Applications/ProNotes.app",
+    "bundleId": "com.dexterleng.ProNotes",
+    "appVersion": "0.7.8.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/pronotes_0.7.8.2.pkg",
+    "artifactSha256": "3f62f893a1858bd350778e64362c3fa31a6d20dc4843a9b47dd97440d76cb3a1"
+  }
 }

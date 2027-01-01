@@ -13,5 +13,14 @@
   "sha": "6ceb96b9ec75e37636df217a0c1c525a2a374dd2f259caa8d8c5bbeef931155f",
   "category": "Productivity",
   "publisher": "Progress Software Corporation",
-  "previous_version": "26.10.05"
+  "previous_version": "26.10.05",
+  "bundleIdEvidence": {
+    "appName": "ShareFile.app",
+    "installPath": "/Applications/ShareFile.app",
+    "bundleId": "com.sharefile.desktop.widget",
+    "appVersion": "26.10.05",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/sharefile_26.10.05.pkg",
+    "artifactSha256": "6ceb96b9ec75e37636df217a0c1c525a2a374dd2f259caa8d8c5bbeef931155f"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "TimeScribe",
   "previous_version": "1.18.0",
   "homebrew_cask": "timescribe",
-  "vendor_sha256": "64aebe49706ffab3e66fe2a320bb705a945ef88e6afe042d42c233a5a2adeacd"
+  "vendor_sha256": "64aebe49706ffab3e66fe2a320bb705a945ef88e6afe042d42c233a5a2adeacd",
+  "bundleIdEvidence": {
+    "appName": "TimeScribe.app",
+    "installPath": "/Applications/TimeScribe.app",
+    "bundleId": "de.amplussoftware.timescribe",
+    "appVersion": "1.18.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/timescribe_1.18.0.pkg",
+    "artifactSha256": "bf3f37e7141ad5b6d4d45beb7aac6f0d504ce483c99009853642379887bcf31a"
+  }
 }

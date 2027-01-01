@@ -13,5 +13,14 @@
   "publisher": "Folivora",
   "previous_version": "9.0",
   "homebrew_cask": "keyboardcleantool",
-  "vendor_sha256": "c56cd9fb628f115c810bd8ce96e3917f660fd86587305a91728b1344817546cc"
+  "vendor_sha256": "c56cd9fb628f115c810bd8ce96e3917f660fd86587305a91728b1344817546cc",
+  "bundleIdEvidence": {
+    "appName": "KeyboardCleanTool.app",
+    "installPath": "/Applications/KeyboardCleanTool.app",
+    "bundleId": "com.hegenberg.KeyboardCleanTool",
+    "appVersion": "9.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/keyboardcleantool_9.0.pkg",
+    "artifactSha256": "7d333ce893b34fccc35e49fc715f451bdc04032f7ef82ae225d0e092bc5239bf"
+  }
 }

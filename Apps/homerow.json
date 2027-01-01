@@ -13,5 +13,14 @@
   "category": "Productivity",
   "publisher": "Homerow",
   "homebrew_cask": "homerow",
-  "vendor_sha256": "3590a02640fb22bdd0425df9967375fb135b0bd6aecb0b6c687e5a584acb3276"
+  "vendor_sha256": "3590a02640fb22bdd0425df9967375fb135b0bd6aecb0b6c687e5a584acb3276",
+  "bundleIdEvidence": {
+    "appName": "Homerow.app",
+    "installPath": "/Applications/Homerow.app",
+    "bundleId": "com.superultra.Homerow",
+    "appVersion": "3.0.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/homerow_3.0.0.pkg",
+    "artifactSha256": "46d9dfe20ca6dd33d302ea0da020a88429283f8ba52f9d6704520122997ff4e8"
+  }
 }

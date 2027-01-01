@@ -14,5 +14,14 @@
   "category": "Utilities",
   "publisher": "Maccy",
   "homebrew_cask": "maccy",
-  "vendor_sha256": "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0"
+  "vendor_sha256": "e684e1ce0c60d7cffd3a2b182dc37bd7e88c29967a64a431a2c71be65b1d27e0",
+  "bundleIdEvidence": {
+    "appName": "Maccy.app",
+    "installPath": "/Applications/Maccy.app",
+    "bundleId": "org.p0deje.Maccy",
+    "appVersion": "2.8.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/maccy_2.8.0.pkg",
+    "artifactSha256": "8a069c8abae8123bba237ae58a6e1c31813b129d9f5598f4dbac2721dca26236"
+  }
 }

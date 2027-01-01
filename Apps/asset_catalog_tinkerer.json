@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "Inside GUI",
   "homebrew_cask": "asset-catalog-tinkerer",
-  "vendor_sha256": "ab18ece5d597960f9002c84cc800b61b2b22f4f61a63d6695dac378340ded5c0"
+  "vendor_sha256": "ab18ece5d597960f9002c84cc800b61b2b22f4f61a63d6695dac378340ded5c0",
+  "bundleIdEvidence": {
+    "appName": "Asset Catalog Tinkerer.app",
+    "installPath": "/Applications/Asset Catalog Tinkerer.app",
+    "bundleId": "br.com.guilhermerambo.Asset-Catalog-Tinkerer",
+    "appVersion": "2.9",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/asset_catalog_tinkerer_2.9.pkg",
+    "artifactSha256": "1d6c67c9ecf9d838afa8bf6e3ade456e428ae2acbf3fd4a5a0bb2bb5f015a679"
+  }
 }

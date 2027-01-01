@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Scooter Software, Inc.",
   "homebrew_cask": "beyond-compare",
-  "vendor_sha256": "231c673a77907cb2f480327d1ddc686b32433e0061b077ccc78d9c8ac8813d28"
+  "vendor_sha256": "231c673a77907cb2f480327d1ddc686b32433e0061b077ccc78d9c8ac8813d28",
+  "bundleIdEvidence": {
+    "appName": "Beyond Compare.app",
+    "installPath": "/Applications/Beyond Compare.app",
+    "bundleId": "com.ScooterSoftware.BeyondCompare",
+    "appVersion": "5.2.8.33052",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/beyond_compare_5.2.8.33052.pkg",
+    "artifactSha256": "23c3c0b72d918a2e2aa956f6cf51876f9a78c5b2bdaba156d9727eb9951a7b7f"
+  }
 }

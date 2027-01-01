@@ -13,5 +13,14 @@
   "publisher": "DEVONtechnologies",
   "previous_version": "3.12",
   "homebrew_cask": "devonagent",
-  "vendor_sha256": "17a05a737fb02a2f6f7f2241dca30c6a8b5a5f67e1231626fafd352728534f18"
+  "vendor_sha256": "17a05a737fb02a2f6f7f2241dca30c6a8b5a5f67e1231626fafd352728534f18",
+  "bundleIdEvidence": {
+    "appName": "DEVONagent.app",
+    "installPath": "/Applications/DEVONagent.app",
+    "bundleId": "com.devon-technologies.agent",
+    "appVersion": "3.12",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/devonagent_pro_3.12.pkg",
+    "artifactSha256": "2e571b251c5140f8f45ed8e93935426f8c6cfd11f9062cb074e4b1b1b352c4d1"
+  }
 }

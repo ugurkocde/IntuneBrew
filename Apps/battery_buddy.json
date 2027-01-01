@@ -12,5 +12,14 @@
   "sha": "45e3d3e46ab7bc186012ab89c74987b28fbc8151cbd0a2ab412d148aa3a08ade",
   "category": "Utilities",
   "publisher": "Battery Buddy",
-  "homebrew_cask": "battery-buddy"
+  "homebrew_cask": "battery-buddy",
+  "bundleIdEvidence": {
+    "appName": "Battery Buddy.app",
+    "installPath": "/Applications/Battery Buddy.app",
+    "bundleId": "com.NeilSardesai.Battery-Buddy",
+    "appVersion": "1.0.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/battery_buddy_1.0.4.pkg",
+    "artifactSha256": "45e3d3e46ab7bc186012ab89c74987b28fbc8151cbd0a2ab412d148aa3a08ade"
+  }
 }

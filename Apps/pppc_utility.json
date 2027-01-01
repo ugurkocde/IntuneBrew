@@ -13,5 +13,14 @@
   "publisher": "Jamf",
   "previous_version": "2.0.0",
   "homebrew_cask": "pppc-utility",
-  "vendor_sha256": "acf3bf97f79f1a9cbd51b5bc13eb88e7608eb55a32b3e281042824b04a8a98c5"
+  "vendor_sha256": "acf3bf97f79f1a9cbd51b5bc13eb88e7608eb55a32b3e281042824b04a8a98c5",
+  "bundleIdEvidence": {
+    "appName": "PPPC Utility.app",
+    "installPath": "/Applications/PPPC Utility.app",
+    "bundleId": "com.jamf.opensource.pppcutility",
+    "appVersion": "2.0.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/pppc_utility_2.0.0.pkg",
+    "artifactSha256": "9c2cf5587db4661c5275b58d185d9415cf5960c04614822cbd0be21bc1a958ea"
+  }
 }

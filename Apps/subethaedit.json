@@ -18,9 +18,9 @@
     "appName": "SubEthaEdit.app",
     "installPath": "/Applications/SubEthaEdit.app",
     "bundleId": "de.codingmonkeys.SubEthaEdit.MacFULL",
+    "appVersion": "5.2.4",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/subethaedit_5.2.4.pkg",
-    "artifactSha256": "f5f7b1d658385514516a558d0623e9121c8b339c9e92e50670d36926a9fd02c3",
-    "appVersion": "5.2.4"
+    "artifactSha256": "f5f7b1d658385514516a558d0623e9121c8b339c9e92e50670d36926a9fd02c3"
   }
 }

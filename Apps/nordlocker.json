@@ -12,5 +12,14 @@
   "sha": "80911da2548e1365c048f1bad6a951343468a04bf17e4b2f7a83e86498f5f957",
   "category": "Security",
   "publisher": "Nord Security",
-  "previous_version": "4.26.1"
+  "previous_version": "4.26.1",
+  "bundleIdEvidence": {
+    "appName": "NordLocker.app",
+    "installPath": "/Applications/NordLocker.app",
+    "bundleId": "com.nordlocker.macos",
+    "appVersion": "4.26.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/nordlocker_4.26.1.pkg",
+    "artifactSha256": "80911da2548e1365c048f1bad6a951343468a04bf17e4b2f7a83e86498f5f957"
+  }
 }

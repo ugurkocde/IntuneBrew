@@ -23,5 +23,14 @@
   "category": "Security",
   "publisher": "ts1",
   "homebrew_cask": "bleunlock",
-  "vendor_sha256": "9ceddc874cf519efc7411c8340abab9e1ff8a4b5b252eff6ca32a94b8cafef5b"
+  "vendor_sha256": "9ceddc874cf519efc7411c8340abab9e1ff8a4b5b252eff6ca32a94b8cafef5b",
+  "bundleIdEvidence": {
+    "appName": "BLEUnlock.app",
+    "installPath": "/Applications/BLEUnlock.app",
+    "bundleId": "jp.sone.BLEUnlock",
+    "appVersion": "1.12.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/bleunlock_1.12.2.pkg",
+    "artifactSha256": "61a4d772d6ac10add6d9ffaabc25473c52a045029bbf1ed3e3800930a022a46f"
+  }
 }

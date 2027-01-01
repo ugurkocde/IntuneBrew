@@ -10,7 +10,7 @@
   "type": "app",
   "sha": "64a51b22b201edafae603f78551f1d740f2b6ccbaf973c826ad83d643ff3953b",
   "changelog": "https://docs.anthropic.com/en/release-notes/claude-apps",
-  "previous_version": "20.10192.1",
+  "previous_version": "20.12914.0",
   "qa_info": {
     "qa_timestamp": "2025-05-12T11:47:38Z",
     "qa_result": "Installation successful and verified",

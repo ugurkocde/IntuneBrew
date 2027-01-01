@@ -22,5 +22,14 @@
   },
   "category": "Utilities",
   "publisher": "Rogue Amoeba",
-  "homebrew_cask": "audio-hijack"
+  "homebrew_cask": "audio-hijack",
+  "bundleIdEvidence": {
+    "appName": "Audio Hijack.app",
+    "installPath": "/Applications/Audio Hijack.app",
+    "bundleId": "com.rogueamoeba.audiohijack",
+    "appVersion": "4.6.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/audio_hijack_4.6.1.pkg",
+    "artifactSha256": "487ef74395a8d0fda5ca667b5c9cfeb984a9aeaeafa48fa6600542e69ab3f7c3"
+  }
 }

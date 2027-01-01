@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "Primate Labs, Inc.",
   "homebrew_cask": "geekbench-ai",
-  "vendor_sha256": "04248377f5a6a9a268f8b84b9834f30b756943a352976e1414c6be1df932dc19"
+  "vendor_sha256": "04248377f5a6a9a268f8b84b9834f30b756943a352976e1414c6be1df932dc19",
+  "bundleIdEvidence": {
+    "appName": "Geekbench AI.app",
+    "installPath": "/Applications/Geekbench AI.app",
+    "bundleId": "com.primatelabs.macos.geekbenchml",
+    "appVersion": "1.7.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/geekbench_ai_1.7.0.pkg",
+    "artifactSha256": "da8d27817b6433a3672927058fc4613f121d7dd8182a725ba18d957cd4ad38e1"
+  }
 }

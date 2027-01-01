@@ -13,5 +13,14 @@
   "publisher": "Reflect",
   "previous_version": "3.3.6",
   "homebrew_cask": "reflect",
-  "vendor_sha256": "476bbf824f6d627a2c2b7acb385e01a606994195313af48fab90afc4d3c9f9ef"
+  "vendor_sha256": "476bbf824f6d627a2c2b7acb385e01a606994195313af48fab90afc4d3c9f9ef",
+  "bundleIdEvidence": {
+    "appName": "Reflect.app",
+    "installPath": "/Applications/Reflect.app",
+    "bundleId": "app.reflect.ReflectDesktop",
+    "appVersion": "3.3.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/reflect_notes_3.3.6.pkg",
+    "artifactSha256": "b90b064fbd14df06de3cbf7ad31f3787a2057da1b6d7b83b748fd3f7f4828a77"
+  }
 }

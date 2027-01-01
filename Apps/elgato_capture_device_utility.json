@@ -23,5 +23,14 @@
   "category": "Utilities",
   "publisher": "Elgato",
   "homebrew_cask": "elgato-capture-device-utility",
-  "vendor_sha256": "4a7885e0cbb85ba94847c43a5b59cc62b7b129c2607626c7233344570f35e154"
+  "vendor_sha256": "4a7885e0cbb85ba94847c43a5b59cc62b7b129c2607626c7233344570f35e154",
+  "bundleIdEvidence": {
+    "appName": "Elgato Capture Device Utility.app",
+    "installPath": "/Applications/Elgato Capture Device Utility.app",
+    "bundleId": "com.elgato.CaptureDeviceUtility",
+    "appVersion": "1.3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/elgato_capture_device_utility_1.3.1.pkg",
+    "artifactSha256": "0728ea5a522f2ebcb2adc9bdc41b9f22c1217db0e7a23a38d660c5fc5e4f68d8"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "Low Tech Guys",
   "previous_version": "1.3",
   "homebrew_cask": "music-decoy",
-  "vendor_sha256": "14132d0a14057e3288f8c4446829e15daa512c17e8e85d5d4e396c3722ef128f"
+  "vendor_sha256": "14132d0a14057e3288f8c4446829e15daa512c17e8e85d5d4e396c3722ef128f",
+  "bundleIdEvidence": {
+    "appName": "Music Decoy.app",
+    "installPath": "/Applications/Music Decoy.app",
+    "bundleId": "com.apple.Music",
+    "appVersion": "1.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/music_decoy_1.3.pkg",
+    "artifactSha256": "497890eaab0130cec315af4d162ed5498cbd0b9d7e44335aa054dcba761dadfa"
+  }
 }

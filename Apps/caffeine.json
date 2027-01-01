@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "Lighthead Software",
   "previous_version": "1.6.4",
-  "vendor_sha256": "792cf299c193b6e82d12877129844b05df8f21d4165655d4567e60291c6bd5e7"
+  "vendor_sha256": "792cf299c193b6e82d12877129844b05df8f21d4165655d4567e60291c6bd5e7",
+  "bundleIdEvidence": {
+    "appName": "Caffeine.app",
+    "installPath": "/Applications/Caffeine.app",
+    "bundleId": "net.domzilla.caffeine",
+    "appVersion": "1.6.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/caffeine_1.6.4.pkg",
+    "artifactSha256": "bedde9db92fd98edbce9bbe954d607050d0d2cde76b1a751c6dca8df13229e41"
+  }
 }

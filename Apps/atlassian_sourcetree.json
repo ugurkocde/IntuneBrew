@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "Atlassian Pty Ltd",
   "homebrew_cask": "sourcetree",
-  "vendor_sha256": "2d369e0266cae6ddc436e6af07d6bc56cbbadbe05153e2529a2046d29d0ba2f4"
+  "vendor_sha256": "2d369e0266cae6ddc436e6af07d6bc56cbbadbe05153e2529a2046d29d0ba2f4",
+  "bundleIdEvidence": {
+    "appName": "Sourcetree.app",
+    "installPath": "/Applications/Sourcetree.app",
+    "bundleId": "com.torusknot.SourceTreeNotMAS",
+    "appVersion": "4.2.21",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/atlassian_sourcetree_4.2.21.pkg",
+    "artifactSha256": "31d21afe0984f30bec09f6355904b5c1691d79f5d0b15b6f735258f7f2b31df5"
+  }
 }

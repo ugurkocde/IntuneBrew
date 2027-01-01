@@ -13,5 +13,14 @@
   "publisher": "MRR Software",
   "previous_version": "3.4.4",
   "homebrew_cask": "namechanger",
-  "vendor_sha256": "47c52b763eb4b2084cda5d616b6e30be57e2d1e75ec175d7091bff90066fa880"
+  "vendor_sha256": "47c52b763eb4b2084cda5d616b6e30be57e2d1e75ec175d7091bff90066fa880",
+  "bundleIdEvidence": {
+    "appName": "NameChanger.app",
+    "installPath": "/Applications/NameChanger.app",
+    "bundleId": "com.mrrsoftware.NameChanger",
+    "appVersion": "3.4.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/namechanger_3.4.4.pkg",
+    "artifactSha256": "36fc311dcaf8c970df014631c1c5a762fed1cac6b64c16025da8f94dd7dff571"
+  }
 }

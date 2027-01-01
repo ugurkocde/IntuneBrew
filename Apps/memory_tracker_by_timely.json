@@ -17,9 +17,9 @@
     "appName": "Memory.app",
     "installPath": "/Applications/Memory.app",
     "bundleId": "com.timeapp.devlpmp.Timely-Mac-Tracker",
+    "appVersion": "2023.11",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/memory_tracker_by_timely_2023.11.pkg",
-    "artifactSha256": "c06996531396ff9e9980cb84355d6a3abd94e69591ff69b55277e16dfa3b5932",
-    "appVersion": "2023.11"
+    "artifactSha256": "c06996531396ff9e9980cb84355d6a3abd94e69591ff69b55277e16dfa3b5932"
   }
 }

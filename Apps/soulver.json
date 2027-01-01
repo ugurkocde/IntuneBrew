@@ -13,5 +13,14 @@
   "publisher": "Acqualia Pty Ltd",
   "previous_version": "3.16.3",
   "homebrew_cask": "soulver",
-  "vendor_sha256": "5412bb0f5aecf456b2c767ae9ce19e0a34ccaa9c3c0c1d9fe217749eef799d9c"
+  "vendor_sha256": "5412bb0f5aecf456b2c767ae9ce19e0a34ccaa9c3c0c1d9fe217749eef799d9c",
+  "bundleIdEvidence": {
+    "appName": "Soulver 3.app",
+    "installPath": "/Applications/Soulver 3.app",
+    "bundleId": "app.soulver.mac",
+    "appVersion": "3.16.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/soulver_3.16.3.pkg",
+    "artifactSha256": "20e463b3c3f49df8d81a7f063e1dbd4542f9fbb0a8309ac2bfab64f0f628459d"
+  }
 }

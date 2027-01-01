@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "MrKai77",
   "homebrew_cask": "loop",
-  "vendor_sha256": "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386"
+  "vendor_sha256": "514e97faab3843cdfb8b1859b91333704639a1a2ce580e4f684d75efe007d386",
+  "bundleIdEvidence": {
+    "appName": "Loop.app",
+    "installPath": "/Applications/Loop.app",
+    "bundleId": "com.MrKai77.Loop",
+    "appVersion": "1.4.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/loop_1.4.2.pkg",
+    "artifactSha256": "c3ff974be00dcb59f4a28676c569c2bade5192060c0913d7977dece1afcb33c8"
+  }
 }

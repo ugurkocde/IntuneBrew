@@ -13,5 +13,14 @@
   "publisher": "root3nl",
   "previous_version": "3.0.5",
   "homebrew_cask": "support",
-  "vendor_sha256": "b19fde9f2e86d84a335d6f550dae2cc9b662b4311f9ef0f31eb7ff40610460cf"
+  "vendor_sha256": "b19fde9f2e86d84a335d6f550dae2cc9b662b4311f9ef0f31eb7ff40610460cf",
+  "bundleIdEvidence": {
+    "appName": "Support.app",
+    "installPath": "/Applications/Support.app",
+    "bundleId": "nl.root3.support",
+    "appVersion": "3.0.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/support_app_3.0.5.pkg",
+    "artifactSha256": "cf43a63507b4dafdf706015079972375a0d685049afafe4c841b95ac4d70f0a5"
+  }
 }

@@ -11,7 +11,7 @@
   "sha": "7c34ebe445b7b2118dc7e85427924db079ae2e523a6c95fbcc090a52f4eb55f7",
   "category": "Productivity",
   "publisher": "Pitch Technologies GmbH",
-  "previous_version": "2.160.0-stable.1",
+  "previous_version": "2.160.0-stable.2",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "7c34ebe445b7b2118dc7e85427924db079ae2e523a6c95fbcc090a52f4eb55f7",

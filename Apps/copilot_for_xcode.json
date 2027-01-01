@@ -28,9 +28,9 @@
     "appName": "Copilot for Xcode.app",
     "installPath": "/Applications/Copilot for Xcode.app",
     "bundleId": "com.intii.CopilotForXcode",
+    "appVersion": "0.38.0",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/copilot_for_xcode_0.38.0.pkg",
-    "artifactSha256": "3ff8e23501c89157af2920b41a2d82dbf3655016594623d9146f1188ca11440b",
-    "appVersion": "0.38.0"
+    "artifactSha256": "3ff8e23501c89157af2920b41a2d82dbf3655016594623d9146f1188ca11440b"
   }
 }

@@ -13,5 +13,14 @@
   "publisher": "Ji4n1ng",
   "previous_version": "2.3.9",
   "homebrew_cask": "openinterminal",
-  "vendor_sha256": "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765"
+  "vendor_sha256": "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765",
+  "bundleIdEvidence": {
+    "appName": "OpenInTerminal.app",
+    "installPath": "/Applications/OpenInTerminal.app",
+    "bundleId": "wang.jianing.app.OpenInTerminal",
+    "appVersion": "2.3.9",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/openinterminal_2.3.9.pkg",
+    "artifactSha256": "899ee9470f47eeafa61d405a0ca792ddc6a3f641b49ec8e11f5023d7d47c3ad7"
+  }
 }

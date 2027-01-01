@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "SmoothScroll",
   "previous_version": "1.7.6",
-  "homebrew_cask": "smoothscroll"
+  "homebrew_cask": "smoothscroll",
+  "bundleIdEvidence": {
+    "appName": "SmoothScroll.app",
+    "installPath": "/Applications/SmoothScroll.app",
+    "bundleId": "com.galambalazs.SmoothScroll",
+    "appVersion": "1.7.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/smoothscroll_1.7.6.pkg",
+    "artifactSha256": "d4b8ca67e60cc24419a63709af95845b4c7052755dab2fed7b9b669a17c0d399"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "Max Codes",
   "previous_version": "0.11",
   "homebrew_cask": "latest",
-  "vendor_sha256": "b372cde029f1f81c6465b1920a7c5a392a7791243cd30ebf39dab172ec82cbf5"
+  "vendor_sha256": "b372cde029f1f81c6465b1920a7c5a392a7791243cd30ebf39dab172ec82cbf5",
+  "bundleIdEvidence": {
+    "appName": "Latest.app",
+    "installPath": "/Applications/Latest.app",
+    "bundleId": "com.max-langer.Latest",
+    "appVersion": "0.11",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/latest_0.11.pkg",
+    "artifactSha256": "2f0c9cb978d1cf2896694f36f2eb5760cc30d8a60292bc70d44ef4c30e0851ac"
+  }
 }

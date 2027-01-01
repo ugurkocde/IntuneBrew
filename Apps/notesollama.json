@@ -18,9 +18,9 @@
     "appName": "NotesOllama.app",
     "installPath": "/Applications/NotesOllama.app",
     "bundleId": "app.smallest.NotesOllama",
+    "appVersion": "0.2.6",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/notesollama_0.2.6.pkg",
-    "artifactSha256": "3476741b072cae2b8f103b55e67177fe3b6c80e06338dd6508ad5943b0a560d3",
-    "appVersion": "0.2.6"
+    "artifactSha256": "3476741b072cae2b8f103b55e67177fe3b6c80e06338dd6508ad5943b0a560d3"
   }
 }

@@ -13,5 +13,14 @@
   "category": "Developer Tools",
   "publisher": "Apptorium",
   "homebrew_cask": "teacode",
-  "vendor_sha256": "2e2545beafe4c77ef52e76ff49edf1d4dbceed2a6bf6c8c1b22424112480478b"
+  "vendor_sha256": "2e2545beafe4c77ef52e76ff49edf1d4dbceed2a6bf6c8c1b22424112480478b",
+  "bundleIdEvidence": {
+    "appName": "TeaCode.app",
+    "installPath": "/Applications/TeaCode.app",
+    "bundleId": "com.apptorium.TeaCode-dm",
+    "appVersion": "1.1.3",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/teacode_1.1.3.pkg",
+    "artifactSha256": "d025faa6f4e473b95bc47a4375a9e8c117fae5ede47b90cdfbb422c830b6e6b6"
+  }
 }

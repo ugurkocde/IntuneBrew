@@ -18,9 +18,9 @@
     "appName": "Grids.app",
     "installPath": "/Applications/Grids.app",
     "bundleId": "com.thinktimecreations.Grids",
+    "appVersion": "8.5.8",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/grids_8.5.8.pkg",
-    "artifactSha256": "defb9737a7834e66d528855827158713c6c932e68078288e9c0a6f46a89794f7",
-    "appVersion": "8.5.8"
+    "artifactSha256": "defb9737a7834e66d528855827158713c6c932e68078288e9c0a6f46a89794f7"
   }
 }

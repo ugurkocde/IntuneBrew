@@ -13,5 +13,14 @@
   "publisher": "Flying Meat, Inc.",
   "previous_version": "2.4.1",
   "homebrew_cask": "retrobatch",
-  "vendor_sha256": "36d18c815292156351a94d9a22b67c7e342156e9b7411d019e0b4c401dc82de5"
+  "vendor_sha256": "36d18c815292156351a94d9a22b67c7e342156e9b7411d019e0b4c401dc82de5",
+  "bundleIdEvidence": {
+    "appName": "Retrobatch.app",
+    "installPath": "/Applications/Retrobatch.app",
+    "bundleId": "com.flyingmeat.Retrobatch",
+    "appVersion": "2.4.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/retrobatch_2.4.1.pkg",
+    "artifactSha256": "161ec11aba0839c3d6d155b4ccac4eeebd0b93f352faee7dae9df7098b2cbf45"
+  }
 }

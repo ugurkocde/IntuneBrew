@@ -13,5 +13,14 @@
   "publisher": "Pilot Moon",
   "previous_version": "2.1.1",
   "homebrew_cask": "scroll-reverser",
-  "vendor_sha256": "654a2bbb368f39cf7ca9adcb4d83c12c572f2c64886ef5012949afd81cf69691"
+  "vendor_sha256": "654a2bbb368f39cf7ca9adcb4d83c12c572f2c64886ef5012949afd81cf69691",
+  "bundleIdEvidence": {
+    "appName": "Scroll Reverser.app",
+    "installPath": "/Applications/Scroll Reverser.app",
+    "bundleId": "com.pilotmoon.scroll-reverser",
+    "appVersion": "2.1.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/scroll_reverser_2.1.1.pkg",
+    "artifactSha256": "e05fc37bb84ebf2756206c54d411a7ccc779b3b3d6e1c855ee1225db7cc387a7"
+  }
 }

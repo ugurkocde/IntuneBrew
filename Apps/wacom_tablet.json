@@ -18,9 +18,9 @@
     "appName": "Wacom Center.app",
     "installPath": "/Applications/Wacom Tablet.localized/Wacom Center.app",
     "bundleId": "com.wacom.WacomCenter",
+    "appVersion": "6.4.15-2",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/wacom_tablet_6.4.15-2.pkg",
-    "artifactSha256": "d507ec51699e01641800cd91dccbc0d0bb1157a4cc45b7d20f487f3f4000e95c",
-    "appVersion": "6.4.15-2"
+    "artifactSha256": "d507ec51699e01641800cd91dccbc0d0bb1157a4cc45b7d20f487f3f4000e95c"
   }
 }

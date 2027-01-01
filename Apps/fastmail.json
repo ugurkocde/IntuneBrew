@@ -13,5 +13,14 @@
   "publisher": "Fastmail Pty Ltd",
   "previous_version": "1.9.0",
   "homebrew_cask": "fastmail",
-  "vendor_sha256": "31ce46bc63e1ec66acab990b9974169452a9f72b5594ee117d1cf720ba6fe4f2"
+  "vendor_sha256": "31ce46bc63e1ec66acab990b9974169452a9f72b5594ee117d1cf720ba6fe4f2",
+  "bundleIdEvidence": {
+    "appName": "Fastmail.app",
+    "installPath": "/Applications/Fastmail.app",
+    "bundleId": "com.fastmail.mac.Fastmail",
+    "appVersion": "1.9.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/fastmail_1.9.0.pkg",
+    "artifactSha256": "847eaa6cc3a5340dcff7ef0337425bc00e295c0ecb6ad531570dbe3a7a8968a5"
+  }
 }

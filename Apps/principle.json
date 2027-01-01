@@ -14,5 +14,14 @@
   "category": "Design",
   "publisher": "Principle",
   "homebrew_cask": "principle",
-  "vendor_sha256": "e6a2def395492c476563e6dc99fcce1e3872166b235b072f2b963dceae13ca96"
+  "vendor_sha256": "e6a2def395492c476563e6dc99fcce1e3872166b235b072f2b963dceae13ca96",
+  "bundleIdEvidence": {
+    "appName": "Principle.app",
+    "installPath": "/Applications/Principle.app",
+    "bundleId": "com.danielhooper.principle",
+    "appVersion": "6.43",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/principle_6.43.pkg",
+    "artifactSha256": "1c0a8943f7db61f00327ec6a725e5cfc5f403eff3325e363f1b764cce62b037b"
+  }
 }

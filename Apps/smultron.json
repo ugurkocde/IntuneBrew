@@ -12,5 +12,14 @@
   "category": "Developer Tools",
   "publisher": "Peter Borg Apps",
   "previous_version": "14.5.1",
-  "homebrew_cask": "smultron"
+  "homebrew_cask": "smultron",
+  "bundleIdEvidence": {
+    "appName": "Smultron.app",
+    "installPath": "/Applications/Smultron.app",
+    "bundleId": "com.peterborgapps.Smultron14",
+    "appVersion": "14.5.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/smultron_14.5.1.pkg",
+    "artifactSha256": "6089faee2742eefd2bb02a06f3d852d18b383f6cf04a3a6b3f8aa524116a1569"
+  }
 }

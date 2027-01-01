@@ -12,5 +12,14 @@
   "previous_version": "2.2.0",
   "category": "Media",
   "publisher": "R\u00d8DE Microphones Pty Ltd",
-  "homebrew_cask": "rode-central"
+  "homebrew_cask": "rode-central",
+  "bundleIdEvidence": {
+    "appName": "RODE Central.app",
+    "installPath": "/Applications/RODE Central.app",
+    "bundleId": "com.rode.rodecentral",
+    "appVersion": "2.2.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/rode_central_2.2.0.pkg",
+    "artifactSha256": "fc3d65d087fe72fbddb67326f53ab84510b03647de8fc8b4e951e52dbc6712f8"
+  }
 }

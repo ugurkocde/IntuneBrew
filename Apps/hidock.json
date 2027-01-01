@@ -13,5 +13,14 @@
   "publisher": "HiDock",
   "previous_version": "1.4",
   "homebrew_cask": "hidock",
-  "vendor_sha256": "29e95a7eb061236658ccccbc86c1ba0ee872bf5e627c0fff0a37ca29b056f60e"
+  "vendor_sha256": "29e95a7eb061236658ccccbc86c1ba0ee872bf5e627c0fff0a37ca29b056f60e",
+  "bundleIdEvidence": {
+    "appName": "HiDock.app",
+    "installPath": "/Applications/HiDock.app",
+    "bundleId": "design.rafa.HiDock",
+    "appVersion": "1.4",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/hidock_1.4.pkg",
+    "artifactSha256": "8b0315c23c8ec9dcfdd66cfa1deb85f18df68aec6b29bfab89c135cc72b3498b"
+  }
 }

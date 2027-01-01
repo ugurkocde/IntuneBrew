@@ -13,5 +13,14 @@
   "category": "Security",
   "publisher": "Objective-See LLC",
   "homebrew_cask": "knockknock",
-  "vendor_sha256": "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e"
+  "vendor_sha256": "98eae6cda5a7e122e6c7e68622617c00d6533a909f505f002c93dd90941a3f9e",
+  "bundleIdEvidence": {
+    "appName": "KnockKnock.app",
+    "installPath": "/Applications/KnockKnock.app",
+    "bundleId": "com.objective-see.KnockKnock",
+    "appVersion": "4.1.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/knockknock_4.1.0.pkg",
+    "artifactSha256": "c3d284bf1af63bcb5c198758f1b9f52ab93d0bd1ae69997b94b66c2eb998b34f"
+  }
 }

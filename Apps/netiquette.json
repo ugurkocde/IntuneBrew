@@ -13,5 +13,14 @@
   "category": "Security",
   "publisher": "Objective-See",
   "homebrew_cask": "netiquette",
-  "vendor_sha256": "e204ac0c268942b9005f4f17be78b97a7b2d3b19803330d432c196021a0e8d4a"
+  "vendor_sha256": "e204ac0c268942b9005f4f17be78b97a7b2d3b19803330d432c196021a0e8d4a",
+  "bundleIdEvidence": {
+    "appName": "Netiquette.app",
+    "installPath": "/Applications/Netiquette.app",
+    "bundleId": "com.objective-see.Netiquette",
+    "appVersion": "2.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/netiquette_2.3.0.pkg",
+    "artifactSha256": "9dd5f61f6d621e665bb4892b486ae8acd723f66ccfea5624b911be451188d5a6"
+  }
 }

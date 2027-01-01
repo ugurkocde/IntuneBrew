@@ -13,5 +13,14 @@
   "publisher": "Slidepad",
   "previous_version": "1.6.2",
   "homebrew_cask": "slidepad",
-  "vendor_sha256": "6d7e7999bd505e67debb810be67bd88593916dc263d1bdc4992bb59c13041904"
+  "vendor_sha256": "6d7e7999bd505e67debb810be67bd88593916dc263d1bdc4992bb59c13041904",
+  "bundleIdEvidence": {
+    "appName": "Slidepad.app",
+    "installPath": "/Applications/Slidepad.app",
+    "bundleId": "com.slidepad.slidepad",
+    "appVersion": "1.6.2",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/slidepad_1.6.2.pkg",
+    "artifactSha256": "7d4a3dc404d096e200b4322353a1267ecd5ae63f0e5e00b4e9d8cce9331274cb"
+  }
 }

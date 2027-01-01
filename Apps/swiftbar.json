@@ -13,5 +13,14 @@
   "publisher": "SwiftBar",
   "previous_version": "2.1.1",
   "homebrew_cask": "swiftbar",
-  "vendor_sha256": "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd"
+  "vendor_sha256": "fcdec490782d6587046304044951c63de49ac422fc63892a6fab2dd7bc70c0cd",
+  "bundleIdEvidence": {
+    "appName": "SwiftBar.app",
+    "installPath": "/Applications/SwiftBar.app",
+    "bundleId": "com.ameba.SwiftBar",
+    "appVersion": "2.1.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/swiftbar_2.1.1.pkg",
+    "artifactSha256": "203712350da3f7dd86d89196ae827802f4c4c5b2eabc6d895cc56946be86ad79"
+  }
 }

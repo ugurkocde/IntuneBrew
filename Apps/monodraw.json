@@ -13,5 +13,14 @@
   "category": "Design",
   "publisher": "Helftone",
   "homebrew_cask": "monodraw",
-  "vendor_sha256": "eed8bf157a3134c852615ed359378ff2602709daae908d12803756e91450b057"
+  "vendor_sha256": "eed8bf157a3134c852615ed359378ff2602709daae908d12803756e91450b057",
+  "bundleIdEvidence": {
+    "appName": "Monodraw.app",
+    "installPath": "/Applications/Monodraw.app",
+    "bundleId": "com.helftone.monodraw",
+    "appVersion": "1.7.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/monodraw_1.7.1.pkg",
+    "artifactSha256": "630b671131b21d57d985403b5491979dfcf98509cd6d5bc675bf09e39c28ecdf"
+  }
 }

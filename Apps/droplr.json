@@ -13,5 +13,14 @@
   "publisher": "Droplr",
   "previous_version": "5.9.19",
   "homebrew_cask": "droplr",
-  "vendor_sha256": "d2d0741f7caad6bae1d9db9a97f09d21fc2086c3d1155c3427542842b8ab9402"
+  "vendor_sha256": "d2d0741f7caad6bae1d9db9a97f09d21fc2086c3d1155c3427542842b8ab9402",
+  "bundleIdEvidence": {
+    "appName": "Droplr.app",
+    "installPath": "/Applications/Droplr.app",
+    "bundleId": "com.droplr.droplr-mac",
+    "appVersion": "5.9.19",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/droplr_5.9.19.pkg",
+    "artifactSha256": "07e35d50d2c01ea1e1e6694af8a006c219a6cccae7eb6d2186cc8c153bd69e83"
+  }
 }

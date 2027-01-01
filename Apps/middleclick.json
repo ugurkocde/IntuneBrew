@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "artginzburg",
   "homebrew_cask": "middleclick",
-  "vendor_sha256": "475e5e62aa1bf23702f3655ac1b9e92fe79cd3481b2ff37c912df7b79e3d5923"
+  "vendor_sha256": "475e5e62aa1bf23702f3655ac1b9e92fe79cd3481b2ff37c912df7b79e3d5923",
+  "bundleIdEvidence": {
+    "appName": "MiddleClick.app",
+    "installPath": "/Applications/MiddleClick.app",
+    "bundleId": "art.ginzburg.MiddleClick",
+    "appVersion": "3.3.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/middleclick_3.3.1.pkg",
+    "artifactSha256": "6f941293a748f067a840d28b7f862b57ae3c0acf7de72e853f05c82bad41decb"
+  }
 }

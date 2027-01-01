@@ -13,5 +13,14 @@
   "publisher": "BZG Apps",
   "previous_version": "6.6",
   "homebrew_cask": "unite",
-  "vendor_sha256": "3b6e006e91d61694262c807598c7c4c62938fa642757083ef224cbce6e36d5ff"
+  "vendor_sha256": "3b6e006e91d61694262c807598c7c4c62938fa642757083ef224cbce6e36d5ff",
+  "bundleIdEvidence": {
+    "appName": "Unite.app",
+    "installPath": "/Applications/Unite.app",
+    "bundleId": "com.BZG.unite",
+    "appVersion": "6.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/unite_6.6.pkg",
+    "artifactSha256": "67f6e4dda4ad02057150bbbbe5fea0c7d0bb358e46f1f2d9ca662069a849d60e"
+  }
 }

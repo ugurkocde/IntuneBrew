@@ -13,5 +13,14 @@
   "publisher": "DEVONtechnologies",
   "previous_version": "1.9.10",
   "homebrew_cask": "devonsphere-express",
-  "vendor_sha256": "9e3da18965f7543d5c07a29a54666725d2a7cda82591ada68eee9221816a53cf"
+  "vendor_sha256": "9e3da18965f7543d5c07a29a54666725d2a7cda82591ada68eee9221816a53cf",
+  "bundleIdEvidence": {
+    "appName": "DEVONsphere Express.app",
+    "installPath": "/Applications/DEVONsphere Express.app",
+    "bundleId": "com.devon-technologies.sphereexpress",
+    "appVersion": "1.9.10",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/devonsphere_express_1.9.10.pkg",
+    "artifactSha256": "bdecaf2254cf0050a42e923b84e55a6263c989941df63e77c82227aefeb8971c"
+  }
 }

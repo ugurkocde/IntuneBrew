@@ -13,5 +13,14 @@
   "publisher": "Eugeny",
   "previous_version": "1.0.238",
   "homebrew_cask": "tabby",
-  "vendor_sha256": "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c"
+  "vendor_sha256": "c877d8962f63a67baf40f3400b2d57a195f97d7b3547d7e804adae0e7df6754c",
+  "bundleIdEvidence": {
+    "appName": "Tabby.app",
+    "installPath": "/Applications/Tabby.app",
+    "bundleId": "org.tabby",
+    "appVersion": "1.0.238",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/tabby_1.0.238.pkg",
+    "artifactSha256": "238842c6abc340a29a0259dbc11814f7c8c269d0204a41a79557d9e3c32ab713"
+  }
 }

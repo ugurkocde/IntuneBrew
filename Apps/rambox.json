@@ -13,5 +13,14 @@
   "publisher": "Rambox Technologies GmbH",
   "previous_version": "3.2.0",
   "homebrew_cask": "rambox",
-  "vendor_sha256": "3ff54ac108b98aa8ff18988a245e00545076e410b075573664086723c36ac578"
+  "vendor_sha256": "3ff54ac108b98aa8ff18988a245e00545076e410b075573664086723c36ac578",
+  "bundleIdEvidence": {
+    "appName": "Rambox.app",
+    "installPath": "/Applications/Rambox.app",
+    "bundleId": "com.rambox",
+    "appVersion": "3.2.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/rambox_3.2.0.pkg",
+    "artifactSha256": "ef20588d21a14a427bd473ac1fced65c5140887df6873d5c1c92ba4a3825079b"
+  }
 }

@@ -13,8 +13,8 @@
   "sha": "d98cb357048154f813d83ee077f87438ac2b26ffbd6db77f5dd6eff2996d6b44",
   "category": "Developer Tools",
   "publisher": "HashiCorp",
-  "previous_version": "2.4.9",
   "packageIdentifier": "com.vagrant.vagrant",
+  "previous_version": "2.4.9",
   "bundleIdEvidence": {
     "packageIdentifier": "com.vagrant.vagrant",
     "packageVersion": "2.4.9",

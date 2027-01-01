@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "KeyCastr",
   "homebrew_cask": "keycastr",
-  "vendor_sha256": "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c"
+  "vendor_sha256": "71fb7dd90a9bb96de2990499da280ce03e13cbd559a77477515191864977a65c",
+  "bundleIdEvidence": {
+    "appName": "KeyCastr.app",
+    "installPath": "/Applications/KeyCastr.app",
+    "bundleId": "io.github.keycastr",
+    "appVersion": "0.11.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/keycastr_0.11.1.pkg",
+    "artifactSha256": "b4908386687d596c4a71d6470d3b0e3f4eb5326ec01ea1d54bc0f7d1735c39bf"
+  }
 }

@@ -12,5 +12,14 @@
   "category": "Utilities",
   "publisher": "cool8jay",
   "previous_version": "2.0.1",
-  "homebrew_cask": "captin"
+  "homebrew_cask": "captin",
+  "bundleIdEvidence": {
+    "appName": "Captin.app",
+    "installPath": "/Applications/Captin.app",
+    "bundleId": "com.100hps.captin",
+    "appVersion": "2.0.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/captin_2.0.1.pkg",
+    "artifactSha256": "1661739d17733c53091447f6c5466294ddf3fe899d480c799745086252bd8263"
+  }
 }

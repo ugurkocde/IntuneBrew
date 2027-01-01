@@ -18,9 +18,9 @@
     "appName": "Scrivener.app",
     "installPath": "/Applications/Scrivener.app",
     "bundleId": "com.literatureandlatte.scrivener3",
+    "appVersion": "3.5.2",
     "inspector": "pkgutil-v1",
     "url": "https://intunebrew.blob.core.windows.net/pkg/scrivener_3.5.2.pkg",
-    "artifactSha256": "e2a7b6208e1e9b7a5fa5c0ddd280285b8670624186bc499a3dec1dcddc7f4149",
-    "appVersion": "3.5.2"
+    "artifactSha256": "e2a7b6208e1e9b7a5fa5c0ddd280285b8670624186bc499a3dec1dcddc7f4149"
   }
 }

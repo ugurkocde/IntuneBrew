@@ -23,5 +23,14 @@
   "category": "Developer Tools",
   "publisher": "OKAT",
   "homebrew_cask": "boop",
-  "vendor_sha256": "8c4492baf6d5b1d26d157877f53d063259e615d784e8ab4d046d3ee67fb9b345"
+  "vendor_sha256": "8c4492baf6d5b1d26d157877f53d063259e615d784e8ab4d046d3ee67fb9b345",
+  "bundleIdEvidence": {
+    "appName": "Boop.app",
+    "installPath": "/Applications/Boop.app",
+    "bundleId": "com.okatbest.boop",
+    "appVersion": "1.4.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/boop_1.4.0.pkg",
+    "artifactSha256": "5efd18b0d82655e694e9316558d8c44f938206bf06a253a795d1cbb09eb76b50"
+  }
 }

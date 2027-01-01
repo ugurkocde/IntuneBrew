@@ -18,7 +18,7 @@
     <a href="https://www.powershellgallery.com/packages/IntuneBrew">
       <img src="https://img.shields.io/powershellgallery/dt/IntuneBrew?style=flat&label=PSGallery%20Downloads&color=brightgreen" alt="PowerShell Gallery Downloads"/>
     </a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p>
     <a href="#-supported-applications">
       <img src="https://img.shields.io/badge/Apps_Available-1018-2ea44f?style=flat" alt="TotalApps"/>
     </a>
@@ -723,23 +723,16 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
 
 
 
+
 ## 🔄 Latest Updates
 
-*Last checked: 2027-01-01T00:42:42.571966Z*
+*Last checked: 2027-01-01T06:13:18.911711Z*
 
 | Application | Previous Version | New Version |
 |---|---|---|
-| betterdisplay | 5.4.2 | 5.4.3 |
-| claude | 20.10192.1 | 20.12914.0 |
-| fork | 2.70.2 | 2.73.0 |
-| hepta | 1.120.3 | 1.120.4 |
-| netron | 9.4.2 | 9.4.3 |
-| pitch | 2.160.0-stable.1 | 2.160.0-stable.2 |
-| popclip | 2026.11 | 2026.12 |
-| superlist | 1.60.0 | 1.60.3 |
-| tuple | 4.0.11 | 4.0.12 |
-| unsloth desktop | 0.1.944-beta | 0.1.945-beta |
-| warp | 0.2026.12.16.08.18.00 | 0.2026.12.30.08.15.01 |
+| alttab | 11.12.0 | 11.13.0 |
+| onyx | 5.1.4 | 5.1.5 |
+| vysor | 6.0.23 | 6.0.24 |
 
 15 app updates could not be published. See [catalog sync status](catalog-sync.json).
 
@@ -800,7 +793,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/alfred.png' width='32' height='32'> Alfred | 6.0.6 |
 | <img src='Logos/altair_graphql_client.png' width='32' height='32'> Altair GraphQL Client | 8.5.15 |
 | <img src='Logos/altserver.png' width='32' height='32'> AltServer | 1.8.8 |
-| <img src='Logos/alttab.png' width='32' height='32'> AltTab | 11.12.0 |
+| <img src='Logos/alttab.png' width='32' height='32'> AltTab | 11.13.0 |
 | <img src='Logos/amadeus_pro.png' width='32' height='32'> Amadeus Pro | 3.0.5 |
 | <img src='Logos/amadine.png' width='32' height='32'> Amadine | 1.8.7 |
 | <img src='Logos/amazon_chime.png' width='32' height='32'> Amazon Chime | 5.23.22533 |
@@ -1399,7 +1392,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/onionshare.png' width='32' height='32'> OnionShare | 2.7.3 |
 | <img src='Logos/onlyoffice.png' width='32' height='32'> ONLYOFFICE | 10.0.0 |
 | <img src='Logos/onlyswitch.png' width='32' height='32'> OnlySwitch | 3.10.3 |
-| <img src='Logos/onyx.png' width='32' height='32'> OnyX | 5.1.4 |
+| <img src='Logos/onyx.png' width='32' height='32'> OnyX | 5.1.5 |
 | <img src='Logos/openaudible.png' width='32' height='32'> OpenAudible | 5.4.0 |
 | <img src='Logos/openboard.png' width='32' height='32'> OpenBoard | 1.7.7 |
 | <img src='Logos/opencloud_desktop.png' width='32' height='32'> OpenCloud Desktop | 5.0.0 |
@@ -1733,7 +1726,7 @@ See [excluded applications](EXCLUDED_APPS.md) for apps held out of collection an
 | <img src='Logos/vscodium.png' width='32' height='32'> VSCodium | 1.143.17232 |
 | <img src='Logos/vuescan.png' width='32' height='32'> VueScan | 9.8.60 |
 | <img src='Logos/vyprvpn.png' width='32' height='32'> VyprVPN | 6.0.4.11438 |
-| <img src='Logos/vysor.png' width='32' height='32'> Vysor | 6.0.23 |
+| <img src='Logos/vysor.png' width='32' height='32'> Vysor | 6.0.24 |
 | ❌ Wacom Tablet | 6.4.15-2 |
 | <img src='Logos/warp.png' width='32' height='32'> Warp | 0.2026.12.30.08.15.01 |
 | <img src='Logos/wave_terminal.png' width='32' height='32'> Wave Terminal | 0.14.5 |

@@ -13,5 +13,14 @@
   "publisher": "onebadidea",
   "previous_version": "1.5",
   "homebrew_cask": "swift-quit",
-  "vendor_sha256": "a4e467cb13a14dcff3ca4047179ba3b16119f458cd6ae2467810f3f5b9c74efb"
+  "vendor_sha256": "a4e467cb13a14dcff3ca4047179ba3b16119f458cd6ae2467810f3f5b9c74efb",
+  "bundleIdEvidence": {
+    "appName": "Swift Quit.app",
+    "installPath": "/Applications/Swift Quit.app",
+    "bundleId": "onebadidea.Swift-Quit",
+    "appVersion": "1.5",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/swift_quit_1.5.pkg",
+    "artifactSha256": "963659ca9d83ce5ad3850214b0397cc52eae233ad9746e655bca524efd1dfaea"
+  }
 }

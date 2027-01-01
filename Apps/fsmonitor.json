@@ -24,5 +24,14 @@
   "category": "Developer Tools",
   "publisher": "FSMonitor",
   "homebrew_cask": "fsmonitor",
-  "vendor_sha256": "9e9b73568bfcd91ef64980782b847e1fc721b001ae38a0fa03fbf5de08bef6ef"
+  "vendor_sha256": "9e9b73568bfcd91ef64980782b847e1fc721b001ae38a0fa03fbf5de08bef6ef",
+  "bundleIdEvidence": {
+    "appName": "FSMonitor.app",
+    "installPath": "/Applications/FSMonitor.app",
+    "bundleId": "com.tristan.FSMonitor",
+    "appVersion": "2.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/fsmonitor_2.0.pkg",
+    "artifactSha256": "d93bb4baf2bd366b8b3ddd32cf92adbd8a288cf744cb1ac82422ce9d250453d2"
+  }
 }

@@ -13,5 +13,14 @@
   "publisher": "Eclectic Light Co.",
   "previous_version": "1.22",
   "homebrew_cask": "systhist",
-  "vendor_sha256": "3a19d75b1f439bca183d538f7386f4499afad1bb09763fe3c8a63ccc9ca6390c"
+  "vendor_sha256": "3a19d75b1f439bca183d538f7386f4499afad1bb09763fe3c8a63ccc9ca6390c",
+  "bundleIdEvidence": {
+    "appName": "SystHist.app",
+    "installPath": "/Applications/SystHist.app",
+    "bundleId": "co.eclecticlight.SystHist",
+    "appVersion": "1.22",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/systhist_1.22.pkg",
+    "artifactSha256": "3545a240277f9d91838d4d33375657dd94c1526468cc97a2241cae6d75dc9391"
+  }
 }

@@ -13,5 +13,14 @@
   "category": "Utilities",
   "publisher": "Ganeshr Vel",
   "homebrew_cask": "openmtp",
-  "vendor_sha256": "71c8ea9a7efa0a39bf443e56f79a88c2b2068d90d614761dc27584816d1f64ee"
+  "vendor_sha256": "71c8ea9a7efa0a39bf443e56f79a88c2b2068d90d614761dc27584816d1f64ee",
+  "bundleIdEvidence": {
+    "appName": "OpenMTP.app",
+    "installPath": "/Applications/OpenMTP.app",
+    "bundleId": "io.ganeshrvel.openmtp",
+    "appVersion": "3.3.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/openmtp_3.3.0.pkg",
+    "artifactSha256": "1265a83ec5aac194bf896cb20e95a95e74da9ce06cff36d03bb5ecca496c8653"
+  }
 }

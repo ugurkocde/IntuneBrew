@@ -24,5 +24,14 @@
   "category": "Utilities",
   "publisher": "Binary Fruit",
   "homebrew_cask": "drivedx",
-  "vendor_sha256": "2011868774efd3a96405058985bb3fb8df2d6f06aead3f06d5dfde8fb80c745a"
+  "vendor_sha256": "2011868774efd3a96405058985bb3fb8df2d6f06aead3f06d5dfde8fb80c745a",
+  "bundleIdEvidence": {
+    "appName": "DriveDx.app",
+    "installPath": "/Applications/DriveDx.app",
+    "bundleId": "com.binaryfruit.DriveDx",
+    "appVersion": "1.12.1",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/drivedx_1.12.1.pkg",
+    "artifactSha256": "1b9c62bad6ed55594c590725d309db4b059e5822c9beddaa1f946feacc02d230"
+  }
 }

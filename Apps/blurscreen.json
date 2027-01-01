@@ -22,5 +22,14 @@
   "sha": "2f1fc1a6796d1f3b10dcffeaf79804c75b8c53cba75282c2b11ceb101334d83e",
   "category": "Utilities",
   "publisher": "Unknown",
-  "previous_version": "1.0"
+  "previous_version": "1.0",
+  "bundleIdEvidence": {
+    "appName": "BlurScreen.app",
+    "installPath": "/Applications/BlurScreen.app",
+    "bundleId": "com.sanskar.blurscreen",
+    "appVersion": "1.0",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/blurscreen_1.0.pkg",
+    "artifactSha256": "2f1fc1a6796d1f3b10dcffeaf79804c75b8c53cba75282c2b11ceb101334d83e"
+  }
 }

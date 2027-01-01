@@ -13,5 +13,14 @@
   "publisher": "Apptorium",
   "previous_version": "1.6.6",
   "homebrew_cask": "sidenotes",
-  "vendor_sha256": "e467e19cf65eca726985997d3884793c86f2addc2294128988ac4f7f2b9052ac"
+  "vendor_sha256": "e467e19cf65eca726985997d3884793c86f2addc2294128988ac4f7f2b9052ac",
+  "bundleIdEvidence": {
+    "appName": "SideNotes.app",
+    "installPath": "/Applications/SideNotes.app",
+    "bundleId": "com.apptorium.SideNotes-paddle",
+    "appVersion": "1.6.6",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/sidenotes_1.6.6.pkg",
+    "artifactSha256": "6681bbcc64d29009ee42fc2bb7657b1c2b240e863dafbf1253082e3b6ee9a7b4"
+  }
 }

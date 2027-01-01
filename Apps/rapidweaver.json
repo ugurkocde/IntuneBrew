@@ -13,5 +13,14 @@
   "publisher": "Realmac Software Ltd.",
   "previous_version": "9.6.8",
   "homebrew_cask": "rapidweaver",
-  "vendor_sha256": "3f36c8bded3b4afd42307c3e2c393c9a49df3beea763984d3718373eeaadcbd6"
+  "vendor_sha256": "3f36c8bded3b4afd42307c3e2c393c9a49df3beea763984d3718373eeaadcbd6",
+  "bundleIdEvidence": {
+    "appName": "RapidWeaver.app",
+    "installPath": "/Applications/RapidWeaver.app",
+    "bundleId": "com.realmacsoftware.rapidweaver8",
+    "appVersion": "9.6.8",
+    "inspector": "pkgutil-v1",
+    "url": "https://intunebrew.blob.core.windows.net/pkg/rapidweaver_9.6.8.pkg",
+    "artifactSha256": "261bc7f7297ebea6458e2ad7a5fb18181c2120fbcf69931e7f2ce6181803bbf9"
+  }
 }
