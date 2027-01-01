@@ -1768,6 +1768,15 @@ function Get-IntuneApps {
                 })
             }
 
+            # An exact publication owns its deployment. Keep the existing draft-only
+            # diagnostics and use bundle fallback only when the name is absent.
+            if ($bundleMatches.Count -and @($named | Where-Object $isPublished).Count) {
+                $otherNames = @($bundleMatches.displayName | Where-Object { $_ -notin $channels[$appInfo.bundleId] } | Sort-Object -Unique)
+                if ($otherNames.Count) {
+                    Write-Warning "For '$appName', ignoring other names with bundle ID '$($appInfo.bundleId)': $($otherNames -join ', '). Their versions and assignments will not be used for '$appName'."
+                }
+                $bundleMatches = @()
+            }
             if ($bundleMatches.Count -and (!$complete -or $channels[$appInfo.bundleId].Count -ne 1 -or
                 $appInfo.bundleId -in $sharedBundles -or
                 @($bundleMatches | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count)) {
@@ -1778,6 +1787,15 @@ function Get-IntuneApps {
                 }
                 # Exact names belong exclusively to their own catalog channels.
                 $bundleMatches = @()
+            }
+
+            if (!$named.Count -and $bundleMatches.Count -gt 1 -and
+                @($bundleMatches.displayName | Sort-Object -Unique).Count -gt 1) {
+                $details = foreach ($entry in $bundleMatches) {
+                    "'$($entry.displayName)' (entry $($entry.id), state $($entry.publishingState))"
+                }
+                $script:unpublishedWarnings += "$appName is NOT updated. Different names share bundle ID '$($appInfo.bundleId)' and none has the exact name: $($details -join ', '). Check the names and assignments in Intune."
+                continue
             }
 
             # A bundle ID alone cannot identify the intended app when a draft is involved.

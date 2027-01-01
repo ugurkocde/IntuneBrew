@@ -2598,6 +2598,7 @@ function Get-IntuneApp {
     $availableManifests = 0
     $catalog = @{}
     $channels = @{}
+    $nameReports = @()
     # Append-only historical collisions, shared with shared-bundles.mjs.
     $sharedBundles = @(
         'cisco-systems.spark', 'com.1password.1password', 'com.ableton.live',
@@ -2647,13 +2648,13 @@ function Get-IntuneApp {
         }
         try {
             $records = @($inventory | Where-Object { $_.displayName -eq $formattedAppName })
-            # A renamed copy may carry the assignments even when a named copy exists.
+            # Different names can represent independent deployments of the same bundle.
             $renamed = @($inventory | Where-Object {
                 $appInfo.bundleId -and $_.primaryBundleId -eq $appInfo.bundleId -and $_.displayName -ne $formattedAppName
             })
-            if ($renamed.Count -and !$AppNamePrefix -and !$AppNameSuffix) {
+            if (!$records.Count -and $renamed.Count -and !$AppNamePrefix -and !$AppNameSuffix) {
                 if (!$indexed) {
-                    # Scan once, only when bundle fallback is needed. A partial catalog
+                    # Before offering a new app, rule out a channel conflict. A partial catalog
                     # cannot establish that an identifier belongs to only one channel.
                     foreach ($url in $supportedApps.PSObject.Properties.Value) {
                         if (!(Test-ValidUrl $url)) { $complete = $false; continue }
@@ -2673,15 +2674,28 @@ function Get-IntuneApp {
                     $indexed = $true
                 }
                 $names = $channels[$appInfo.bundleId]
+                $unmapped = @($renamed | Where-Object { $_.displayName -notin $names })
                 $unique = $complete -and $names.Count -eq 1 -and $appInfo.bundleId -notin $sharedBundles
                 if ($unique -and !@($renamed | Where-Object { $catalogNames.ContainsKey([string]$_.displayName) }).Count) {
-                    $records += $renamed
+                    # Never inherit another deployment's version, target or assignments.
+                    # Explicit selections still use the normal new-app and VPP checks.
+                    $drafts = @($renamed | Where-Object publishingState -ne 'published')
+                    if ($drafts.Count) {
+                        $script:unresolvedApps += $formattedAppName
+                        Write-Warning "$formattedAppName skipped. Check unpublished entries $($drafts.id -join ', ') for $($drafts.displayName -join ', ') in Intune."
+                        continue
+                    }
                 }
-                elseif (@($renamed | Where-Object { $_.displayName -notin $names }).Count) {
+                elseif ($unmapped.Count) {
                     $script:unresolvedApps += $formattedAppName
-                    Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)'. Use an exact channel name."
+                    Write-Warning "$formattedAppName skipped. Ambiguous bundle ID '$($appInfo.bundleId)' for $($unmapped.displayName -join ', '). Use an exact channel name."
                     continue
                 }
+            }
+            if ($renamed.Count) {
+                # The other channel's manifest may come later in the scan.
+                $nameReports += @{ Name=$formattedAppName; Bundle=$appInfo.bundleId
+                    OtherNames=$renamed.displayName; Missing=!$records.Count; BaseName=$originalAppName }
             }
             # A corrected bundle can coexist with older same-name publications.
             # Keep drafts for the safety checks, but never transfer from a stale ID.
@@ -2831,6 +2845,24 @@ function Get-IntuneApp {
             if ($NonInteractive -or $DryRun) { throw }
             $script:unresolvedApps += $formattedAppName
             $script:discoveryFailed = $true
+        }
+    }
+
+    foreach ($report in $nameReports) {
+        $channelNames = foreach ($entry in $catalog.Values) {
+            if ($entry.name -and $entry.name -ne $report.BaseName -and $entry.bundleId -eq $report.Bundle) {
+                $entry.name
+                Get-FormattedAppName -BaseName $entry.name -Prefix $AppNamePrefix -Suffix $AppNameSuffix
+            }
+        }
+        $otherNames = @($report.OtherNames | Where-Object { $_ -notin $channelNames } | Sort-Object -Unique)
+        if (!$otherNames.Count) { continue }
+        if ($UpdateAll -and $report.Missing) {
+            $script:unresolvedApps += $report.Name
+            Write-Warning "$($report.Name) skipped. Only other names match bundle ID '$($report.Bundle)': $($otherNames -join ', '). Check the names and assignments in Intune."
+        }
+        else {
+            Write-Warning "For '$($report.Name)', ignoring other names with bundle ID '$($report.Bundle)': $($otherNames -join ', '). Their versions and assignments will not be used for '$($report.Name)'."
         }
     }
 

@@ -28,7 +28,7 @@ foreach ($file in @('IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1')) {
         $lookupName = if ($file -eq 'IntuneBrew.ps1') { 'Get-IntuneApp' } else { 'Get-IntuneApps' }
         $lookup = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $lookupName }, $true)
         $calls = @($lookup.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Select-LatestAppRecord' }, $true))
-        # Named and renamed records must share one comparison pool.
+        # Compare the eligible records once, after choosing the deployment.
         if ($calls.Count -ne 1) { throw "Not all lookup paths use the selector in $file" }
         $sortableCalls = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Convert-VersionToSortable' }, $true))
         if ($sortableCalls.Count -lt 1 -or @($sortableCalls | Where-Object { $_.Extent.StartOffset -lt $selector.Extent.StartOffset -or $_.Extent.EndOffset -gt $selector.Extent.EndOffset }).Count -ne 0) { throw 'Sortable keys used outside the selector.' }
