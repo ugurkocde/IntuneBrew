@@ -1872,7 +1872,7 @@ function Get-IntuneApps {
             }
 
             if ($bundleMatches.Count) {
-                # Null names do not count as distinct names, but still block an ambiguous channel.
+                # Null names do not count as distinct names, but their entries still count and block an ambiguous channel.
                 $otherNames = [Collections.Generic.HashSet[string]]::new($nameComparer)
                 $hasNullName = $false
                 foreach ($entry in $bundleMatches) {
@@ -1900,11 +1900,16 @@ function Get-IntuneApps {
                 $bundleMatches = @()
             }
 
-            if (!$named.Count -and $bundleMatches.Count -and $otherNames.Count -gt 1) {
+            if (!$named.Count -and $bundleMatches.Count -gt 1) {
+                $wait = ''
                 $details = foreach ($entry in $bundleMatches) {
-                    "'$($entry.displayName)' (entry $($entry.id), state $($entry.publishingState))"
+                    $label = if ($entry.displayName) { "'$($entry.displayName)'" } else { 'no name' }
+                    $version = if ($entry.primaryBundleVersion) { $entry.primaryBundleVersion } else { 'unknown' }
+                    $state = if ($entry.publishingState) { $entry.publishingState } else { 'unknown' }
+                    if ($state -ne 'published') { $wait = 'Wait for any uploads to finish. ' }
+                    "$label (entry $($entry.id), version $version, state $state)"
                 }
-                $script:unpublishedWarnings += "$appName is NOT updated. Different names share bundle ID '$($appInfo.bundleId)' and none has the exact name: $($details -join ', '). Check the names and assignments in Intune."
+                $script:unpublishedWarnings += "$appName is NOT updated. Multiple entries share bundle ID '$($appInfo.bundleId)' and none has the exact name: $($details -join ', '). ${wait}Check the assignments of each entry first. Then rename the entry you want to keep updated to '$appName', or remove the entries you no longer need so that only one is left. Until then, every run skips this app."
                 continue
             }
 
