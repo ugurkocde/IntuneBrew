@@ -125,6 +125,22 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
                 commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
                                              json.dumps(current))
 
+    def test_catalog_merge_requires_the_inspected_receipt_version(self):
+        base = dict(self.previous, bundleId='app.cli', packageIdentifier='app.cli', version='1')
+        proof = dict(inspector='pkgutil-v1', bundleId='app.cli', packageIdentifier='app.cli',
+                     url=base['url'], artifactSha256=base['sha'])
+        for version in (None, '1'):
+            if version:
+                proof['packageVersion'] = version
+            generated = dict(base, bundleIdEvidence=proof)
+            current = dict(base, version='2') if version else dict(base, description='new description')
+            with self.assertRaisesRegex(ValueError, 'package identity'):
+                commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                             json.dumps(current))
+        merged = commit_catalog.merge_content('Apps/example.json', json.dumps(base), json.dumps(generated),
+                                              json.dumps(dict(base, description='new description')))
+        self.assertEqual(json.loads(merged)['bundleIdEvidence'], proof)
+
     def test_catalog_merge_cannot_attach_a_concurrent_checksum_to_new_url(self):
         generated = {**self.previous, 'url': self.url}
         current = {**self.previous, 'sha': 'b' * 64}
