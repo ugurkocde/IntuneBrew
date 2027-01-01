@@ -25,6 +25,8 @@
   </p>
 </div>
 
+If you installed version 1.0.1 from the PowerShell Gallery, [read this note before copying assignments](#copy-assignments).
+
 IntuneBrew is a PowerShell-based tool that simplifies the process of uploading and managing macOS applications in Microsoft Intune. It automates the entire workflow—from downloading apps to uploading them to Intune with proper metadata and icons.
 
 This project uses publicly available metadata from Homebrew’s JSON API. Homebrew is a registered trademark of its respective owners and is not affiliated with or endorsing this project.
@@ -1947,6 +1949,17 @@ Run the local script version containing the `-DryRun` parameter. This compares I
 - `-DryRun` requires `-UpdateAll` and cannot be combined with `-Upload`, `-BulkUpload`, `-LocalFile`, `-LocalFilePath`, or `-Search`.
 
 ### Copy Assignments
+
+> [!IMPORTANT]
+> **Do not copy assignments with version 1.0.1 from the PowerShell Gallery.** Omit both `-CopyAssignments` and `-PreserveAssignments`, including with `-UpdateAll`. If asked whether to copy existing assignments, answer `n`.
+>
+> The old app keeps its assignments and the new app starts with none. In Intune, set the new app’s assignments manually, including exclusions, filters and settings. Check them, then remove the assignments from the old app. Otherwise both versions stay assigned to the same devices.
+>
+> If you copy assignments, version 1.0.1 can remove the old app’s assignments even when the copy fails. It turns excluded groups into included groups and can drop assignment filters and settings ([issue #530](https://github.com/ugurkocde/IntuneBrew/issues/530)). **Check the assignments of every app you’ve already updated this way.**
+>
+> - **PowerShell script.** [PR #531](https://github.com/ugurkocde/IntuneBrew/pull/531) corrected the copy behavior in [`IntuneBrew.ps1` on main](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew.ps1). The main branch is the development version, not a release. If the only published app with the same name has a different bundle ID from the catalog, the script skips it and warns you ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)). Run the downloaded file as `./IntuneBrew.ps1` because `IntuneBrew` can still start the installed version.
+> - **Azure Automation.** The Runbook had the same problem. If you use `CopyAssignments` and your copy is from December 25, 2026 or earlier, replace it with the [current Runbook](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew_Runbook.ps1). The current Runbook also skips apps whose bundle ID differs from the catalog ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)).
+> - **In-place updates.** Updates with `-UseExistingIntuneApp` keep the existing assignments and are unaffected.
 
 Using the `-CopyAssignments` switch with `IntuneBrew.ps1` or creating a `CopyAssignments` Variable with Boolean Value `true` in your Azure Automation indicates that assignments from the existing app version should be copied to the new version.
 
