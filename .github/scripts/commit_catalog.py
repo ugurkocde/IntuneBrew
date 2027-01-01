@@ -94,7 +94,7 @@ def merge_content(path, base, generated, current):
                     proof.get('bundleId') != result.get('bundleId')
                     or ('appVersion' in proof and proof['appVersion'] != result.get('version'))
                     or ('packageIdentifier' in proof and (
-                        proof['packageIdentifier'] != result.get('bundleId')
+                        ('packageIdentifier' in result and proof['packageIdentifier'] != result['packageIdentifier'])
                         or not proof.get('packageVersion') or proof['packageVersion'] != result.get('version')))
                     or proof.get('artifactSha256') != result.get('sha')
                     or proof.get('url') != result.get('url')):

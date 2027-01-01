@@ -141,6 +141,14 @@ class ImmutablePackagePublicationTests(unittest.TestCase):
                                               json.dumps(dict(base, description='new description')))
         self.assertEqual(json.loads(merged)['bundleIdEvidence'], proof)
 
+        # A wrapper receipt does not have to be the installed app's ID.
+        del base['packageIdentifier']
+        wrapper = dict(proof, packageIdentifier='app.wrapper')
+        merged = commit_catalog.merge_content('Apps/example.json', json.dumps(base),
+                                              json.dumps(dict(base, bundleIdEvidence=wrapper)),
+                                              json.dumps(dict(base, description='new description')))
+        self.assertEqual(json.loads(merged)['bundleIdEvidence'], wrapper)
+
     def test_catalog_merge_cannot_attach_a_concurrent_checksum_to_new_url(self):
         generated = {**self.previous, 'url': self.url}
         current = {**self.previous, 'sha': 'b' * 64}
