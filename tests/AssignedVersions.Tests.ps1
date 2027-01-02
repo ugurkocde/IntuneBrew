@@ -25,6 +25,10 @@ function New-FixtureScript($file) {
         throw "Unmocked transport in $file"
     }
     $source = $source -replace '(?m)^\s*\[System\.GC\]::(Collect|WaitForPendingFinalizers)\(\)\s*$',''
+    if ($file -eq 'IntuneBrew.ps1') {
+        $scanApp = '$intuneAppVersions = Get-IntuneApp'
+        $source = $source.Replace($scanApp, 'if ($sim.clock) { $intuneAppVersions = Get-IntuneApp -CatalogTimer $sim.clock } else { ' + $scanApp + ' }')
+    }
     $scan = '$intuneAppVersions = Get-IntuneApps'
     $source = $source.Replace($scan, $scan + '
 $sim.returned = @($intuneAppVersions)
@@ -61,7 +65,14 @@ function Invoke-RestMethod {
     [pscustomobject]$result
 }
 function Invoke-WebRequest { @{Headers=@{'Content-Length'=1}} }
-function Get-GitHubAppInfo { $sim.catalog[[regex]::Match("$args",'Apps/([a-z]+)\.json').Groups[1].Value].Clone() }
+function Get-GitHubAppInfo {
+    $name = [regex]::Match("$args",'Apps/([a-z]+)\.json').Groups[1].Value
+    if ($sim.clock) {
+        $sim.manifests.Add($name)
+        if ($name -eq 'bravo' -and $sim.slowManifest) { $sim.clock.Advance() }
+    }
+    $sim.catalog[$name].Clone()
+}
 function Get-AppCveInfo { @{vulnerabilities=@()} }
 function Get-RunbookCveAssessment { @{Held=$false} }
 function Get-AppFile { Set-Content ./fixture.pkg 'x'; Join-Path $PWD 'fixture.pkg' }
@@ -137,6 +148,10 @@ function Invoke-MgGraphRequest {
     }
     if ($case -eq 'second' -and $id -eq $ids[2]) { throw 'HTTP 403' }
     if ($id -eq $ids[1]) {
+        if ($sim.clock) {
+            $sim.clock.Advance()
+            if ($case -like 'clockTimeout*') { throw [TimeoutException]::new('Private') }
+        }
         switch ($case) {
             timeout { throw [TimeoutException]::new("Private $group user@example.invalid") }
             empty { return $null }
@@ -199,6 +214,12 @@ function Test-Run($case,$mode,$expected,$requests) {
         $text -cnotlike '*alpha has multiple assigned copies. Assignments will be left unchanged.*') { throw 'Missing original warning' }
     if ($case -eq 'later' -and $runbook -and
         $text -cnotlike '*alpha is NOT updated. Multiple published copies have assignments. Check assignments in Intune.*') { throw 'Missing skipped update' }
+    if ($sim.clock) {
+        if (($text -match '15 minutes') -ne $sim.limit -or ($sim.manifests -join ',') -ne $sim.scanned -or
+            $sim.clock.IsRunning -ne ($case -ne 'clockStopped')) {
+            throw "$case $mode clock or discovery changed: $($sim.manifests) $text"
+        }
+    }
     $script:runs++
 }
 function New-Simulation {
@@ -443,6 +464,46 @@ try {
             Test-Run refused copy @() ($requests + $before + $read[1] + $lookup + @(Get-UploadRequests $index) +
                 $read[1] + "POST $base/$($ids[$index])/assign" + $after)
             if ($sim.lists[$ids[1]].Count -ne 1 -or $sim.lists[$ids[$index]].Count) { throw "$file refused assignment changed" }
+        }
+
+        if (!$runbook) {
+            # Advance only a running clock, keeping both real 15-minute checks in the scan.
+            foreach ($case in 'clockCopy','clockOff','clockTimeout','clockNoLine','clockResume','clockTimeoutResume','clockStopped','clockSource') {
+                $sim = New-Simulation
+                $sim.clock = [pscustomobject]@{ IsRunning=($case -ne 'clockStopped'); Elapsed=[TimeSpan]::Zero }
+                $sim.clock | Add-Member ScriptMethod Stop { $this.IsRunning=$false }
+                $sim.clock | Add-Member ScriptMethod Start { $this.IsRunning=$true }
+                $sim.clock | Add-Member ScriptMethod Advance { if ($this.IsRunning) { $this.Elapsed += [TimeSpan]::FromMinutes(16) } }
+                $sim.manifests = [Collections.Generic.List[string]]::new()
+                $sim.slowManifest = $case -in 'clockNoLine','clockResume','clockTimeoutResume'
+                $sim.limit = $sim.slowManifest -or $case -eq 'clockSource'
+                $sim.scanned = 'alpha,bravo'
+                $mode = if ($case -eq 'clockOff') { 'off' } else { 'copy' }
+                Add-Version 1 '1.0' (New-Assignment)
+                Add-Version 2 '2.0' (New-Assignment)
+                Add-Version 4 '4.0' @() bravo
+                $sim.catalog.bravo.version='5.0'
+                $expected = Get-ExpectedLine @($v2,$v1)
+                $requests = $pair
+                if ($case -like 'clockTimeout*') {
+                    $expected = 'alpha: 2 versions are marked as assigned in Intune, but their assignments could not be read. TimeoutException.'
+                    $requests = @($read[1])
+                }
+                if ($case -eq 'clockNoLine') {
+                    $sim.lists[$ids[1]] = @()
+                    $expected = $requests = @()
+                }
+                if ($sim.slowManifest) { Add-Version 6 '6.0' @() charlie }
+                if ($case -eq 'clockSource') {
+                    # Main already reads both lists to choose a source. That time must count.
+                    $sim.catalog.alpha.version='3.0'
+                    $sim.scanned='alpha'
+                    $requests += Get-UploadRequests 3
+                }
+                elseif ($mode -eq 'off') { $requests += Get-UploadRequests 5 }
+                else { $requests += @($read[4]) + @(Get-UploadRequests 5) + $read[4] }
+                Test-Run $case $mode $expected $requests
+            }
         }
     }
 }

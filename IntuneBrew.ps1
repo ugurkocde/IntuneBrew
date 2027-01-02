@@ -3082,7 +3082,14 @@ function Get-IntuneApp {
                 if ($assigned.Count -gt 1) {
                     Write-Warning "$formattedAppName has multiple assigned copies. Assignments will be left unchanged."
                     $copying = ($CopyAssignments -or $PreserveAssignments) -and !$UseExistingIntuneApp
-                    $warning = Get-AssignedVersionWarning $formattedAppName $assigned $latestAppEntry $assignmentLists $copying
+                    $timerWasRunning = $CatalogTimer.IsRunning
+                    if ($timerWasRunning) { $CatalogTimer.Stop() }
+                    try {
+                        $warning = Get-AssignedVersionWarning $formattedAppName $assigned $latestAppEntry $assignmentLists $copying
+                    }
+                    finally {
+                        if ($timerWasRunning) { $CatalogTimer.Start() }
+                    }
                     if ($warning) { Write-Warning $warning }
                 }
                 
