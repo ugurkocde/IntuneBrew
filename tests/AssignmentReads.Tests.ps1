@@ -22,13 +22,29 @@ function Invoke-MgGraphRequest {
         'new/assign' { 'post' }
         'old/assignments/i' { "$Method-i" }
         'old/assignments/e' { "$Method-e" }
-        'new/assignments' { if ($service.phase -eq 'fresh') { $service.phase = 'diagnostic'; 'diagnostic' } else { $service.phase } }
+        'new/assignments' { $service.phase }
         'old/assignments' { $service.phase }
         'new/page' { "$($service.phase)2" }
         'old/page' { "$($service.phase)2" }
         default { throw "Unexpected request $Method $route" }
     }
     $service.calls += $key
+    if ($kind -eq 'false404' -and $key -eq 'GET-e') {
+        if (++$service.hits -eq 1) { throw [TimeoutException]::new('timeout') }
+        $missing = [Exception]::new('HTTP 404')
+        $missing | Add-Member NoteProperty StatusCode 404
+        throw $missing
+    }
+    if ($kind -eq 'acknowledged' -and $key -eq 'DELETE-i') { $service.phase = 'remaining'; return }
+    if ($kind -eq 'guard') {
+        if ($key -eq 'GET-i' -and ++$service.hits -eq 1) { throw [TimeoutException]::new('timeout') }
+        if ($key -eq 'protectI' -and $service.hits -eq 1) {
+            $service.hits++
+            $denied = [Exception]::new('HTTP 403')
+            $denied | Add-Member NoteProperty StatusCode 403
+            throw $denied
+        }
+    }
     if ($kind -eq 'drift' -and $key -eq 'GET-i') {
         $service.new = @($service.new[0])
         throw [TimeoutException]::new('timeout')
@@ -39,16 +55,9 @@ function Invoke-MgGraphRequest {
         $service.old = ConvertFrom-Json -AsHashtable (ConvertTo-Json $service.old -Depth 8)
         $service.old[0].settings.notifications = 'hideAll'
     }
-    if ($hit -and $kind -eq 'listed404') {
-        $errorReply = [Exception]::new('HTTP 404')
-        $errorReply | Add-Member NoteProperty StatusCode 404
-        throw $errorReply
-    }
-    if ($hit -and $kind -eq 'listedDelete') { $service.phase = 'remaining'; return }
     if ($hit -and $kind -eq '404' -and $key -in 'GET-i','GET-e') {
         $service.old = @($service.old | Where-Object id -ne $route[-1].ToString())
     }
-    if ($key -eq 'diagnostic' -and $kind -eq 'report') { throw 'Diagnostic denied' }
     if ($hit -and $kind -eq 'invalid' -and $Method -eq 'GET') { return @{} }
     if ($Method -eq 'POST') {
         if (!$hit -or $carried) {
@@ -64,18 +73,6 @@ function Invoke-MgGraphRequest {
         if ($key -eq 'DELETE-e' -and $fault -like 'uncertain*') { throw [TimeoutException]::new('lost DELETE') }
     }
     if ($hit -and $kind -ne 'late') {
-        if ($kind -in 'named','report') {
-            $case = @{ status=400 }
-            $details = @{error=@{message="Invalid group $excluded."}} | ConvertTo-Json -Compress
-        }
-        if ($kind -in 'details','named','report') {
-            $exception = $case.exception ?? [Exception]::new($case.errorText ?? "HTTP 400`r`nBad request.")
-            if ($case.status) { $exception | Add-Member NoteProperty StatusCode $case.status }
-            elseif (!$case.errorText -and !$case.exception) { $exception | Add-Member NoteProperty StatusCode 400 }
-            $record = [Management.Automation.ErrorRecord]::new($exception, 'refused', 'InvalidArgument', $null)
-            $record.ErrorDetails = [Management.Automation.ErrorDetails]::new($details)
-            throw $record
-        }
         if ($kind -in 'timeout','edit') { throw [TimeoutException]::new('timeout') }
         if ($kind -eq 'connection') { throw [Net.Http.HttpRequestException]::new('connection') }
         if ($kind -eq 'invalid') { throw 'invalid reply' }
@@ -100,31 +97,20 @@ function Invoke-MgGraphRequest {
     return @{ value=@($rows | Select-Object -Skip 1) }
 }
 
-$includeText = "required: included group $group filter include $filter"
-$excludeText = "required: excluded group $excluded"
-$unnamed = "Intune named no group. Check submitted group IDs: $group, $excluded."
-$unclear = "It is unclear whether Intune saved the assignments. Check the new app's list below."
 $restore = 'Check whether the deleted exclusions need to be restored.'
-$manual = 'If the new list is complete and you remove old assignments manually, remove all included assignments (groups, all users, all devices) before excluded groups.'
-function Assert-MoveWarning($reason,$oldText,$newText,$removed,$verified) {
-    $expectedText = "Sample: $reason Old version 1.0 (ID old) assignments: $oldText. New version 2.0 (ID new) assignments: $newText."
-    $expectedText += " Confirmed removals from the old app: $removed. The next run will not retry this move. Check both apps in Intune and compare both lists first. Set missing assignments manually."
-    if ($verified) { $expectedText += " $manual" }
-    if (@($output).Count -ne 1 -or $output -cne $expectedText) { throw "$file $fault $kind x$times applied=$carried expected <$expectedText> got <$output>" }
-    if ($service.calls -contains 'DELETE-e' -and 'e' -notin $service.old.id -and
-        $output -match 'No exclusions were deleted|deleted no exclusions') { throw 'Denied an applied exclusion DELETE' }
-    foreach ($id in $service.deleted) {
-        if ($id -like 'e*' -and $output -match 'No exclusions were deleted|deleted no exclusions') { throw "Denied deletion of $id" }
-        if ($id -notin ($removed -split ', ')) { throw "Missing confirmed removal $id" }
-    }
+$stop = 'Cleanup stopped. Review both apps manually in Intune.'
+function Assert-MoveWarning($reason) {
+    if ($output -cne "Sample: $reason") { throw "$file $fault $kind x$times expected Sample: $reason got $output" }
 }
 
 $normal = 'fresh fresh2 post copied copied2 protectI protectI2 GET-i DELETE-i remaining remaining2 protectE protectE2 GET-e last last2 DELETE-e'.Split()
 function Test-Move($fault,$kind,$times,[bool]$carried=$false) {
     $service = New-MoveState
+    if ($kind -eq 'noIntent') { $service.old[0].Remove('intent') }
     $script:assignmentWarnings = @()
     $overview = $service.old
     $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+    if ($kind -eq 'noIntent' -and $output) { throw "Unexpected warning for missing intent: $output" }
     $write = $fault -match '^post$|^DELETE'
     $retry = !$write -and $kind -in '429','503','timeout','connection','late','edit'
     $pauses = if ($retry) { [Math]::Min(3,$times) } else { 0 }
@@ -148,10 +134,7 @@ function Test-Move($fault,$kind,$times,[bool]$carried=$false) {
             if ($index -lt 2 -or ($fault -eq 'post' -and !$carried)) { $new = 0 }
             if ($kind -eq '404' -and $fault -eq 'GET-i') { $old = 'e' }
             if ($kind -eq '404' -and $fault -eq 'GET-e') { $old = '' }
-            if ($kind -eq 'report') { $expected += 'diagnostic' }
-            elseif ($index -le 2) { $expected += 'diagnostic','diagnostic2' }
             if ($index -in 5,6,7,8) { $expected += 'remaining','remaining2' }
-            if ($index -eq 13) { $expected += 'protectE','protectE2' }
             if ($index -eq 16 -and $kind -notin '400','403','429') { $expected += 'uncertain','uncertain2' }
         }
     }
@@ -174,80 +157,51 @@ function Test-Move($fault,$kind,$times,[bool]$carried=$false) {
             'connection' { 'connection' }
             default { "HTTP $kind" }
         }
-        $oldText = if (!$recovered -and $index -in 0,1,9,10,14,15,17,18) { 'unknown' }
-                   elseif ($old -eq 'ie') { "$includeText, $excludeText" }
-                   elseif ($old) { $excludeText } else { 'none' }
-        $newText = if ($kind -eq 'late') { $excludeText }
-                   elseif ($index -in 3,4,5,6,11,12 -or $kind -eq 'report') { 'unknown' }
-                   elseif ($new) { "$excludeText, $includeText" } else { 'none' }
-        $removed = if ($index -lt 8 -or ($index -eq 8 -and !$carried)) { 'none' }
-                   elseif (($index -eq 16 -and $carried) -or $recovered) { 'i, e' } else { 'i' }
-        $one = '1 assignment remains on the old app (old). Exclusions kept: 1, deleted: 0.'
-        $two = '2 assignments remain on the old app (old). Exclusions kept: 1, deleted: 0.'
-        $zero = '0 assignments remain on the old app (old).'
         $unknown = "Could not verify remaining assignments. $errorText"
-        $stop = "Could not verify destination assignments. $errorText Cleanup stopped."
         $reason = switch ($fault) {
-            { $_ -in 'fresh','fresh2' } { "Could not read current assignments. $errorText Nothing copied or removed." }
-            'post' {
-                $why = if ($kind -in 'named','report') {
-                    "Intune refused the assignments. HTTP 400 Bad request. Invalid group $excluded. Intune named group IDs: $excluded."
-                } elseif ($kind -in '400','404','422') { "Intune refused the assignments. $errorText $unnamed" }
-                elseif ($kind -in '401','403','409') { "Intune refused the assignments. $errorText" }
-                else { "$unclear $errorText" }
-                if ($kind -eq 'report') { $why += ' Could not read new assignments. RuntimeException. Move stopped.' }
-                "Old assignments kept. $why"
-            }
-            { $_ -in 'copied','copied2' } { "Old assignments kept. Could not verify destination assignments. $errorText" }
-            { $_ -in 'protectI','protectI2' } { "$two $stop" }
-            { $_ -in 'protectE','protectE2' } { "$one $stop" }
-            { $_ -in 'GET-i','GET-e' } {
+            { $_ -in 'fresh','fresh2' } { "Could not read current assignments. $errorText Nothing copied or removed. The next run will not retry because the new version is current. Set assignments manually in Intune." }
+            { $_ -in 'post','copied','copied2' } { "Could not copy the full set of 2 assignments. $errorText Old assignments kept. The next run will not retry because the new version is current. Review both apps and set assignments manually in Intune." }
+            { $_ -like 'protect*' } { "Could not verify destination assignments. $errorText $stop" }
+            { $_ -like 'GET-*' } {
                 $id = $fault[-1]
-                if ($kind -eq 'listed404') {
-                    $count = if ($id -eq 'i') { $two } else { $one }
-                    "$count Intune returned 404 for assignment $id, but the old app still lists it."
-                } elseif ($kind -eq '404') {
-                    $count = if ($id -eq 'i') { $one } else { $zero }
-                    "$count Assignment $id was already removed from the old app. The last verified new list included the copy."
-                } elseif ($kind -eq 'edit') { "$two Assignment i changed after the copy and was not deleted." }
-                elseif ($id -eq 'i') { "$two Could not verify assignment i. $errorText" }
-                else { "$one Could not verify assignment e. $errorText" }
+                if ($kind -eq '404') { "Assignment $id was already removed from the old app. The new app still has the copy." }
+                elseif ($kind -eq 'edit') { 'Assignment i changed after the copy and was not deleted.' }
+                else { "Could not verify assignment $id. $errorText" }
             }
-            { $_ -in 'DELETE-i','DELETE-e' } {
+            { $_ -like 'DELETE-*' } {
                 $id = $fault[-1]
-                $count = if ($old -eq 'ie') { $two } elseif ($old) { $one } else { "$zero Exclusions deleted: 1." }
-                if ($kind -eq 'listedDelete') {
-                    "$count Intune still lists an inclusion on the old app. Exclusion cleanup stopped. Intune accepted DELETE for assignment i, but the old app still lists it. Check its current state."
-                } elseif ($kind -in '400','403','429') { "$count Could not remove assignment $id. $errorText" }
+                if ($kind -in '400','403','429') { "Could not remove assignment $id. $errorText" }
                 else {
                     $state = if ($carried) { 'confirmed absent' } else { 'still present' }
-                    "$count DELETE response uncertain for assignment $id. $errorText Assignment ${id}: $state."
+                    "DELETE response uncertain for assignment $id. $errorText Assignment ${id}: $state."
                 }
             }
-            { $_ -in 'remaining','remaining2' } { "$unknown This move deleted no exclusions. The current exclusion list is unknown." }
-            { $_ -in 'last','last2' } {
-                $cause = switch ($kind) {
-                    'timeout' { 'TimeoutException' }
-                    'connection' { 'HttpRequestException' }
-                    default { $errorText }
-                }
-                if ($retry) { $unknown += " An earlier read of the old list failed: $cause. Cleanup stopped." }
-                "Last confirmed counts before the failed read: $one $unknown"
-            }
-            { $_ -in 'uncertain','uncertain2' } {
-                if ($recovered) { "$zero Exclusions deleted: 1. DELETE response uncertain for assignment e. lost DELETE Assignment e: confirmed absent." }
+            { $_ -like 'remaining*' } { "$unknown Skipped the copied exclusion. No exclusions were deleted." }
+            { $_ -like 'last*' } { $unknown }
+            { $_ -like 'uncertain*' } {
+                if ($recovered) { 'DELETE response uncertain for assignment e. lost DELETE Assignment e: confirmed absent.' }
                 else { "DELETE response uncertain for assignment e. lost DELETE $unknown Assignment e: state unknown. Exclusion cleanup stopped. Check which exclusions need to be restored." }
             }
         }
-        if ($removed -eq 'i, e') { $reason += " $restore" }
-        Assert-MoveWarning $reason $oldText $newText $removed ($index -ge 7 -and $index -notin 11,12)
+        if ($index -in 9,10 -or ($index -gt 16 -and !$recovered)) { $reason = "Review the old app (old) in Intune. $reason" }
+        elseif ($fault -eq 'DELETE-e' -and $kind -eq '429' -and $carried) {
+            # A refusal after the service applied the deletion leaves the original counts stale.
+            $reason = "1 assignment remains on the old app (old). Review both apps in Intune. $reason Exclusions kept: 1, deleted: 0."
+        }
+        elseif ($index -ge 5) {
+            $count = if ($old -eq 'ie') { '2 assignments remain' } elseif ($old) { '1 assignment remains' } else { '0 assignments remain' }
+            $reason = "$count on the old app (old). Review both apps in Intune. $reason"
+            if ($old) { $reason += ' Exclusions kept: 1, deleted: 0.' }
+            elseif ($index -ge 16) { $reason += " Exclusions deleted: 1. $restore" }
+        }
+        Assert-MoveWarning $reason
     }
     if ($bad) { throw "$file $fault $kind x$times applied=$carried expected $expected old=$old new=$new. Got $($service.calls) old=$($service.old.id) new=$($service.new.Count) pauses=$($service.pauses). $output" }
 }
 
 # Three inclusions followed by one to three exclusions. Fail at a deletion
 # boundary, or while checking the next exclusion after a confirmed DELETE.
-function Test-RemovalWarnings($size,$after,$kind,$readError=$null,$cause='HTTP 503') {
+function Test-RemovalWarnings($size,$after,$kind) {
     $fault = "size=$size after=$after"
     $service = New-MoveState
     $service.old = @(
@@ -312,7 +266,6 @@ function Test-RemovalWarnings($size,$after,$kind,$readError=$null,$cause='HTTP 5
                     $service.old = @($service.old[0].Clone())
                     $service.old[0].intent = 'available'
                 }
-                if ($readError) { throw $readError }
                 $errorReply = [Exception]::new('HTTP 503')
                 $errorReply | Add-Member NoteProperty StatusCode 503
                 throw $errorReply
@@ -336,141 +289,54 @@ function Test-RemovalWarnings($size,$after,$kind,$readError=$null,$cause='HTTP 5
         if ($output -or $service.old.Count -or $script:assignmentWarnings) { throw "$fault unexpected final warning" }
         return
     }
-    $removed = if ($ids.Count) { $ids -join ', ' } else { 'none' }
     $deleted = [Math]::Max(0,$confirmed - 3)
     $left = $size - $deleted
     $count = if ($left -eq 1) { '1 assignment remains' } else { "$left assignments remain" }
-    $counts = "$count on the old app (old). Exclusions kept: $left, deleted: $deleted."
-    $targets = @($excludeText,'required: excluded group 55555555-5555-5555-5555-555555555555','required: excluded group 66666666-6666-6666-6666-666666666666') | Select-Object -First $size
-    $oldText = 'unknown'
-    $newText = "$($targets -join ', '), $includeText, available: all users, required: all devices"
-    $verified = $true
-    $unknown = if ($deleted) { "Exclusions deleted: $deleted. The state of the other exclusions is unknown." }
-               else { 'This move deleted no exclusions. The current exclusion list is unknown.' }
+    $status = "$count on the old app (old). Review both apps in Intune."
+    $counts = "Exclusions kept: $left, deleted: $deleted."
+    $unknown = if ($size -eq 1) { 'Skipped the copied exclusion. No exclusions were deleted.' }
+               else { "Skipped all $size copied exclusions. No exclusions were deleted." }
     $reason = switch ($kind) {
         'offline' {
-            $stop = 'Could not verify destination assignments. offline Cleanup stopped.'
-            if ($position -ne 3) { $newText = 'unknown'; $verified = $false }
-            if ($position -lt 3) { "$stop Could not verify remaining assignments. offline $unknown" }
-            elseif ($position -eq 3) { "Could not verify remaining assignments. offline $unknown" }
+            if ($position -gt 3) { "$status Could not verify destination assignments. offline $stop $counts" }
             else {
-                $oldText = ($targets | Select-Object -Skip $deleted) -join ', '
-                "$counts $stop"
+                $why = 'Review the old app (old) in Intune.'
+                if ($position -lt 3) { $why += " Could not verify destination assignments. offline $stop" }
+                "$why Could not verify remaining assignments. offline $unknown"
             }
         }
         'lost' {
-            $why = "DELETE response uncertain for assignment $after. lost DELETE"
-            if ($position -lt 3) {
-                $verified = $false
-                $newText = 'unknown'
-                $why += ' Could not verify destination assignments. offline Cleanup stopped.'
-            }
-            if ($position -eq 4) { $unknown = 'Exclusion cleanup stopped. Check which exclusions need to be restored.' }
+            $why = "Review the old app (old) in Intune. DELETE response uncertain for assignment $after. lost DELETE"
+            if ($position -lt 3) { $why += " Could not verify destination assignments. offline $stop" }
+            if ($position -gt 3) { $unknown = 'Exclusion cleanup stopped. Check which exclusions need to be restored.' }
             "$why Could not verify remaining assignments. offline Assignment ${after}: state unknown. $unknown"
         }
         'repeat-inclusion' {
-            $oldText = "$($targets[1]), $includeText"
-            "2 assignments remain on the old app (old). Exclusions kept: 1, deleted: 1. An earlier read of the old list failed: HTTP 503. Cleanup stopped. Intune still lists an inclusion on the old app. Exclusion cleanup stopped. 1 assignment(s) were not copied."
+            "2 assignments remain on the old app (old). Review both apps in Intune. Intune still lists an inclusion on the old app. Exclusion cleanup stopped. 1 assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current. $counts"
         }
         'repeat-gone' {
-            $oldText = 'none'
-            "0 assignments remain on the old app (old). Exclusions deleted: 1. An earlier read of the old list failed: HTTP 503. Cleanup stopped. Assignment e2 was already removed from the old app. The new app still has the copy."
+            '0 assignments remain on the old app (old). Review both apps in Intune. Assignment e2 was already removed from the old app. The new app still has the copy. Exclusions deleted: 1.'
         }
-        'repeat-changed' {
-            $oldText = $targets[1] -replace 'required:', 'available:'
-            "$counts An earlier read of the old list failed: HTTP 503. Cleanup stopped. Assignment e2 changed after the copy and was not deleted."
-        }
+        'repeat-changed' { "$status Assignment e2 changed after the copy and was not deleted. $counts" }
         'listed' {
-            $oldText = $targets -join ', '
-            "$counts Could not verify assignment e2. Unreadable item Intune accepted DELETE for assignment e, but the old app still lists it. Check its current state."
+            # Intune acknowledged e but kept both rows. Main counts the accepted deletion.
+            if ($service.old.Count -ne 2 -or $service.new.Count -ne 5) { throw 'Unexpected list after acknowledgement' }
+            "1 assignment remains on the old app (old). Review both apps in Intune. Could not verify assignment e2. Unreadable item Exclusions kept: 1, deleted: 1. $restore"
         }
-        'page' { "Last confirmed counts before the failed read: $counts Could not verify remaining assignments. Unreadable page" }
-        { $_ -in 'gone','changed' } {
-            $why = if ($kind -eq 'gone') { 'was already removed from the old app. The last verified new list included the copy.' }
-                   else { 'changed after the copy and was not deleted.' }
-            "Assignment e2 $why Could not verify remaining assignments. Exclusion check failed before retry. An earlier read of the old list failed: $cause. Cleanup stopped. $unknown"
+        'page' { "$status Could not verify remaining assignments. Unreadable page $counts" }
+        'gone' {
+            # As before, the counts are out of date if another admin removes e2 while the list read fails.
+            if ($service.old.Count -or $service.pauses.Count -ne 1 -or $service.new.Count -ne 5) { throw 'Unexpected concurrent removal' }
+            "$status Assignment e2 was already removed from the old app. The new app still has the copy. Could not verify remaining assignments. HTTP 503 $counts"
         }
+        'changed' { "$status Assignment e2 changed after the copy and was not deleted. Could not verify remaining assignments. HTTP 503 $counts" }
         default {
             $errorText = if ($kind -eq 'timeout') { 'timeout' } else { "HTTP $kind" }
-            "Could not verify assignment e2. $errorText Could not verify remaining assignments. $errorText $unknown"
+            "$status Could not verify assignment e2. $errorText $counts"
         }
     }
-    if ($deleted) { $reason += " $restore" }
-    Assert-MoveWarning $reason $oldText $newText $removed $verified
-}
-
-function Test-WarningText {
-    $failures = @()
-    $move = @{ OldVersion='1.0'; OldId='old'; NewVersion='2.0'; NewId='new' }
-    $include = "required: included group $group filter include $filter"
-    $exclude = "required: excluded group $excluded"
-    $advice = 'Confirmed removals from the old app: none. The next run will not retry this move. Check both apps in Intune and compare both lists first. Set missing assignments manually.'
-    $rows = (New-MoveState).old
-    $targets = @(
-        @{ name='mixed'; rows=@($rows[0],@{}); text="$include, unknown assignment" }
-        @{ name='missing group'; rows=@(@{intent='required';target=@{'@odata.type'='#microsoft.graph.groupAssignmentTarget'}},$rows[1]); text="unknown assignment, $exclude" }
-        @{ name='users'; rows=@(@{intent='available';target=@{'@odata.type'='#microsoft.graph.allLicensedUsersAssignmentTarget'}}); text='available: all users' }
-        @{ name='devices'; rows=@(@{intent='required';target=@{'@odata.type'='#microsoft.graph.allDevicesAssignmentTarget'
-            deviceAndAppManagementAssignmentFilterType='exclude';deviceAndAppManagementAssignmentFilterId=$filter}}); text="required: all devices filter exclude $filter" }
-        @{ name='other'; rows=@(@{intent='required';target=@{'@odata.type'='#microsoft.graph.otherTarget'}}); text='required: #microsoft.graph.otherTarget' }
-    )
-    foreach ($case in $targets) {
-        $message = Write-AssignmentMoveWarning $move Sample 'Read failed.' $case.rows 3>&1
-        if ($message.Message -cne "Sample: Read failed. Old version 1.0 (ID old) assignments: $($case.text). New version 2.0 (ID new) assignments: unknown. $advice") {
-            $failures += $case.name
-        }
-    }
-
-    $headers = "POST https://example.invalid/groups/$group`r`nrequest-id: 44444444-4444-4444-4444-444444444444`r`nx-group: $group`r`n`r`n"
-    $refusal = 'Intune refused the assignments. HTTP 400 Bad request.'
-    $unnamed = "Intune named no group. Check submitted group IDs: $group, $excluded."
-    $uncertain = "It is unclear whether Intune saved the assignments. Check the new app's list below. timeout"
-    $fault = 'post'
-    $times = 1
-    foreach ($case in @(
-        @{ name='body'; body="{`n `"error`": {`"message`":`"Invalid group\n$excluded.`",`"code`":`"private`"}`n}"; reason="$refusal Invalid group $excluded. Intune named group IDs: $excluded." }
-        @{ name='nested'; body=(@{error=@{message=(@{Message="Invalid group $excluded. - Operation ID: $filter";ActivityId=$filter;ServiceAddress='https://example.invalid'} | ConvertTo-Json -Compress)}} | ConvertTo-Json -Compress); reason="$refusal Invalid group $excluded. Intune named group IDs: $excluded." }
-        @{ name='no service error'; errorText='Graph refused the request.'; body='Invalid reply'; reason="$unclear Graph refused the request." }
-        @{ name='no status'; errorText='Rejected.'; body='{"error":{"message":"Invalid target."}}'; reason="$unclear Rejected. Invalid target." }
-        @{ name='no status server'; errorText='Failed.'; body='{"error":{"code":"InternalServerError","message":"Unavailable."}}'; reason="$unclear Failed. Unavailable." }
-        foreach ($saved in $true,$false) {
-            foreach ($errorType in [TimeoutException]::new('timeout'),[Net.Http.HttpRequestException]::new('connection')) {
-                @{ name="$errorType saved=$saved"; exception=$errorType; saved=$saved
-                   body="{`"error`":{`"message`":`"Group $excluded.`"}}"; reason="$unclear $($errorType.Message) Group $excluded. Intune named group IDs: $excluded." }
-            }
-        }
-        foreach ($first in 503,400) {
-            $second = if ($first -eq 503) { 400 } else { 503 }
-            @{ name="$first then $second"; exception=[AggregateException]::new('Attempts', [Exception[]]@([Exception]::new("HTTP $first"),[Exception]::new("HTTP $second")))
-               body='{"error":{"message":"Failed."}}'; reason="$unclear Attempts (HTTP $first) (HTTP $second) Failed." }
-        }
-        @{ name='request format'; body="{`"error`":{`"message`":`"The request ID format is wrong for group $excluded.`"}}"; reason="$refusal The request ID format is wrong for group $excluded. Intune named group IDs: $excluded." }
-        @{ name='service address'; body='{"error":{"message":"No service address is set for this app."}}'; reason="$refusal No service address is set for this app. $unnamed" }
-        @{ name='plain'; plain=$true; body="BadRequest: group $excluded was not found."; reason="$refusal Intune named group IDs: $excluded." }
-        @{ name='422'; status=422; errorText='HTTP 422'; body='{"error":{"message":"Invalid target. - Operation ID: hidden"}}'; reason="Intune refused the assignments. HTTP 422 Invalid target. $unnamed" }
-        @{ name='named 503'; status=503; errorText='HTTP 503'; body="{`"error`":{`"message`":`"Unavailable.`",`"target`":`"$excluded`"}}"; reason="$unclear HTTP 503 Unavailable. Intune named group IDs: $excluded." }
-        @{ name='malformed nested'; body='{"error":{"message":"{broken"}}'; reason="$refusal $unnamed" }
-        @{ name='metadata'; body='{"error":{"message":"Denied. request-id: hidden https://example.invalid"}}'; reason="$refusal Denied. request-id: hidden $unnamed" }
-        @{ name='not JSON'; body='Invalid reply'; reason="$refusal $unnamed" }
-        @{ name='headers only'; body='{"error":{"message":"Denied."}}'; reason="$refusal Denied. $unnamed" }
-        @{ name='other field'; body="{`"error`":{`"target`":`"$excluded`"}}"; reason="$refusal Intune named group IDs: $excluded." }
-        @{ name='lost and saved'; lost=$true; saved=$true; reason=$uncertain }
-        @{ name='lost and absent'; lost=$true; reason=$uncertain }
-    )) {
-        $service = New-MoveState
-        $overview = $service.old
-        $kind = if ($case.lost) { 'timeout' } else { 'details' }
-        $details = if ($case.plain) { $case.body } else { $headers + $case.body }
-        $carried = $case.saved
-        $script:assignmentWarnings = @()
-        $message = . $apply 3>&1 6>$null
-        $new = if ($carried) { "$exclude, $include" } else { 'none' }
-        $expected = "Sample: Old assignments kept. $($case.reason) Old version 1.0 (ID old) assignments: $include, $exclude. New version 2.0 (ID new) assignments: $new. $advice"
-        if ($message.Message -cne $expected -or $service.calls -join ' ' -ne 'fresh fresh2 post diagnostic diagnostic2') {
-            $failures += $case.name
-        }
-    }
-    if ($failures) { throw "$file incorrect warning text for $($failures -join ', ')" }
+    if ($deleted -and $kind -ne 'lost') { $reason += " $restore" }
+    Assert-MoveWarning $reason
 }
 
 foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
@@ -478,7 +344,7 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot "../$file"),[ref]$null,[ref]$null)
         foreach ($fn in $ast.FindAll({ param($n)
             $n -is [Management.Automation.Language.FunctionDefinitionAst] -and
-            $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Get-AssignmentFailure|Invoke-AssignmentRead|Write-AssignmentMoveWarning)$'
+            $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead)$'
         },$true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
         $block = $ast.Find({ param($n) $n -is [Management.Automation.Language.IfStatementAst] -and
             $n.Extent.Text.StartsWith('if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne') },$true)
@@ -489,7 +355,6 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $intuneAppId = 'new'
         $appDisplayName = 'Sample'
         $appType = 'macOSDmgApp'
-        Test-WarningText
         foreach ($size in 1..3) {
             foreach ($id in @('i','users','devices') + @('e','e2','e3')[0..($size-1)]) {
                 Test-RemovalWarnings $size $id offline
@@ -498,6 +363,7 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         }
         foreach ($failure in 'timeout','401','503','gone','changed','page') { Test-RemovalWarnings 2 e $failure }
         Test-Move
+        Test-Move -kind noIntent
         foreach ($request in $normal + 'uncertain','uncertain2') {
             foreach ($failure in '429','503','timeout','connection','403','404','400','invalid') {
                 foreach ($duration in 1,99) {
@@ -509,22 +375,61 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
             }
         }
         foreach ($delay in 1,3,99) { Test-Move copied2 late $delay }
-        Test-RemovalWarnings 2 e listed
         foreach ($change in 'repeat-inclusion','repeat-gone','repeat-changed') {
             Test-RemovalWarnings 2 e $change
-        }
-        foreach ($prefix in "Request ID: $filter",'https://example.invalid','{') {
-            Test-RemovalWarnings 2 e changed ([TimeoutException]::new($prefix)) TimeoutException
         }
         Test-Move post 409 1
         Test-Move post 401 1
         Test-Move post 500 1
-        Test-Move post named 1
-        Test-Move post report 1
         Test-Move GET-i edit 1
-        Test-Move GET-i listed404 1
-        Test-Move GET-e listed404 1
-        Test-Move DELETE-i listedDelete 1
+        Test-Move DELETE-e 429 1 $true
+        Test-RemovalWarnings 2 e listed
+        # A conflicting 404 on the repeat still gets the original warning, even though e remains.
+        $kind = 'false404'
+        $service = New-MoveState
+        $overview = $service.old
+        $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+        if ($service.old.Count -ne 1 -or $service.old[0].id -ne 'e' -or $service.new.Count -ne 2 -or $service.pauses.Count -ne 1 -or
+            ($service.calls -join ' ') -ne (($normal[0..13] + $normal[11..13]) -join ' ')) { throw 'Unexpected 404 sequence' }
+        Assert-MoveWarning '0 assignments remain on the old app (old). Review both apps in Intune. Assignment e was already removed from the old app. The new app still has the copy.'
+
+        # An acknowledged DELETE can still be visible on the next list.
+        $kind = 'acknowledged'
+        $service = New-MoveState
+        $overview = $service.old
+        $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+        if ($service.old.Count -ne 2 -or ($service.calls -join ' ') -ne ($normal[0..10] -join ' ')) { throw 'Removed a live exclusion' }
+        Assert-MoveWarning '2 assignments remain on the old app (old). Review both apps in Intune. Intune still lists an inclusion on the old app. Exclusion cleanup stopped. Exclusions kept: 1, deleted: 0.'
+
+        # The inventory version can belong to a different entry than the assignments.
+        & {
+            $service = New-MoveState
+            $published = @(
+                @{ id='old'; primaryBundleVersion='1.0'; assignments=$service.old }
+                @{ id='middle'; primaryBundleVersion='2.0'; assignments=@() }
+            )
+            $source = $published | Where-Object { $_.assignments.Count }
+            $app = @{ IntuneAppId=$source.id; IntuneVersion=$published[1].primaryBundleVersion; GitHubVersion='3.0' }
+            $overview = $source.assignments
+            $fault = 'GET-i'
+            $kind = '403'
+            $times = 1
+            $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+            if ($service.old.Count -ne 2 -or $service.new.Count -ne 2 -or $service.deleted) { throw 'Unexpected three-version move' }
+            Assert-MoveWarning '2 assignments remain on the old app (old). Review both apps in Intune. Could not verify assignment i. HTTP 403 Exclusions kept: 1, deleted: 0.'
+        }
+
+        # A failed destination check before retrying i must also stop the second inclusion.
+        $service = New-MoveState
+        $service.old[1].target.'@odata.type' = '#microsoft.graph.groupAssignmentTarget'
+        $kind = 'guard'
+        $overview = $service.old
+        $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+        if ($service.old.Count -ne 2 -or $service.new.Count -ne 2 -or $service.deleted -or
+            ($service.pauses -join ' ') -ne '2' -or ($service.calls -join ' ') -ne
+            'fresh fresh2 post copied copied2 protectI protectI2 GET-i protectI remaining remaining2') { throw 'Continued after failed destination check' }
+        Assert-MoveWarning "2 assignments remain on the old app (old). Review both apps in Intune. Could not verify destination assignments. HTTP 403 $stop"
+
         # Losing a target while the individual GET waits must block DELETE.
         $service = New-MoveState
         $kind = 'drift'
@@ -532,8 +437,7 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $script:assignmentWarnings = @()
         $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
         if ($service.old.Count -ne 2 -or $service.calls -like 'DELETE*' -or $service.pauses.Count -ne 4) { throw 'Used a stale destination' }
-        $reason = '2 assignments remain on the old app (old). Exclusions kept: 1, deleted: 0. Could not verify destination assignments. Destination app new returned 1 assignments, expected 2. Cleanup stopped.'
-        Assert-MoveWarning $reason "$includeText, $excludeText" $excludeText none $false
+        Assert-MoveWarning "2 assignments remain on the old app (old). Review both apps in Intune. Could not verify destination assignments. Destination app new returned 1 assignments, expected 2. $stop Exclusions kept: 1, deleted: 0."
 
         # The per-app budget also applies across many otherwise independent checks.
         # Use the budget initialized by the real move, before any retries.

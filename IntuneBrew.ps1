@@ -1187,19 +1187,6 @@ function Get-AssignmentSnapshot {
     return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
 }
 
-function Get-AssignmentFailure($attempt) {
-    $code = $attempt.Response.StatusCode
-    if (!$code) { $code = $attempt.StatusCode }
-    if (!$code) { $code = $attempt.ResponseStatusCode }
-    if ($code -is [string] -and $code -match '^[a-z][a-z0-9]*$') { $code = $code -as [Net.HttpStatusCode] }
-    $code = $code -as [int]
-    if (!$code -and $attempt.Message -match '\b(?:HTTP(?:/\d\.\d)?|status code(?: does not indicate success)?:)\s*(\d{3})\b') {
-        $code = [int]$Matches[1]
-    }
-    if ($code) { return "HTTP $code" }
-    return $attempt.GetType().Name
-}
-
 # Retry a complete read so a failed later page cannot leave earlier pages
 # in the result. Share the pause budget across all checks for this app.
 function Invoke-AssignmentRead {
@@ -1214,60 +1201,12 @@ function Invoke-AssignmentRead {
         }
         catch {
             if ($attempt -ge 3 -or !$Move.Pauses -or !(Test-UploadFailure $_)) { throw }
-            if ($BeforeRetry) {
-                # Preserve the cause if the safety check prevents repeating this read.
-                $Move.ReadFailure = Get-AssignmentFailure $_.Exception
-            }
+            $failure = $_
         }
         $Move.Pauses--
         Start-Sleep -Seconds 2
-        if ($BeforeRetry) { & $BeforeRetry }
+        if ($BeforeRetry) { & $BeforeRetry $failure }
     }
-}
-
-function Write-AssignmentMoveWarning {
-    param($Move, $AppName, $Reason, $Old, $Removed, [switch]$ReadNew)
-
-    function Format-Assignments($Rows) {
-        if ($null -eq $Rows) { return 'unknown' }
-        if (!$Rows.Count) { return 'none' }
-        $details = foreach ($row in $Rows) {
-            $target = $row.target
-            $type = $target.'@odata.type'
-            if (!$row.intent -or !$type -or ($type -in '#microsoft.graph.groupAssignmentTarget',
-                '#microsoft.graph.exclusionGroupAssignmentTarget' -and !$target.groupId)) {
-                'unknown assignment'
-                continue
-            }
-            $name = switch ($type) {
-                '#microsoft.graph.groupAssignmentTarget' { "included group $($target.groupId)" }
-                '#microsoft.graph.exclusionGroupAssignmentTarget' { "excluded group $($target.groupId)" }
-                '#microsoft.graph.allLicensedUsersAssignmentTarget' { 'all users' }
-                '#microsoft.graph.allDevicesAssignmentTarget' { 'all devices' }
-                default { $type }
-            }
-            $filter = $target.deviceAndAppManagementAssignmentFilterType
-            $filterId = $target.deviceAndAppManagementAssignmentFilterId
-            if ($filter -in 'include','exclude') { $name += " filter $filter $filterId" }
-            elseif (!$filter -and $filterId -and $filterId -ne [guid]::Empty.ToString()) { $name += " filter unknown $filterId" }
-            "$($row.intent): $name"
-        }
-        return $details -join ', '
-    }
-
-    if ($ReadNew -and $Move.NewId) {
-        try { $Move.New = @(Invoke-AssignmentRead $Move { Get-IntuneAppAssignment -AppId $Move.NewId }) }
-        catch { $Reason += " Could not read new assignments. $(Get-AssignmentFailure $_.Exception). Move stopped." }
-    }
-    $status = "Old version $($Move.OldVersion) (ID $($Move.OldId)) assignments: $(Format-Assignments $Old)."
-    $status += " New version $($Move.NewVersion) (ID $($Move.NewId)) assignments: $(Format-Assignments $Move.New)."
-    $deleted = if ($Removed.Count) { $Removed -join ', ' } else { 'none' }
-    $status += " Confirmed removals from the old app: $deleted."
-    $advice = 'The next run will not retry this move. Check both apps in Intune and compare both lists first. Set missing assignments manually.'
-    if ($Move.Verified) {
-        $advice += ' If the new list is complete and you remove old assignments manually, remove all included assignments (groups, all users, all devices) before excluded groups.'
-    }
-    Write-Warning ("${AppName}: $Reason $status $advice" -replace '\s*[\r\n]+\s*', ' ')
 }
 
 function Assert-DestinationAssignments {
@@ -1282,13 +1221,15 @@ function Assert-DestinationAssignments {
     }
     $Move.Verified = $false
     Invoke-AssignmentRead $Move {
-        $Move.New = $null
         $actual = @(Get-IntuneAppAssignment -AppId $NewAppId)
         $left = [System.Collections.Generic.Dictionary[string,int]]::new($counts, [StringComparer]::Ordinal)
         foreach ($item in $actual) {
-            if ([string]::IsNullOrWhiteSpace($item.id) -or !$item.intent -or !$item.target.'@odata.type' -or
+            if ([string]::IsNullOrWhiteSpace($item.id) -or !$item.target.'@odata.type' -or
                 ($item.target.'@odata.type' -like '*groupAssignmentTarget' -and !$item.target.groupId)) {
-                throw "Invalid assignment in destination app $NewAppId."
+                if ($actual.Count -ne $Expected.Count) {
+                    throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+                }
+                throw "Destination app $NewAppId did not return the expected assignment set."
             }
             $key = Get-AssignmentSnapshot $item
             if (!$left.ContainsKey($key) -or !$left[$key]) {
@@ -1296,7 +1237,6 @@ function Assert-DestinationAssignments {
             }
             else { $left[$key]-- }
         }
-        $Move.New = $actual
         if ($actual.Count -ne $Expected.Count) {
             $Move.Mismatch = "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
         }
@@ -1313,7 +1253,6 @@ function Set-IntuneAppAssignment {
         $Move = @{ Pauses = 15 }
     )
 
-    $stage = 'Prepare'
     try {
         if ([string]::IsNullOrWhiteSpace($NewAppId) -or !$Assignments.Count) {
             throw 'Missing destination app ID or assignments.'
@@ -1362,57 +1301,12 @@ function Set-IntuneAppAssignment {
         # scope together so no inclusion is published separately from its exclusions.
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
-        $stage = 'Assign'
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
-        $stage = 'Verify'
         Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments -Move $Move
         return $true
     }
     catch {
-        $reason = 'Old assignments kept.'
-        if ($stage -eq 'Assign') {
-            # Only 400, 401, 403, 404, 409, 422 on every attempt confirm refusal.
-            $failure = $_.Exception
-            $attempts = if ($failure -is [AggregateException]) { $failure.Flatten().InnerExceptions } else { $failure }
-            $unclear = !$attempts
-            $checkGroups = $true
-            foreach ($attempt in $attempts) {
-                $code = Get-AssignmentFailure $attempt
-                if ($code -notin 'HTTP 400','HTTP 401','HTTP 403','HTTP 404','HTTP 409','HTTP 422') { $unclear = $true }
-                if ($code -notin 'HTTP 400','HTTP 404','HTTP 422') { $checkGroups = $false }
-            }
-            $reply = [string]$_.ErrorDetails.Message
-            if ($reply -match '(?i)^\s*(POST\s|HTTP/|https?://|[\w-]+:)') {
-                $reply = ($reply -split '\r?\n\r?\n', 2)[-1]
-            }
-            $answer = "$($failure.Message) $reply"
-            $message = $null
-            if ($reply) {
-                try {
-                    $message = (ConvertFrom-Json -InputObject $reply -ErrorAction Stop).error.message
-                    if ($message -is [string] -and $message -match '^\s*\{') {
-                        $message = (ConvertFrom-Json -InputObject $message -ErrorAction Stop).Message
-                    }
-                    if ($message -is [string]) {
-                        $message = ($message -replace '(?s) - (?:Operation|Activity|Request) ID\b.*|https?://\S+').Trim()
-                    }
-                }
-                catch { $message = $null } # Never print an unparsed response.
-            }
-            if ($unclear) {
-                $reason += " It is unclear whether Intune saved the assignments. Check the new app's list below."
-            }
-            else { $reason += ' Intune refused the assignments.' }
-            $reason += " $($failure.Message)"
-            if ($message -is [string] -and $message) { $reason += " $message" }
-            $groups = @($Assignments.target.groupId | Where-Object { $_ } | Select-Object -Unique)
-            $named = @($groups | Where-Object { $answer -match [regex]::Escape($_) })
-            if ($named) { $reason += " Intune named group IDs: $($named -join ', ')." }
-            elseif ($groups -and $checkGroups -and !$unclear) { $reason += " Intune named no group. Check submitted group IDs: $($groups -join ', ')." }
-        }
-        elseif ($stage -eq 'Verify') { $reason += " Could not verify destination assignments. $($_.Exception.Message)" }
-        else { $reason += " $($_.Exception.Message)" }
-        Write-AssignmentMoveWarning $Move $AppName $reason $Assignments -ReadNew:($stage -ne 'Verify')
+        Write-Warning "${AppName}: Could not copy the full set of $($Assignments.Count) assignments. $($_.Exception.Message) Old assignments kept. The next run will not retry because the new version is current. Review both apps and set assignments manually in Intune."
         return $false
     }
 }
@@ -1439,9 +1333,9 @@ function Remove-IntuneAppAssignment {
 
     Write-Host "`n🗑️ Removing assignments from old app (ID: $OldAppId)..." -ForegroundColor Yellow
     $removedIds = [System.Collections.Generic.List[string]]::new()
+    $alreadyGone = [System.Collections.Generic.List[string]]::new()
     $uncertainDeletes = [System.Collections.Generic.List[string]]::new()
     $issues = [System.Collections.Generic.List[string]]::new()
-    $notFound = @{}
 
     # Stop on the first destination failure. Keep the source checks closest
     # to DELETE so a new inclusion can still block removal of an exclusion.
@@ -1451,7 +1345,7 @@ function Remove-IntuneAppAssignment {
             return $true
         }
         catch {
-            $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped.")
+            $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
             return $false
         }
     }
@@ -1478,17 +1372,18 @@ function Remove-IntuneAppAssignment {
                 if ($item.target.'@odata.type' -eq $exclusionType -and $current.target.'@odata.type' -ne $exclusionType) {
                     $noLongerExcluded.Add($item.id)
                 }
-                if ($item.target.'@odata.type' -eq $exclusionType) { $Move.ExclusionChanged = $true }
                 $issues.Add("Assignment $($item.id) changed after the copy and was not deleted.")
                 return $false
             }
         }
         catch {
-            if (!$Move.Verified) { $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped.") }
-            elseif ($_.Exception.Response.StatusCode -eq 404 -or $_.Exception.StatusCode -eq 404 -or $_.Exception.ResponseStatusCode -eq 404) {
-                if ($item.target.'@odata.type' -eq $exclusionType) { $Move.ExclusionChanged = $true }
-                $notFound[$item.id] = $issues.Count
-                $issues.Add("Assignment $($item.id) was already removed from the old app. The last verified new list included the copy.")
+            if (!$Move.Verified) {
+                $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
+                return $false
+            }
+            if ($_.Exception.Response.StatusCode -eq 404 -or $_.Exception.StatusCode -eq 404 -or $_.Exception.ResponseStatusCode -eq 404) {
+                $alreadyGone.Add($item.id)
+                $issues.Add("Assignment $($item.id) was already removed from the old app. The new app still has the copy.")
             }
             else {
                 $issues.Add("Could not verify assignment $($item.id). $($_.Exception.Message)")
@@ -1534,29 +1429,21 @@ function Remove-IntuneAppAssignment {
     # Check after inclusions even if no exclusions were copied. For each
     # exclusion, follow its individual check with a fresh list before DELETE.
     # A failed read must leave the last confirmed counts intact.
-    $stale = $false
     $remaining = $null
     $exclusion = $null
     $deletedExclusions = 0
     $uncopiedCount = 0
     do {
         try {
-            $Move.OldReadFailure = $null
             $live = @(Invoke-AssignmentRead $Move { Get-IntuneAppAssignment -AppId $OldAppId } -BeforeRetry {
                 if ($null -ne $exclusion) {
-                    $Move.OldReadFailure = "An earlier read of the old list failed: $($Move.ReadFailure). Cleanup stopped."
                     Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove -Move $Move
-                    if (!(Test-CopiedAssignment $exclusion)) { throw 'Exclusion check failed before retry.' }
+                    if (!(Test-CopiedAssignment $exclusion)) { throw $args[0] }
                 }
             })
         }
         catch {
-            $stale = $true
-            if (!$Move.Verified -and $null -ne $exclusion) {
-                $issues.Add("Could not verify destination assignments before retry. $($_.Exception.Message)")
-            }
-            else { $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)") }
-            if ($Move.OldReadFailure) { $issues.Add($Move.OldReadFailure) }
+            $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
             break
         }
 
@@ -1566,19 +1453,16 @@ function Remove-IntuneAppAssignment {
         if (!$inclusionsRemoved) { break }
         $liveInclusions = @($live | Where-Object { $_.target.'@odata.type' -ne $exclusionType })
         if ($liveInclusions.Count) {
-            if ($Move.OldReadFailure) { $issues.Add($Move.OldReadFailure) }
             $issues.Add('Intune still lists an inclusion on the old app. Exclusion cleanup stopped.')
             break
         }
         if ($null -ne $exclusion) {
             $listed = $live | Where-Object { $_.id -eq $exclusion.id }
             if (!$listed) {
-                if ($Move.OldReadFailure) { $issues.Add($Move.OldReadFailure) }
                 $issues.Add("Assignment $($exclusion.id) was already removed from the old app. The new app still has the copy.")
                 break
             }
             if (![string]::Equals((Get-AssignmentSnapshot $exclusion), (Get-AssignmentSnapshot $listed), [StringComparison]::Ordinal)) {
-                if ($Move.OldReadFailure) { $issues.Add($Move.OldReadFailure) }
                 $issues.Add("Assignment $($exclusion.id) changed after the copy and was not deleted.")
                 break
             }
@@ -1592,10 +1476,8 @@ function Remove-IntuneAppAssignment {
         if (!(Test-DestinationCopy)) { break }
         $exclusion = $exclusions[$deletedExclusions]
         if (!(Test-CopiedAssignment $exclusion)) {
-            try { $remaining = @(Invoke-AssignmentRead $Move { Get-IntuneAppAssignment -AppId $OldAppId }) }
-            catch {
-                $remaining = $null
-                $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
+            if ($alreadyGone.Contains($exclusion.id)) {
+                $remaining = @($remaining | Where-Object { $_.id -ne $exclusion.id })
             }
             break
         }
@@ -1612,69 +1494,47 @@ function Remove-IntuneAppAssignment {
             $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
         }
     }
-    $confirmedAbsent = @()
     foreach ($id in $uncertainDeletes) {
         if ($null -eq $remaining) { $issues.Add("Assignment ${id}: state unknown.") }
         elseif ($id -in $remaining.id) { $issues.Add("Assignment ${id}: still present.") }
         else {
             $issues.Add("Assignment ${id}: confirmed absent.")
-            $confirmedAbsent += $id
             if ($id -in $exclusions.id) { $deletedExclusions++ }
         }
     }
 
     if ($uncopiedCount) {
-        $issues.Add("$uncopiedCount assignment(s) were not copied.")
+        $issues.Add("$uncopiedCount assignment(s) were not copied. Set missing assignments manually in Intune. The next run will not retry because the new version is current.")
     }
     if ($removedIds.Count) {
         Write-Host "Intune accepted $($removedIds.Count) assignment deletion(s) on the old app." -ForegroundColor Green
     }
     if ($issues.Count) {
         $script:assignmentWarnings += $AppName
-        $status = ''
-        # Individual responses and a later list can disagree. Report both
-        # observations without counting a still-listed ID as a confirmed removal.
-        if ($stale -and $Move.ExclusionChanged) { $remaining = $null }
-        $confirmed = @($removedIds) + $confirmedAbsent
-        foreach ($row in $remaining) {
-            if (!$row.id) { continue }
-            if ($notFound.ContainsKey($row.id)) {
-                $issues[$notFound[$row.id]] = "Intune returned 404 for assignment $($row.id), but the old app still lists it."
-            }
-            if ($row.id -in $confirmed) {
-                $issues.Add("Intune accepted DELETE for assignment $($row.id), but the old app still lists it. Check its current state.")
-                $confirmed = @($confirmed -ne $row.id)
-                if ($row.id -in $exclusions.id) { $deletedExclusions-- }
-            }
-        }
+        $status = "Review the old app ($OldAppId) in Intune."
         if ($null -ne $remaining) {
             $count = $remaining.Count
             $status = if ($count -eq 1) { '1 assignment remains' } else { "$count assignments remain" }
-            $status += " on the old app ($OldAppId)."
-            if ($exclusions.Count -and $count) {
+            $status += " on the old app ($OldAppId). Review both apps in Intune."
+            if ($exclusions.Count -and ($count -or $deletedExclusions)) {
                 $kept = @($remaining | Where-Object {
                     $_.target.'@odata.type' -eq $exclusionType -and $_.id -notin $noLongerExcluded
                 }).Count
-                $status += " Exclusions kept: $kept, deleted: $deletedExclusions."
+                if ($count) { $issues.Add("Exclusions kept: $kept, deleted: $deletedExclusions.") }
+                else { $issues.Add("Exclusions deleted: $deletedExclusions.") }
+                if ($deletedExclusions) { $issues.Add('Check whether the deleted exclusions need to be restored.') }
             }
-            elseif ($deletedExclusions) { $status += " Exclusions deleted: $deletedExclusions." }
-            if ($stale) {
-                $status = "Last confirmed counts before the failed read: $status"
-                $remaining = $null
-            }
-        }
-        elseif ($deletedExclusions) {
-            $issues.Add("Exclusions deleted: $deletedExclusions. The state of the other exclusions is unknown.")
         }
         elseif ($uncertainDeletes.Count -and $inclusionsRemoved) {
             $issues.Add('Exclusion cleanup stopped. Check which exclusions need to be restored.')
         }
-        elseif ($exclusions.Count) {
-            $issues.Add('This move deleted no exclusions. The current exclusion list is unknown.')
+        elseif ($exclusions.Count -eq 1) {
+            $issues.Add('Skipped the copied exclusion. No exclusions were deleted.')
         }
-        if ($deletedExclusions) { $issues.Add('Check whether the deleted exclusions need to be restored.') }
-        $reason = "$status $($issues -join ' ')".Trim()
-        Write-AssignmentMoveWarning $Move $AppName $reason $remaining $confirmed
+        elseif ($exclusions.Count) {
+            $issues.Add("Skipped all $($exclusions.Count) copied exclusions. No exclusions were deleted.")
+        }
+        Write-Warning "${AppName}: $status $($issues -join ' ')"
     }
 }
 
@@ -4190,15 +4050,14 @@ foreach ($app in $appsToUpload) {
 
     if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
         # The overview can be stale by the time the upload finishes.
-        $move = @{ Pauses = 15; OldId = $app.IntuneAppId; NewId = $intuneAppId
-            OldVersion = $app.IntuneVersion; NewVersion = $app.GitHubVersion }
+        $move = @{ Pauses = 15 }
         $existingAssignments = $null
         try {
             $existingAssignments = @(Invoke-AssignmentRead $move { Get-IntuneAppAssignment -AppId $app.IntuneAppId })
         }
         catch {
             $script:assignmentWarnings += $appDisplayName
-            Write-AssignmentMoveWarning $move $appDisplayName "Could not read current assignments. $($_.Exception.Message) Nothing copied or removed." -ReadNew
+            Write-Warning "${appDisplayName}: Could not read current assignments. $($_.Exception.Message) Nothing copied or removed. The next run will not retry because the new version is current. Set assignments manually in Intune."
         }
         if ($null -ne $existingAssignments) {
             if ($null -eq $overview) {
@@ -4215,7 +4074,7 @@ foreach ($app in $appsToUpload) {
                 else {
                     "The old app had $($overview.Count) assignments at the start and has none now."
                 }
-                Write-AssignmentMoveWarning $move $appDisplayName "$reason Nothing was copied." $existingAssignments -ReadNew
+                Write-Warning "${appDisplayName}: $reason Nothing was copied. Set assignments manually in Intune. The next run will not retry because the new version is current."
             }
             elseif (!$existingAssignments.Count) {
                 Write-Host "${appDisplayName}: No assignments to copy." -ForegroundColor Cyan

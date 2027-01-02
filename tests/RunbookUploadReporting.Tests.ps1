@@ -3,7 +3,7 @@ $source = Get-Content (Join-Path $PSScriptRoot '../IntuneBrew_Runbook.ps1') -Raw
 $ast = [Management.Automation.Language.Parser]::ParseInput($source, [ref]$null, [ref]$null)
 $logger = $ast.Find({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Write-Log' }, $true)
 . ([scriptblock]::Create($logger.Extent.Text))
-$wait = $ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in 'Test-UploadFailure','Wait-IntuneUpload','Invoke-AssignmentRead','Write-AssignmentMoveWarning' }, $true)
+$wait = $ast.FindAll({ param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in 'Test-UploadFailure','Wait-IntuneUpload','Invoke-AssignmentRead' }, $true)
 foreach ($definition in $wait) { . ([scriptblock]::Create($definition.Extent.Text)) }
 $start = $source.IndexOf('# Main script for uploading only newer apps')
 $production = [scriptblock]::Create($source.Substring($start))
