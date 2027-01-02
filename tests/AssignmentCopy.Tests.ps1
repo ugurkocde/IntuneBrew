@@ -7,7 +7,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 (Join-Path $PSScriptRoot "../$file"), [ref]$null, [ref]$null)
             foreach ($fn in $ast.FindAll({ param($n)
                 $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and
-                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead)$'
+                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead|Write-AssignmentMoveDetails|Get-AssignmentFailure)$'
             }, $true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
 
             function Start-Sleep { param($Seconds) $state.pauses += @($Seconds) }
@@ -432,8 +432,8 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 $deleted = if ($partial) { 1 } else { 0 }
                 if ($state.items.Count -ne $expectedLeft -or $state.items[-1].id -notin 'a7', 'a8' -or
                     $calls -like 'DELETE */a8' -or ($case -ne 'delete failure' -and $calls -like 'DELETE */a7') -or
-                    ($partial -and $case -ne 'second inclusion' -and $state.read -ne 5) -or
-                    ($case -eq 'second inclusion' -and ($state.read -ne 4 -or $state.checked -notcontains 'a7')) -or
+                    ($partial -and $case -ne 'second inclusion' -and $state.read -ne 6) -or
+                    ($case -eq 'second inclusion' -and ($state.read -ne 5 -or $state.checked -notcontains 'a7')) -or
                     ($case -eq 'wrong ID' -and $output -notmatch 'Unexpected assignment ID') -or
                     ($case -eq 'page failure' -and $output -notmatch 'Unreadable page') -or
                     ($case -eq 'delete failure' -and $output -notmatch 'Second deletion failed') -or
@@ -469,7 +469,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                     default { 'changed' }
                 }
                 $expectedDeletes = if ($change -eq 'edit exclusion') { 1 } else { 0 }
-                if ($state.read -ne 3 -or $calls.Count -ne (1 + $expectedDeletes) -or $calls -like 'DELETE */a6' -or
+                if ($state.read -ne 4 -or $calls.Count -ne (1 + $expectedDeletes) -or $calls -like 'DELETE */a6' -or
                     $output -notmatch $reason -or $output -notmatch 'assignment warnings for Sample' -or
                     $output -match 'All operations completed successfully' -or
                     ($change -eq 'all gone' -and ($output -match 'Exclusions kept' -or $output -notmatch '0 assignments remain')) -or
@@ -501,7 +501,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
             foreach ($timing in 'after assign', 'after delete') {
                 foreach ($kind in 'inclusion', 'exclusion', 'without ID') {
                     $output = Invoke-Copy "$timing $kind" *>&1 | Out-String
-                    if ($state.read -ne 3 -or $state.items.Count -ne 1 -or $calls.Count -ne 3 -or
+                    if ($state.read -ne 4 -or $state.items.Count -ne 1 -or $calls.Count -ne 3 -or
                         $output -notmatch 'not copied' -or $output -notmatch 'assignment warnings for Sample') {
                         $missedWarnings += "$kind $timing"
                     }
@@ -554,7 +554,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
             }
             foreach ($scenarioName in 'during removal', 'third fails') {
                 $output = Invoke-Copy $scenarioName *>&1 | Out-String
-                if ($state.read -ne 3 -or $calls.Count -ne 2 -or $calls[1] -notlike 'DELETE */a0' -or
+                if ($state.read -ne 4 -or $calls.Count -ne 2 -or $calls[1] -notlike 'DELETE */a0' -or
                     $state.items.id -notcontains 'a6' -or $output -notmatch 'assignment warnings for Sample' -or
                     ($scenarioName -eq 'third fails' -and $output -notmatch 'Could not verify remaining assignments.*Unreadable page') -or
                     ($scenarioName -eq 'during removal' -and $state.items.id -notcontains 'a1')) { throw "$scenarioName left exclusions unprotected" }
@@ -571,7 +571,7 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 if ($calls.Count -ne 7 -or !($calls -like 'DELETE */a5') -or $calls -like 'DELETE */a[67]') {
                     throw "After failed deletion expected all six inclusions attempted and both exclusions retained, got $calls"
                 }
-                if ($state.read -ne 3 -or $cleanup -notmatch 'Could not remove assignment a0.*Delete failed' -or $cleanup -notmatch 'assignment warnings for Sample' -or $cleanup -notmatch 'Sample.*3 assignments remain') { throw 'Incorrect cleanup warning' }
+                if ($state.read -ne 4 -or $cleanup -notmatch 'Could not remove assignment a0.*Delete failed' -or $cleanup -notmatch 'assignment warnings for Sample' -or $cleanup -notmatch 'Sample.*3 assignments remain') { throw 'Incorrect cleanup warning' }
                 $failDelete = $false
                 $data[0].id = $null
                 $cleanup = Invoke-Copy *>&1 | Out-String

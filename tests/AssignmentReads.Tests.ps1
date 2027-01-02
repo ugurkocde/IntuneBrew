@@ -10,12 +10,22 @@ function New-MoveState {
                      deviceAndAppManagementAssignmentFilterType='include'; deviceAndAppManagementAssignmentFilterId=$filter } }
         @{ id='e'; intent='required'; target=@{ '@odata.type'='#microsoft.graph.exclusionGroupAssignmentTarget'; groupId=$excluded } }
     )
-    @{ old=$rows; new=@(); calls=@(); deleted=@(); pauses=@(); phase='fresh'; hits=0 }
+    @{ old=$rows; new=@(); calls=@(); deleted=@(); pauses=@(); phase='fresh'; hits=0; final=@() }
 }
 function Start-Sleep { param($Seconds) $service.pauses += $Seconds }
 function Invoke-MgGraphRequest {
     param($Method,$Uri,$Body)
     $route = $Uri -replace '^.*/mobileApps/',''
+    if ($reporting) {
+        $service.final += "$Method $route"
+        $side = $route.Split('/')[0]
+        if ($route -eq "$side/assignments") {
+            return @{value=@(if ($service[$side].Count) { $service[$side][0] })
+                '@odata.nextLink'="https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$side/page"}
+        }
+        if ($route -eq "$side/page") { return @{value=@(if ($service[$side].Count -gt 1) { $service[$side][1] })} }
+        throw "Unexpected diagnostic read $route"
+    }
     if ($route -eq "old/assignments" -and $service.phase -eq "protectI") { $service.phase = "remaining" }
     if ($route -eq "new/assignments" -and $service.phase -eq "last") { $service.phase = "protectE" }
     $key = switch ($route) {
@@ -99,8 +109,36 @@ function Invoke-MgGraphRequest {
 
 $restore = 'Check whether the deleted exclusions need to be restored.'
 $stop = 'Cleanup stopped. Review both apps manually in Intune.'
+$order = "If you decided to remove assignments from the old version, compare both lists first and check the README section 'Two versions of an app are assigned'. Remove included groups, all users and all devices before excluded groups, and only if the new list is complete."
+function Get-ExpectedList($rows) {
+    if (!$rows.Count) { return 'empty' }
+    $result = foreach ($row in $rows) {
+        $t = $row.target
+        $target = switch ($t.'@odata.type') {
+            '#microsoft.graph.groupAssignmentTarget' { "group ID $($t.groupId)" }
+            '#microsoft.graph.exclusionGroupAssignmentTarget' { "excluded group ID $($t.groupId)" }
+            '#microsoft.graph.allLicensedUsersAssignmentTarget' { 'all users' }
+            '#microsoft.graph.allDevicesAssignmentTarget' { 'all devices' }
+        }
+        if ($t.groupId -eq $group) { $target += " filter include $filter" }
+        "$($row.intent): $target"
+    }
+    $result -join ', '
+}
 function Assert-MoveWarning($reason) {
-    if ($output -cne "Sample: $reason") { throw "$file $fault $kind x$times expected Sample: $reason got $output" }
+    if ($service.final.Count -and ($service.final -join ' ') -ne 'GET old/assignments GET old/page GET new/assignments GET new/page') {
+        throw "Unexpected warning requests: $($service.final)"
+    }
+    $oldList = Get-ExpectedList $service.old
+    $newList = Get-ExpectedList $service.new
+    if ($service.offline) { $oldList = $newList = 'could not be read' }
+    elseif ($fault -like 'size=*' -and $kind -ne 'listed') { $oldList = 'could not be read' }
+    $details = "Sample: Lists as read now. Old version 1.0 (ID old): $oldList. New version $appBundleVersion (ID new): $newList."
+    if ($fault -eq 'post' -and $kind -in '400','401','403','404','409') {
+        $details += " Intune refused the assignments. The error text the script received contains none of the group IDs that were sent: $excluded, $group."
+    }
+    if ($oldList -ne 'empty') { $details += " $order" }
+    if ($output.Count -ne 2 -or $output[0] -cne "Sample: $reason" -or $output[1] -cne $details) { throw "$file $fault $kind x$times expected Sample: $reason got $output" }
 }
 
 $normal = 'fresh fresh2 post copied copied2 protectI protectI2 GET-i DELETE-i remaining remaining2 protectE protectE2 GET-e last last2 DELETE-e'.Split()
@@ -344,17 +382,121 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         $ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot "../$file"),[ref]$null,[ref]$null)
         foreach ($fn in $ast.FindAll({ param($n)
             $n -is [Management.Automation.Language.FunctionDefinitionAst] -and
-            $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead)$'
+            $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead|Write-AssignmentMoveDetails|Get-AssignmentFailure)$'
         },$true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
+        # Keep diagnostic pages separate from the fault schedule for the move.
+        $diagnosticBlock = ${function:Write-AssignmentMoveDetails}
+        function Write-AssignmentMoveDetails { $reporting = $true; & $diagnosticBlock @args }
+        $appBundleVersion = '2.0'
         $block = $ast.Find({ param($n) $n -is [Management.Automation.Language.IfStatementAst] -and
             $n.Extent.Text.StartsWith('if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne') },$true)
         $apply = [scriptblock]::Create($block.Extent.Text)
-        $app = @{ IntuneAppId='old'; IntuneVersion='1.0'; GitHubVersion='2.0' }
+        $app = @{ IntuneAppId='old'; AssignmentSourceVersion='1.0'; IntuneVersion='1.0'; GitHubVersion='2.0' }
         $copyAssignments = $true
         $sharedAssignmentSources = @{}
         $intuneAppId = 'new'
         $appDisplayName = 'Sample'
         $appType = 'macOSDmgApp'
+        # A reader can interrupt the second warning before the caller continues.
+        & {
+            $service = New-MoveState
+            $overview = $service.old
+            $fault = 'post'
+            $kind = '403'
+            $times = 1
+            $script:assignmentWarnings = @()
+            . $apply 3>&1 6>$null | ForEach-Object {
+                if ($_ -is [Management.Automation.WarningRecord] -and $_.Message -like 'Sample: Lists as read now.*') {
+                    $service.flagAtDetails = $script:assignmentWarnings -contains $appDisplayName
+                }
+            }
+            if ($service.hits -ne 1 -or !$service.ContainsKey('flagAtDetails')) { throw "$file missing refused copy details" }
+            if (!$service.flagAtDetails) { throw "$file assignment warning flag missing at second warning" }
+        }
+
+        # An empty refresh is a stop only after a nonempty or unavailable overview.
+        foreach ($unavailable in $false,$true) {
+            & {
+                $service = New-MoveState
+                $overview = if (!$unavailable) { $service.old }
+                $service.old = @()
+                $script:assignmentWarnings = @()
+                $output = @(. $apply 3>&1 6>$null | Where-Object { $_ -is [Management.Automation.WarningRecord] }).Message
+                $reason = if ($unavailable) { 'Could not verify the starting assignments because the overview was unavailable. The old app has none now.' }
+                          else { 'The old app had 2 assignments at the start and has none now.' }
+                Assert-MoveWarning "$reason Nothing was copied. Set assignments manually in Intune. The next run will not retry because the new version is current."
+                if ($script:assignmentWarnings.Count -ne 1 -or ($service.calls -join ' ') -ne 'fresh fresh2') { throw 'Empty refresh changed the move' }
+            }
+        }
+
+        # A failed page invalidates the entire list, even after a successful first page.
+        foreach ($failure in 'old','new','page','written','named','escaped','encoded','underscore','hex','two','unrelated','bad-code','BadRequest','message','details','missingVersion') {
+            & {
+                $service = New-MoveState
+                $overview = $service.old
+                $script:assignmentWarnings = @()
+                if ($failure -eq 'missingVersion') { $app = $app.Clone(); $app.AssignmentSourceVersion = '' }
+                $message = switch ($failure) {
+                    message { 'Response status code does not indicate success: 403' }
+                    named { "Rejected $group" }
+                    escaped { "Rejected \u0027$group\u0027" }
+                    encoded { "Rejected %27$group%27" }
+                    underscore { "Rejected group_$group" }
+                    hex { "Rejected aa${group}bb" }
+                    two { "Rejected $group and $excluded" }
+                    unrelated { "Rejected $filter" }
+                    default { 'Rejected' }
+                }
+                function Invoke-MgGraphRequest {
+                    param($Method,$Uri)
+                    $route = $Uri -replace '^.*/mobileApps/',''
+                    $service.calls += "$Method $route"
+                    if ($Method -eq 'POST') {
+                        if ($failure -eq 'message') { throw $message }
+                        if ($failure -in 'bad-code','BadRequest') {
+                            $exception = [Exception]::new($message)
+                            $exception | Add-Member NoteProperty StatusCode $failure
+                            throw $exception
+                        }
+                        $exception = [Net.Http.HttpRequestException]::new($message,$null,400)
+                        if ($failure -eq 'details') {
+                            $record = [Management.Automation.ErrorRecord]::new($exception,'Rejected','InvalidOperation',$null)
+                            $record.ErrorDetails = [Management.Automation.ErrorDetails]::new("Rejected $group")
+                            throw $record
+                        }
+                        throw $exception
+                    }
+                    if (!$reporting) { return @{value=$service.old} }
+                    if (!$service.warned) { $service.earlyRead = $true }
+                    if ($route -eq 'old/page' -or $route -eq "$failure/assignments") { return @{} }
+                    if ($route -eq 'old/assignments') {
+                        if ($failure -eq 'written') { Write-Error 'unavailable' }
+                        if ($failure -eq 'page') { return @{value=$service.old; '@odata.nextLink'='https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/old/page'} }
+                        return @{value=$service.old}
+                    }
+                    return @{value=@()}
+                }
+                $output = @(. $apply 3>&1 6>$null | Where-Object { $service.warned = $true; $_ -is [Management.Automation.WarningRecord] }).Message
+                $oldText = if ($failure -in 'old','page','written') { 'could not be read' } else { Get-ExpectedList $service.old }
+                $newText = if ($failure -eq 'new') { 'could not be read' } else { 'empty' }
+                $refusal = switch ($failure) {
+                    'bad-code' { '' }
+                    { $_ -in 'named','escaped','encoded','underscore','hex','details' } { "Intune refused the assignments. The error text the script received contains group ID $group." }
+                    two { "Intune refused the assignments. The error text the script received contains group ID $excluded and group ID $group." }
+                    default { "Intune refused the assignments. The error text the script received contains none of the group IDs that were sent: $excluded, $group." }
+                }
+                $expected = "Sample: Could not copy the full set of 2 assignments. $message Old assignments kept. The next run will not retry because the new version is current. Review both apps and set assignments manually in Intune."
+                $version = if ($failure -eq 'missingVersion') { 'unknown version' } else { '1.0' }
+                $details = "Sample: Lists as read now. Old version $version (ID old): $oldText. New version 2.0 (ID new): $newText."
+                if ($refusal) { $details += " $refusal" }
+                $details += " $order"
+                $requests = 'GET old/assignments POST new/assign GET old/assignments'
+                if ($failure -eq 'page') { $requests += ' GET old/page' }
+                if ($service.earlyRead -or $output.Count -ne 2 -or $output[0] -cne $expected -or $output[1] -cne $details -or $script:assignmentWarnings.Count -ne 1 -or $service.pauses.Count -or
+                    ($service.calls -join ' ') -ne "$requests GET new/assignments") { throw "$file $failure $($service.calls) $output" }
+            }
+        }
+
         foreach ($size in 1..3) {
             foreach ($id in @('i','users','devices') + @('e','e2','e3')[0..($size-1)]) {
                 Test-RemovalWarnings $size $id offline
@@ -378,6 +520,7 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
         foreach ($change in 'repeat-inclusion','repeat-gone','repeat-changed') {
             Test-RemovalWarnings 2 e $change
         }
+        Test-Move post 408 1
         Test-Move post 409 1
         Test-Move post 401 1
         Test-Move post 500 1
@@ -409,7 +552,8 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
                 @{ id='middle'; primaryBundleVersion='2.0'; assignments=@() }
             )
             $source = $published | Where-Object { $_.assignments.Count }
-            $app = @{ IntuneAppId=$source.id; IntuneVersion=$published[1].primaryBundleVersion; GitHubVersion='3.0' }
+            $appBundleVersion = '3.0'
+            $app = @{ AssignmentSourceVersion=$source.primaryBundleVersion; IntuneAppId=$source.id; IntuneVersion=$published[1].primaryBundleVersion; GitHubVersion='3.0' }
             $overview = $source.assignments
             $fault = 'GET-i'
             $kind = '403'

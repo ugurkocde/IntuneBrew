@@ -216,6 +216,9 @@ function Test-Run($case,$mode,$expected,$requests) {
     if ($case -in 'outage','refused' -and $text -cnotlike '*Completed with assignment warnings for alpha. Set missing assignments manually in Intune. The next run will not retry for versions that are already current.*') {
         throw "$file $case lost the move warning"
     }
+    if ($case -eq 'refused' -and !$text.Contains("Lists as read now. Old version 1.0 (ID $($ids[1])): required: group ID $group filter include $filter. New version $index.0 (ID $($ids[$index])): empty.")) {
+        throw "$file used the wrong assignment source: $text"
+    }
     if ($case -in 'same','staleOne','staleNone' -and !$runbook -and
         $text -cnotlike '*alpha has multiple assigned copies. Assignments will be left unchanged.*') { throw 'Missing original warning' }
     if ($case -eq 'later' -and $runbook -and
@@ -423,7 +426,7 @@ try {
         $sim.catalog.alpha.version='2.0'
         $publish = $before + $read[1] + $lookup + @(Get-UploadRequests 2)
         $retry = @('sleep 2/',$read[2])
-        Test-Run outage copy @() ($publish + $read[1] + 'sleep 2/' + $read[1] + "POST $base/$($ids[2])/assign" + $read[2] + $retry*3 + $after)
+        Test-Run outage copy @() ($publish + $read[1] + 'sleep 2/' + $read[1] + "POST $base/$($ids[2])/assign" + $read[2] + $retry*3 + $read[1] + $read[2] + $after)
         $simulatedCopy = $sim.lists[$ids[2]]
         $expected = Get-ExpectedLine @($v2,$v1)
         Test-Run rerun copy $expected $pair
@@ -485,7 +488,7 @@ try {
             $requests = @()
             if ($index -gt 2) { $requests += $read[1..($index-1)] }
             Test-Run refused copy @() ($requests + $before + $read[1] + $lookup + @(Get-UploadRequests $index) +
-                $read[1] + "POST $base/$($ids[$index])/assign" + $after)
+                $read[1] + "POST $base/$($ids[$index])/assign" + $read[1] + $read[$index] + $after)
             if ($sim.lists[$ids[1]].Count -ne 1 -or $sim.lists[$ids[$index]].Count) { throw "$file refused assignment changed" }
         }
 
