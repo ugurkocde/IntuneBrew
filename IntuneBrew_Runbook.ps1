@@ -663,7 +663,7 @@ function UploadFileToAzureStorage($sasUri, $filepath) {
 
                 Write-Log "Finalizing upload..."
                 Invoke-RestMethod -Method Put "$sasUri&comp=blocklist" -Body $blockList | Out-Null
-                Write-Log "Upload completed successfully"
+                Write-Log "Installer file transferred. Intune still has to process it."
                 
                 $uploadSuccess = $true
             }
@@ -2628,14 +2628,14 @@ foreach ($app in $appsToUpload) {
 
         Write-Log "🔐 Encrypting application file..."
         # Store original file size before encryption (needed later for content file entry)
-        $originalFileSize = (Get-Item -LiteralPath $appFilePath).Length
+        $originalFileSize = (Get-Item -LiteralPath $appFilePath -ErrorAction Stop).Length
         $originalFileName = [System.IO.Path]::GetFileName($appFilePath)
 
         $fileEncryptionInfo = EncryptFile $appFilePath
         Write-Log "File encryption complete"
 
         # Store encrypted file size
-        $encryptedFileSize = (Get-Item -LiteralPath "$appFilePath.bin").Length
+        $encryptedFileSize = (Get-Item -LiteralPath "$appFilePath.bin" -ErrorAction Stop).Length
 
         # Delete original file immediately after encryption to free disk space and memory (Issue #45)
         # The encrypted .bin file is all we need for upload

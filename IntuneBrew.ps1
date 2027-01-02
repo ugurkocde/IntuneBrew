@@ -1792,7 +1792,7 @@ if ($LocalFile) {
             $fileStatusUri = "$contentFileUri/$($contentFile.id)"
             $fileStatus = Wait-IntuneUpload $fileStatusUri Storage -LocalFile
             UploadFileToAzureStorage $fileStatus.azureStorageUri $encryptedFilePath
-            Write-Host "✅ Upload completed successfully" -ForegroundColor Green
+            Write-Host "✅ Installer file transferred. Intune still has to process it." -ForegroundColor Green
 
             Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
             $commitData = @{
@@ -4019,8 +4019,8 @@ foreach ($app in $appsToUpload) {
         $fileContent = @{
             "@odata.type" = "#microsoft.graph.mobileAppContentFile"
             name          = [System.IO.Path]::GetFileName($appFilePath)
-            size          = (Get-Item -LiteralPath $appFilePath).Length
-            sizeEncrypted = (Get-Item -LiteralPath "$appFilePath.bin").Length
+            size          = (Get-Item -LiteralPath $appFilePath -ErrorAction Stop).Length
+            sizeEncrypted = (Get-Item -LiteralPath "$appFilePath.bin" -ErrorAction Stop).Length
             isDependency  = $false
         }
 
@@ -4032,7 +4032,7 @@ foreach ($app in $appsToUpload) {
         $fileStatus = Wait-IntuneUpload $fileStatusUri Storage
 
         UploadFileToAzureStorage $fileStatus.azureStorageUri "$appFilePath.bin"
-        Write-Host "✅ Upload completed successfully" -ForegroundColor Green
+        Write-Host "✅ Installer file transferred. Intune still has to process it." -ForegroundColor Green
 
         Write-Host "`n🔄 Committing file..." -ForegroundColor Yellow
         $commitData = @{
