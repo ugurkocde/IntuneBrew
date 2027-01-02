@@ -1,21 +1,21 @@
 {
   "name": "Paseo",
   "description": "Self-hosted daemon for AI coding agents",
-  "version": "0.23.2",
-  "url": "https://github.com/getpaseo/paseo/releases/download/v0.23.2/Paseo-0.23.2-arm64.dmg",
-  "vendor_url": "https://github.com/getpaseo/paseo/releases/download/v0.23.2/Paseo-0.23.2-arm64.dmg",
+  "version": "0.23.3",
+  "url": "https://github.com/getpaseo/paseo/releases/download/v0.23.3/Paseo-0.23.3-arm64.dmg",
+  "vendor_url": "https://github.com/getpaseo/paseo/releases/download/v0.23.3/Paseo-0.23.3-arm64.dmg",
   "bundleId": "sh.paseo.desktop",
   "homepage": "https://paseo.sh/",
   "homebrew_cask": "paseo",
-  "fileName": "Paseo-0.23.2-arm64.dmg",
-  "sha": "fbb94a37d2b3f026fcd717e1a3957e62e66e7d4afa0905726d0df150a852c74a",
+  "fileName": "Paseo-0.23.3-arm64.dmg",
+  "sha": "5406bf48545cf84c7b8906b2104df86707e4805426d2c0ec852d816beee9f882",
   "category": "Developer Tools",
   "publisher": "Paseo",
   "previous_version": "0.23.2",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "fbb94a37d2b3f026fcd717e1a3957e62e66e7d4afa0905726d0df150a852c74a",
-    "url": "https://github.com/getpaseo/paseo/releases/download/v0.23.2/Paseo-0.23.2-arm64.dmg",
+    "artifactSha256": "5406bf48545cf84c7b8906b2104df86707e4805426d2c0ec852d816beee9f882",
+    "url": "https://github.com/getpaseo/paseo/releases/download/v0.23.3/Paseo-0.23.3-arm64.dmg",
     "appName": "Paseo.app",
     "bundleId": "sh.paseo.desktop"
   }

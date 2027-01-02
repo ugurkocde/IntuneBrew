@@ -1,26 +1,26 @@
 {
   "name": "Versions",
   "description": "Subversion client",
-  "version": "3.0.5",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/versions_3.0.5.pkg",
-  "vendor_url": "https://updates.versionsapp.com/v3/prod/Versions-3.0.5-3012.zip",
+  "version": "3.0.6",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/500b4b36cb705693cb70c8c637802ae3c862ae56aa6a5b35654071718dc2dae1/versions_3.0.6.pkg",
+  "vendor_url": "https://updates.versionsapp.com/v3/prod/Versions-3.0.6-3016.zip",
   "bundleId": "com.versionsapp.v3",
   "homepage": "https://versionsapp.com/",
-  "fileName": "versions_3.0.5.pkg",
+  "fileName": "versions_3.0.6.pkg",
   "type": "app",
-  "sha": "7590d4b828f420ebd0306e1561c0e892c122072e554465a499a802690f2b2645",
+  "sha": "500b4b36cb705693cb70c8c637802ae3c862ae56aa6a5b35654071718dc2dae1",
   "category": "Developer Tools",
   "publisher": "Versions",
   "previous_version": "3.0.5",
   "homebrew_cask": "versions",
-  "vendor_sha256": "f9dd52326c4d3923081a3b4647c82fc1703789900350074b61ac8eb620c0769c",
+  "vendor_sha256": "033710a154f5b3031ff492ba3e0d382b6628e002fef7d588a120413e5a390574",
   "bundleIdEvidence": {
     "appName": "Versions.app",
     "installPath": "/Applications/Versions.app",
     "bundleId": "com.versionsapp.v3",
-    "appVersion": "3.0.5",
+    "appVersion": "3.0.6",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/versions_3.0.5.pkg",
-    "artifactSha256": "7590d4b828f420ebd0306e1561c0e892c122072e554465a499a802690f2b2645"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/500b4b36cb705693cb70c8c637802ae3c862ae56aa6a5b35654071718dc2dae1/versions_3.0.6.pkg",
+    "artifactSha256": "500b4b36cb705693cb70c8c637802ae3c862ae56aa6a5b35654071718dc2dae1"
   }
 }

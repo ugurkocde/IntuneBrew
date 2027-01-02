@@ -11,5 +11,12 @@
   "sha": "b1cb5972fbb5160f4ef1ce5cd67f16ed4c51dfd8abc1c6c4f8a5d73349775c99",
   "category": "Productivity",
   "publisher": "TradingView",
-  "previous_version": "4.0.0"
+  "previous_version": "4.0.0",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "b1cb5972fbb5160f4ef1ce5cd67f16ed4c51dfd8abc1c6c4f8a5d73349775c99",
+    "url": "https://tvd-packages.tradingview.com/stable/4.0.0/darwin/TradingView.dmg",
+    "appName": "TradingView.app",
+    "bundleId": "com.tradingview.tradingviewapp.desktop"
+  }
 }

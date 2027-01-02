@@ -11,7 +11,7 @@
   "changelog": "https://www.titanium-software.fr/en/onyx/changelog.html",
   "category": "Utilities",
   "publisher": "Titanium Software",
-  "previous_version": "5.1.4",
+  "previous_version": "5.1.5",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
     "artifactSha256": "327d3b948785e851cc4f9d2d8351e34b43a39e86c86bec597e916dc71e48a927",

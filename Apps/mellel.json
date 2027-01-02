@@ -1,21 +1,21 @@
 {
   "name": "Mellel",
   "description": "Advanced word processor built for long and complex documents",
-  "version": "6.8.1",
-  "url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68101.dmg",
-  "vendor_url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68101.dmg",
+  "version": "6.8.2",
+  "url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68204.dmg",
+  "vendor_url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68204.dmg",
   "bundleId": "com.redlex.mellel.mac",
   "homepage": "https://www.mellel.com/",
   "homebrew_cask": "mellel",
-  "fileName": "mellel_68101.dmg",
-  "sha": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
+  "fileName": "mellel_68204.dmg",
+  "sha": "eb28c122efba9260f29bcb1ae270f3ff62f50072ddea2d87a2a3b9125171b2da",
   "category": "Productivity",
   "publisher": "Mellel Ltd.",
   "previous_version": "6.8.1",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
-    "url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68101.dmg",
+    "artifactSha256": "eb28c122efba9260f29bcb1ae270f3ff62f50072ddea2d87a2a3b9125171b2da",
+    "url": "https://d1riogbqt3a9uw.cloudfront.net/mellel_68204.dmg",
     "appName": "Mellel 6.app",
     "bundleId": "com.redlex.mellel.mac"
   }

@@ -1,24 +1,24 @@
 {
   "name": "Qoder",
   "description": "Agentic coding platform",
-  "version": "0.6.13",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677/qoder_0.6.13.pkg",
-  "vendor_url": "https://download.qoder.com/qoder-app/releases/0.6.13/Qoder-mac-arm64.zip",
+  "version": "0.6.14",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ea3fb9486b37dfcf850d8ae908c58bb2ff48c2f41afdd22a46f16937d66607d1/qoder_0.6.14.pkg",
+  "vendor_url": "https://download.qoder.com/qoder-app/releases/0.6.14/Qoder-mac-arm64.zip",
   "bundleId": "com.qoder.app",
   "homepage": "https://qoder.com/",
   "homebrew_cask": "qoder",
-  "fileName": "qoder_0.6.13.pkg",
+  "fileName": "qoder_0.6.14.pkg",
   "type": "app",
-  "sha": "c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677",
+  "sha": "ea3fb9486b37dfcf850d8ae908c58bb2ff48c2f41afdd22a46f16937d66607d1",
   "previous_version": "0.6.13",
-  "vendor_sha256": "504c66d5f7d6e7667d0d54b7d03cfab030e4420a802ae400c8cb1049a02ba0f0",
+  "vendor_sha256": "8b56153d861cca6d01192795c331a7f68fceac2f71fc0d55d9fe9051c920cc8f",
   "bundleIdEvidence": {
     "appName": "Qoder.app",
     "installPath": "/Applications/Qoder.app",
     "bundleId": "com.qoder.app",
-    "appVersion": "0.6.13",
+    "appVersion": "0.6.14",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677/qoder_0.6.13.pkg",
-    "artifactSha256": "c1fe56abfd2c2c69fd42d39b032f98040f2893e1638d14b567ed265482e34677"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/ea3fb9486b37dfcf850d8ae908c58bb2ff48c2f41afdd22a46f16937d66607d1/qoder_0.6.14.pkg",
+    "artifactSha256": "ea3fb9486b37dfcf850d8ae908c58bb2ff48c2f41afdd22a46f16937d66607d1"
   }
 }

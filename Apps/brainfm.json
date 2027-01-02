@@ -11,5 +11,12 @@
   "sha": "e12e7e684bb950ebc24a20b42033b3ff8285ef9b35bc05c80866e5dcda5da49e",
   "category": "Productivity",
   "publisher": "Brain.fm, LLC",
-  "previous_version": "0.0.346"
+  "previous_version": "0.0.346",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "e12e7e684bb950ebc24a20b42033b3ff8285ef9b35bc05c80866e5dcda5da49e",
+    "url": "https://download.brain.fm/darwin/arm64/Brain.fm-0.0.346-arm64.dmg",
+    "appName": "Brain.fm.app",
+    "bundleId": "com.electron.brain.fm"
+  }
 }

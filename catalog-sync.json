@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastPublishedAt": "2027-01-01T06:13:18.911711Z",
-  "lastFullSyncAt": "2027-01-01T06:13:18.911711Z",
+  "lastPublishedAt": "2027-01-02T00:57:55.226832Z",
+  "lastFullSyncAt": "2027-01-02T00:57:55.226832Z",
   "lastSuccessfulSyncAt": "2026-10-21T01:19:24.034789Z",
   "status": "degraded",
   "failedApps": [
@@ -67,7 +67,7 @@
     }
   ],
   "appCount": 1018,
-  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/53095851188",
+  "runUrl": "https://github.com/ugurkocde/IntuneBrew/actions/runs/53222131546",
   "withdrawnApps": [
     {
       "app": "4k_slideshow_maker",
@@ -661,163 +661,163 @@
     "verified": {
       "010-editor": {
         "sha": "2e245da9818d523b74055cf954cbd291e7c54fcd3a504d476f85cbf80f163a7a",
-        "date": "2026-12-19T00:40:00.465868Z"
+        "date": "2027-01-02T00:28:14.961785Z"
       },
       "4k-youtube-to-mp3": {
         "sha": "a517a659dd42227115bf95d5f675444b013de291e22162c1e7108c9cd47e1ca7",
-        "date": "2026-12-29T00:32:45.232144Z"
+        "date": "2027-01-02T00:28:14.961816Z"
       },
       "8x8-work": {
         "sha": "d4e4f48b8e2435fae53791efd6470a60513fbf904238bd18c1cee93c45eb2b1a",
-        "date": "2026-12-19T00:40:11.475191Z"
+        "date": "2027-01-02T00:28:16.252848Z"
       },
       "activitywatch": {
         "sha": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28",
-        "date": "2026-12-28T00:34:48.030097Z"
+        "date": "2027-01-02T00:28:17.384036Z"
       },
       "actual": {
-        "sha": "50cf44e1c2dfbf2b09e19c4f8ea5a863424932ade77f5a67969822b0f4838acd",
-        "date": "2026-12-19T00:40:37.404123Z"
+        "sha": "dec43697387a2941c9d28fa01fc76132afcbbf83bc208611297bc877966940c4",
+        "date": "2027-01-02T00:26:47.695865Z"
       },
       "adium": {
         "sha": "31fa3fd32b86dd3381b60e0d5aafbc2a9452036f0fb4963bffbc2a6c64a9458b",
-        "date": "2026-12-19T00:41:02.042657Z"
+        "date": "2027-01-02T00:28:17.593661Z"
       },
       "advanced-renamer": {
         "sha": "9206d176272cb72d48a5201a279dde98e6dfbd301d4746c0c5ec3f363cfb91a5",
-        "date": "2026-12-19T00:42:56.584890Z"
+        "date": "2027-01-02T00:28:17.783294Z"
       },
       "airbuddy": {
         "sha": "5f92c86311af475189844c03e4d5a4f7bbcf93cb3b15dafbc7eaa94919f7fabb",
-        "date": "2026-12-19T00:42:57.150585Z"
+        "date": "2027-01-02T00:28:19.633716Z"
       },
       "aircall": {
         "sha": "d61c50d9f3466fe3751abe4945bc45d68cc9f6b71865b8ffa2a9bfd616fdb35b",
-        "date": "2026-12-19T00:42:59.650056Z"
+        "date": "2027-01-02T00:28:22.635792Z"
       },
       "airdroid": {
         "sha": "f0d8199dedc6daa3a93ca672d5e1c8d33554b07bc7371ba4538802926ea1acba",
-        "date": "2026-12-19T00:43:01.371363Z"
+        "date": "2027-01-02T00:28:49.684690Z"
       },
       "airparrot": {
         "sha": "0422517b786f7666f145762fa2cb16a51f104594eb4b2fae13578b265cde5523",
-        "date": "2026-12-19T00:43:02.329160Z"
+        "date": "2027-01-02T00:28:50.948343Z"
       },
       "airserver": {
         "sha": "e8a6ecd95e5ce8fa1ec92e6107c737e7c3c3ef5eaff6f32cadf1ffa7515faeb0",
-        "date": "2026-12-19T00:43:02.598738Z"
+        "date": "2027-01-02T00:28:52.277989Z"
       },
       "airtable": {
         "sha": "5539e9c0dd095ee535a5f5df955854e3ef781ce5c5335aef51108a1fbcfd6271",
-        "date": "2026-12-19T00:43:05.522685Z"
+        "date": "2027-01-02T00:28:57.597279Z"
       },
       "airtame": {
         "sha": "02dd90b93ea11de5c413d0ce5d4e96766f64695141f3edff714f42bff2bed8a1",
-        "date": "2026-12-19T00:43:06.309585Z"
+        "date": "2027-01-02T00:29:00.009031Z"
       },
       "akiflow": {
         "sha": "dffb2f25260cbdc56f90b9352c123dde11a7e412867427240d6476130db1d3b4",
-        "date": "2026-12-24T00:32:23.256096Z"
+        "date": "2027-01-02T00:29:04.390258Z"
       },
       "aldente": {
         "sha": "47ef3b30415a049173ca564ec4d34bcedf22806934e613d1f9bf0723c88d7cdb",
-        "date": "2026-12-19T00:43:08.647587Z"
+        "date": "2027-01-02T00:29:04.558300Z"
       },
       "amazon-chime": {
         "sha": "6db57a44e3db098f46f4ecfb5aa04e0a6e5e8f5fabd609a6fa15d3d89081f234",
-        "date": "2026-12-19T00:43:11.646381Z"
+        "date": "2027-01-02T00:29:08.001497Z"
       },
       "anki": {
         "sha": "961b20790f26f1f82bd33fb8250071dd9ed4b718bbf110a45c7163a2996cdda0",
-        "date": "2026-12-19T00:43:29.187821Z"
+        "date": "2027-01-02T00:29:09.897168Z"
       },
       "another-redis-desktop-manager": {
         "sha": "8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50",
-        "date": "2026-12-19T00:43:30.859576Z"
+        "date": "2027-01-02T00:29:10.642111Z"
       },
       "antigravity": {
         "sha": "4f7a344fe4c299d7faa0ce40a95874750e1f63b36078d4d958b68453877b2acb",
-        "date": "2026-12-24T12:16:43.909325Z"
+        "date": "2027-01-02T00:29:15.730291Z"
       },
       "antinote": {
         "sha": "c81e53c397f7ce3ce03a0059140df59899d4401c0afcac593de7be713e01af50",
-        "date": "2026-12-19T00:43:33.101811Z"
+        "date": "2027-01-02T00:29:15.891506Z"
       },
       "anydo": {
         "sha": "3906b4b436d23105988c22a1ba7936f7ede08be9747256a2e622338c1c846c4a",
-        "date": "2026-12-19T00:43:36.006709Z"
+        "date": "2027-01-02T00:29:20.644828Z"
       },
       "anytype": {
         "sha": "11f3fd841eff37b850262eb03407ee6c4f07abb88588e2547cb1852dafd668b0",
-        "date": "2026-12-19T00:43:38.112533Z"
+        "date": "2027-01-02T00:29:22.060504Z"
       },
       "apidog": {
         "sha": "54d6ce7b8d33af57d5988d410a83992b5bda47d4f104b5454e7fb4553be0b170",
-        "date": "2026-12-23T00:41:29.235500Z"
+        "date": "2027-01-02T00:29:26.169084Z"
       },
       "apifox": {
         "sha": "f11791688b8984f63b0b34383b592900e85bed9854ba0a2d7179a8526b0ba8eb",
-        "date": "2026-12-23T00:42:08.160056Z"
+        "date": "2027-01-02T00:30:05.076767Z"
       },
       "app-cleaner": {
         "sha": "947880856b59c09485bcad4451d7ee5b431b0e5bc0a92712921971a5788492ca",
-        "date": "2026-12-19T00:46:17.667633Z"
+        "date": "2027-01-02T00:30:05.533489Z"
       },
       "apparency": {
         "sha": "6c497a59b6258c50e57dd96312f392cfeb06518258c1e6f72d8c21dae54c5a6b",
-        "date": "2026-12-19T00:46:20.769692Z"
+        "date": "2027-01-02T00:30:06.186708Z"
       },
       "applite": {
         "sha": "94955981298a61ae2d3094c04e2089eefa70d2ceb0099ef2ce0c9ab0af4e6306",
-        "date": "2026-12-19T00:46:26.875162Z"
+        "date": "2027-01-02T00:30:06.671156Z"
       },
       "aptible": {
         "sha": "fcfe50f3d3f4f8b7645536828b0584b58127d886a019349a45d5e3725b7be49c",
-        "date": "2026-12-21T00:38:40.538006Z"
+        "date": "2027-01-02T00:30:06.951517Z"
       },
       "arduino-ide": {
         "sha": "bd70d36e125943855c27308c97702d69a7017041741a6f123734300424390bf7",
-        "date": "2026-12-19T00:46:29.473446Z"
+        "date": "2027-01-02T00:30:08.570702Z"
       },
       "arq": {
         "sha": "991498b893f51e2f0af8da8307b66553fd013d5b49ff2223f1de27bba65e4ffc",
-        "date": "2026-12-19T00:46:30.713963Z"
+        "date": "2027-01-02T00:30:08.810356Z"
       },
       "audacity": {
         "sha": "fd462da6204cbf9758b44c7ce1c29d5fe5cab4f31ba308d33c125f1b170401c3",
-        "date": "2026-12-19T00:46:31.607714Z"
+        "date": "2027-01-02T00:30:09.578745Z"
       },
       "audirvana": {
         "sha": "c1adb7d7efdd67f72ffc0a8819cc5b579ffe32363d0e502e1e7264f79c5792e7",
-        "date": "2026-12-20T00:45:16.422593Z"
+        "date": "2027-01-02T00:30:09.806094Z"
       },
       "background-music": {
         "sha": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
-        "date": "2026-12-20T00:45:19.830788Z"
+        "date": "2027-01-02T00:30:10.122011Z"
       },
       "badgeify": {
         "sha": "f79750921488ba09ab689670c1730f8ef757ebe6f3ad60fe50e581698f1b470f",
-        "date": "2026-12-20T00:45:20.925246Z"
+        "date": "2027-01-02T00:30:12.380547Z"
       },
       "balsamiq-wireframes": {
         "sha": "3817553ac4801b3a245b55f1996870371cd3599a8c99f0054dd796bc09ceeca7",
-        "date": "2026-12-20T00:45:22.136134Z"
+        "date": "2027-01-02T00:30:13.782547Z"
       },
       "bambu-studio": {
         "sha": "9e7b79a3f78fa1513fc9521db5f8d38b8d96140660b318cdfe978df53e02f1c8",
-        "date": "2026-12-28T11:38:28.482213Z"
+        "date": "2027-01-02T00:30:15.579961Z"
       },
       "bankid": {
         "sha": "090eec0517551aec1a22e2617d03a4f8462eeb13cf7bd68ca583c1ef863dcd07",
-        "date": "2026-12-20T00:45:22.636243Z"
+        "date": "2027-01-02T00:30:16.760790Z"
       },
       "basictex": {
         "sha": "19164fbfef08c30fd433f59203c8804abbbd685d3a344ef7f0ba8c1fd4157cb3",
-        "date": "2026-12-20T00:45:25.615077Z"
+        "date": "2027-01-02T00:30:18.685631Z"
       },
       "bbedit": {
         "sha": "add892d8191da3ab134512a3e199c90d82f07f465ec9e982cd2f51f225a2a8a8",
-        "date": "2026-12-20T00:45:26.609175Z"
+        "date": "2027-01-02T00:30:19.157055Z"
       },
       "beaver-notes": {
         "sha": "ab755c927d5a54efb547bdb80ecb247c42b900a6d6d2f70117f0268e007d0f68",
@@ -928,8 +928,8 @@
         "date": "2026-12-20T00:47:40.605539Z"
       },
       "calibre": {
-        "sha": "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e",
-        "date": "2026-12-20T00:47:59.588888Z"
+        "sha": "093d662bdd2994c54da9f2ab85af65110e3832ea08de025ec179d74d49ef7693",
+        "date": "2027-01-02T00:27:28.256351Z"
       },
       "calibrite-profiler": {
         "sha": "dce19872ab6e441aa87544fe184110f60a01a2f653edacc423d24e4707278098",
@@ -1564,8 +1564,8 @@
         "date": "2026-12-24T00:48:22.975327Z"
       },
       "joplin": {
-        "sha": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee",
-        "date": "2026-12-24T00:48:25.256247Z"
+        "sha": "b9ee712d6fbbe8d0aef7f0152c6edf750b440b5173fb72c398d69a10bf91486a",
+        "date": "2027-01-02T00:21:41.519109Z"
       },
       "kap": {
         "sha": "0f4b69d5fd4ec59da7b6e153722314c93dc263db2b81c0d0191e256360473ce3",
@@ -1712,8 +1712,8 @@
         "date": "2026-12-25T00:50:38.564389Z"
       },
       "macusb": {
-        "sha": "2e48bc5d316d859aa74429f471501726e7dccb4ffcb4e3ab1e36d6fa7defe254",
-        "date": "2026-12-25T00:50:39.323663Z"
+        "sha": "9b35b5fdee9e869dfcb21764483f029e4e4acd099da2256750ff196e68a3e80a",
+        "date": "2027-01-02T00:21:53.178340Z"
       },
       "magicquit": {
         "sha": "2deebd8efc69f06ae51cbc17eecfa15310a8a6a46a800645b285d2be360fd922",
@@ -1728,8 +1728,8 @@
         "date": "2026-12-27T00:35:06.308549Z"
       },
       "markdown-preview": {
-        "sha": "56d78401e2d257be20d8d635e45752a583c02fa08e68397c5436a984d290aba6",
-        "date": "2026-12-31T00:22:49.666571Z"
+        "sha": "52dd3d2d4758e81d3e682231d893932ef12f45d8699f2c5a1f564f0df1768710",
+        "date": "2027-01-02T00:21:53.988955Z"
       },
       "markedit": {
         "sha": "71719c97dcc4e8642721e74c84004918f76d4b1b318bb97638006cca47c81ada",
@@ -1748,8 +1748,8 @@
         "date": "2026-12-25T00:51:48.196069Z"
       },
       "mellel": {
-        "sha": "a5e09f2f8ec2157a721584f59bbd74a388181d20070f6d1d8cd0963ca21a53da",
-        "date": "2026-12-25T00:51:51.240826Z"
+        "sha": "eb28c122efba9260f29bcb1ae270f3ff62f50072ddea2d87a2a3b9125171b2da",
+        "date": "2027-01-02T00:22:02.673279Z"
       },
       "mem": {
         "sha": "8b6298f6dac699be5c160679d3759149a262cf1e41ea305084648dd591de41ae",
@@ -2020,8 +2020,8 @@
         "date": "2026-12-27T00:36:53.254169Z"
       },
       "only-switch": {
-        "sha": "85e85a888c1b30b97e5de0e9e7e7af4554b786adc1368df213ffd0d7d89da09e",
-        "date": "2026-12-29T00:28:09.661747Z"
+        "sha": "27a3696062ed85565992e69e7a14d91165ae303919040b2a97392e504719e14d",
+        "date": "2027-01-02T00:22:58.228768Z"
       },
       "openaudible": {
         "sha": "86a448900d664e36376bf2dd64cc36b13d5cbd3c49240d00cbab8fcfd705e5a5",
@@ -2100,8 +2100,8 @@
         "date": "2026-12-28T00:36:51.590936Z"
       },
       "paseo": {
-        "sha": "fbb94a37d2b3f026fcd717e1a3957e62e66e7d4afa0905726d0df150a852c74a",
-        "date": "2026-12-31T00:23:34.792537Z"
+        "sha": "5406bf48545cf84c7b8906b2104df86707e4805426d2c0ec852d816beee9f882",
+        "date": "2027-01-02T00:23:01.546411Z"
       },
       "pastebot": {
         "sha": "4dd3cc839503199f7cdbf77264ec997e467791d22a5ddf751172e5cb8f29343c",
@@ -2864,8 +2864,8 @@
         "date": "2027-01-01T00:33:59.161833Z"
       }
     },
-    "lastSwept": "zulip",
-    "verifiedCount": 2,
+    "lastSwept": "bbedit",
+    "verifiedCount": 49,
     "deferredCount": 0
   }
 }

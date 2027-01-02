@@ -1,26 +1,26 @@
 {
   "name": "coconutBattery",
   "description": "Tool to show live information about the batteries in various devices",
-  "version": "4.5.0",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb/coconutbattery_4.5.0.pkg",
-  "vendor_url": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
+  "version": "4.5.1",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/de01eff9f97fc3315feb3edc8cdd526b1ebe446f66fdbabc8ff1bce2bd4944ac/coconutbattery_4.5.1.pkg",
+  "vendor_url": "https://www.coconut-flavour.com/downloads/coconutBattery_451_531.zip",
   "bundleId": "com.coconut-flavour.coconutBattery",
   "homepage": "https://www.coconut-flavour.com/coconutbattery/",
-  "fileName": "coconutbattery_4.5.0.pkg",
+  "fileName": "coconutbattery_4.5.1.pkg",
   "type": "app",
   "previous_version": "4.5.0",
-  "sha": "b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb",
+  "sha": "de01eff9f97fc3315feb3edc8cdd526b1ebe446f66fdbabc8ff1bce2bd4944ac",
   "category": "Utilities",
   "publisher": "coconut-flavour",
   "homebrew_cask": "coconutbattery",
-  "vendor_sha256": "557c39958f225076380d84df2a164985733ae0f6733be78ab3f9ae3cdfd7f831",
+  "vendor_sha256": "33d55907acad7cc72ea00e5b11d577cafeddf8085b5c0746bbf9db1d2a2b5f1e",
   "bundleIdEvidence": {
     "appName": "coconutBattery.app",
     "installPath": "/Applications/coconutBattery.app",
     "bundleId": "com.coconut-flavour.coconutBattery",
-    "appVersion": "4.5.0",
+    "appVersion": "4.5.1",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb/coconutbattery_4.5.0.pkg",
-    "artifactSha256": "b0dc661ebdd7061af11e42ef7f1c436dd7e4c19bfeb1789e7ebb67f4d41fc0bb"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/de01eff9f97fc3315feb3edc8cdd526b1ebe446f66fdbabc8ff1bce2bd4944ac/coconutbattery_4.5.1.pkg",
+    "artifactSha256": "de01eff9f97fc3315feb3edc8cdd526b1ebe446f66fdbabc8ff1bce2bd4944ac"
   }
 }

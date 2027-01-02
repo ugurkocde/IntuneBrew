@@ -1,7 +1,7 @@
 {
   "name": "VueScan",
   "description": "App that provides drivers for older model scanners that are no longer supported",
-  "version": "9.8.60",
+  "version": "9.8.61",
   "url": "https://www.hamrick.com/files/vuea6498.dmg",
   "vendor_url": "https://www.hamrick.com/files/vuea6498.dmg",
   "bundleId": "com.hamrick.vuescan",
@@ -11,5 +11,12 @@
   "category": "Utilities",
   "publisher": "Hamrick Software",
   "previous_version": "9.8.60",
-  "sha": "c174120f0145dba7173cee96745593f53262e569b5e78c0fab2df65c0e07edca"
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "d29abf2bb4742b892975bb7d190f7e416ebde2fa6fe5995516d3efbec8852da8",
+    "url": "https://www.hamrick.com/files/vuea6498.dmg",
+    "appName": "VueScan.app",
+    "bundleId": "com.hamrick.vuescan"
+  },
+  "sha": "d29abf2bb4742b892975bb7d190f7e416ebde2fa6fe5995516d3efbec8852da8"
 }

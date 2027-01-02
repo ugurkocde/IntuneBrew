@@ -1,26 +1,26 @@
 {
   "name": "WorkFlowy",
   "description": "Notetaking tool",
-  "version": "4.3.2612241227",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab/workflowy_4.3.2612241227.pkg",
-  "vendor_url": "https://github.com/workflowy/desktop/releases/download/v4.3.2612241227/WorkFlowy.zip",
+  "version": "4.3.2612291407",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b9d92f4fc1e33e8fab3bbf0276e68687845bb4fdd321c4e486dc8a852fb8d388/workflowy_4.3.2612291407.pkg",
+  "vendor_url": "https://github.com/workflowy/desktop/releases/download/v4.3.2612291407/WorkFlowy.zip",
   "bundleId": "com.workflowy.desktop",
   "homepage": "https://workflowy.com/downloads/mac/",
-  "fileName": "workflowy_4.3.2612241227.pkg",
+  "fileName": "workflowy_4.3.2612291407.pkg",
   "type": "app",
-  "sha": "4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab",
+  "sha": "b9d92f4fc1e33e8fab3bbf0276e68687845bb4fdd321c4e486dc8a852fb8d388",
   "category": "Productivity",
   "publisher": "WorkFlowy, Inc.",
   "previous_version": "4.3.2612241227",
   "homebrew_cask": "workflowy",
-  "vendor_sha256": "f3c4165def7eed2cd0f0cec7b0015a9331524f511eab0cda174d7c75d1cc0753",
+  "vendor_sha256": "d87ae864f96405a9054021206fb2db4b0cea73d6f0c611ff22f442723bc1e0f7",
   "bundleIdEvidence": {
     "appName": "WorkFlowy.app",
     "installPath": "/Applications/WorkFlowy.app",
     "bundleId": "com.workflowy.desktop",
-    "appVersion": "4.3.2612241227",
+    "appVersion": "4.3.2612291407",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab/workflowy_4.3.2612241227.pkg",
-    "artifactSha256": "4d54dedae958a8ac698371f3f026b21b46007832101fbb287c2f6da52a2239ab"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/b9d92f4fc1e33e8fab3bbf0276e68687845bb4fdd321c4e486dc8a852fb8d388/workflowy_4.3.2612291407.pkg",
+    "artifactSha256": "b9d92f4fc1e33e8fab3bbf0276e68687845bb4fdd321c4e486dc8a852fb8d388"
   }
 }

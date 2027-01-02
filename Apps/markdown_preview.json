@@ -1,21 +1,21 @@
 {
   "name": "Markdown Preview",
   "description": "Markdown previewer with bundled Quick Look extension",
-  "version": "0.0.80",
-  "url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.80/Markdown-Preview.dmg",
-  "vendor_url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.80/Markdown-Preview.dmg",
+  "version": "0.0.81",
+  "url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.81/Markdown-Preview.dmg",
+  "vendor_url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.81/Markdown-Preview.dmg",
   "bundleId": "sh.pluk.md-preview",
   "homepage": "https://markdownpreview.app/",
   "homebrew_cask": "markdown-preview",
   "fileName": "Markdown-Preview.dmg",
-  "sha": "56d78401e2d257be20d8d635e45752a583c02fa08e68397c5436a984d290aba6",
+  "sha": "52dd3d2d4758e81d3e682231d893932ef12f45d8699f2c5a1f564f0df1768710",
   "category": "Developer Tools",
   "publisher": "Sindre Sorhus",
   "previous_version": "0.0.80",
   "bundleIdEvidence": {
     "inspector": "dmg-identity/1",
-    "artifactSha256": "56d78401e2d257be20d8d635e45752a583c02fa08e68397c5436a984d290aba6",
-    "url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.80/Markdown-Preview.dmg",
+    "artifactSha256": "52dd3d2d4758e81d3e682231d893932ef12f45d8699f2c5a1f564f0df1768710",
+    "url": "https://github.com/pluk-inc/markdown-preview/releases/download/v0.0.81/Markdown-Preview.dmg",
     "appName": "Markdown Preview.app",
     "bundleId": "sh.pluk.md-preview"
   }

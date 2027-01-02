@@ -11,5 +11,12 @@
   "sha": "defcef3294f252205126d68114362404bcfa882cf9ffa81b5cc23578af8c1487",
   "category": "Productivity",
   "publisher": "Zotero",
-  "previous_version": "11.0.1"
+  "previous_version": "11.0.1",
+  "bundleIdEvidence": {
+    "inspector": "dmg-identity/1",
+    "artifactSha256": "defcef3294f252205126d68114362404bcfa882cf9ffa81b5cc23578af8c1487",
+    "url": "https://download.zotero.org/client/release/11.0.1/Zotero-11.0.1.dmg",
+    "appName": "Zotero.app",
+    "bundleId": "org.zotero.zotero"
+  }
 }

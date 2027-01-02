@@ -1,26 +1,110 @@
 {
-  "lastChecked": "2027-01-01T06:13:18.911711Z",
+  "lastChecked": "2027-01-02T00:57:55.226832Z",
   "updates": [
     {
-      "appName": "alttab",
-      "previousVersion": "11.12.0",
-      "newVersion": "11.13.0",
+      "appName": "actual",
+      "previousVersion": "26.12.0",
+      "newVersion": "27.1.0",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/alttab.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/actual.png"
     },
     {
-      "appName": "onyx",
-      "previousVersion": "5.1.4",
-      "newVersion": "5.1.5",
-      "changelog": "https://www.titanium-software.fr/en/onyx/changelog.html",
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onyx.png"
+      "appName": "calibre",
+      "previousVersion": "9.21.0",
+      "newVersion": "9.22.0",
+      "changelog": "https://calibre-ebook.com/whats-new",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/calibre.png"
     },
     {
-      "appName": "vysor",
-      "previousVersion": "6.0.23",
-      "newVersion": "6.0.24",
+      "appName": "coconutbattery",
+      "previousVersion": "4.5.0",
+      "newVersion": "4.5.1",
       "changelog": null,
-      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/vysor.png"
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/coconutbattery.png"
+    },
+    {
+      "appName": "joplin",
+      "previousVersion": "3.7.27",
+      "newVersion": "3.7.28",
+      "changelog": "https://github.com/laurent22/joplin/releases",
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/joplin.png"
+    },
+    {
+      "appName": "macpilot",
+      "previousVersion": "18.2.6",
+      "newVersion": "18.2.9",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/macpilot.png"
+    },
+    {
+      "appName": "macusb",
+      "previousVersion": "2.6",
+      "newVersion": "2.7",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/macusb.png"
+    },
+    {
+      "appName": "markdown preview",
+      "previousVersion": "0.0.80",
+      "newVersion": "0.0.81",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/markdown_preview.png"
+    },
+    {
+      "appName": "mellel",
+      "previousVersion": "6.8.1",
+      "newVersion": "6.8.2",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/mellel.png"
+    },
+    {
+      "appName": "onlyswitch",
+      "previousVersion": "3.10.3",
+      "newVersion": "3.11.0",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/onlyswitch.png"
+    },
+    {
+      "appName": "paseo",
+      "previousVersion": "0.23.2",
+      "newVersion": "0.23.3",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/paseo.png"
+    },
+    {
+      "appName": "qoder",
+      "previousVersion": "0.6.13",
+      "newVersion": "0.6.14",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/qoder.png"
+    },
+    {
+      "appName": "reactotron",
+      "previousVersion": "3.11.1",
+      "newVersion": "4.2.5",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/reactotron.png"
+    },
+    {
+      "appName": "versions",
+      "previousVersion": "3.0.5",
+      "newVersion": "3.0.6",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/versions.png"
+    },
+    {
+      "appName": "vuescan",
+      "previousVersion": "9.8.60",
+      "newVersion": "9.8.61",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/vuescan.png"
+    },
+    {
+      "appName": "workflowy",
+      "previousVersion": "4.3.2612241227",
+      "newVersion": "4.3.2612291407",
+      "changelog": null,
+      "logoUrl": "https://raw.githubusercontent.com/ugurkocde/IntuneBrew/main/Logos/workflowy.png"
     }
   ]
 }

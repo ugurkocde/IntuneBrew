@@ -1,26 +1,26 @@
 {
   "name": "Reactotron",
   "description": "Desktop app for inspecting React JS and React Native projects",
-  "version": "3.11.1",
-  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465/reactotron_3.11.1.pkg",
-  "vendor_url": "https://github.com/infinitered/reactotron/releases/download/reactotron-app%403.11.1/Reactotron-3.11.1-arm64-mac.zip",
+  "version": "4.2.5",
+  "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d4ecfed49d8163ff46482612b8d90b5b8d6166c042ce424f6371129174112698/reactotron_4.2.5.pkg",
+  "vendor_url": "https://github.com/infinitered/reactotron/releases/download/reactotron-app%404.2.5/Reactotron-4.2.5-arm64-mac.zip",
   "bundleId": "com.reactotron.app",
   "homepage": "https://github.com/infinitered/reactotron",
-  "fileName": "reactotron_3.11.1.pkg",
+  "fileName": "reactotron_4.2.5.pkg",
   "type": "app",
-  "sha": "eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465",
+  "sha": "d4ecfed49d8163ff46482612b8d90b5b8d6166c042ce424f6371129174112698",
   "previous_version": "3.11.1",
   "category": "Developer Tools",
   "publisher": "Infinite Red",
   "homebrew_cask": "reactotron",
-  "vendor_sha256": "e514989e9e4efd4baa753e15bd368bfd928e3f1cf3af3f29df5e2176116796bb",
+  "vendor_sha256": "af93bc6778cf536d44f824abd033620d9376656f3d5b2fc8466a6d7ce54738cf",
   "bundleIdEvidence": {
     "appName": "Reactotron.app",
     "installPath": "/Applications/Reactotron.app",
     "bundleId": "com.reactotron.app",
-    "appVersion": "3.11.1",
+    "appVersion": "4.2.5",
     "inspector": "pkgutil-v1",
-    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465/reactotron_3.11.1.pkg",
-    "artifactSha256": "eea1f9753da90536798dc353722dd615c7f6fac119720e754ba82bc7acd8b465"
+    "url": "https://intunebrew.blob.core.windows.net/pkg/packages/d4ecfed49d8163ff46482612b8d90b5b8d6166c042ce424f6371129174112698/reactotron_4.2.5.pkg",
+    "artifactSha256": "d4ecfed49d8163ff46482612b8d90b5b8d6166c042ce424f6371129174112698"
   }
 }
