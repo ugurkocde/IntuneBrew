@@ -1,7 +1,7 @@
 {
   "app_name": "Google Chrome",
   "app_key": "google_chrome",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "total_cves": 8505,
   "summary": {
     "critical": 748,

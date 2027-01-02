@@ -1,7 +1,7 @@
 {
   "app_name": "Microsoft Office",
   "app_key": "microsoft_office",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "total_cves": 1955,
   "summary": {
     "critical": 24,

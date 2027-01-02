@@ -1,7 +1,7 @@
 {
   "app_name": "Blender",
   "app_key": "blender",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "total_cves": 40,
   "summary": {
     "critical": 0,

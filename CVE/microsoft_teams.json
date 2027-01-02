@@ -1,7 +1,7 @@
 {
   "app_name": "Microsoft Teams",
   "app_key": "microsoft_teams",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "total_cves": 35,
   "summary": {
     "critical": 3,

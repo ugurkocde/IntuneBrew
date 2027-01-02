@@ -1,7 +1,7 @@
 {
   "app_name": "Veracrypt",
   "app_key": "veracrypt",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "total_cves": 7,
   "summary": {
     "critical": 0,
