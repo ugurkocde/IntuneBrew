@@ -1997,7 +1997,7 @@ While several versions are assigned:
 - The Runbook skips the update if `CopyAssignments` is on and `UseExistingIntuneApp` is off. If both are off, it publishes the new version without assignments.
 - In-place updates keep the existing assignments. They change only the newest version, even if it has no assignments. If several entries have the newest version, both scripts skip the app and say so.
 
-When only one version is assigned and copying is on, the next newer version gets its assignments.
+When only one version is assigned and copying is on, the next newer version normally gets its assignments. If the assigned version is a DMG with an Uninstall assignment and the new version is a PKG, no assignments are copied. The old ones stay, and the script warns you.
 
 Open each version in the Intune admin center under **Apps** > **All Apps**, and select **Properties** to see its assignments. Use the Intune ID to tell entries with the same name apart, because they can also have the same version. Compare the assignment types (Required, Available, Uninstall), included and excluded groups, filters and settings. Decide which version each group should get and which groups must stay excluded. Do not change assignments while IntuneBrew is running, and stop the schedule of the Runbook first. If the version that stays lacks an assignment that it should have, add it before you remove anything. Save its excluded groups first or together with the others. Do not exclude a group from the version that stays if the group should get it, even if an older version excludes it.
 
