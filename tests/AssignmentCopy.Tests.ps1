@@ -7,8 +7,10 @@ foreach ($file in 'IntuneBrew.ps1', 'IntuneBrew_Runbook.ps1') {
                 (Join-Path $PSScriptRoot "../$file"), [ref]$null, [ref]$null)
             foreach ($fn in $ast.FindAll({ param($n)
                 $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and
-                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log)$'
+                $n.Name -match '^((Get|Set|Remove)-IntuneAppAssignments?|Get-AssignmentSnapshot|Assert-DestinationAssignments|Get-IntuneAppCollection|Write-Log|Test-UploadFailure|Invoke-AssignmentRead)$'
             }, $true)) { . ([scriptblock]::Create($fn.Extent.Text)) }
+
+            function Start-Sleep { param($Seconds) $state.pauses += @($Seconds) }
 
             # Run the production prefetch and post-upload conditions with a fake Graph endpoint.
             $conditions = $ast.FindAll({ param($n)

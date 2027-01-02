@@ -1187,28 +1187,61 @@ function Get-AssignmentSnapshot {
     return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
 }
 
-function Assert-DestinationAssignments {
-    param([string]$NewAppId, [array]$Expected)
+# Retry a complete read so a failed later page cannot leave earlier pages
+# in the result. Share the pause budget across all checks for this app.
+function Invoke-AssignmentRead {
+    param($Move, [scriptblock]$Read, [scriptblock]$BeforeRetry)
 
-    # Graph assigns new IDs and may reorder the list. Count identical snapshots
-    # separately so duplicate rows cannot mask a missing target.
-    $actual = @(Get-IntuneAppAssignment -AppId $NewAppId)
-    if ($actual.Count -ne $Expected.Count) {
-        throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+    for ($attempt = 0; ; $attempt++) {
+        $Move.Mismatch = $null
+        try {
+            $result = & $Read
+            if (!$Move.Mismatch) { return $result }
+            if ($attempt -ge 3 -or !$Move.Pauses) { throw $Move.Mismatch }
+        }
+        catch {
+            if ($attempt -ge 3 -or !$Move.Pauses -or !(Test-UploadFailure $_)) { throw }
+            $failure = $_
+        }
+        $Move.Pauses--
+        Start-Sleep -Seconds 2
+        if ($BeforeRetry) { & $BeforeRetry $failure }
     }
+}
+
+function Assert-DestinationAssignments {
+    param([string]$NewAppId, [array]$Expected, $Move)
+
+    # Count identical snapshots separately so duplicates cannot hide a missing target.
     $counts = [System.Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
     foreach ($item in $Expected) {
         $key = Get-AssignmentSnapshot $item
         if (!$counts.ContainsKey($key)) { $counts[$key] = 0 }
         $counts[$key]++
     }
-    foreach ($item in $actual) {
-        $key = Get-AssignmentSnapshot $item
-        if ([string]::IsNullOrWhiteSpace($item.id) -or !$counts.ContainsKey($key) -or !$counts[$key]) {
-            throw "Destination app $NewAppId did not return the expected assignment set."
+    $Move.Verified = $false
+    Invoke-AssignmentRead $Move {
+        $actual = @(Get-IntuneAppAssignment -AppId $NewAppId)
+        $left = [System.Collections.Generic.Dictionary[string,int]]::new($counts, [StringComparer]::Ordinal)
+        foreach ($item in $actual) {
+            if ([string]::IsNullOrWhiteSpace($item.id) -or !$item.target.'@odata.type' -or
+                ($item.target.'@odata.type' -like '*groupAssignmentTarget' -and !$item.target.groupId)) {
+                if ($actual.Count -ne $Expected.Count) {
+                    throw "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+                }
+                throw "Destination app $NewAppId did not return the expected assignment set."
+            }
+            $key = Get-AssignmentSnapshot $item
+            if (!$left.ContainsKey($key) -or !$left[$key]) {
+                $Move.Mismatch = "Destination app $NewAppId did not return the expected assignment set."
+            }
+            else { $left[$key]-- }
         }
-        $counts[$key]--
+        if ($actual.Count -ne $Expected.Count) {
+            $Move.Mismatch = "Destination app $NewAppId returned $($actual.Count) assignments, expected $($Expected.Count)."
+        }
     }
+    $Move.Verified = $true
 }
 
 function Set-IntuneAppAssignment {
@@ -1216,7 +1249,8 @@ function Set-IntuneAppAssignment {
         [string]$NewAppId,
         [array]$Assignments,
         [string]$AppType,
-        [string]$AppName = $NewAppId
+        [string]$AppName = $NewAppId,
+        $Move = @{ Pauses = 15 }
     )
 
     try {
@@ -1268,7 +1302,7 @@ function Set-IntuneAppAssignment {
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
-        Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments
+        Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments -Move $Move
         return $true
     }
     catch {
@@ -1283,7 +1317,8 @@ function Remove-IntuneAppAssignment {
         [string]$OldAppId,
         [array]$AssignmentsToRemove,
         [string]$AppName = $OldAppId,
-        [string]$NewAppId
+        [string]$NewAppId,
+        $Move = @{ Pauses = 15 }
     )
 
     if ([string]::IsNullOrEmpty($OldAppId)) {
@@ -1306,7 +1341,7 @@ function Remove-IntuneAppAssignment {
     # to DELETE so a new inclusion can still block removal of an exclusion.
     function Test-DestinationCopy {
         try {
-            Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove
+            Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove -Move $Move
             return $true
         }
         catch {
@@ -1327,7 +1362,11 @@ function Remove-IntuneAppAssignment {
         # check narrows the race but cannot prevent edits between GET and DELETE.
         try {
             $copied = Get-AssignmentSnapshot $item
-            $current = Invoke-MgGraphRequest -Method GET -Uri $uri -ErrorAction Stop
+            $current = Invoke-AssignmentRead $Move {
+                Invoke-MgGraphRequest -Method GET -Uri $uri -ErrorAction Stop
+            } -BeforeRetry {
+                Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove -Move $Move
+            }
             if ($current.id -ne $item.id) { throw 'Unexpected assignment ID in response.' }
             if (![string]::Equals($copied, (Get-AssignmentSnapshot $current), [StringComparison]::Ordinal)) {
                 if ($item.target.'@odata.type' -eq $exclusionType -and $current.target.'@odata.type' -ne $exclusionType) {
@@ -1338,6 +1377,10 @@ function Remove-IntuneAppAssignment {
             }
         }
         catch {
+            if (!$Move.Verified) {
+                $issues.Add("Could not verify destination assignments. $($_.Exception.Message) Cleanup stopped. Review both apps manually in Intune.")
+                return $false
+            }
             if ($_.Exception.Response.StatusCode -eq 404 -or $_.Exception.StatusCode -eq 404 -or $_.Exception.ResponseStatusCode -eq 404) {
                 $alreadyGone.Add($item.id)
                 $issues.Add("Assignment $($item.id) was already removed from the old app. The new app still has the copy.")
@@ -1379,6 +1422,7 @@ function Remove-IntuneAppAssignment {
     foreach ($inclusion in $inclusions) {
         if (!(Test-DestinationCopy)) { break }
         if (Test-CopiedAssignment $inclusion) { Remove-VerifiedAssignment $inclusion }
+        if (!$Move.Verified) { break }
     }
     $inclusionsRemoved = $removedIds.Count -eq $inclusions.Count
 
@@ -1391,7 +1435,12 @@ function Remove-IntuneAppAssignment {
     $uncopiedCount = 0
     do {
         try {
-            $live = @(Get-IntuneAppAssignment -AppId $OldAppId)
+            $live = @(Invoke-AssignmentRead $Move { Get-IntuneAppAssignment -AppId $OldAppId } -BeforeRetry {
+                if ($null -ne $exclusion) {
+                    Assert-DestinationAssignments -NewAppId $NewAppId -Expected $AssignmentsToRemove -Move $Move
+                    if (!(Test-CopiedAssignment $exclusion)) { throw $args[0] }
+                }
+            })
         }
         catch {
             $issues.Add("Could not verify remaining assignments. $($_.Exception.Message)")
@@ -1438,7 +1487,7 @@ function Remove-IntuneAppAssignment {
     # An exclusion DELETE happens after that read and needs its own check.
     if ($uncertainDeletes.Count -and $inclusionsRemoved) {
         try {
-            $remaining = @(Get-IntuneAppAssignment -AppId $OldAppId)
+            $remaining = @(Invoke-AssignmentRead $Move { Get-IntuneAppAssignment -AppId $OldAppId })
         }
         catch {
             $remaining = $null
@@ -4001,9 +4050,10 @@ foreach ($app in $appsToUpload) {
 
     if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
         # The overview can be stale by the time the upload finishes.
+        $move = @{ Pauses = 15 }
         $existingAssignments = $null
         try {
-            $existingAssignments = @(Get-IntuneAppAssignment -AppId $app.IntuneAppId)
+            $existingAssignments = @(Invoke-AssignmentRead $move { Get-IntuneAppAssignment -AppId $app.IntuneAppId })
         }
         catch {
             $script:assignmentWarnings += $appDisplayName
@@ -4029,7 +4079,7 @@ foreach ($app in $appsToUpload) {
             elseif (!$existingAssignments.Count) {
                 Write-Host "${appDisplayName}: No assignments to copy." -ForegroundColor Cyan
             }
-            elseif (Set-IntuneAppAssignment -NewAppId $intuneAppId -Assignments $existingAssignments -AppType $appType -AppName $appDisplayName) {
+            elseif (Set-IntuneAppAssignment -NewAppId $intuneAppId -Assignments $existingAssignments -AppType $appType -AppName $appDisplayName -Move $move) {
                 $count = $existingAssignments.Count
                 $label = if ($count -eq 1) { 'assignment' } else { 'assignments' }
                 $details = @()
@@ -4038,7 +4088,7 @@ foreach ($app in $appsToUpload) {
                 $message = "Copied $count $label to $appDisplayName"
                 if ($details.Count) { $message += " including $($details -join ' and ')" }
                 Write-Host "$message." -ForegroundColor Green
-                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName -NewAppId $intuneAppId
+                Remove-IntuneAppAssignment -OldAppId $app.IntuneAppId -AssignmentsToRemove $existingAssignments -AppName $appDisplayName -NewAppId $intuneAppId -Move $move
             }
             else {
                 $script:assignmentWarnings += $appDisplayName
