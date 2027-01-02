@@ -17,7 +17,8 @@ $initializers = foreach ($name in @('existingAssignments', 'updateSummaries', 'u
     } | Select-Object -Last 1
 }
 $wait = $statements | Where-Object { $_ -is [Management.Automation.Language.FunctionDefinitionAst] -and $_.Name -in 'Test-UploadFailure','Wait-IntuneUpload' }
-$production = (@($wait) + @($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
+$local = $statements | Where-Object { $_.Extent.Text.StartsWith('if ($LocalFile) {') }
+$production = (@($wait) + @($local) + @($initializers) + @($statements | Where-Object { $_.Extent.StartOffset -ge $loop.Extent.StartOffset }) |
     ForEach-Object { $_.Extent.Text }) -join "`n"
 
 # The renaming logic normally normalizes unknown extensions before this branch.
@@ -34,10 +35,10 @@ foreach ($fixture in @(1)) {
 if (-not $unsupportedFailed) { throw 'Unsupported installers must fail in interactive mode.' }
 
 $prefix = @'
-param([string]$Scenario, [string]$FixtureDirectory)
-$ErrorActionPreference = if ($Scenario -like 'noninteractive*') { 'Stop' } else { 'Continue' }
+param([string]$Scenario, [string]$FixtureDirectory, $Preference, [switch]$LocalFile, [switch]$NonInteractive)
+$ErrorActionPreference = if ($Preference) { $Preference } elseif ($Scenario -like 'noninteractive*') { 'Stop' } else { 'Continue' }
 $script:ExpectedPreference = [string]$ErrorActionPreference
-$NonInteractive = $Scenario -like 'noninteractive*'
+$NonInteractive = $NonInteractive -or $Scenario -like 'noninteractive*'
 $heldApps = if ($Scenario -in @('held', 'failure-held')) { @('Fake held app') } else { @() }
 $copyAssignments = $false
 if ($Scenario -eq 'discovery-failure') {
@@ -47,10 +48,11 @@ if ($Scenario -eq 'discovery-failure') {
 if ($Scenario -in 'mixed', 'held') { $script:assignmentWarnings = @('Fixture app') }
 $updateExistingIntuneApp = $Scenario -in @('existing-content-error', 'final-existing-failed')
 $ScopeTagIds = @()
+$installScripts = @{}
 $script:Calls = @(); $script:Finalized = @(); $script:LocalCleanup = @()
 $script:FilesStarted = 0; $script:Committed = $false; $script:Sleeps = 0
 $script:CommitPolls = 0; $script:UploadCalls = 0; $script:SleepSeconds = @()
-$appsToUpload = @(foreach ($index in 1..$(if ($Scenario -eq 'noninteractive-second-failure') { 3 } elseif ($Scenario -in @('mixed', 'missing-second-id', 'noninteractive')) { 2 } else { 1 })) {
+$appsToUpload = @(foreach ($index in 1..$(if ($Scenario -eq 'noninteractive-second-failure') { 3 } elseif ($Scenario -like 'size-*' -or $Scenario -in @('mixed', 'missing-second-id', 'noninteractive')) { 2 } else { 1 })) {
     $name = "Fake app $index"
     [pscustomobject]@{ Name=$name; FormattedName=$name; IntuneVersion='Not in Intune';
         LatestAppId=$(if ($updateExistingIntuneApp) { 'fake-existing-app' } else { $null });
@@ -89,6 +91,8 @@ function Invoke-MgGraphRequest {
         return @{id='fake-version'}
     }
     if ($Uri -match '/files$') {
+        $sizes = $Body | ConvertFrom-Json
+        if (!$sizes.size -or !$sizes.sizeEncrypted) { $script:ZeroSize = $true }
         if ($Scenario -eq 'missing-file-id') { return @{} }
         return @{id='fake-file'}
     }
@@ -133,10 +137,26 @@ function Invoke-MgGraphRequest {
     }
     throw 'Unexpected fake Graph request.'
 }
-function EncryptFile { param($sourceFile); [IO.File]::WriteAllText("$sourceFile.bin", 'fake encrypted bytes'); return @{fake='encryption'} }
+function Show-FilePickerDialog { Get-AppFile -fileName 'fixture.dmg' }
+function Read-Host { param($Prompt) if ($Prompt) { 'Fixture' } else { 'n' } }
+function Get-FormattedAppName { 'Fixture' }
+function EncryptFile {
+    param($sourceFile, $copy, $destination = "$sourceFile.bin")
+    [IO.File]::WriteAllText($destination, 'fake encrypted bytes')
+    # Make the real Get-Item fail after encryption, only for the first app.
+    if ($script:FilesStarted -eq 1) {
+        if ($Scenario -eq 'size-original') { [IO.File]::Delete($sourceFile) }
+        if ($Scenario -eq 'size-encrypted') { [IO.File]::Delete($destination) }
+    }
+    return @{fake='encryption'}
+}
 function UploadFileToAzureStorage { param($sasUri,$filepath); $script:UploadCalls++ }
 function Start-Sleep { param($Seconds); $script:Sleeps++; $script:SleepSeconds += $Seconds; if ($script:Sleeps -gt 25 -and ($Scenario -ne 'final-pending' -or $script:Sleeps -gt 91)) { throw 'Fake poll bound exceeded.' } }
-function Remove-LocalAppFile { param($Path); $script:LocalCleanup += $Path }
+function Remove-LocalAppFile {
+    param($Path)
+    $script:LocalCleanup += $Path
+    if ($LocalFile) { [IO.File]::Delete($Path); [IO.Directory]::Delete($stage) }
+}
 function Disconnect-MgGraph { $script:Disconnected = $true }
 function Format-TimeSpanForSummary { param($TimeSpan); return '0 seconds' }
 function Add-IntuneAppLogo {
@@ -149,7 +169,7 @@ $suffix = @'
 } }
 finally {
     @{Calls=@($script:Calls); Finalized=@($script:Finalized); LocalCleanup=@($script:LocalCleanup);
-      Preference=[string]$ErrorActionPreference; ExpectedPreference=$script:ExpectedPreference;
+      ZeroSize=$script:ZeroSize; Preference=[string]$ErrorActionPreference; ExpectedPreference=$script:ExpectedPreference;
       FilesStarted=$script:FilesStarted; UploadCalls=$script:UploadCalls; SleepSeconds=@($script:SleepSeconds);
       Disconnected=($script:Disconnected -eq $true)} |
         ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $FixtureDirectory 'receipt.json')
@@ -161,6 +181,72 @@ try {
     $child = Join-Path $root 'scenario.ps1'
     Set-Content -LiteralPath $child -Value ($prefix + "`n" + $production + "`n" + $suffix)
     $executable = (Get-Process -Id $PID).Path
+    # Invoke from an independent caller scope. The script preference may differ
+    # from the session preference even when the caller uses -NonInteractive.
+    foreach ($scenario in 'size-original','size-encrypted') {
+        foreach ($session in 'Continue','Stop') {
+            foreach ($preference in 'Continue','Stop') {
+                foreach ($silent in $false,$true) {
+                    $label = "$scenario-$session-$preference-$silent"
+                    $directory = Join-Path $root $label
+                    $null = [IO.Directory]::CreateDirectory($directory)
+                    $ps = [powershell]::Create()
+                    $null = $ps.AddScript('param($session) $global:ErrorActionPreference = $session').AddArgument($session).AddStatement()
+                    $null = $ps.AddCommand($child).AddArgument($scenario).AddArgument($directory).AddArgument($preference).AddParameter('NonInteractive',$silent)
+                    $null = $ps.Invoke()
+                    $code = $ps.Runspace.SessionStateProxy.GetVariable('LASTEXITCODE')
+                    $log = $ps.Streams.Information -join "`n"
+                    $ps.Dispose()
+                    $receipt = Get-Content "$directory/receipt.json" -Raw | ConvertFrom-Json
+                    $deleted = @($receipt.Calls | Where-Object Method -eq DELETE)
+                    $expected = if ($silent) { '' } else { 'Fake app 2' }
+                    if ($code -ne 1 -or $log -notmatch 'Upload failed for Fake app 1' -or
+                        $deleted.Count -ne 1 -or $deleted[0].Uri -notmatch '/fake-app-1$' -or
+                        ($receipt.Calls.Uri -match '/fake-app-1/.*/files$') -or
+                        ($receipt.Finalized -join ',') -ne $expected -or $receipt.FilesStarted -ne (2 - [int]$silent)) {
+                        throw "$label exit $code : $log"
+                    }
+                }
+            }
+        }
+    }
+
+    $message = 'Installer file transferred. Intune still has to process it.'
+    foreach ($localMode in $false,$true) {
+        $directory = Join-Path $root "transfer-$localMode"
+        $null = [IO.Directory]::CreateDirectory($directory)
+        $options = @()
+        if ($localMode) { $options += '-LocalFile' }
+        $log = & $executable -NoProfile -File $child commit-error $directory @options 2>&1 | Out-String -Width 4096
+        if ($LASTEXITCODE -ne 1 -or $log -notmatch 'FAKE commit rejected' -or
+            ($log.Contains('Local File Upload Mode') -ne $localMode) -or
+            [regex]::Matches($log, [regex]::Escape($message)).Count -ne 1 -or
+            $log.IndexOf($message) -gt $log.IndexOf('FAKE commit rejected') -or
+            $log -match 'Upload completed|Successfully uploaded|Upload successful|operations? completed successfully') {
+            throw "Misleading transfer log (local=$localMode): $log"
+        }
+
+        # A downstream statement failure interrupts the pipeline before commit.
+        Remove-Item "$directory/receipt.json"
+        $reader = @'
+param($child,$directory,$localMode,$message)
+$ErrorActionPreference = 'Continue'
+& $child success $directory -LocalFile:$localMode 6>&1 | ForEach-Object {
+    if ("$_".Contains($message)) { '{' | ConvertFrom-Json }
+}
+"Next command: $?"
+'@
+        $ps = [powershell]::Create()
+        $log = $ps.AddScript($reader).AddArgument($child).AddArgument($directory).AddArgument($localMode).AddArgument($message).Invoke()
+        $readerErrors = @($ps.Streams.Error | Where-Object { $_.InvocationInfo.MyCommand.Name -eq 'ConvertFrom-Json' })
+        $ps.Dispose()
+        $receipt = Get-Content "$directory/receipt.json" -Raw | ConvertFrom-Json
+        if ($log -notcontains 'Next command: False' -or $readerErrors.Count -ne 1 -or $receipt.UploadCalls -ne 1 -or
+            ($receipt.Calls.Uri -match '/commit$') -or $receipt.Disconnected) {
+            throw "Unexpected reader failure (local=$localMode): $log $readerErrors"
+        }
+    }
+
     foreach ($scenario in @('create-rejection','missing-app-id','missing-version-id','missing-file-id',
         'content-error','existing-content-error','commit-error','commit-state-failure','poll-error','post-commit-poll-error','patch-error','mixed',
         'missing-second-id','success','discovery-failure','held','failure-held','noninteractive','noninteractive-second-failure','optional-error',
@@ -177,6 +263,7 @@ try {
         if ($scenario -in 'mixed', 'held' -and $output -notmatch 'assignment warnings for Fixture app') {
             throw "$scenario lost the assignment summary before exiting."
         }
+        if ($receipt.ZeroSize) { throw "$scenario registered an empty file size." }
         if ($receipt.Preference -ne $receipt.ExpectedPreference) { throw "$scenario changed caller error preference." }
         if ($receipt.LocalCleanup.Count -ne $receipt.FilesStarted) { throw "$scenario skipped finally cleanup." }
         if (@($receipt.Calls | Where-Object Uri -Match 'mobileApps//|contentVersions//|files//').Count) { throw "$scenario made a dependent request with an empty ID." }
@@ -219,6 +306,6 @@ try {
         if ($scenario -eq 'final-cleanup-error' -and (-not $output.Contains('Could not remove incomplete app entry') -or $output.Contains('Incomplete app entry removed'))) { throw 'Cleanup rejection was reported as success.' }
         if ($scenario -eq 'final-failed-uncommitted' -and $output.Contains('the app was retained')) { throw 'Successful cleanup was reported as retained.' }
     }
-    Write-Host 'Catalog upload failure-reporting regression tests passed (35 child scenarios plus unsupported guard).'
+    Write-Host 'Upload failure reporting, file size and transfer message tests passed.'
 }
 finally { Remove-Item -LiteralPath $root -Recurse -Force }
