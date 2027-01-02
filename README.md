@@ -27,7 +27,7 @@
 
 If you installed version 1.0.1 from the PowerShell Gallery, [read this note before copying assignments](#copy-assignments).
 
-If you downloaded `IntuneBrew.ps1` from the main branch or imported the Runbook before the fix for [issue #577](https://github.com/ugurkocde/IntuneBrew/issues/577), replace the file before the next run. Older files can change apps that have a name of your own in Intune. To see what to replace and check, read the point “Apps with a name of your own” in [this note](#copy-assignments).
+If you downloaded `IntuneBrew.ps1` from the main branch on January 2, 2027 or earlier, or your Runbook comes from a file downloaded by then, replace the file before the next run. Files without the fixes for [issue #577](https://github.com/ugurkocde/IntuneBrew/issues/577) can change apps that have a name of your own in Intune. To see what to replace and check, read the point “Apps with a name of your own” in [this note](#copy-assignments).
 
 IntuneBrew is a PowerShell-based tool that simplifies the process of uploading and managing macOS applications in Microsoft Intune. It automates the entire workflow—from downloading apps to uploading them to Intune with proper metadata and icons.
 
@@ -70,6 +70,7 @@ This project uses publicly available metadata from Homebrew’s JSON API. Homebr
   - [Certificate-Based Authentication](#certificate-based-authentication)
   - [Using Configuration File](#using-configuration-file)
   - [Copy Assignments](#copy-assignments)
+  - [Two versions of an app are assigned](#two-versions-of-an-app-are-assigned)
   - [App JSON Structure](#app-json-structure)
 - [🔄 Version Management](#-version-management)
 - [🛠️ Error Handling](#️-error-handling)
@@ -1975,12 +1976,42 @@ Run the local script version containing the `-DryRun` parameter. This compares I
 >
 > When copying assignments, version 1.0.1 can remove the old ones even if copying fails. It turns excluded groups into included groups and drops assignment filters and settings ([issue #530](https://github.com/ugurkocde/IntuneBrew/issues/530)). **Check the assignments of every app you’ve already updated with copied assignments.**
 >
-> - **Apps with a name of your own, or several copies of an app.** Older files can update an entry with another name or move its assignments because it has the same bundle ID. This affects `IntuneBrew.ps1` downloaded from main between January 1, 2027 and the script fix for [issue #577](https://github.com/ugurkocde/IntuneBrew/issues/577). Runbook files downloaded before the fix for several entries with the same name are also affected, including those from January 1, 2027. Download `IntuneBrew.ps1` again. Import the Runbook again before you start its schedule again. If you used an affected file, check the name, version and assignments of every entry of the app, including the one with the catalog name. `IntuneBrew.ps1` may also have renamed an entry to the catalog name. Do not delete an entry before you have checked its assignments. The current files use only the entry with the exact catalog name if there is one. If there is none, `IntuneBrew.ps1` reports the other names and does not change them. Without an exact name match, the Runbook updates an app under another name only when exactly one entry with a valid name matches the bundle ID. With `CopyAssignments`, it moves the assignments to a new entry with the catalog name. If several entries match the bundle ID and none has the exact name, the Runbook reports them and changes nothing, even if they all have the same name. Wait for uploads to finish, check each entry’s assignments, then rename the intended entry to the exact catalog name or remove unneeded entries until only one remains.
+> - **Apps with a name of your own, or several copies of an app.** Older files can update an entry with another name or move its assignments because it has the same bundle ID. This affects `IntuneBrew.ps1` downloaded from main between January 1, 2027 and the script fix for [issue #577](https://github.com/ugurkocde/IntuneBrew/issues/577). Runbook files downloaded before the fix for several entries with the same name are also affected, including those from January 1, 2027. A Runbook file that contains the text `Multiple entries share bundle ID` includes the fix for several entries with the same name. This does not mean that the file is the newest one. Download `IntuneBrew.ps1` again. Import the Runbook again before you start its schedule again. If you used an affected file, check the name, version and assignments of every entry of the app, including the one with the catalog name. `IntuneBrew.ps1` may also have renamed an entry to the catalog name. Do not delete an entry before you have checked its assignments. The current files use only the entry with the exact catalog name if there is one. If there is none, `IntuneBrew.ps1` reports the other names and does not change them. Without an exact name match, the Runbook updates an app under another name only when exactly one entry matches the bundle ID. An entry without a name counts. The Runbook skips entries with invalid Unicode in the name and does not count them. With `CopyAssignments`, it moves the assignments to a new entry with the catalog name. If several entries match the bundle ID and none has the exact name, the Runbook reports them and changes nothing, even if they all have the same name. Wait for uploads to finish, check each entry’s assignments, then rename the intended entry to the exact catalog name or remove unneeded entries until only one remains.
 > - **PowerShell script.** [PR #531](https://github.com/ugurkocde/IntuneBrew/pull/531) corrected the copy behavior in [`IntuneBrew.ps1` on main](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew.ps1). The main branch is the development version, not a release. If the only published app with the same name has a different bundle ID from the catalog, `-UpdateAll` and interactive `all` skip it and warn you ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)). `-Upload`, `-BulkUpload` or an individual interactive selection publishes the catalog app as a separate entry without assignments and leaves the old entry unchanged. Run the downloaded file as `./IntuneBrew.ps1` because `IntuneBrew` can still start the installed version.
 > - **Azure Automation.** The Runbook had the same problem. If you use `CopyAssignments` and your copy is from December 25, 2026 or earlier, replace it with the [current Runbook](https://github.com/ugurkocde/IntuneBrew/blob/main/IntuneBrew_Runbook.ps1). Check the assignments of every app the old Runbook updated. The current Runbook also skips apps whose bundle ID differs from the catalog ([issue #570](https://github.com/ugurkocde/IntuneBrew/issues/570)).
 > - **In-place updates.** `-UseExistingIntuneApp` keeps assignments in place, so the copying problem does not apply. Version 1.0.1 matches apps by name alone. Before updating, confirm the bundle ID in Intune matches the catalog. If they differ, do not update that app in place.
 
 Using the `-CopyAssignments` switch with `IntuneBrew.ps1` or creating a `CopyAssignments` Variable with Boolean Value `true` in your Azure Automation indicates that assignments from the existing app version should be copied to the new version.
+
+### Two versions of an app are assigned
+
+This section describes the current files from the main branch. Version 1.0.1 from the PowerShell Gallery does not show this warning and does not protect the assignments in this way.
+
+When `IntuneBrew.ps1` or the Runbook finds more than one assigned entry for an app, the warning lists the versions and their Intune IDs. The Runbook checks for this only when `CopyAssignments` is on and `UseExistingIntuneApp` is off. The warning can be missing or name too few versions if Intune has not yet marked a version as assigned. Entries with another name or with a different bundle ID than the catalog are not counted. Apps that the script skips before this check do not get the warning.
+
+An earlier move of assignments may have stopped halfway, or the versions may be assigned separately on purpose. IntuneBrew cannot tell which. It checks whether each version has assignments, but does not compare the lists or remove assignments from the versions in the warning.
+
+While several versions are assigned:
+
+- `IntuneBrew.ps1` publishes each new entry for this app without assignments. The warning does not name such an entry, because it has no assignments. Later runs do not add them while its version is current.
+- The Runbook skips the update if `CopyAssignments` is on and `UseExistingIntuneApp` is off. If both are off, it publishes the new version without assignments.
+- In-place updates keep the existing assignments. They change only the newest version, even if it has no assignments. If several entries have the newest version, both scripts skip the app and say so.
+
+When only one version is assigned and copying is on, the next newer version gets its assignments.
+
+Open each version in the Intune admin center under **Apps** > **All Apps**, and select **Properties** to see its assignments. Use the Intune ID to tell entries with the same name apart, because they can also have the same version. Compare the assignment types (Required, Available, Uninstall), included and excluded groups, filters and settings. Decide which version each group should get and which groups must stay excluded. Do not change assignments while IntuneBrew is running, and stop the schedule of the Runbook first. If the version that stays lacks an assignment that it should have, add it before you remove anything. Save its excluded groups first or together with the others. Do not exclude a group from the version that stays if the group should get it, even if an older version excludes it.
+
+Check this before you remove anything. Even if the newer version has all assignments of the older one, removing the older ones can take the app away from a user or device, if the newer version also has: an excluded group, an Uninstall assignment, or an assignment with a filter that the older one does not have.
+
+Other additional assignments can change the result too, because Intune decides the assignment type before it applies filters. Microsoft describes the rules in [Assign apps to groups](https://learn.microsoft.com/intune/app-management/deployment/assign-groups) and [Filter reports and troubleshooting](https://learn.microsoft.com/intune/fundamentals/filters/troubleshoot).
+
+Both scripts set the minimum operating system to macOS 11.0 when they create an app. `IntuneBrew.ps1` sets it again with every in-place update. If someone changed it by hand, check it on each version too.
+
+If you decided to remove assignments from an older version, remove included groups, all users and all devices first and excluded groups last, so that an excluded group does not get the app in between.
+
+Start the schedule of the Runbook again when you have finished, even if you removed nothing.
+
+If the warning says that the assignments could not be read, it gives the number of versions and the HTTP status or an error type, but not the versions and IDs. `TaskCanceledException` can mean the request timed out. Run the script again later. To check without changing anything, use `./IntuneBrew.ps1 -UpdateAll -DryRun`.
 
 ### Azure Automation Variables
 
@@ -2121,6 +2152,10 @@ IntuneBrew includes robust error handling mechanisms:
        Write-Host "✅ Script path is already in PATH." -ForegroundColor Green
    }
    ```
+
+5. **Started with a leading dot**
+
+   Start the script with `./IntuneBrew.ps1`, not with a leading dot (`. ./IntuneBrew.ps1`). With a leading dot, it can leave settings and functions in your PowerShell window that affect later commands. If you did this, open a new PowerShell window before the next call.
 
 ## 🤝 Contributing
 
