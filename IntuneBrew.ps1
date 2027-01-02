@@ -1187,6 +1187,55 @@ function Get-AssignmentSnapshot {
     return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
 }
 
+function Get-AssignmentFailure($attempt) {
+    $code = $attempt.Response.StatusCode
+    if (!$code) { $code = $attempt.StatusCode }
+    if (!$code) { $code = $attempt.ResponseStatusCode }
+    if ($code -is [string] -and $code -match '^[a-z][a-z0-9]*$') { $code = $code -as [Net.HttpStatusCode] }
+    $code = $code -as [int]
+    if (!$code -and $attempt.Message -match '\b(?:HTTP(?:/\d\.\d)?|status code(?: does not indicate success)?:)\s*(\d{3})\b') {
+        $code = [int]$Matches[1]
+    }
+    if ($code) { return "HTTP $code" }
+    return $attempt.GetType().Name
+}
+
+function Get-AssignedVersionWarning {
+    param($Name, $Assigned, $Latest, $Lists, $Copying)
+
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $Assigned = @($Assigned | Where-Object { ![string]::IsNullOrWhiteSpace($_.id) -and $seen.Add($_.id) })
+    if ($Assigned.Count -lt 2) { return }
+
+    $ErrorActionPreference = 'Stop'
+    try {
+        $confirmed = @(foreach ($entry in $Assigned) {
+            if (!$Lists.ContainsKey($entry.id)) {
+                $Lists[$entry.id] = @(Get-IntuneAppAssignment -AppId $entry.id)
+            }
+            if ($Lists[$entry.id].Count) { $entry }
+        })
+    }
+    catch {
+        return "${Name}: $($Assigned.Count) versions are marked as assigned in Intune, but their assignments could not be read. $(Get-AssignmentFailure $_.Exception)."
+    }
+    if ($confirmed.Count -lt 2) { return }
+
+    $remaining = @($confirmed | Sort-Object id)
+    $versions = while ($remaining.Count) {
+        $entry = if ($Latest.id -in $remaining.id) { $Latest } else { Select-LatestAppRecord $remaining }
+        if (!$entry) { $entry = $remaining[0] }
+        $version = $entry.primaryBundleVersion
+        if ([string]::IsNullOrWhiteSpace($version)) { $version = 'unknown version' }
+        "$version (ID $($entry.id))"
+        $remaining = @($remaining | Where-Object id -ne $entry.id)
+    }
+    $message = "${Name}: $($confirmed.Count) versions are assigned in Intune: $($versions -join ', ')."
+    $message += ' An earlier move may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get.'
+    if ($Copying) { $message += ' Until only one version is assigned, new versions do not get assignments.' }
+    return $message
+}
+
 # Retry a complete read so a failed later page cannot leave earlier pages
 # in the result. Share the pause budget across all checks for this app.
 function Invoke-AssignmentRead {
@@ -3020,15 +3069,29 @@ function Get-IntuneApp {
                 $canPromptForCopy = !$NonInteractive -and !$Upload -and !$UpdateAll
                 $resolveSource = $needsUpdate -and !$blocked -and !$UseExistingIntuneApp -and
                     ($CopyAssignments -or $PreserveAssignments -or $canPromptForCopy)
+                $assignmentLists = @{}
                 $assigned = @($published | Where-Object {
                     if ($resolveSource -and $published.Count -gt 1) {
-                        @(Get-IntuneAppAssignment -AppId $_.id).Count -gt 0
+                        $assignmentLists[$_.id] = @(Get-IntuneAppAssignment -AppId $_.id)
+                        $assignmentLists[$_.id].Count -gt 0
                     }
                     elseif ($_.isAssigned -is [bool]) { $_.isAssigned }
                 })
                 $intuneAppId = if ($assigned.Count -eq 1) { $assigned[0].id }
                     elseif ($published.Count -eq 1 -and ($resolveSource -or $null -eq $published[0].isAssigned)) { $latestAppEntry.id }
-                if ($assigned.Count -gt 1) { Write-Warning "$formattedAppName has multiple assigned copies. Assignments will be left unchanged." }
+                if ($assigned.Count -gt 1) {
+                    Write-Warning "$formattedAppName has multiple assigned copies. Assignments will be left unchanged."
+                    $copying = ($CopyAssignments -or $PreserveAssignments) -and !$UseExistingIntuneApp
+                    $timerWasRunning = $CatalogTimer.IsRunning
+                    if ($timerWasRunning) { $CatalogTimer.Stop() }
+                    try {
+                        $warning = Get-AssignedVersionWarning $formattedAppName $assigned $latestAppEntry $assignmentLists $copying
+                    }
+                    finally {
+                        if ($timerWasRunning) { $CatalogTimer.Start() }
+                    }
+                    if ($warning) { Write-Warning $warning }
+                }
                 
                 if ($needsUpdate) {
                     # Improved version check output for updates
