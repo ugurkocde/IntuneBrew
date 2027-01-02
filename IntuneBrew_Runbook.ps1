@@ -814,8 +814,8 @@ function Get-AssignedVersionWarning {
         $remaining = @($remaining | Where-Object id -ne $entry.id)
     }
     $message = "${Name}: $($confirmed.Count) versions are assigned in Intune: $($versions -join ', ')."
-    $message += ' An earlier move may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get.'
-    return $message + ' Until only one version is assigned, the Runbook does not update this app.'
+    $message += ' An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded.'
+    return $message + ' While more than one version is assigned, the Runbook does not update this app.'
 }
 
 # Retry a complete read so a failed later page cannot leave earlier pages

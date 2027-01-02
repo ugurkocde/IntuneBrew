@@ -26,11 +26,15 @@ function New-FixtureScript($file) {
     }
     $source = $source -replace '(?m)^\s*\[System\.GC\]::(Collect|WaitForPendingFinalizers)\(\)\s*$',''
     if ($file -eq 'IntuneBrew.ps1') {
+        $warning = $ast.EndBlock.Statements | Where-Object Name -eq Get-AssignedVersionWarning
+        $parameters = $warning.Body.ParamBlock.Extent.Text
+        $source = $source.Replace($parameters, $parameters + '; if ($case -eq "clockThrow") { throw "Warning failed" }')
         $scanApp = '$intuneAppVersions = Get-IntuneApp'
-        $source = $source.Replace($scanApp, 'if ($sim.clock) { $intuneAppVersions = Get-IntuneApp -CatalogTimer $sim.clock } else { ' + $scanApp + ' }')
+        $source = $source.Replace($scanApp, 'if ($sim.clock) { $intuneAppVersions = Get-IntuneApp -CatalogTimer $sim.clock } else { ' + $scanApp + ' }; $sim.afterScan = $ErrorActionPreference')
     }
     $scan = '$intuneAppVersions = Get-IntuneApps'
     $source = $source.Replace($scan, $scan + '
+$sim.afterScan = $ErrorActionPreference
 $sim.returned = @($intuneAppVersions)
 $sim.queued = $script:assignedVersionWarnings')
     $path = Join-Path $work $file
@@ -167,8 +171,8 @@ function Invoke-MgGraphRequest {
 }
 
 function Get-ExpectedLine($versions,$name='alpha') {
-    $line = "${name}: $($versions.Count) versions are assigned in Intune: $($versions -join ', '). An earlier move may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get."
-    if ($runbook) { $line += ' Until only one version is assigned, the Runbook does not update this app.' }
+    $line = "${name}: $($versions.Count) versions are assigned in Intune: $($versions -join ', '). An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded."
+    if ($runbook) { $line += ' While more than one version is assigned, the Runbook does not update this app.' }
     elseif ($mode -notin 'off','existing','interactive') { $line += ' Until only one version is assigned, new versions do not get assignments.' }
     $line
 }
@@ -191,8 +195,10 @@ function Test-Run($case,$mode,$expected,$requests) {
         if ($mode -eq 'dry') { $options.DryRun=$true }
     }
     $global:LASTEXITCODE=0
+    if ($case -eq 'preference') { $ErrorActionPreference = 'Continue'; $sim.afterScan = $null }
     $output = @(& $path @options *>&1)
     $rc = $LASTEXITCODE
+    if ($case -eq 'preference' -and $sim.afterScan -ne 'Continue') { throw "$file leaked the warning preference" }
     $lines = @(foreach ($record in $output) {
         if ($runbook -and $record -is [string] -and $record -match '^\[.+?\] \[Warning\] (.+: \d+ versions are .+)$') { $Matches[1] }
         elseif (!$runbook -and $record -is [Management.Automation.WarningRecord] -and $record.Message -match ': \d+ versions are ') { $record.Message }
@@ -202,7 +208,7 @@ function Test-Run($case,$mode,$expected,$requests) {
         throw "$case $mode queued or printed an empty warning"
     }
     if ($lines -match '\b(remove|clean up|delete)\b') { throw "$file $case gave removal advice" }
-    if ($rc -ne 0 -or ($lines -join "`n") -cne ($expected -join "`n") -or
+    if ($rc -ne [int]($case -eq 'clockThrow') -or ($lines -join "`n") -cne ($expected -join "`n") -or
         ($sim.calls -join "`n") -cne (@($inventory) + $requests -join "`n") -or $text -match 'Private|user@example.invalid' -or
         ($runbook -and ($sim.returned -match ': \d+ versions are '))) {
         throw "$file $case $mode exit $rc`nExpected $expected`n$requests`nActual $($sim.calls -join ' ')`n$text"
@@ -214,6 +220,7 @@ function Test-Run($case,$mode,$expected,$requests) {
         $text -cnotlike '*alpha has multiple assigned copies. Assignments will be left unchanged.*') { throw 'Missing original warning' }
     if ($case -eq 'later' -and $runbook -and
         $text -cnotlike '*alpha is NOT updated. Multiple published copies have assignments. Check assignments in Intune.*') { throw 'Missing skipped update' }
+    if ($case -eq 'clockThrow' -and $text -notmatch 'Warning failed') { throw 'Expected warning failure' }
     if ($sim.clock) {
         if (($text -match '15 minutes') -ne $sim.limit -or ($sim.manifests -join ',') -ne $sim.scanned -or
             $sim.clock.IsRunning -ne ($case -ne 'clockStopped')) {
@@ -364,6 +371,22 @@ try {
             if ($case -eq 'same') { Test-Run $case $mode $expected $requests }
         }
 
+        $sim = New-Simulation
+        Add-Version 1 '1.0' (New-Assignment)
+        Add-Version 2 '2.0' (New-Assignment)
+        $mode = if ($runbook) { 'copy' } else { 'interactiveCopy' }
+        Test-Run preference $mode (Get-ExpectedLine @($v2,$v1)) $pair
+
+        # A non-stable peer keeps the full scan on the legacy tie-breaker.
+        # Sorting only the two assigned entries would put stable.2 first.
+        $sim = New-Simulation
+        Add-Version 1 '1.0.0-stable.1' (New-Assignment)
+        Add-Version 2 '1.0.0-stable.2' (New-Assignment)
+        Add-Version 3 '1.0.0-beta' @()
+        $sim.catalog.alpha.version='1.0.0-stable.1'
+        $mode = 'copy'
+        Test-Run latest $mode (Get-ExpectedLine @("1.0.0-stable.1 (ID $($ids[1]))","1.0.0-stable.2 (ID $($ids[2]))")) $pair
+
         # A current scan and the next release for each selection/copy mode.
         $modes = @('copy','off','existing')
         if (!$runbook) { $modes += 'preserve','dry','upload','interactive','interactiveCopy' }
@@ -468,7 +491,7 @@ try {
 
         if (!$runbook) {
             # Advance only a running clock, keeping both real 15-minute checks in the scan.
-            foreach ($case in 'clockCopy','clockOff','clockTimeout','clockNoLine','clockResume','clockTimeoutResume','clockStopped','clockSource') {
+            foreach ($case in 'clockCopy','clockOff','clockTimeout','clockNoLine','clockResume','clockTimeoutResume','clockStopped','clockSource','clockThrow') {
                 $sim = New-Simulation
                 $sim.clock = [pscustomobject]@{ IsRunning=($case -ne 'clockStopped'); Elapsed=[TimeSpan]::Zero }
                 $sim.clock | Add-Member ScriptMethod Stop { $this.IsRunning=$false }
@@ -494,7 +517,12 @@ try {
                     $expected = $requests = @()
                 }
                 if ($sim.slowManifest) { Add-Version 6 '6.0' @() charlie }
-                if ($case -eq 'clockSource') {
+                if ($case -eq 'clockThrow') {
+                    $mode = 'interactive'
+                    $sim.catalog.bravo.version='4.0'
+                    $expected = $requests = @()
+                }
+                elseif ($case -eq 'clockSource') {
                     # Main already reads both lists to choose a source. That time must count.
                     $sim.catalog.alpha.version='3.0'
                     $sim.scanned='alpha'
