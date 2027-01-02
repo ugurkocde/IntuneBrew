@@ -71,6 +71,14 @@ elif [ -f "$HOME/Library/Application Support/bluebubbles-server" ]; then
     rm -f "$HOME/Library/Application Support/bluebubbles-server" 2>/dev/null || true
 fi
 
+# Remove $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*
+echo "Removing $HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*..."
+if [ -d "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*" ]; then
+    rm -rf "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*" 2>/dev/null || true
+elif [ -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*" ]; then
+    rm -f "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.bluebubbles.bluebubbles-server.sfl*" 2>/dev/null || true
+fi
+
 # Remove $HOME/Library/Logs/@bluebubbles
 echo "Removing $HOME/Library/Logs/@bluebubbles..."
 if [ -d "$HOME/Library/Logs/@bluebubbles" ]; then
