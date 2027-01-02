@@ -1231,7 +1231,7 @@ function Get-AssignedVersionWarning {
         $remaining = @($remaining | Where-Object id -ne $entry.id)
     }
     $message = "${Name}: $($confirmed.Count) versions are assigned in Intune: $($versions -join ', ')."
-    $message += ' An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded.'
+    $message += ' An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded. If you decided to remove assignments from one of these versions, read the README section ''Two versions of an app are assigned'' first. Remove its included groups, all users and all devices before its excluded groups, and only after you checked that nobody who should have the app loses it.'
     if ($Copying) { $message += ' Until only one version is assigned, new versions do not get assignments.' }
     return $message
 }

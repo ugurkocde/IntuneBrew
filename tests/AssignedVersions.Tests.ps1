@@ -1,5 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
+$order = "If you decided to remove assignments from one of these versions, read the README section 'Two versions of an app are assigned' first. Remove its included groups, all users and all devices before its excluded groups, and only after you checked that nobody who should have the app loses it."
+if (!(@(Get-Content (Join-Path $root 'README.md')) -cmatch '^#+ Two versions of an app are assigned$')) {
+    throw "README.md has no heading 'Two versions of an app are assigned', but the warning about several assigned versions names it."
+}
 $work = New-Item -ItemType Directory (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $base = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps'
@@ -171,7 +175,7 @@ function Invoke-MgGraphRequest {
 }
 
 function Get-ExpectedLine($versions,$name='alpha') {
-    $line = "${name}: $($versions.Count) versions are assigned in Intune: $($versions -join ', '). An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded."
+    $line = "${name}: $($versions.Count) versions are assigned in Intune: $($versions -join ', '). An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded. $order"
     if ($runbook) { $line += ' While more than one version is assigned, the Runbook does not update this app.' }
     elseif ($mode -notin 'off','existing','interactive') { $line += ' Until only one version is assigned, new versions do not get assignments.' }
     $line
@@ -207,7 +211,11 @@ function Test-Run($case,$mode,$expected,$requests) {
     if ($runbook -and ($null -in $sim.queued -or ($output -match '^\[.+?\] \[Warning\]\s*$'))) {
         throw "$case $mode queued or printed an empty warning"
     }
-    if ($lines -match '\b(remove|clean up|delete)\b') { throw "$file $case gave removal advice" }
+    foreach ($line in $lines) {
+        $count = [regex]::Matches($line, [regex]::Escape($order)).Count
+        if ($count -ne [int]($line -match ': \d+ versions are assigned in Intune')) { throw "$file $case $mode gave the removal order $count times: $line" }
+        if ($line.Replace($order, '') -match '\b(remove|clean up|delete)\b') { throw "$file $case gave removal advice" }
+    }
     if ($rc -ne [int]($case -eq 'clockThrow') -or ($lines -join "`n") -cne ($expected -join "`n") -or
         ($sim.calls -join "`n") -cne (@($inventory) + $requests -join "`n") -or $text -match 'Private|user@example.invalid' -or
         ($runbook -and ($sim.returned -match ': \d+ versions are '))) {
