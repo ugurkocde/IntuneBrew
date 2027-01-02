@@ -1231,7 +1231,7 @@ function Get-AssignedVersionWarning {
         $remaining = @($remaining | Where-Object id -ne $entry.id)
     }
     $message = "${Name}: $($confirmed.Count) versions are assigned in Intune: $($versions -join ', ')."
-    $message += ' An earlier move may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get.'
+    $message += ' An earlier move of assignments may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get, and which groups must stay excluded.'
     if ($Copying) { $message += ' Until only one version is assigned, new versions do not get assignments.' }
     return $message
 }
