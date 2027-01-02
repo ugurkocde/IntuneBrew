@@ -68,7 +68,8 @@ foreach ($file in 'IntuneBrew.ps1','IntuneBrew_Runbook.ps1') {
     }
 }
 
-$names = 'Get-AppNameKey', 'Get-FormerBundleOwner','Get-IntuneApp','Get-FormattedAppName','Select-LatestAppRecord','Convert-VersionToSortable',
+$names = 'Get-AssignedVersionWarning','Get-AssignmentFailure','Get-IntuneAppAssignment',
+    'Get-AppNameKey', 'Get-FormerBundleOwner','Get-IntuneApp','Get-FormattedAppName','Select-LatestAppRecord','Convert-VersionToSortable',
     'ConvertTo-UnraidRevisionVersion','ConvertTo-NumericBundleVersion','Compare-NumericBundleVersion','Compare-VersionSegments','Test-NewerVersion'
 . Import-FixtureFunctions 'IntuneBrew.ps1' $names
 function Get-AppCveInfo { @{ vulnerabilities=@() } }

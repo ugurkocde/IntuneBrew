@@ -770,6 +770,54 @@ function Get-AssignmentSnapshot {
     return ConvertTo-Json -InputObject $snapshot -Depth 100 -Compress -ErrorAction Stop
 }
 
+function Get-AssignmentFailure($attempt) {
+    $code = $attempt.Response.StatusCode
+    if (!$code) { $code = $attempt.StatusCode }
+    if (!$code) { $code = $attempt.ResponseStatusCode }
+    if ($code -is [string] -and $code -match '^[a-z][a-z0-9]*$') { $code = $code -as [Net.HttpStatusCode] }
+    $code = $code -as [int]
+    if (!$code -and $attempt.Message -match '\b(?:HTTP(?:/\d\.\d)?|status code(?: does not indicate success)?:)\s*(\d{3})\b') {
+        $code = [int]$Matches[1]
+    }
+    if ($code) { return "HTTP $code" }
+    return $attempt.GetType().Name
+}
+
+function Get-AssignedVersionWarning {
+    param($Name, $Assigned, $Latest, $Lists)
+
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $Assigned = @($Assigned | Where-Object { ![string]::IsNullOrWhiteSpace($_.id) -and $seen.Add($_.id) })
+    if ($Assigned.Count -lt 2) { return }
+
+    $ErrorActionPreference = 'Stop'
+    try {
+        $confirmed = @(foreach ($entry in $Assigned) {
+            if (!$Lists.ContainsKey($entry.id)) {
+                $Lists[$entry.id] = @(Get-IntuneAppAssignments -AppId $entry.id)
+            }
+            if ($Lists[$entry.id].Count) { $entry }
+        })
+    }
+    catch {
+        return "${Name}: $($Assigned.Count) versions are marked as assigned in Intune, but their assignments could not be read. $(Get-AssignmentFailure $_.Exception)."
+    }
+    if ($confirmed.Count -lt 2) { return }
+
+    $remaining = @($confirmed | Sort-Object id)
+    $versions = while ($remaining.Count) {
+        $entry = if ($Latest.id -in $remaining.id) { $Latest } else { Select-LatestAppRecord $remaining }
+        if (!$entry) { $entry = $remaining[0] }
+        $version = $entry.primaryBundleVersion
+        if ([string]::IsNullOrWhiteSpace($version)) { $version = 'unknown version' }
+        "$version (ID $($entry.id))"
+        $remaining = @($remaining | Where-Object id -ne $entry.id)
+    }
+    $message = "${Name}: $($confirmed.Count) versions are assigned in Intune: $($versions -join ', ')."
+    $message += ' An earlier move may be unfinished, or they may be assigned separately on purpose. Compare their assignments in Intune first, then check which version each group should get.'
+    return $message + ' Until only one version is assigned, the Runbook does not update this app.'
+}
+
 # Retry a complete read so a failed later page cannot leave earlier pages
 # in the result. Share the pause budget across all checks for this app.
 function Invoke-AssignmentRead {
@@ -2051,8 +2099,10 @@ function Get-IntuneApps {
                 elseif ($resolveSource -and $needsUpdate) {
                     try {
                         # The inventory's isAssigned flag can lag a ring change.
+                        $assignmentLists = @{}
                         $assigned = @($published | Where-Object {
-                            @(Get-IntuneAppAssignments -AppId $_.id).Count -gt 0
+                            $assignmentLists[$_.id] = @(Get-IntuneAppAssignments -AppId $_.id)
+                            $assignmentLists[$_.id].Count -gt 0
                         })
                     }
                     catch {
@@ -2061,11 +2111,20 @@ function Get-IntuneApps {
                     }
                     if ($assigned.Count -gt 1) {
                         $script:unpublishedWarnings += "$appName is NOT updated. Multiple published copies have assignments. Check assignments in Intune."
+                        $warning = Get-AssignedVersionWarning $appName $assigned $latestAppEntry $assignmentLists
+                        if ($warning) { $script:assignedVersionWarnings += $warning }
                         continue
                     }
                     if ($assigned.Count) {
                         $intuneAppId = $assigned[0].id
                         $assignmentVersion = $assigned[0].primaryBundleVersion
+                    }
+                }
+                elseif ($resolveSource) {
+                    $marked = @($published | Where-Object { $_.isAssigned -is [bool] -and $_.isAssigned })
+                    if ($marked.Count -gt 1) {
+                        $warning = Get-AssignedVersionWarning $appName $marked $latestAppEntry @{}
+                        if ($warning) { $script:assignedVersionWarnings += $warning }
                     }
                 }
 
@@ -2210,8 +2269,10 @@ function Is-NewerVersion($githubVersion, $intuneVersion) {
 # Retrieve Intune app versions
 Write-Log "Fetching current Intune app versions..."
 $script:unpublishedWarnings = @()
+$script:assignedVersionWarnings = @()
 $intuneAppVersions = Get-IntuneApps
 foreach ($message in $script:unpublishedWarnings) { Write-Log $message -Type "Warning" }
+foreach ($message in $script:assignedVersionWarnings) { Write-Log $message -Type "Warning" }
 
 if ($script:changedBundleApps.Count) {
     $script:unpublishedWarnings += "Skipped because the bundle ID differs from the catalog: $($script:changedBundleApps.Count) app$(if ($script:changedBundleApps.Count -gt 1) { 's' }) ($($script:changedBundleApps -join ', ')). Verify the product and release channel first. Use $($script:bundleCommands -join ' | ') or the Intune portal to publish the new app next to the old one."
