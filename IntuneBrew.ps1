@@ -1293,6 +1293,73 @@ function Assert-DestinationAssignments {
     $Move.Verified = $true
 }
 
+function Write-AssignmentMoveDetails {
+    param($AppName, $Move, $NewAppId, $PostFailure, $Sent)
+
+    # Read each list once after the move stops, outside its retry budget.
+    $ErrorActionPreference = 'Stop'
+    try {
+        $oldId = $Move.Source.IntuneAppId
+        $oldVersion = $Move.Source.AssignmentSourceVersion
+        $newVersion = $Move.NewVersion
+        if ([string]::IsNullOrWhiteSpace($oldVersion)) { $oldVersion = 'unknown version' }
+        if ([string]::IsNullOrWhiteSpace($newVersion)) { $newVersion = 'unknown version' }
+        $lists = foreach ($id in $oldId, $NewAppId) {
+            try {
+                $rows = @(Get-IntuneAppAssignment -AppId $id)
+                if (!$rows.Count) { 'empty'; continue }
+                $items = foreach ($row in $rows) {
+                    $target = $row.target
+                    $type = $target.'@odata.type'
+                    $filter = $target.deviceAndAppManagementAssignmentFilterType
+                    $filterId = $target.deviceAndAppManagementAssignmentFilterId
+                    if ($type -isnot [string] -or $row.intent -isnot [string] -or $row.intent -notin 'required','available','uninstall','availableWithoutEnrollment') {
+                        'unknown assignment'
+                        continue
+                    }
+                    $label = switch ($type) {
+                        '#microsoft.graph.groupAssignmentTarget' { if ($target.groupId -is [string] -and $target.groupId -as [guid]) { "group ID $($target.groupId)" } }
+                        '#microsoft.graph.exclusionGroupAssignmentTarget' { if ($target.groupId -is [string] -and $target.groupId -as [guid]) { "excluded group ID $($target.groupId)" } }
+                        '#microsoft.graph.allLicensedUsersAssignmentTarget' { 'all users' }
+                        '#microsoft.graph.allDevicesAssignmentTarget' { 'all devices' }
+                    }
+                    if ($filter -in 'include','exclude' -and $filterId -is [string] -and ($filterId -as [guid]) -and $filterId -ne [guid]::Empty.ToString()) {
+                        if ($label) { $label += " filter $filter $filterId" }
+                    }
+                    elseif (($filter -and $filter -ne 'none') -or ($filterId -and $filterId -ne [guid]::Empty.ToString())) {
+                        $label = $null
+                    }
+                    if ($label) { "$($row.intent): $label" } else { 'unknown assignment' }
+                }
+                $items -join ', '
+            }
+            catch { 'could not be read' }
+        }
+        $text = "${AppName}: Lists as read now. Old version $oldVersion (ID $oldId): $($lists[0]). New version $newVersion (ID $NewAppId): $($lists[1])."
+        if ($PostFailure) {
+            $status = Get-AssignmentFailure $PostFailure.Exception
+            if ($status -match '^HTTP 4[0-9]{2}$' -and $status -notin 'HTTP 408','HTTP 429') {
+                $groups = @($Sent.target.groupId | Where-Object { $_ -is [string] -and $_ -as [guid] } | Select-Object -Unique)
+                $message = "$($PostFailure.Exception.Message) $($PostFailure.ErrorDetails.Message)"
+                $named = @($groups | Where-Object { $message -match [regex]::Escape($_) })
+                if ($named.Count) {
+                    $text += " Intune refused the assignments. The error text the script received contains group ID $($named -join ' and group ID ')."
+                }
+                else {
+                    $text += ' Intune refused the assignments.'
+                    if ($groups.Count) { $text += " The error text the script received contains none of the group IDs that were sent: $($groups -join ', ')." }
+                }
+            }
+        }
+        if ($lists[0] -ne 'empty') {
+            $text += " If you decided to remove assignments from the old version, compare both lists first and check the README section 'Two versions of an app are assigned'. Remove included groups, all users and all devices before excluded groups, and only if the new list is complete."
+        }
+        $text = $text -replace '[\r\n]+', ' '
+    }
+    catch { return }
+    Write-Warning $text
+}
+
 function Set-IntuneAppAssignment {
     param (
         [string]$NewAppId,
@@ -1302,6 +1369,7 @@ function Set-IntuneAppAssignment {
         $Move = @{ Pauses = 15 }
     )
 
+    $posting = $false
     try {
         if ([string]::IsNullOrWhiteSpace($NewAppId) -or !$Assignments.Count) {
             throw 'Missing destination app ID or assignments.'
@@ -1350,12 +1418,16 @@ function Set-IntuneAppAssignment {
         # scope together so no inclusion is published separately from its exclusions.
         $body = @{ mobileAppAssignments = $exclusions + $inclusions } | ConvertTo-Json -Depth 100 -Compress -ErrorAction Stop
         $uri = "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps/$NewAppId/assign"
+        $posting = $true
         Invoke-MgGraphRequest -Method POST -Uri $uri -Body $body -ContentType 'application/json' -ErrorAction Stop | Out-Null
+        $posting = $false
         Assert-DestinationAssignments -NewAppId $NewAppId -Expected $Assignments -Move $Move
         return $true
     }
     catch {
         Write-Warning "${AppName}: Could not copy the full set of $($Assignments.Count) assignments. $($_.Exception.Message) Old assignments kept. The next run will not retry because the new version is current. Review both apps and set assignments manually in Intune."
+        if ($posting) { $Move.PostFailure = $_ }
+        $Move.Sent = $exclusions + $inclusions
         return $false
     }
 }
@@ -1584,6 +1656,7 @@ function Remove-IntuneAppAssignment {
             $issues.Add("Skipped all $($exclusions.Count) copied exclusions. No exclusions were deleted.")
         }
         Write-Warning "${AppName}: $status $($issues -join ' ')"
+        Write-AssignmentMoveDetails $AppName $Move $NewAppId
     }
 }
 
@@ -3138,6 +3211,7 @@ function Get-IntuneApp {
                     FormattedName = $formattedAppName
                     IntuneVersion = $intuneVersion
                     IntuneAppId   = $intuneAppId
+                    AssignmentSourceVersion = if ($assigned.Count -eq 1) { $assigned[0].primaryBundleVersion } else { $latestAppEntry.primaryBundleVersion }
                     LatestAppId   = $latestAppEntry.id
                     AmbiguousAssignments = $assigned.Count -gt 1
                     DraftBlocked  = $blocked
@@ -4113,7 +4187,7 @@ foreach ($app in $appsToUpload) {
 
     if ($copyAssignments -and $app.IntuneAppId -and $app.IntuneAppId -ne $intuneAppId -and !$sharedAssignmentSources.ContainsKey($app.IntuneAppId)) {
         # The overview can be stale by the time the upload finishes.
-        $move = @{ Pauses = 15 }
+        $move = @{ Pauses = 15; Source = $app; NewVersion = $appBundleVersion }
         $existingAssignments = $null
         try {
             $existingAssignments = @(Invoke-AssignmentRead $move { Get-IntuneAppAssignment -AppId $app.IntuneAppId })
@@ -4121,6 +4195,7 @@ foreach ($app in $appsToUpload) {
         catch {
             $script:assignmentWarnings += $appDisplayName
             Write-Warning "${appDisplayName}: Could not read current assignments. $($_.Exception.Message) Nothing copied or removed. The next run will not retry because the new version is current. Set assignments manually in Intune."
+            Write-AssignmentMoveDetails $appDisplayName $move $intuneAppId
         }
         if ($null -ne $existingAssignments) {
             if ($null -eq $overview) {
@@ -4138,6 +4213,7 @@ foreach ($app in $appsToUpload) {
                     "The old app had $($overview.Count) assignments at the start and has none now."
                 }
                 Write-Warning "${appDisplayName}: $reason Nothing was copied. Set assignments manually in Intune. The next run will not retry because the new version is current."
+                Write-AssignmentMoveDetails $appDisplayName $move $intuneAppId
             }
             elseif (!$existingAssignments.Count) {
                 Write-Host "${appDisplayName}: No assignments to copy." -ForegroundColor Cyan
@@ -4155,6 +4231,7 @@ foreach ($app in $appsToUpload) {
             }
             else {
                 $script:assignmentWarnings += $appDisplayName
+                Write-AssignmentMoveDetails $appDisplayName $move $intuneAppId $move.PostFailure $move.Sent
             }
         }
     }
